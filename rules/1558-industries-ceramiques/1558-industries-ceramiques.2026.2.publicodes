@@ -1,0 +1,181 @@
+# Version 2026.2 : accord du 29 juin 2026 (valeur de base portée à 1 871, valeur du point
+# inchangée à 1,26), au 1er juin 2026, mêmes niveaux et mêmes règles que 2026.1.
+validFrom: 2026-06-01
+extension: 2026-09-19
+sources:
+  - >-
+    Accord du 29 juin 2026 relatif à l'évolution des salaires minima conventionnels des
+    personnels ouvriers, ETAM et cadres, IDCC 1558 (BOCC 2026-31) : valeur de base portée à
+    1 871, valeur du point maintenue à 1,26, annexe I (minima mensuels NA à NF, 151,67 heures)
+    et annexe II (minima annuels NG à J et colonne au forfait), entrée en vigueur le 1er juin
+    2026, étendu par arrêté du 7 septembre 2026 (JORF du 19 septembre 2026). Texte lu par l'API
+    Légifrance le 26 novembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055046143
+  - >-
+    L'indemnité de panier de 16 € (accord du 14 janvier 2025, article 6, KALITEXT000051580202)
+    n'est pas modifiée par l'accord du 29 juin 2026, qui ne la mentionne pas.
+---
+salarié . convention collective . industries céramiques:
+  titre: Industries céramiques de France (IDCC 1558)
+  valeur: convention collective = 'industries céramiques'
+
+salarié . convention collective . industries céramiques . classification:
+  titre: Niveau et échelon de classification
+  description: Niveau et échelon de la grille de l'accord salarial du 29 juin 2026.
+  applicable si: convention collective = 'industries céramiques'
+  par défaut: "'non renseigné'"
+
+salarié . convention collective . industries céramiques . forfait annuel en jours:
+  titre: Salarié au forfait annuel en jours
+  description: Sélectionner oui pour les minima annuels spécifiques au forfait jours des cadres.
+  applicable si: convention collective = 'industries céramiques'
+  par défaut: non
+
+salarié . convention collective . industries céramiques . salarié éligible à l'indemnité de panier:
+  titre: Salarié éligible à l'indemnité de panier
+  description: Éligibilité à déclarer lorsque les conditions conventionnelles de panier sont remplies.
+  applicable si: convention collective = 'industries céramiques'
+  par défaut: non
+
+salarié . convention collective . industries céramiques . grille mensuelle:
+  titre: Salaire minimum mensuel conventionnel à temps plein
+  description: Minima mensuels des niveaux NA à NF pour 151,67 heures.
+  applicable si: convention collective = 'industries céramiques'
+  unité: €/mois
+  variations:
+    - si: classification = 'NA-E1'
+      alors: 1872.26 €/mois
+    - si: classification = 'NA-E2'
+      alors: 1879.82 €/mois
+    - si: classification = 'NB-E1'
+      alors: 1889.9 €/mois
+    - si: classification = 'NB-E2'
+      alors: 1902.5 €/mois
+    - si: classification = 'NB-E3'
+      alors: 1915.1 €/mois
+    - si: classification = 'NC-E1'
+      alors: 1927.7 €/mois
+    - si: classification = 'NC-E2'
+      alors: 1952.9 €/mois
+    - si: classification = 'NC-E3'
+      alors: 1990.7 €/mois
+    - si: classification = 'NC-E4'
+      alors: 2041.1 €/mois
+    - si: classification = 'ND-E1'
+      alors: 2091.5 €/mois
+    - si: classification = 'ND-E2'
+      alors: 2154.5 €/mois
+    - si: classification = 'ND-E3'
+      alors: 2217.5 €/mois
+    - si: classification = 'ND-E4'
+      alors: 2280.5 €/mois
+    - si: classification = 'NE-E1'
+      alors: 2356.1 €/mois
+    - si: classification = 'NE-E2'
+      alors: 2431.7 €/mois
+    - si: classification = 'NE-E3'
+      alors: 2507.3 €/mois
+    - si: classification = 'NE-E4'
+      alors: 2582.9 €/mois
+    - si: classification = 'NF-E1'
+      alors: 2671.1 €/mois
+    - si: classification = 'NF-E2'
+      alors: 2759.3 €/mois
+    - si: classification = 'NF-E3'
+      alors: 2847.5 €/mois
+    - sinon: 0 €/mois
+
+salarié . convention collective . industries céramiques . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Minimum mensuel des niveaux NA à NF, proratisé selon la quotité de travail. Les niveaux cadres sont annuels.
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'industries céramiques'
+      - grille mensuelle > 0 €/mois
+  unité: €/mois
+  valeur: grille mensuelle * contrat . temps de travail . quotité
+
+salarié . convention collective . industries céramiques . grille annuelle:
+  titre: Salaire minimum annuel conventionnel à temps plein
+  description: Minima annuels 2026 des niveaux NG à J ; la colonne forfait jours est choisie explicitement.
+  applicable si: convention collective = 'industries céramiques'
+  unité: €/an
+  variations:
+    - si:
+        toutes ces conditions:
+          - classification = 'NG-E1'
+          - forfait annuel en jours = non
+      alors: 33111.6 €/an
+    - si:
+        toutes ces conditions:
+          - classification = 'NG-E1'
+          - forfait annuel en jours = oui
+      alors: 35429.41 €/an
+    - si:
+        toutes ces conditions:
+          - classification = 'NG-E2'
+          - forfait annuel en jours = non
+      alors: 35228.4 €/an
+    - si:
+        toutes ces conditions:
+          - classification = 'NG-E2'
+          - forfait annuel en jours = oui
+      alors: 37694.39 €/an
+    - si:
+        toutes ces conditions:
+          - classification = 'H'
+          - forfait annuel en jours = non
+      alors: 39915.6 €/an
+    - si:
+        toutes ces conditions:
+          - classification = 'H'
+          - forfait annuel en jours = oui
+      alors: 43907.16 €/an
+    - si:
+        toutes ces conditions:
+          - classification = 'I'
+          - forfait annuel en jours = non
+      alors: 48397.92 €/an
+    - si:
+        toutes ces conditions:
+          - classification = 'I'
+          - forfait annuel en jours = oui
+      alors: 53237.71 €/an
+    - si:
+        toutes ces conditions:
+          - classification = 'J'
+          - forfait annuel en jours = non
+      alors: 59874 €/an
+    - si:
+        toutes ces conditions:
+          - classification = 'J'
+          - forfait annuel en jours = oui
+      alors: 65861.4 €/an
+    - sinon: 0 €/an
+
+salarié . convention collective . industries céramiques . salaire minimum annuel conventionnel:
+  titre: Salaire minimum annuel conventionnel
+  description: Minimum annuel brut des cadres, proratisé selon la quotité de travail.
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'industries céramiques'
+      - grille annuelle > 0 €/an
+  unité: €/an
+  valeur: grille annuelle * contrat . temps de travail . quotité
+
+salarié . convention collective . industries céramiques . indemnité de panier:
+  titre: Indemnité conventionnelle de panier
+  description: Montant par journée éligible, lorsque l'éligibilité est déclarée ; l'application doit fournir le nombre de jours.
+  applicable si: convention collective = 'industries céramiques'
+  unité: €/jour
+  valeur: 16 €/jour * salarié éligible à l'indemnité de panier
+
+salarié . convention collective . industries céramiques . niveau hors grille:
+  titre: Niveau ou échelon absent de la grille conventionnelle
+  description: >-
+    La classification ne figure ni dans la grille mensuelle des niveaux NA à NF ni dans la
+    grille annuelle des cadres NG à J.
+  applicable si: convention collective = 'industries céramiques'
+  toutes ces conditions:
+    - grille mensuelle = 0 €/mois
+    - grille annuelle = 0 €/an

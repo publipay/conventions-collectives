@@ -26,3 +26,7 @@ La valeur Publicodes est `produits pharmaceutiques` et les règles sont sous `sa
 ## Limites
 
 Le modèle ne compare pas les éléments de rémunération effectivement versés avec les RMMG ou RAG : primes, ancienneté, treizième mois, avantages, exclusions et règles de proratisation spécifiques doivent être traités par l'application consommatrice. Les versions antérieures ne sont pas modélisées.
+
+## Version 2026.2
+
+`2026.2`, applicable au **1er juin 2026**, reprend les RMMG et RAG de l'accord du 8 juillet 2026 ([KALITEXT000055057334](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055057334)), article 2, qui annule et remplace l'accord du 28 janvier 2026 à cette date : RMMG de 1 875 € (I.1) à 3 006,36 € (II.7) ; les RAG des niveaux III.1 à III.10 sont inchangées. L'accord est opposable aux adhérents avec effet au 1er juin 2026 et aux autres à partir de la publication de son arrêté d'extension, du 8 octobre 2026 (JORF du 13 octobre 2026, `extension: 2026-10-13`). Texte lu par l'API Légifrance le 26 novembre 2026.

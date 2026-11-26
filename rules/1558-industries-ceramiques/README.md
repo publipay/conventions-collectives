@@ -23,3 +23,7 @@ La valeur Publicodes est `industries céramiques` ; les règles sont sous `salar
 L'accord salarial revalorise les minima et fixe l'indemnité de panier à 16 € à compter du 1er janvier 2025. Les primes d'ancienneté, le treizième mois, les majorations de travail posté, la santé/prévoyance, la formation professionnelle, l'AT/MP et les éventuels dispositifs d'assiette ne sont pas calculés automatiquement : leurs conditions ou bases nécessitent des entrées supplémentaires qui ne sont pas fournies par ce texte salarial seul. Aucun taux conventionnel n'est inventé dans ce modèle.
 
 Le modèle ne calcule pas le SMIC : lorsque le minimum conventionnel est inférieur au SMIC applicable, la règle légale du modèle social doit prévaloir.
+
+## Version 2026.2
+
+`2026.2`, applicable au **1er juin 2026**, reprend les grilles de l'accord du 29 juin 2026 ([KALITEXT000055046143](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055046143)) : valeur de base portée à 1 871, valeur du point maintenue à 1,26 ; minima mensuels de 1 872,26 € (NA-E1) à 2 847,50 € (NF-E3) (annexe I) et minima annuels des cadres de 33 111,60 € (NG-E1) à 59 874 € (J), au forfait de 35 429,41 € à 65 861,40 € (annexe II). L'indemnité de panier de 16 €, que l'accord ne mentionne pas, est inchangée. L'accord est étendu par arrêté du 7 septembre 2026 (JORF du 19 septembre 2026, `extension: 2026-09-19`). Texte lu par l'API Légifrance le 26 novembre 2026.

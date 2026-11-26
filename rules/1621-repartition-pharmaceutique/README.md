@@ -17,3 +17,7 @@ Le modèle ne calcule pas les primes, majorations, frais, intéressement, santé
 
 - Accord du 22 avril 2025 relatif aux salaires pour l’année 2025, BOCC 2025-21, NOR ASET2550539M, Légifrance `KALITEXT000051947486`.
 - Convention collective nationale de la répartition pharmaceutique du 7 janvier 1992, brochure 3262, IDCC 1621.
+
+## Version 2026.1
+
+`2026.1`, applicable au **1er janvier 2026**, reprend la grille de l'accord du 16 juin 2026 relatif aux salaires pour l'année 2026 ([KALITEXT000055051265](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051265)), qui remplace l'accord du 22 avril 2025 : +2,2 % pour les coefficients 135 à 290 et +1,25 % pour les coefficients 300 à 800, de 1 912,51 € (135) à 7 178,90 € (800). L'accord prend effet au dépôt avec une grille datée du 1er janvier 2026 ; il est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`). Texte lu par l'API Légifrance le 26 novembre 2026.

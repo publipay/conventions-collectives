@@ -1,0 +1,93 @@
+# Convention collective nationale des journalistes du 1er novembre 1976 (IDCC 1480).
+#
+# Version 2026.1 : grille des journalistes d'agences de presse de l'avenant n° 5 du 6 juillet 2026
+# au 1er septembre 2026, avec la même forme de presse que la version 2025.2 ; les autres formes de
+# presse ont leurs propres accords de salaires, non modélisés.
+
+validFrom: 2026-09-01
+extension: 2026-09-30
+sources:
+  - >-
+    Avenant n° 5 du 6 juillet 2026 à l'accord du 3 juillet 2019 relatif à la classification
+    et aux salaires minima des journalistes d'agences de presse, Légifrance, KALITEXT000055051246 :
+    article 2 (salaires mensuels bruts minima garantis revalorisés au 1er septembre 2026, de 3 %
+    pour le groupe 1 et de 1 % pour les groupes 2 à 8) et annexe 1 (nouvelle annexe 4 de
+    l'accord), de 1 962,27 € à 3 648,77 € pour 35 heures ; article 3, barèmes de piges, non
+    modélisés ; article 4, application au 1er septembre 2026 pour les entreprises adhérentes à
+    l'organisation professionnelle d'employeurs signataire, et à partir du jour de la
+    publication de l'arrêté d'extension pour les autres ; étendu par arrêté du 22 septembre 2026
+    (JORF du 30 septembre 2026). Texte lu par l'API Légifrance le 26 novembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051246
+  - >-
+    Convention collective nationale des journalistes (KALICONT000005635444) : les autres formes de
+    presse (presse quotidienne nationale et régionale, presse hebdomadaire régionale, presse
+    magazine, presse d'information spécialisée, radiodiffusion…) ont leurs propres accords de
+    salaires, que cette version ne modélise pas.
+---
+salarié . convention collective . journalistes:
+  titre: Journalistes (IDCC 1480)
+  valeur: convention collective = 'journalistes'
+
+salarié . convention collective . journalistes . forme de presse:
+  titre: Forme de presse de l'employeur
+  description: |
+    Les agences de presse relèvent de l'accord du 3 juillet 2019 et de son avenant n° 5 ; les
+    autres formes de presse ont leurs propres accords de salaires, non modélisés.
+  applicable si: convention collective = 'journalistes'
+  une possibilité:
+    - "'agences de presse'"
+    - "'autres formes de presse'"
+  par défaut: "'agences de presse'"
+
+salarié . convention collective . journalistes . grille applicable:
+  titre: La grille des agences de presse s'applique
+  applicable si: convention collective = 'journalistes'
+  valeur: forme de presse = 'agences de presse'
+
+salarié . convention collective . journalistes . groupe:
+  titre: Groupe de qualification
+  description: Groupe 1 à 8 de la grille des salaires minima conventionnels des journalistes d'agences de presse.
+  applicable si: convention collective = 'journalistes'
+  par défaut: "'non renseigné'"
+
+salarié . convention collective . journalistes . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: |
+    Minimum mensuel brut à temps plein des journalistes d'agences de presse, proratisé selon la
+    quotité de travail ; 0 pour les autres formes de presse.
+  applicable si: convention collective = 'journalistes'
+  unité: €/mois
+  valeur: grille * contrat . temps de travail . quotité
+
+salarié . convention collective . journalistes . salaire minimum conventionnel . grille:
+  titre: Grille mensuelle à temps plein
+  unité: €/mois
+  variations:
+    - si: grille applicable = non
+      alors: 0 €/mois
+    - si: groupe = '1'
+      alors: 1962.27 €/mois
+    - si: groupe = '2'
+      alors: 2126.77 €/mois
+    - si: groupe = '3'
+      alors: 2322.9 €/mois
+    - si: groupe = '4'
+      alors: 2531.61 €/mois
+    - si: groupe = '5'
+      alors: 2779.9 €/mois
+    - si: groupe = '6'
+      alors: 3040.55 €/mois
+    - si: groupe = '7'
+      alors: 3285.03 €/mois
+    - si: groupe = '8'
+      alors: 3648.77 €/mois
+    - sinon: 0 €/mois
+
+salarié . convention collective . journalistes . groupe hors grille:
+  titre: Groupe absent de la grille
+  description: Le groupe n'existe pas dans la grille des agences de presse ; jamais pour les autres formes de presse.
+  applicable si: convention collective = 'journalistes'
+  valeur:
+    toutes ces conditions:
+      - grille applicable
+      - salaire minimum conventionnel . grille = 0 €/mois

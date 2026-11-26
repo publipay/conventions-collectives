@@ -26,3 +26,7 @@ La valeur Publicodes est `entreprises artistiques et culturelles` ; les règles 
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la contribution des entreprises au fonds commun d'aide au paritarisme (FCAP) : 0,25 % des salaires bruts, collectée mensuellement (article II.2 de la convention, rédigé par l'avenant du 17 novembre 2023, KALITEXT000049150216). Les contributions dues au GUSO à l'issue de chaque contrat ne sont pas distinguées. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Version 2026.3
+
+`2026.3`, applicable au **1er août 2026**, reprend la grille des emplois non artistiques de l'avenant du 16 juillet 2026 à l'accord du 1er juillet 2026 ([KALITEXT000055100774](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055100774)), qui récrit son article 1.2 : seuls les douze échelons du groupe 8 changent, de 1 884,35 € (8.1) à 2 506,18 € (8.12). Elle garde la contribution au fonds commun d'aide au paritarisme de la révision 2026.2. L'avenant est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`) : un employeur non adhérent garde la révision 2026.2 du 19 au 29 septembre 2026. Texte lu par l'API Légifrance le 26 novembre 2026.

@@ -24,3 +24,7 @@ Les niveaux hors grille ne sont pas extrapolés ; les catégories particulières
 ## Financement du paritarisme
 
 L'accord du 10 décembre 2024 relatif à la contribution au dialogue social (KALITEXT000051295572), article 3.2, fixe une contribution annuelle forfaitaire selon la taille de l'entreprise : 500 € de moins de 10 salariés, 875 € de 11 à moins de 50, 1 250 € de 50 à moins de 100 et 1 875 € à partir de 100 salariés. Ce montant est dû par l'entreprise, non par salarié et par mois : il n'est pas calculé sur le bulletin et aucune version ne l'ajoute. Lu sur Légifrance le 9 novembre 2026.
+
+## Version 2026.1
+
+`2026.1`, applicable au **1er juillet 2026**, reprend les salaires minimaux de l'accord du 9 juin 2026 ([KALITEXT000055028592](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055028592)), article 2 : +1,9 % sur toute la grille, arrondi, de 1 900 € (1.1) à 6 684 € (7.4). L'accord s'applique aux adhérents au 1er juillet 2026 et aux autres au plus tard à son extension, par arrêté du 24 août 2026 (JORF du 4 septembre 2026, `extension: 2026-09-04`). Texte lu par l'API Légifrance le 26 novembre 2026.

@@ -39,3 +39,7 @@ Les primes, indemnités, treizième mois, droits d'auteur, piges, intéressement
 - Avenant n° 4 du 4 juillet 2025 à l'accord du 3 juillet 2019, Légifrance, KALIARTI000052299406.
 - Arrêté du 12 septembre 2025 portant extension de l'avenant, Journal officiel, NOR TSST2525479A, JORFTEXT000052260481.
 - Convention collective nationale des journalistes du 1er novembre 1976, IDCC 1480, Légifrance.
+
+## Version 2026.1
+
+`2026.1`, applicable au **1er septembre 2026**, reprend les salaires mensuels bruts minima garantis des journalistes d'agences de presse de l'avenant n° 5 du 6 juillet 2026 ([KALITEXT000055051246](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051246)) : +3 % pour le groupe 1 et +1 % pour les groupes 2 à 8, de 1 962,27 € à 3 648,77 €. Les barèmes de piges (article 3) ne sont pas modélisés. L'avenant s'applique aux autres entreprises à partir de la publication de son arrêté d'extension, du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`). Texte lu par l'API Légifrance le 26 novembre 2026.

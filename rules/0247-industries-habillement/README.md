@@ -20,3 +20,7 @@ L’avenant S 69 modifie uniquement les rémunérations minimales conventionnell
 - La prime d’ancienneté des ouvriers, calculée sur l’indemnité de congés payés, n’est pas une garantie mensuelle et n’est pas modélisée.
 - Les garanties annuelles des cadres ne sont pas proratisées dans ce modèle ; l’application doit fournir son propre traitement du temps de travail et du forfait.
 - La grille couvre les salaires de mars 2026 et ne remplace pas les versions antérieures.
+
+## Version 2026.3
+
+`2026.3`, applicable à compter des salaires de **juillet 2026**, reprend les minima de l'avenant n° S 70 du 23 juin 2026 relatif aux salaires ([KALITEXT000055045900](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055045900)), sur les mêmes annexes et niveaux : ouvriers de 1 878 € (I.1) à 1 962 € (III.2) (article 1er), employés et TAM selon l'ancienneté (articles 2 et 3), et minima annuels 2026 des ingénieurs et cadres de 29 625 € (IV.3) à 66 967 € (VI.4) (article 4). Le minimum annuel des cadres de l'avenant S 70 vaut pour l'année 2026 : la comparaison annuelle reste à la charge de l'utilisateur. Les valeurs par niveau de l'article 5 ne sont pas modélisées. L'avenant est étendu par arrêté du 7 septembre 2026 (JORF du 19 septembre 2026, `extension: 2026-09-19`). Texte lu par l'API Légifrance le 26 novembre 2026.
