@@ -32,14 +32,14 @@
     "check-new-texts": "node scripts/check-new-texts.ts"
   },
   "peerDependencies": {
-    "publicodes": "^1.10.3",
+    "publicodes": "^1.10.4",
     "modele-social": "11.1.0"
   },
   "devDependencies": {
     "@types/node": "^24",
     "typescript": "^5",
     "yaml": "^2.9.1",
-    "publicodes": "1.10.4",
+    "publicodes": "^1.10.4",
     "modele-social": "11.1.0"
   },
   "publishConfig": {
