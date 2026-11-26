@@ -60,3 +60,7 @@ Ces omissions sont intentionnelles : aucun taux salarié/employeur, base, plafon
 ## Financement du paritarisme
 
 La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financement du paritarisme` : la cotisation des employeurs au fonds d'aide au paritarisme : 0,29 % de la masse salariale brute (article 3.5.1 de la convention, rédigé par l'avenant n° 45 du 14 décembre 2017, KALITEXT000037079586, étendu par arrêté du 17 février 2020 ; la réservation de 0,09 % à la formation est exclue de l'extension, pas le taux). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Version 2026.5
+
+`2026.5`, applicable au **1er août 2026**, ajoute le salaire minimum conventionnel garanti de branche de l'accord n° 33 du 17 juin 2026 ([KALITEXT000055051370](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051370)) : aucun salarié, quels que soient sa pesée d'emploi et le système de rémunération, ne peut percevoir moins de 1 875 € brut par mois à temps plein. Le minimum retenu est le plus élevé du minimum du système (HLA ou ancien PACT ARIM, valeurs de l'avenant n° 70 inchangées) et de ce minimum garanti ; l'ancien système FSJT, non modélisé, reçoit ce seul minimum. Le rappel qu'aucune pesée HLA n'est inférieure à 314 points n'est pas contrôlé. L'accord est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`). Texte lu par l'API Légifrance le 26 novembre 2026.

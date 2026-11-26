@@ -31,3 +31,11 @@ Les montants des coefficients 370, 375 et 380 concernent les jeunes diplômés d
 ## Contribution conventionnelle de formation
 
 La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle des entreprises de moins de 11 salariés : 0,1 % du revenu d'activité, de 2026 à 2030 (avenant n° 4 du 22 mai 2025), versée à l'OPCO des entreprises de proximité. Le montant mensuel est une provision : 0,1 % du brut du mois (KALITEXT000052283480). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+
+## Version 2026.4
+
+`2026.4`, applicable au **1er janvier 2026**, reprend la grille au 1er janvier 2026 de l'avenant n° 79 du 30 juin 2026 ([KALITEXT000055051133](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051133)), qui corrige une erreur matérielle de l'avenant n° 77 : seule la colonne du forfait annuel en jours (base 218 jours) des cadres des niveaux VI et VII change, de 36 072,96 € (coefficient 370) à 81 710,76 € (700) ; les minima mensuels et la colonne de 1 607 heures sont inchangés. L'avenant corrige aussi la grille 2025 de l'avenant n° 75, que le package ne contient plus. Il est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`). Texte lu par l'API Légifrance le 26 novembre 2026.
+
+## Version 2026.5
+
+`2026.5`, applicable au **1er juillet 2026**, reprend la grille de l'avenant n° 80 du 30 juin 2026 ([KALITEXT000055051143](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051143)), réévaluée de 1,34 % sur tous les coefficients (article 3) : minima mensuels de 1 897 € (176) à 6 000,41 € (700), forfait annuel de 1 607 heures de 31 788,12 € à 72 004,94 €, forfait de 218 jours de 36 556,34 € à 82 805,68 €. Elle garde la contribution conventionnelle de formation de la révision 2026.3. L'avenant est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`). Texte lu par l'API Légifrance le 26 novembre 2026.
