@@ -22,3 +22,7 @@ La valeur Publicodes est `mareyeurs expéditeurs` ; les règles sont sous `salar
 - Avenant du 29 novembre 2024 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051314709 (arrêté du 25 février 2025, JORF du 18 mars 2025).
 - Avenant du 18 décembre 2025 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054066611 (arrêté du 8 avril 2026, JORF du 17 avril 2026).
 - Convention collective nationale du 15 mai 1990, conteneur KALICONT000005635209.
+
+## Version 2026.2
+
+`2026.2`, applicable au **1er juillet 2026**, reprend les salaires mensuels de l'avenant du 24 juin 2026 relatif aux salaires minima au 1er juillet 2026 ([KALITEXT000055076752](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055076752)), article 1er : de 1 867,06 € (niveau I) à 3 499,03 € (niveau VIII) pour 151,67 heures. L'avenant est étendu par arrêté du 8 octobre 2026 (JORF du 13 octobre 2026, `extension: 2026-10-13`). Texte lu par l'API Légifrance le 26 novembre 2026.

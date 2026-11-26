@@ -21,3 +21,7 @@ La convention collective nationale des distributeurs conseils hors domicile (IDC
 
 - [Avenant n° 2026/1 relatif aux salaires minima — Légifrance](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000052796605)
 - [Convention collective nationale IDCC 1536 — Légifrance](https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635789)
+
+## Version 2026.2
+
+`2026.2`, applicable au **1er juin 2026**, reprend la grille de l'avenant n° 2026/3 du 29 juin 2026 relatif aux salaires minima au 1er juin 2026 ([KALITEXT000055126678](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055126678)), article 1er, qui remplace celle de l'avenant n° 2026/1 rattrapée par le SMIC du 1er juin 2026 : de 1 879 € (I.1) à 4 667 € (VI.4), sur les mêmes 24 positions. L'avenant est étendu par arrêté du 19 octobre 2026 (JORF du 22 octobre 2026, `extension: 2026-10-22`). Texte lu par l'API Légifrance le 26 novembre 2026.

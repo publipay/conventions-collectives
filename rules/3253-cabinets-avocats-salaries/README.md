@@ -36,3 +36,7 @@ Ces omissions sont intentionnelles et testées par l'isolation du namespace : le
 ## Contribution conventionnelle de formation
 
 La révision 2026.2, à la date d'effet de la version 2026.1, sort la part conventionnelle de la contribution de formation professionnelle (0,35 % de l'assiette des cotisations de 1 à 299 salariés) de la contribution légale : `formation professionnelle conventionnelle` s'ajoute à `salarié . cotisations . employeur`, et `salarié . cotisations . formation professionnelle` redevient la seule contribution légale. Le montant total est inchangé.
+
+## Version 2026.3
+
+`2026.3`, applicable au **1er juillet 2026** (article 4), reprend les salaires bruts mensuels du personnel non-avocat de l'accord n° 1 du 26 juin 2026 relatif aux salaires minima au 1er juillet 2026 ([KALITEXT000055101183](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055101183)), article 1er : de 1 906,77 € (coefficient 207) à 4 407,33 € (coefficient 560), toujours sur treize mensualités. Elle garde la cotisation au financement du paritarisme et la contribution conventionnelle de formation de la révision 2026.2. Les salaires minima annuels des avocats salariés (article 2) ne sont pas modélisés. L'accord est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`). Texte lu par l'API Légifrance le 26 novembre 2026.

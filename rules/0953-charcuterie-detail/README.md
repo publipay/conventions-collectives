@@ -26,3 +26,7 @@ La valeur Publicodes est `charcuterie de détail` ; les règles sont sous `salar
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des employeurs au financement du paritarisme et du dialogue social : 0,45 % des revenus d'activité soumis à cotisations, collectée par l'Urssaf (article 38.4 de la convention) (KALITEXT000017842201). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Version 2026.3
+
+`2026.3`, applicable au **1er juin 2026**, reprend les salaires mensuels pour 151,67 heures de l'avenant n° 65 du 4 juin 2026 relatif aux salaires au 1er juin 2026 ([KALITEXT000055126663](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055126663)), article 1er, sur les mêmes coefficients 150 à 330 : de 1 898,91 € (150) à 3 160,80 € (330). Elle garde la contribution au financement du paritarisme de la révision 2026.2. L'avenant est étendu par arrêté du 19 octobre 2026 (JORF du 22 octobre 2026, `extension: 2026-10-22`) : son article 4, étendu sous réserve de l'article L. 2261-15, ne l'applique aux entreprises non adhérentes qu'à partir de cette publication. Texte lu par l'API Légifrance le 26 novembre 2026.

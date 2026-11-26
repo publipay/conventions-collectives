@@ -30,3 +30,7 @@ L'accord inspecté porte sur les minima salariaux et les primes d'ancienneté. C
 - Accord du 8 avril 2026 relatif aux salaires et aux primes d'ancienneté, Légifrance, KALITEXT000054825878.
 - Arrêté du 6 juillet 2026 portant extension de l'accord, publié au Journal officiel n° 0160 du 10 juillet 2026.
 - Convention collective nationale du 19 janvier 2017, étendue par arrêté du 28 mai 2019.
+
+## Version 2026.2
+
+`2026.2`, applicable au **1er septembre 2026** (article 6), reprend les salaires minima mensuels de l'accord du 17 juin 2026 relatif aux salaires minima et à la prime d'ancienneté ([KALITEXT000055101097](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055101097)), article 2, sur les mêmes 24 classifications : de 1 868 € (N1 E unique) à 4 644 € (N8 E4) ; les minima des cadres N7 E1 à N8 E4 sont inchangés. La grille de la prime d'ancienneté (annexe 1) n'est toujours pas modélisée. L'accord est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`). Texte lu par l'API Légifrance le 26 novembre 2026.
