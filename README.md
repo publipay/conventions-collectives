@@ -141,7 +141,7 @@ npm run build
 npm pack --dry-run
 ```
 
-Ces commandes vérifient respectivement les types TypeScript, la construction du package et la liste des fichiers inclus dans son archive. La CI GitHub exécute les tests et ces vérifications à chaque push et pull request.
+Ces commandes vérifient respectivement les types TypeScript, la construction du package et la liste des fichiers inclus dans son archive. La CI GitHub exécute les tests et ces vérifications lorsqu’on la lance manuellement (onglet Actions, « Run workflow ») : elle ne se déclenche plus d’elle-même à chaque push ou pull request.
 
 ### Veille des nouveaux textes
 

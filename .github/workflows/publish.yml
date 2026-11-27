@@ -1,8 +1,8 @@
 name: Publish to npm
 
+# Run by hand only, to save the CI's minutes: pushing a tag `v*` publishes nothing; run the
+# workflow on that tag (Actions › Run workflow › Use workflow from: the tag) with dry_run off.
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
     inputs:
       dry_run:

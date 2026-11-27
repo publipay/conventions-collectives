@@ -1,8 +1,8 @@
 name: check
 
+# Run by hand only (Actions › Run workflow), to save the CI's minutes.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
