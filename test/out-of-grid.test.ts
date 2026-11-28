@@ -45,7 +45,7 @@ const SELF_REFERENCING = new Set([
 const KNOWN_ENGINE_CYCLES = [
   "NS . chômage intempéries . taux → NS . chômage intempéries . taux",
   "paie . frais → NS . petits déplacements . frais professionnels → paie . frais",
-  // The same values as without it: modele-social's dirigeant rule, which paie-legale leaves out,
+  // The same values as without it: modele-social's dirigeant rule, which paie-francaise leaves out,
   // made the professional expenses non applicable in its condition and hid this warning.
   "NS . petits déplacements . frais professionnels → paie . frais . trajets domicile travail . part employeur → NS . petits déplacements . frais professionnels",
 ];

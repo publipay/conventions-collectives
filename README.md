@@ -2,7 +2,7 @@
 
 L’objectif de ce projet est de mettre à disposition **l’ensemble des conventions collectives françaises en langage [publicodes](https://publi.codes)**, sous une forme lisible, versionnée et réutilisable dans des outils de calcul.
 
-Le dépôt contient les modèles de conventions collectives, leurs références juridiques, leur compilateur et leurs tests. Il produit le package [`conventions-collectives`](https://www.npmjs.com/package/conventions-collectives), qui complète les règles légales de [`paie-legale`](https://www.npmjs.com/package/paie-legale), elles-mêmes dérivées de [`modele-social`](https://www.npmjs.com/package/modele-social).
+Le dépôt contient les modèles de conventions collectives, leurs références juridiques, leur compilateur et leurs tests. Il produit le package [`conventions-collectives`](https://www.npmjs.com/package/conventions-collectives), qui complète les règles légales de [`paie-francaise`](https://www.npmjs.com/package/paie-francaise), elles-mêmes dérivées de [`modele-social`](https://www.npmjs.com/package/modele-social).
 
 > **Bêta.** Le package est en cours de constitution : tant que dure la bêta, une version déjà publiée (version de modèle ou version npm) peut encore être corrigée ou réécrite. Les versions npm portent le suffixe `-beta` (par exemple `2026.10.1-beta`), où `2026.10` est l’année et le mois de publication.
 
@@ -45,7 +45,7 @@ Chaque fichier `.publicodes` contient deux documents YAML séparés par `---` :
 1. Les métadonnées de la version : `validFrom`, sa date d’entrée en vigueur, et `sources`, les références juridiques utilisées.
 2. Les règles publicodes : paramètres, grilles et formules de calcul.
 
-Les règles restent en français et sont regroupées sous l’espace de noms `paie . convention collective . <valeur>`. Elles s’appuient sur les règles de `paie-legale`, par exemple pour le statut cadre ou le temps de travail du contrat.
+Les règles restent en français et sont regroupées sous l’espace de noms `paie . convention collective . <valeur>`. Elles s’appuient sur les règles de `paie-francaise`, par exemple pour le statut cadre ou le temps de travail du contrat.
 
 ### Compilation et chargement
 
@@ -72,9 +72,9 @@ La version du package, par exemple `0.1.0`, est distincte des versions des conve
 
 ### Intégration avec un moteur de calcul
 
-Ces modèles complètent `paie-legale`. Le package ne crée pas de moteur Publicodes et ne calcule pas, à lui seul, un bulletin de paie.
+Ces modèles complètent `paie-francaise`. Le package ne crée pas de moteur Publicodes et ne calcule pas, à lui seul, un bulletin de paie.
 
-L’application qui l’utilise choisit la version applicable à la date souhaitée, ajoute si nécessaire la convention aux choix de `paie . convention collective`, puis fusionne ses règles avec celles de `paie-legale`. Elle doit refuser les définitions de règles en double. Pour modifier une règle de base, les modèles utilisent les mécanismes publicodes `remplace` ou `rend non applicable`.
+L’application qui l’utilise choisit la version applicable à la date souhaitée, ajoute si nécessaire la convention aux choix de `paie . convention collective`, puis fusionne ses règles avec celles de `paie-francaise`. Elle doit refuser les définitions de règles en double. Pour modifier une règle de base, les modèles utilisent les mécanismes publicodes `remplace` ou `rend non applicable`.
 
 ## Utiliser le package
 
@@ -90,7 +90,7 @@ Chaque étiquette Git `v*` publie une version : `v2026.10.1-beta` publie `2026.1
 npm install "git+https://github.com/publipay/conventions-collectives.git#<commit>"
 ```
 
-L’installation depuis Git construit le package grâce au script `prepare`. Elle nécessite Node.js 24 ou plus récent, npm et Git. Les applications consommatrices doivent également disposer de versions compatibles de `publicodes` et de `paie-legale` ; les tests actuels utilisent `publicodes@1.10.4` et la version de `paie-legale` épinglée dans `package.json`.
+L’installation depuis Git construit le package grâce au script `prepare`. Elle nécessite Node.js 24 ou plus récent, npm et Git. Les applications consommatrices doivent également disposer de versions compatibles de `publicodes` et de `paie-francaise` ; les tests actuels utilisent `publicodes@1.10.4` et la version de `paie-francaise` épinglée dans `package.json`.
 
 Exemple de chargement d’une version précise :
 

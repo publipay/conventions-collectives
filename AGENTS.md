@@ -1,6 +1,6 @@
 # conventions-collectives
 
-Versioned publicodes extensions to `paie-legale` (the legal rules of a French payroll, derived from modele-social), consumed by Publipay.
+Versioned publicodes extensions to `paie-francaise` (the rules of a French payroll, derived from modele-social), consumed by Publipay.
 
 - Use Node 24 and npm. Run `npm ci`, `npm test`, `npm run typecheck`, and `npm run build`.
 - Write identifiers, code comments, and commit messages in English. Publicodes rule names and legal references stay in French.
@@ -9,8 +9,8 @@ Versioned publicodes extensions to `paie-legale` (the legal rules of a French pa
 - Each source has a metadata document (`validFrom`, `sources`, and `extension` when the version's accord has an extension order: the date of its publication, from which the version also binds the employers outside a signatory organisation) followed by a rules document. A version without `extension` binds every employer from its `validFrom` when its accord was extended by then, or only the employers of a signatory organisation when its accord is not extended (Publipay marks those agreements); declare `extension` whenever the publication of the extension order comes after `validFrom`. The rules have no membership input, the application chooses the version (`selectVersionForEmployer`).
 - Released versions in `rules/versions.lock.json` are immutable and must never be removed. Add a new version for any rule correction. Exception while Publipay is in beta (see the workspace `AGENTS.md`): with the user's explicit go, published revisions may be renamed or rewritten in place, and their lock entries regenerated.
 - Preserve the historical hash algorithm: SHA-256 of `JSON.stringify({ validFrom, rules })`, truncated to 16 hex characters.
-- Never redefine a rule of `paie-legale`: use `remplace` or `rend non applicable`. Keep agreement rules under their French namespace, `paie . convention collective . <value>`, and guard them with `applicable si`.
-- `paie-legale` is a peer dependency at an exact version; the tests merge its layers (`test/base-rules.ts`). Its names are listed against modele-social's in its `docs/modele-social.csv`.
+- Never redefine a rule of `paie-francaise`: use `remplace` or `rend non applicable`. Keep agreement rules under their French namespace, `paie . convention collective . <value>`, and guard them with `applicable si`.
+- `paie-francaise` is a peer dependency at an exact version; the tests merge its layers (`test/base-rules.ts`). Its names are listed against modele-social's in its `docs/modele-social.csv`.
 - No dependency on an application that uses the package: the selection of the version for a payroll period, the mapping of an employee's data and the payroll calculation stay in the application.
 - Generated JSON and the version index live in `src/compiled/` and are not committed. Build before packing; consumers install the compiled package.
 - A Git tag `v*` is published to npm by running `.github/workflows/publish.yml` by hand on that tag (`gh workflow run publish.yml --ref vYYYY.MM.N-beta -f dry_run=false`): the workflows run by hand only (`workflow_dispatch`), to save the CI's minutes, so pushing the tag publishes nothing and a push runs no check (`check.yml`: run it by hand, or the commands above locally). While in beta, tag `vYYYY.MM.N-beta`: `YYYY.MM` is the year and month of the release date (a tag of 19 October 2026 is `v2026.10.N-beta`), `N` the next increment within that month. The workflow publishes `-beta` versions under the npm dist-tag `latest`, any other prerelease under `next`. Drop the suffix once out of beta.

@@ -32,12 +32,12 @@
     "check-new-texts": "node scripts/check-new-texts.ts"
   },
   "peerDependencies": {
-    "paie-legale": "file:../paie-legale",
+    "paie-francaise": "file:../paie-francaise",
     "publicodes": "^1.10.4"
   },
   "devDependencies": {
     "@types/node": "^24",
-    "paie-legale": "file:../paie-legale",
+    "paie-francaise": "file:../paie-francaise",
     "publicodes": "^1.10.4",
     "typescript": "^5",
     "yaml": "^2.9.1"
