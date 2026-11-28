@@ -4,7 +4,7 @@
 >
 > La version 2026.3 a été supprimée pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2026.1 entre en vigueur le 1er mai 2026. Il est fondé sur l’avenant n° 110 du 22 janvier 2026 relatif aux salaires minima, étendu par arrêté du 2 avril 2026 (JORF n° 0090 du 16 avril 2026, NOR TRST2609049A), cités dans ses métadonnées. La valeur Publicodes est `services automobile` ; les règles sont sous `salarié . convention collective . services automobile`.
+Le fichier 2026.1 entre en vigueur le 1er mai 2026. Il est fondé sur l’avenant n° 110 du 22 janvier 2026 relatif aux salaires minima, étendu par arrêté du 2 avril 2026 (JORF n° 0090 du 16 avril 2026, NOR TRST2609049A), cités dans ses métadonnées. La valeur Publicodes est `services automobile` ; les règles sont sous `paie . convention collective . services automobile`.
 
 La convention collective nationale des services de l’automobile du 15 janvier 1981 (brochure 3034) couvre notamment le commerce et la réparation de l’automobile, du cycle et du motocycle, les activités connexes, le contrôle technique automobile et la formation des conducteurs (écoles de conduite).
 
@@ -15,7 +15,7 @@ La convention collective nationale des services de l’automobile du 15 janvier 
   - `17` à `25` pour la maîtrise (les échelons 13 à 16 n’existent pas) ;
   - `I.A` à `IV.C` pour les cadres, au format `<niveau>.<degré>`, et `V` sans degré.
 - `salaire minimum conventionnel . grille` donne le minimum garanti à temps plein, pour 35 heures par semaine, pour les 34 positions de l’article 1er de l’avenant.
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, l’échelon `7` vaut 1 999 € à temps plein et 999,50 € à mi-temps.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, l’échelon `7` vaut 1 999 € à temps plein et 999,50 € à mi-temps.
 - `niveau hors grille` signale une valeur absente des 34 positions. La grille retourne alors `0 €/mois` et l’application doit traiter l’anomalie.
 
 L’échelon 1 (1 853 €) est inférieur au SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 : l’application doit retenir le plus élevé des deux montants.
@@ -33,4 +33,4 @@ La révision 2026.3 ajoute l'indemnité de licenciement (articles 2.13 et 4.11),
 
 ## Financement du paritarisme
 
-La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financement du paritarisme` : la contribution des entreprises au dialogue social de branche : 0,08 % des salaires mensuels bruts, limités à quatre plafonds de la sécurité sociale, à l'exclusion des apprentis et des jeunes formés en alternance (article 1.05 de la convention, KALITEXT000005685156), recouvrée par IRP AUTO. Elle n'est pas calculée pour un contrat d'apprentissage ou de professionnalisation. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
+La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financement du paritarisme` : la contribution des entreprises au dialogue social de branche : 0,08 % des salaires mensuels bruts, limités à quatre plafonds de la sécurité sociale, à l'exclusion des apprentis et des jeunes formés en alternance (article 1.05 de la convention, KALITEXT000005685156), recouvrée par IRP AUTO. Elle n'est pas calculée pour un contrat d'apprentissage ou de professionnalisation. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.

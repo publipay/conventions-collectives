@@ -32,22 +32,22 @@ sources:
     par l'OPCO de la branche. Texte lu sur Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000048052461
 ---
-salarié . convention collective . éclat:
+paie . convention collective . éclat:
   titre: ÉCLAT (IDCC 1518)
   valeur: convention collective = 'éclat'
-salarié . convention collective . éclat . groupe:
+paie . convention collective . éclat . groupe:
   applicable si: convention collective = 'éclat'
   par défaut: "'non renseigné'"
-salarié . convention collective . éclat . coordination habituelle:
+paie . convention collective . éclat . coordination habituelle:
   applicable si: convention collective = 'éclat'
   par défaut: non
-salarié . convention collective . éclat . points de coordination du groupe C:
+paie . convention collective . éclat . points de coordination du groupe C:
   applicable si: convention collective = 'éclat'
   variations:
     - si: coordination habituelle
       alors: 10
     - sinon: 0
-salarié . convention collective . éclat . coefficient:
+paie . convention collective . éclat . coefficient:
   applicable si: convention collective = 'éclat'
   variations:
     - si: groupe = 'A'
@@ -71,53 +71,53 @@ salarié . convention collective . éclat . coefficient:
     - si: groupe = 'J'
       alors: 500
     - sinon: 0
-salarié . convention collective . éclat . salaire minimum conventionnel . grille:
+paie . convention collective . éclat . salaire minimum conventionnel . grille:
   applicable si: convention collective = 'éclat'
   unité: €/mois
   variations:
     - si: coefficient > 0
       alors: coefficient * 6.81 €/mois + 257 * (7.23 €/mois - 6.81 €/mois)
     - sinon: 0 €/mois
-salarié . convention collective . éclat . salaire minimum conventionnel:
+paie . convention collective . éclat . salaire minimum conventionnel:
   applicable si: convention collective = 'éclat'
   unité: €/mois
   produit:
     - grille
     - contrat . temps de travail . quotité
-salarié . convention collective . éclat . groupe hors grille:
+paie . convention collective . éclat . groupe hors grille:
   applicable si: convention collective = 'éclat'
   valeur: coefficient = 0
-salarié . convention collective . éclat . années complètes d'ancienneté:
+paie . convention collective . éclat . années complètes d'ancienneté:
   applicable si: convention collective = 'éclat'
   par défaut: 0
-salarié . convention collective . éclat . points d'ancienneté:
+paie . convention collective . éclat . points d'ancienneté:
   applicable si: convention collective = 'éclat'
   valeur: années complètes d'ancienneté * 2
-salarié . convention collective . éclat . complément d'ancienneté:
+paie . convention collective . éclat . complément d'ancienneté:
   applicable si: convention collective = 'éclat'
   unité: €/mois
   valeur: points d'ancienneté * 7.23 €/mois * contrat . temps de travail . quotité
-salarié . convention collective . éclat . cotisations:
+paie . convention collective . éclat . cotisations:
   applicable si: convention collective = 'éclat'
-salarié . convention collective . éclat . cotisations . formation professionnelle:
+paie . convention collective . éclat . cotisations . formation professionnelle:
   applicable si: convention collective = 'éclat'
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 2.10%
   description: Contribution totale de formation professionnelle de la branche, légale et conventionnelle comprises.
   références:
     Avenant n° 209 du 9 juillet 2025, article 5 remplaçant l'article 7.1: https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000052447643
-salarié . convention collective . éclat . cotisations . formation dirigeants bénévoles:
+paie . convention collective . éclat . cotisations . formation dirigeants bénévoles:
   applicable si: convention collective = 'éclat'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.05%
   description: Contribution conventionnelle dédiée à la formation des dirigeants bénévoles.
   références:
     Avenant n° 209 du 9 juillet 2025, article 12 remplaçant l'article 7.9: https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000052447694
 
-salarié . convention collective . éclat . financement du paritarisme:
+paie . convention collective . éclat . financement du paritarisme:
   titre: Cotisation au fonds pour le fonctionnement et le développement du paritarisme
   description: |
     Cotisation annuelle des employeurs au fonds pour le fonctionnement et le développement du
@@ -127,18 +127,18 @@ salarié . convention collective . éclat . financement du paritarisme:
   applicable si: convention collective = 'éclat'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.1%
 
-salarié . convention collective . éclat . cotisations employeur avec paritarisme:
+paie . convention collective . éclat . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'éclat'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme
     - formation professionnelle conventionnelle
 
-salarié . convention collective . éclat . formation professionnelle conventionnelle:
+paie . convention collective . éclat . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Part conventionnelle de la contribution de formation professionnelle de la branche (taux
@@ -147,4 +147,4 @@ salarié . convention collective . éclat . formation professionnelle convention
     montant mensuel est une provision.
   applicable si: convention collective = 'éclat'
   unité: €/mois
-  valeur: salarié . convention collective . éclat . cotisations . formation professionnelle - salarié . cotisations . formation professionnelle
+  valeur: paie . convention collective . éclat . cotisations . formation professionnelle - paie . cotisations . autres employeur . formation professionnelle

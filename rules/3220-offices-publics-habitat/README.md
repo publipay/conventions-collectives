@@ -2,7 +2,7 @@
 
 La version `2026.1` modélise l'avenant n° **1 du 21 janvier 2026** relatif à la revalorisation du barème des rémunérations minimales, applicable avec effet au **1er janvier 2026**. Le champ est celui de la convention collective nationale étendue des organismes publics et coopératifs de l'habitat social, qui couvre les offices publics de l'habitat, les sociétés de coordination et les sociétés coopératives HLM.
 
-La valeur Publicodes est `offices publics habitat` et les règles sont sous `salarié . convention collective . offices publics habitat`.
+La valeur Publicodes est `offices publics habitat` et les règles sont sous `paie . convention collective . offices publics habitat`.
 
 ## Règles implémentées
 

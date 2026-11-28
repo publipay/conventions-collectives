@@ -2,12 +2,12 @@
 
 Le fichier [2025.1](1794-institutions-retraite-complementaire.2025.1.publicodes) entre en vigueur le 1er janvier 2025 ; il lie les entreprises non adhérentes aux organisations signataires à partir du 31 mai 2025. Rémunération mensuelle minimale garantie 2025 par classe.
 
-La valeur Publicodes est `institutions de retraite complémentaire` ; les règles sont sous `salarié . convention collective . institutions de retraite complémentaire`.
+La valeur Publicodes est `institutions de retraite complémentaire` ; les règles sont sous `paie . convention collective . institutions de retraite complémentaire`.
 
 ## Règles implémentées
 
 - `classe` : Classe de la grille (1A à 8D ; pas de 7A, et les classes 8A et 8B n'ont pas de minimum publié).
-- `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `salarié . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
 - `classe hors grille` signale une classification absente de la grille (minimum à 0).
 
 ## Limites

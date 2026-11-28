@@ -6,19 +6,19 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "1043-gardiens-concierges-employes-immeubles";
 const value = "gardiens concierges et employés d'immeubles";
-const ns = `salarié . convention collective . ${value}`;
+const ns = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[id]?.find((entry: { version: string }) => entry.version === "2026.7");
 assert.ok(version, "IDCC 1043 must be exported");
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function setSituation(overrides: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${ns} . coefficient hiérarchique`]: 600,
     [`${ns} . heures contractuelles`]: "151.67 heures/mois",
     [`${ns} . unités de valeur`]: 10000,
@@ -26,7 +26,7 @@ function setSituation(overrides: Record<string, string | number> = {}) {
     [`${ns} . lots principaux`]: 20,
     [`${ns} . catégorie logement`]: "'1'",
     [`${ns} . surface logement`]: "60 m²",
-    "salarié . contrat . temps de travail . quotité": "100%",
+    "paie . contrat . temps de travail . quotité": "100%",
     ...overrides,
   });
 }
@@ -41,7 +41,7 @@ describe("IDCC 1043 — avenant n° 115", () => {
   it("blocks missing classification data and stays isolated from unrelated agreements", () => {
     setSituation({ [`${ns} . coefficient hiérarchique`]: 0 });
     assert.equal(evaluate("salaire minimum conventionnel"), null);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

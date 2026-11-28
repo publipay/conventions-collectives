@@ -5,15 +5,15 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const value = "maisons d'étudiants";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const list = COMPILED_VERSIONS["1671-maisons-etudiants"]!;
 
 async function engineFor(revision: string) {
   const version = list.find((v) => v.version === revision);
   assert.ok(version, revision);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, await version.loadRules());
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
@@ -23,9 +23,9 @@ const engines = { "2026.2": await engineFor("2026.2"), "2026.3": await engineFor
 function minimum(revision: keyof typeof engines, classe: number, quota = "100%") {
   const engine = engines[revision];
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . classe`]: classe,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
   return engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue;
 }

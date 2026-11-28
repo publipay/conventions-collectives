@@ -354,8 +354,8 @@ async function engineOf(update: Update) {
   const version = COMPILED_VERSIONS[update.model]?.find((entry) => entry.version === update.version);
   assert.ok(version, `${update.model}.${update.version}`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], update.value])],
   } as Rule;
@@ -366,8 +366,8 @@ async function engineOf(update: Update) {
 describe("IDCC 1987 2026.3: prime de vacances", () => {
   it("is 600 € per year from the accord of 5 March 2026", async () => {
     const { engine } = await engineOf(UPDATES[2]!);
-    const namespace = "salarié . convention collective . pâtes alimentaires sèches et couscous non préparé";
-    engine.setSituation({ "salarié . convention collective": `'${UPDATES[2]!.value}'`, [`${namespace} . coefficient`]: 135 });
+    const namespace = "paie . convention collective . pâtes alimentaires sèches et couscous non préparé";
+    engine.setSituation({ "paie . convention collective": `'${UPDATES[2]!.value}'`, [`${namespace} . coefficient`]: 135 });
     assert.equal(engine.evaluate(`${namespace} . prime vacances`).nodeValue, 600);
     assert.equal(engine.evaluate(`${namespace} . indemnité journalière de poste`).nodeValue, 5.2);
     assert.equal(engine.evaluate(`${namespace} . panier de nuit`).nodeValue, 11);
@@ -378,10 +378,10 @@ describe("IDCC 1612 2024.2: classifications outside the annex", () => {
   it("rejects the codes of the former version and unknown echelons", async () => {
     const update = UPDATES.find((entry) => entry.model === "1612-transport-aerien-personnel-navigant")!;
     const { engine } = await engineOf(update);
-    const namespace = `salarié . convention collective . ${update.value}`;
+    const namespace = `paie . convention collective . ${update.value}`;
     for (const classification of ["FTR1-1", "PEX 6", "PEX", "non renseigné"]) {
       engine.setSituation({
-        "salarié . convention collective": `'${update.value}'`,
+        "paie . convention collective": `'${update.value}'`,
         [`${namespace} . classification`]: `'${classification}'`,
       });
       assert.equal(engine.evaluate(`${namespace} . classification hors grille`).nodeValue, true, classification);

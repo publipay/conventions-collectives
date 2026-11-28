@@ -6,25 +6,25 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0959-laboratoires-biologie-medicale";
 const value = "laboratoires biologie médicale";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineFor(coefficient: number, quotité = "100%") {
   const version = COMPILED_VERSIONS[agreement]?.find((candidate) => candidate.version === "2024.1");
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . coefficient`]: coefficient,
-    "salarié . contrat . statut cadre": "non",
-    "salarié . contrat . temps de travail . quotité": quotité,
+    "paie . contrat . statut cadre": "non",
+    "paie . contrat . temps de travail . quotité": quotité,
   });
   return { engine, version };
 }

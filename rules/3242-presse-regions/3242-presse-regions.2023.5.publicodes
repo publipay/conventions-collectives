@@ -52,11 +52,11 @@ sources:
     9 août 2021, IDCC 3242, texte officiel KALITEXT000044339983 : les salaires minima sont
     fixés par forme de presse (article 5.6).
 ---
-salarié . convention collective . presse en régions:
+paie . convention collective . presse en régions:
   titre: Presse quotidienne et hebdomadaire en régions (IDCC 3242)
   valeur: convention collective = 'presse en régions'
 
-salarié . convention collective . presse en régions . forme de presse:
+paie . convention collective . presse en régions . forme de presse:
   titre: Forme de presse
   description: |
     Les salaires minima sont fixés par forme de presse : « quotidienne régionale » (PQR),
@@ -64,7 +64,7 @@ salarié . convention collective . presse en régions . forme de presse:
   applicable si: convention collective = 'presse en régions'
   par défaut: "'quotidienne régionale'"
 
-salarié . convention collective . presse en régions . niveau:
+paie . convention collective . presse en régions . niveau:
   titre: Catégorie, échelon, groupe ou coefficient
   description: |
     Presse quotidienne régionale : O pour les ouvriers, E1 à E6 pour les échelons des employés,
@@ -75,14 +75,14 @@ salarié . convention collective . presse en régions . niveau:
   applicable si: convention collective = 'presse en régions'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . presse en régions . ancienneté dans l'entreprise:
+paie . convention collective . presse en régions . ancienneté dans l'entreprise:
   titre: Ancienneté dans l'entreprise
   description: Temps de présence dans l'entreprise, qui fixe le taux de la prime d'ancienneté.
   applicable si: convention collective = 'presse en régions'
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . presse en régions . salaire minimum conventionnel:
+paie . convention collective . presse en régions . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Minimum mensuel de la classification dans la grille de la forme de presse, proratisé pour
@@ -94,7 +94,7 @@ salarié . convention collective . presse en régions . salaire minimum conventi
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . presse en régions . salaire minimum conventionnel . grille:
+paie . convention collective . presse en régions . salaire minimum conventionnel . grille:
   titre: Salaire mensuel minimum à temps plein
   unité: €/mois
   variations:
@@ -104,7 +104,7 @@ salarié . convention collective . presse en régions . salaire minimum conventi
       alors: quotidienne départementale
     - sinon: quotidienne régionale
 
-salarié . convention collective . presse en régions . salaire minimum conventionnel . grille . quotidienne régionale:
+paie . convention collective . presse en régions . salaire minimum conventionnel . grille . quotidienne régionale:
   titre: Grille de la presse quotidienne régionale
   description: |
     Grille de l'accord du 30 juin 2023, de 1 782,18 € (ouvriers et employés des échelons 1 et 2)
@@ -143,7 +143,7 @@ salarié . convention collective . presse en régions . salaire minimum conventi
       alors: 3640.40 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . presse en régions . salaire minimum conventionnel . grille . hebdomadaire régionale:
+paie . convention collective . presse en régions . salaire minimum conventionnel . grille . hebdomadaire régionale:
   titre: Grille de la presse hebdomadaire régionale
   description: |
     Grille de l'accord du 2 juin 2023 : employés de 1 834,60 € (coefficients 400 à 428, SMPG)
@@ -183,7 +183,7 @@ salarié . convention collective . presse en régions . salaire minimum conventi
       alors: 2855.79 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . presse en régions . salaire minimum conventionnel . grille . quotidienne départementale:
+paie . convention collective . presse en régions . salaire minimum conventionnel . grille . quotidienne départementale:
   titre: Grille de la presse quotidienne départementale
   description: |
     Annexe 3 de la convention : ouvriers (salaire minimum garanti de jour ou de nuit), employés
@@ -243,7 +243,7 @@ salarié . convention collective . presse en régions . salaire minimum conventi
       alors: 3586.60 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . presse en régions . prime d'ancienneté:
+paie . convention collective . presse en régions . prime d'ancienneté:
   titre: Prime d'ancienneté
   description: |
     Prime mensuelle d'ancienneté, en pourcentage du salaire minimum de la classification
@@ -253,7 +253,7 @@ salarié . convention collective . presse en régions . prime d'ancienneté:
   arrondi: 2 décimales
   valeur: salaire minimum conventionnel * taux de prime d'ancienneté
 
-salarié . convention collective . presse en régions . taux de prime d'ancienneté:
+paie . convention collective . presse en régions . taux de prime d'ancienneté:
   titre: Taux de la prime d'ancienneté
   description: |
     Selon le temps de présence dans l'entreprise. Presse quotidienne départementale : employés de
@@ -318,7 +318,7 @@ salarié . convention collective . presse en régions . taux de prime d'ancienne
           - sinon: 0%
     - sinon: 0%
 
-salarié . convention collective . presse en régions . niveau hors grille:
+paie . convention collective . presse en régions . niveau hors grille:
   titre: Classification absente de la grille
   description: La classification n'existe pas dans la grille de la forme de presse.
   applicable si: convention collective = 'presse en régions'

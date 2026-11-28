@@ -54,11 +54,11 @@ sources:
     salaires jusqu'à fin 2026. Texte lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054337542
 ---
-salarié . convention collective . prestataires tertiaires:
+paie . convention collective . prestataires tertiaires:
   titre: Prestataires de services dans le domaine du secteur tertiaire (IDCC 2098)
   valeur: convention collective = 'prestataires tertiaires'
 
-salarié . convention collective . prestataires tertiaires . coefficient:
+paie . convention collective . prestataires tertiaires . coefficient:
   titre: Coefficient de classification
   description: >-
     Coefficient conventionnel inscrit au contrat ou déterminé par la classification de l'emploi.
@@ -67,7 +67,7 @@ salarié . convention collective . prestataires tertiaires . coefficient:
   applicable si: convention collective = 'prestataires tertiaires'
   par défaut: 0
 
-salarié . convention collective . prestataires tertiaires . minimum mensuel de la grille:
+paie . convention collective . prestataires tertiaires . minimum mensuel de la grille:
   titre: Minimum mensuel à temps plein
   applicable si: convention collective = 'prestataires tertiaires'
   unité: €/mois
@@ -120,7 +120,7 @@ salarié . convention collective . prestataires tertiaires . minimum mensuel de 
       alors: 6427.10 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . prestataires tertiaires . salaire minimum conventionnel:
+paie . convention collective . prestataires tertiaires . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: >-
     Salaire mensuel contractuel minimal pour la durée de travail applicable, proratisé une seule fois
@@ -132,11 +132,11 @@ salarié . convention collective . prestataires tertiaires . salaire minimum con
     - minimum mensuel de la grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . prestataires tertiaires . coefficient hors grille:
+paie . convention collective . prestataires tertiaires . coefficient hors grille:
   applicable si: convention collective = 'prestataires tertiaires'
   valeur: minimum mensuel de la grille = 0 €/mois
 
-salarié . convention collective . prestataires tertiaires . heures de nuit:
+paie . convention collective . prestataires tertiaires . heures de nuit:
   description: >-
     Heures réellement effectuées dans la plage conventionnelle 22 h à 7 h au cours du mois ; une
     entreprise peut retenir 21 h à 6 h par accord collectif d'entreprise ou d'établissement.
@@ -144,18 +144,18 @@ salarié . convention collective . prestataires tertiaires . heures de nuit:
   unité: heure/mois
   par défaut: 0 heure/mois
 
-salarié . convention collective . prestataires tertiaires . travailleur de nuit:
+paie . convention collective . prestataires tertiaires . travailleur de nuit:
   description: Le salarié remplit les conditions conventionnelles de travailleur de nuit.
   applicable si: convention collective = 'prestataires tertiaires'
   par défaut: non
 
-salarié . convention collective . prestataires tertiaires . taux de repos compensateur de nuit:
+paie . convention collective . prestataires tertiaires . taux de repos compensateur de nuit:
   description: Repos compensateur égal à 4 % des heures de nuit pour les travailleurs de nuit de l'accord étendu du 4 février 2003.
   applicable si: convention collective = 'prestataires tertiaires'
   unité: '%'
   par défaut: 4%
 
-salarié . convention collective . prestataires tertiaires . repos compensateur de nuit:
+paie . convention collective . prestataires tertiaires . repos compensateur de nuit:
   applicable si:
     toutes ces conditions:
       - convention collective = 'prestataires tertiaires'
@@ -163,13 +163,13 @@ salarié . convention collective . prestataires tertiaires . repos compensateur 
   unité: heure/mois
   valeur: heures de nuit * taux de repos compensateur de nuit
 
-salarié . convention collective . prestataires tertiaires . taux de majoration de nuit occasionnelle:
+paie . convention collective . prestataires tertiaires . taux de majoration de nuit occasionnelle:
   description: Majoration salariale de 25 % applicable aux heures de nuit occasionnelles hors statut de travailleur de nuit.
   applicable si: convention collective = 'prestataires tertiaires'
   unité: '%'
   valeur: 25%
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire:
+paie . convention collective . prestataires tertiaires . maintien de salaire:
   titre: Maintien de salaire conventionnel
   description: |
     Indemnisation complémentaire de l'employeur pendant une absence (article 18.1 B). L'application de paie
@@ -178,28 +178,28 @@ salarié . convention collective . prestataires tertiaires . maintien de salaire
     conventionnel.
   applicable si: convention collective = 'prestataires tertiaires'
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . motif:
+paie . convention collective . prestataires tertiaires . maintien de salaire . motif:
   titre: Motif de l'absence
   description: |
     maladie, accident du travail (y compris la maladie professionnelle), accident de trajet,
     maternité, paternité ou adoption.
   par défaut: "'maladie'"
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . ancienneté:
+paie . convention collective . prestataires tertiaires . maintien de salaire . ancienneté:
   titre: Ancienneté dans l'entreprise
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . première période:
+paie . convention collective . prestataires tertiaires . maintien de salaire . première période:
   titre: Première période d'indemnisation
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . seconde période:
+paie . convention collective . prestataires tertiaires . maintien de salaire . seconde période:
   titre: Seconde période d'indemnisation
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . maternité:
+paie . convention collective . prestataires tertiaires . maintien de salaire . maternité:
   valeur: motif = 'maternité'
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . éligible:
+paie . convention collective . prestataires tertiaires . maintien de salaire . éligible:
   titre: Droit au maintien
   variations:
     - si:
@@ -209,10 +209,10 @@ salarié . convention collective . prestataires tertiaires . maintien de salaire
       alors: non
     - sinon: ancienneté >= 12 mois
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . ancienneté en cours d'absence:
+paie . convention collective . prestataires tertiaires . maintien de salaire . ancienneté en cours d'absence:
   valeur: non
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . carence:
+paie . convention collective . prestataires tertiaires . maintien de salaire . carence:
   unité: jour
   variations:
     - si:
@@ -222,7 +222,7 @@ salarié . convention collective . prestataires tertiaires . maintien de salaire
       alors: 0 jour
     - sinon: 7 jour
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . durée:
+paie . convention collective . prestataires tertiaires . maintien de salaire . durée:
   titre: Durée de chaque période selon l'ancienneté
   unité: jour
   variations:
@@ -240,64 +240,64 @@ salarié . convention collective . prestataires tertiaires . maintien de salaire
       alors: 40 jour
     - sinon: 30 jour
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . première période . durée:
+paie . convention collective . prestataires tertiaires . maintien de salaire . première période . durée:
   unité: jour
   valeur: durée
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . première période . taux:
+paie . convention collective . prestataires tertiaires . maintien de salaire . première période . taux:
   unité: '%'
   variations:
     - si: ancienneté >= 36 mois
       alors: 100%
     - sinon: 90%
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . seconde période . durée:
+paie . convention collective . prestataires tertiaires . maintien de salaire . seconde période . durée:
   unité: jour
   valeur: durée
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . seconde période . taux:
+paie . convention collective . prestataires tertiaires . maintien de salaire . seconde période . taux:
   unité: '%'
   variations:
     - si: ancienneté >= 36 mois
       alors: 80%
     - sinon: 75%
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . fenêtre:
+paie . convention collective . prestataires tertiaires . maintien de salaire . fenêtre:
   valeur:
     variations:
       - si: maternité
         alors: "'arrêt'"
       - sinon: "'douze mois'"
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . base:
+paie . convention collective . prestataires tertiaires . maintien de salaire . base:
   valeur: "'brut'"
 
-salarié . convention collective . prestataires tertiaires . maintien de salaire . plafond net:
+paie . convention collective . prestataires tertiaires . maintien de salaire . plafond net:
   valeur: oui
 
-salarié . convention collective . prestataires tertiaires . indemnité de rupture:
+paie . convention collective . prestataires tertiaires . indemnité de rupture:
   titre: Indemnités de rupture du contrat de travail
   description: >-
     Indemnité de licenciement (article 19.2) et indemnités de départ et de mise à la retraite (article 19.3), en mois de salaire (1/12 de la rémunération des 12 derniers mois ou 1/3 de celle des 3 derniers mois, la plus favorable, les primes annuelles ou exceptionnelles au prorata). L'application renseigne l'ancienneté à la fin du contrat (décomptée comme à temps plein pour un salarié à temps partiel, article 26), lit les mois ci-dessous, les multiplie par ce salaire et retient le plus élevé de ce montant et de l'indemnité légale.
   applicable si: convention collective = 'prestataires tertiaires'
 
-salarié . convention collective . prestataires tertiaires . indemnité de rupture . ancienneté:
+paie . convention collective . prestataires tertiaires . indemnité de rupture . ancienneté:
   titre: Ancienneté à la fin du contrat
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . prestataires tertiaires . indemnité de rupture . années:
+paie . convention collective . prestataires tertiaires . indemnité de rupture . années:
   titre: Ancienneté en années
   description: >-
     Les mois complets au-delà des années entières comptent pour 1/12 d'année.
   valeur: ancienneté / 12 mois
 
-salarié . convention collective . prestataires tertiaires . indemnité de rupture . années complètes:
+paie . convention collective . prestataires tertiaires . indemnité de rupture . années complètes:
   titre: Années complètes d'ancienneté
   valeur: années - 0.5
   arrondi: oui
 
-salarié . convention collective . prestataires tertiaires . indemnité de rupture . barème:
+paie . convention collective . prestataires tertiaires . indemnité de rupture . barème:
   titre: Barème de l'article 19.2
   description: >-
     Par tranches : 1/10 de mois par année jusqu'à 5 ans, 1/7 de la 6e à la 10e, 1/5 de la 11e à la 20e, 1/4 de la 21e à la 30e, 1/3 au-delà, plafonné à 12 mois.
@@ -316,7 +316,7 @@ salarié . convention collective . prestataires tertiaires . indemnité de ruptu
         - taux: 33.3333333333%
   plafond: 12
 
-salarié . convention collective . prestataires tertiaires . indemnité de rupture . licenciement:
+paie . convention collective . prestataires tertiaires . indemnité de rupture . licenciement:
   titre: Indemnité de licenciement
   description: >-
     À partir de 2 ans d'ancienneté, hors faute grave ou lourde ou force majeure (article 19.2).
@@ -325,25 +325,25 @@ salarié . convention collective . prestataires tertiaires . indemnité de ruptu
       alors: 0
     - sinon: barème
 
-salarié . convention collective . prestataires tertiaires . indemnité de rupture . rupture conventionnelle:
+paie . convention collective . prestataires tertiaires . indemnité de rupture . rupture conventionnelle:
   titre: Indemnité de rupture conventionnelle
   description: >-
     La convention ne fixe pas de montant propre, l'indemnité légale s'applique.
   valeur: 0
 
-salarié . convention collective . prestataires tertiaires . indemnité de rupture . départ volontaire:
+paie . convention collective . prestataires tertiaires . indemnité de rupture . départ volontaire:
   titre: Indemnité de départ à la retraite
   description: >-
     Calculée comme l'indemnité de licenciement, avec un abattement de 50 %, jamais inférieure au barème légal (article 19.3, B).
   valeur: licenciement * 0.5
 
-salarié . convention collective . prestataires tertiaires . indemnité de rupture . mise à la retraite:
+paie . convention collective . prestataires tertiaires . indemnité de rupture . mise à la retraite:
   titre: Indemnité de mise à la retraite
   description: >-
     Calculée comme l'indemnité de licenciement, avec un abattement de 50 %, jamais inférieure au barème légal (article 19.3, B).
   valeur: licenciement * 0.5
 
-salarié . convention collective . prestataires tertiaires . financement du paritarisme:
+paie . convention collective . prestataires tertiaires . financement du paritarisme:
   titre: Contribution au fonds commun d'aide au paritarisme
   description: |
     Contribution des entreprises au fonds commun d'aide au paritarisme : 0,03 % de la masse
@@ -352,18 +352,18 @@ salarié . convention collective . prestataires tertiaires . financement du pari
   applicable si: convention collective = 'prestataires tertiaires'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.03%
 
-salarié . convention collective . prestataires tertiaires . cotisations employeur avec paritarisme:
+paie . convention collective . prestataires tertiaires . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'prestataires tertiaires'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme
     - formation professionnelle conventionnelle
 
-salarié . convention collective . prestataires tertiaires . formation professionnelle conventionnelle:
+paie . convention collective . prestataires tertiaires . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle de formation professionnelle selon l'effectif : 0,20 % jusqu'à
@@ -373,15 +373,15 @@ salarié . convention collective . prestataires tertiaires . formation professio
   applicable si: convention collective = 'prestataires tertiaires'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - taux
 
-salarié . convention collective . prestataires tertiaires . formation professionnelle conventionnelle . taux:
+paie . convention collective . prestataires tertiaires . formation professionnelle conventionnelle . taux:
   variations:
-    - si: date >= 01/01/2027
+    - si: paie . date >= 01/01/2027
       alors: 0%
-    - si: entreprise . salariés . effectif >= 50
+    - si: paie . employeur . effectif >= 50
       alors: 0.05%
-    - si: entreprise . salariés . effectif >= 11
+    - si: paie . employeur . effectif >= 11
       alors: 0.10%
     - sinon: 0.20%

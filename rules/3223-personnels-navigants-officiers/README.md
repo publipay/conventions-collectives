@@ -2,7 +2,7 @@
 
 La version `2025.1` reprend l'avenant n° 4 du **14 octobre 2025** relatif aux salaires minima, étendu par arrêté du **16 mars 2026** et applicable rétroactivement au **1er janvier 2025**.
 
-La valeur Publicodes est `personnels navigants officiers transport maritime` et les règles sont sous `salarié . convention collective . personnels navigants officiers transport maritime`.
+La valeur Publicodes est `personnels navigants officiers transport maritime` et les règles sont sous `paie . convention collective . personnels navigants officiers transport maritime`.
 
 ## Règles implémentées
 

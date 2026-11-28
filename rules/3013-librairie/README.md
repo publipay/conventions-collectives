@@ -4,7 +4,7 @@
 >
 > Les versions 2026.3 et 2026.4 ont été supprimées pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2026.1 entre en vigueur le **1er avril 2026**, soit le premier jour du mois suivant la publication de l'arrêté d'extension du 24 février 2026 au Journal officiel du 5 mars 2026. La valeur Publicodes est `librairie` ; les règles sont sous `salarié . convention collective . librairie`.
+Le fichier 2026.1 entre en vigueur le **1er avril 2026**, soit le premier jour du mois suivant la publication de l'arrêté d'extension du 24 février 2026 au Journal officiel du 5 mars 2026. La valeur Publicodes est `librairie` ; les règles sont sous `paie . convention collective . librairie`.
 
 Le fichier 2026.2, en vigueur à la même date, corrige `niveau hors grille` : dans la version 2026.1, la règle comparait `grille` à zéro, une référence que publicodes résout vers la règle elle-même, si bien qu’elle ne valait jamais vrai. Elle compare désormais `salaire minimum conventionnel . grille`.
 
@@ -60,8 +60,8 @@ Les primes, indemnités, ancienneté, treizième mois, intéressement, épargne 
 
 ## Financement du paritarisme
 
-La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financement du paritarisme` : cotisation des entreprises au fonds de développement du paritarisme : 0,05 % des salaires soumis à cotisations (accord du 5 décembre 2005). Le montant mensuel est une provision : 0,05 % du brut du mois (KALITEXT000018878622). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financement du paritarisme` : cotisation des entreprises au fonds de développement du paritarisme : 0,05 % des salaires soumis à cotisations (accord du 5 décembre 2005). Le montant mensuel est une provision : 0,05 % du brut du mois (KALITEXT000018878622). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
 
 ## Contribution conventionnelle de formation
 
-La révision 2026.5, à la date d'effet de la version 2026.4, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle des employeurs de 10 à 299 salariés : 0,1 % de la masse salariale (accord du 16 septembre 2015). Le montant mensuel est une provision : 0,1 % du brut du mois (KALITEXT000032003321). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+La révision 2026.5, à la date d'effet de la version 2026.4, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle des employeurs de 10 à 299 salariés : 0,1 % de la masse salariale (accord du 16 septembre 2015). Le montant mensuel est une provision : 0,1 % du brut du mois (KALITEXT000032003321). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.

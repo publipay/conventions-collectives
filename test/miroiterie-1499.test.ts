@@ -5,7 +5,7 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const value = "miroiterie transformation négoce verre";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const versions = COMPILED_VERSIONS["1499-miroiterie"];
 assert.ok(versions);
 
@@ -13,19 +13,19 @@ async function engineOf(revision: string) {
   const version = versions?.find((entry) => entry.version === revision);
   assert.ok(version, revision);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...new Set([...choice["une possibilité"], value])] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...new Set([...choice["une possibilité"], value])] } as Rule;
   Object.assign(rules, await version.loadRules());
   return { version, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
 }
 type Situation = { coefficient: number; seniority?: number; quota?: string };
 function evaluate(engine: Engine, rule: string, situation: Situation) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . coefficient`]: situation.coefficient,
     ...(situation.seniority === undefined ? {} : { [`${namespace} . ancienneté`]: `${situation.seniority} années` }),
-    ...(situation.quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": situation.quota }),
-    "salarié . contrat . statut cadre": "non",
+    ...(situation.quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": situation.quota }),
+    "paie . contrat . statut cadre": "non",
   });
   return engine.evaluate(`${namespace} . ${rule}`).nodeValue;
 }

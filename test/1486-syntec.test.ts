@@ -7,7 +7,7 @@ import { maintenanceOf, type Motive } from "./salary-maintenance.ts";
 
 const model = "1486-syntec";
 const value = "syntec";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf(revision: string) {
   const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === revision);
@@ -18,8 +18,8 @@ async function engineOf(revision: string) {
     assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
     assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
   }
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
@@ -27,18 +27,18 @@ async function engineOf(revision: string) {
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   const setSituation = (context: Record<string, string | number> = {}) => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
-      "salarié . contrat . statut cadre": "non",
+      "paie . convention collective": `'${value}'`,
+      "paie . contrat . statut cadre": "non",
       [`${namespace} . coefficient`]: 355,
-      "salarié . contrat . salaire brut": "3000 €/mois",
-      "entreprise . salariés . effectif": 20,
+      "paie . contrat . salaire de base": "3000 €/mois",
+      "paie . employeur . effectif": 20,
       ...context,
     });
   };
   return { version, engine, setSituation };
 }
 
-const formation = "salarié . cotisations . formation professionnelle";
+const formation = "paie . cotisations . autres employeur . formation professionnelle";
 
 describe("IDCC 1486 — 2026.7, grid and sources", async () => {
   const { version, engine, setSituation } = await engineOf("2026.7");
@@ -52,7 +52,7 @@ describe("IDCC 1486 — 2026.7, grid and sources", async () => {
   });
 
   it("does not alter the standard formation endpoint for another agreement", () => {
-    setSituation({ "salarié . convention collective": "'droit commun'", "entreprise . salariés . effectif": 50 });
+    setSituation({ "paie . convention collective": "'droit commun'", "paie . employeur . effectif": 50 });
     assert.equal(engine.evaluate(formation).nodeValue, 30);
   });
 });
@@ -66,14 +66,14 @@ describe("IDCC 1486 — 2026.7, formation contribution", async () => {
   it("adds the agreement contribution to the legal formation contribution", () => {
     // 3 000 € × (0.55 % + 0.05 %), 3 000 € × (1 % + 0.05 %), 3 000 € × (1 % + 0.10 %).
     for (const [effectif, expected] of [[5, 18], [20, 31.5], [50, 33]] as const) {
-      setSituation({ "entreprise . salariés . effectif": effectif });
+      setSituation({ "paie . employeur . effectif": effectif });
       const amount = (engine.evaluate(formation).nodeValue as number) + (engine.evaluate(conventional).nodeValue as number);
       assert.equal(Math.round(amount * 100) / 100, expected, `effectif ${effectif}`);
     }
   });
 
   it("does not alter the standard formation endpoint for another agreement", () => {
-    setSituation({ "salarié . convention collective": "'droit commun'", "entreprise . salariés . effectif": 50 });
+    setSituation({ "paie . convention collective": "'droit commun'", "paie . employeur . effectif": 50 });
     assert.equal(engine.evaluate(formation).nodeValue, 30);
   });
 });
@@ -83,7 +83,7 @@ describe("IDCC 1486 — 2026.7, formation contribution", async () => {
 describe("IDCC 1486 — 2026.7, joint bodies contribution", async () => {
   const { version, engine, setSituation } = await engineOf("2026.7");
   const joint = `${namespace} . financement du paritarisme`;
-  const employer = "salarié . cotisations . employeur";
+  const employer = "paie . cotisations . total employeur";
 
   it("keeps the 2026 date and cites the accord", () => {
     assert.equal(version.validFrom, "2026-01-01");
@@ -92,7 +92,7 @@ describe("IDCC 1486 — 2026.7, joint bodies contribution", async () => {
 
   it("charges 0.02 % of the gross salary for every headcount", () => {
     for (const effectif of [5, 20, 300]) {
-      setSituation({ "entreprise . salariés . effectif": effectif });
+      setSituation({ "paie . employeur . effectif": effectif });
       // 3 000 € × 0.02 %.
       assert.equal(engine.evaluate(joint).nodeValue, 0.6, `effectif ${effectif}`);
     }
@@ -104,11 +104,11 @@ describe("IDCC 1486 — 2026.7, joint bodies contribution", async () => {
     setSituation();
     const added = (engine.evaluate(employer).nodeValue as number) - without;
     assert.equal(Math.round(added * 100) / 100, 0.6);
-    assert.ok((engine.evaluate("salarié . cotisations . contribution au dialogue social").nodeValue as number) > 0);
+    assert.ok((engine.evaluate("paie . cotisations . autres employeur . contribution au dialogue social").nodeValue as number) > 0);
   });
 
   it("does not apply to another agreement", () => {
-    setSituation({ "salarié . convention collective": "'droit commun'" });
+    setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(joint).nodeValue, null);
   });
 });
@@ -118,7 +118,7 @@ describe("IDCC 1486 — 2026.7, salary maintenance", async () => {
   const { version, engine, setSituation } = await engineOf("2026.7");
   const maintenance = (motive: Motive, months: number, context: Record<string, string | number> = {}) =>
     maintenanceOf(engine, setSituation, namespace, motive, months, {}, context);
-  const cadre = { "salarié . contrat . statut cadre": "oui" };
+  const cadre = { "paie . contrat . statut cadre": "oui" };
 
   it("keeps the 2026.7 date and cites the articles", () => {
     assert.equal(version.validFrom, "2026-01-01");

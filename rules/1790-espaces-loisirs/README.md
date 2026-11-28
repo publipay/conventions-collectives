@@ -6,7 +6,7 @@
 
 L'avenant n° **76 du 13 mars 2026** relatif aux rémunérations conventionnelles s'applique au **1er avril 2026** (article 3) ; il a été étendu par arrêté du **6 juillet 2026** (JORF du 10 juillet 2026), sous réserve du SMIC. Les versions `2026.2` (1er avril 2026) et `2026.3` (6 juillet 2026, même grille) portent la grille de l'avenant n° 76. La version `2026.1` reprenait par erreur la grille du 1er mars 2025 (avenant n° 73) : elle est remplacée, et `2026.3` n'existe que pour la supplanter à partir de sa date d'effet (6 juillet 2026).
 
-La valeur Publicodes est `espaces loisirs` et les règles sont sous `salarié . convention collective . espaces loisirs`.
+La valeur Publicodes est `espaces loisirs` et les règles sont sous `paie . convention collective . espaces loisirs`.
 
 ## Règles implémentées
 
@@ -41,4 +41,4 @@ Les dispositions autonomes de santé, prévoyance, formation, AT/MP, primes et a
 
 ## Financement du paritarisme
 
-Les révisions 2026.4 (version 2026.2) et 2026.5 (version 2026.3), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution des entreprises au financement du paritarisme et du syndicalisme : 0,05 % de la masse salariale brute (article 3 de l'avenant n° 14 du 27 avril 2001). Le montant mensuel est une provision : 0,05 % du brut du mois (KALITEXT000005660387). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+Les révisions 2026.4 (version 2026.2) et 2026.5 (version 2026.3), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution des entreprises au financement du paritarisme et du syndicalisme : 0,05 % de la masse salariale brute (article 3 de l'avenant n° 14 du 27 avril 2001). Le montant mensuel est une provision : 0,05 % du brut du mois (KALITEXT000005660387). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

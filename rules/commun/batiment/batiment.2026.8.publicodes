@@ -10,7 +10,7 @@
 # salariés (IDCC 1597), ETAM (IDCC 2609) et cadres (IDCC 2420).
 #
 # Fichier commun : la même version est publiée pour les quatre conventions (`agreements`).
-# modele-social n'a qu'une convention du bâtiment (`salarié . convention collective . bâtiment et travaux publics`, avec
+# modele-social n'a qu'une convention du bâtiment (`paie . convention collective . bâtiment et travaux publics`, avec
 # ses catégories ouvrier, ETAM et cadre) : ce modèle la complète et la corrige, sans redéfinir ses
 # règles (`remplace`), pour toute l'entreprise, quel que soit l'IDCC déclaré.
 #
@@ -376,16 +376,16 @@ sources:
     l'indemnité de fin de CDD.
     https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000006189456
 ---
-salarié . convention collective . bâtiment et travaux publics:
+paie . convention collective . bâtiment et travaux publics:
   titre: Bâtiment et travaux publics
   description: >-
     Conventions du bâtiment (ouvriers, ETAM, cadres) et des travaux publics, à utiliser à la place
     de la convention « BTP » de modele-social : trois catégories de salariés, ouvriers, ETAM
     (employés, techniciens et agents de maîtrise) et cadres.
   valeur: convention collective = 'bâtiment et travaux publics'
-  rend non applicable: salarié . rémunération . indemnités CDD . congés payés
+  rend non applicable: paie . rupture . indemnités CDD . congés payés
 
-salarié . convention collective . bâtiment et travaux publics . catégorie:
+paie . convention collective . bâtiment et travaux publics . catégorie:
   titre: Catégorie du salarié
   question: À quelle catégorie le salarié appartient-il ?
   par défaut: "'ouvrier'"
@@ -394,11 +394,11 @@ salarié . convention collective . bâtiment et travaux publics . catégorie:
     - etam
     - cadre
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . ouvrier:
+paie . convention collective . bâtiment et travaux publics . catégorie . ouvrier:
   titre: Ouvrier
   valeur: catégorie = 'ouvrier'
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . ouvrier . prévoyance RNPO:
+paie . convention collective . bâtiment et travaux publics . catégorie . ouvrier . prévoyance RNPO:
   titre: Prévoyance des ouvriers du BTP (RNPO)
   description: >-
     Taux de référence de 2,59 % sur l'assiette des cotisations de sécurité sociale limitée à trois
@@ -411,38 +411,38 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . o
     assiette:
       unité: €/mois
       valeur:
-        valeur: salarié . cotisations . assiette . sans prévoyance
-        plafond: 3 * salarié . temps de travail . plafond sécurité sociale
+        valeur: paie . assiettes . cotisations . sans prévoyance
+        plafond: 3 * paie . assiettes . plafond sécurité sociale
     employeur:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
       produit:
         - assiette
         - 1.72%
     salarié:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
       produit:
         - assiette
         - 0.87%
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . etam:
+paie . convention collective . bâtiment et travaux publics . catégorie . etam:
   titre: ETAM
   description: Employé, technicien, agent de maîtrise.
   valeur: catégorie = 'etam'
   avec:
     retraite complémentaire employeur taux T1:
-      remplace: salarié . cotisations . retraite complémentaire . employeur . taux T1
+      remplace: paie . cotisations . retraite . complémentaire . part employeur . taux T1
       valeur: 4.47%
     retraite complémentaire employeur taux T2:
-      remplace: salarié . cotisations . retraite complémentaire . employeur . taux T2
+      remplace: paie . cotisations . retraite . complémentaire . part employeur . taux T2
       valeur: 12.70%
     retraite complémentaire salarié taux T1:
-      remplace: salarié . cotisations . retraite complémentaire . salarié . taux T1
+      remplace: paie . cotisations . retraite . complémentaire . part salarié . taux T1
       valeur: 3.40%
     retraite complémentaire salarié taux T2:
-      remplace: salarié . cotisations . retraite complémentaire . salarié . taux T2
+      remplace: paie . cotisations . retraite . complémentaire . part salarié . taux T2
       valeur: 8.89%
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . etam . prévoyance RNPE:
+paie . convention collective . bâtiment et travaux publics . catégorie . etam . prévoyance RNPE:
   titre: Prévoyance des ETAM du BTP (RNPE)
   description: >-
     Cotisation de 1,80 % sur l'assiette des cotisations de sécurité sociale limitée à trois
@@ -456,50 +456,50 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . e
     assiette:
       unité: €/mois
       valeur:
-        valeur: salarié . cotisations . assiette . sans prévoyance
-        plafond: 3 * salarié . temps de travail . plafond sécurité sociale
+        valeur: paie . assiettes . cotisations . sans prévoyance
+        plafond: 3 * paie . assiettes . plafond sécurité sociale
     employeur:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
       produit:
         - assiette
         - 1.25%
     salarié:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
       produit:
         - assiette
         - 0.60%
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . cadre:
+paie . convention collective . bâtiment et travaux publics . catégorie . cadre:
   titre: Cadre
   valeur: catégorie = 'cadre'
   avec:
     statut cadre:
-      remplace: salarié . contrat . statut cadre
+      remplace: paie . contrat . statut cadre
       valeur: oui
 
-salarié . convention collective . bâtiment et travaux publics . OPPBTP:
+paie . convention collective . bâtiment et travaux publics . OPPBTP:
   titre: Cotisation à l'OPPBTP
   description: >-
     0,11 % des salaires versés, y compris les indemnités de congés payés versées par la caisse,
     estimées comme dans modele-social à 13,14 % du salaire (arrêté du 16 décembre 1999 modifié).
   unité: €/mois
   produit:
-    - salarié . cotisations . assiette
+    - paie . assiettes . cotisations
     - 1.1314
     - 0.11%
 
-salarié . convention collective . bâtiment et travaux publics . cotisations employeur:
+paie . convention collective . bâtiment et travaux publics . cotisations employeur:
   titre: Cotisations employeur du BTP
   description: Ajoute aux cotisations employeur la cotisation congés payés, la cotisation à l'OPPBTP et la cotisation chômage intempéries.
   applicable si: convention collective = 'bâtiment et travaux publics'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - cotisation congés payés
     - OPPBTP
     - chômage intempéries
 
-salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement:
+paie . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement:
   titre: Caisse de congés payés de rattachement
   question: À quelle caisse CIBTP l'entreprise est-elle rattachée ?
   une possibilité:
@@ -533,7 +533,7 @@ salarié . convention collective . bâtiment et travaux publics . cotisation con
     sud ouest:
       titre: Sud-Ouest
 
-salarié . convention collective . bâtiment et travaux publics . région:
+paie . convention collective . bâtiment et travaux publics . région:
   titre: Région de l'établissement
   description: |
     Région de l'établissement, qui choisit la grille régionale des ouvriers et des ETAM. Sans
@@ -585,21 +585,21 @@ salarié . convention collective . bâtiment et travaux publics . région:
     non renseignée:
       titre: Non renseignée ou hors métropole
 
-salarié . convention collective . bâtiment et travaux publics . classification:
+paie . convention collective . bâtiment et travaux publics . classification:
   titre: Classification
   description: |
     Coefficient de l'ouvrier (150, 170, 185, 210, 230, 250 ou 270) ou niveau de l'ETAM (A à H).
   par défaut: "'non renseignée'"
 
-salarié . convention collective . bâtiment et travaux publics . jusqu'à 10 salariés:
+paie . convention collective . bâtiment et travaux publics . jusqu'à 10 salariés:
   titre: Entreprise occupant jusqu'à 10 salariés
   description: |
     Les ouvriers d'une entreprise occupant jusqu'à 10 salariés relèvent de l'IDCC 1596, ceux des
     autres de l'IDCC 1597. Les grilles régionales sont le plus souvent communes aux deux ; le
     Centre-Val de Loire et les Hauts-de-France en ont une pour chacune.
-  valeur: entreprise . salariés . effectif <= 10 employé
+  valeur: paie . employeur . effectif <= 10 employé
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Auvergne-Rhône-Alpes:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Auvergne-Rhône-Alpes:
   titre: Ouvriers, Auvergne-Rhône-Alpes
   description: >-
     Accord du 14 janvier 2026 (IDCC 1596 et 1597), applicable au 1er janvier 2026, étendu par
@@ -622,13 +622,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2597.13 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Auvergne-Rhône-Alpes . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Auvergne-Rhône-Alpes . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'auvergne rhône alpes'
-    - date >= 17/04/2026
+    - paie . date >= 17/04/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté 2027:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté 2027:
   titre: Ouvriers, Bourgogne-Franche-Comté, à partir de 2027
   description: >-
     Accord du 30 avril 2026 (IDCC 1596 et 1597), barème au 1er janvier 2027, étendu par arrêté
@@ -651,13 +651,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2531 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté 2027 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté 2027 . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'bourgogne franche comté'
-    - date >= 01/01/2027
+    - paie . date >= 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté 2026:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté 2026:
   titre: Ouvriers, Bourgogne-Franche-Comté, 2026
   description: >-
     Accord du 30 avril 2026 (IDCC 1596 et 1597), barème au 1er juillet 2026, étendu par arrêté
@@ -680,14 +680,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2518 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté 2026 . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'bourgogne franche comté'
-    - date >= 04/09/2026
-    - date < 01/01/2027
+    - paie . date >= 04/09/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Bretagne:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Bretagne:
   titre: Ouvriers, Bretagne
   description: >-
     Accord du 27 novembre 2025 (IDCC 1596 et 1597), applicable au 1er janvier 2026, étendu par
@@ -710,13 +710,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2574.41 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Bretagne . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Bretagne . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'bretagne'
-    - date >= 05/02/2026
+    - paie . date >= 05/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers jusqu'à 10 salariés Centre-Val de Loire:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers jusqu'à 10 salariés Centre-Val de Loire:
   titre: Ouvriers des entreprises jusqu'à 10 salariés, Centre-Val de Loire
   description: >-
     Avenant du 10 avril 2026 (IDCC 1596), applicable au 1er mai 2026, étendu par arrêté publié
@@ -739,14 +739,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2412 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers jusqu'à 10 salariés Centre-Val de Loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers jusqu'à 10 salariés Centre-Val de Loire . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - jusqu'à 10 salariés
     - région = 'centre val de loire'
-    - date >= 04/08/2026
+    - paie . date >= 04/08/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers plus de 10 salariés Centre-Val de Loire:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers plus de 10 salariés Centre-Val de Loire:
   titre: Ouvriers des entreprises de plus de 10 salariés, Centre-Val de Loire
   description: >-
     Avenant du 10 avril 2026 (IDCC 1597), applicable au 1er mai 2026, étendu par arrêté publié
@@ -769,14 +769,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2400 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers plus de 10 salariés Centre-Val de Loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers plus de 10 salariés Centre-Val de Loire . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - jusqu'à 10 salariés = non
     - région = 'centre val de loire'
-    - date >= 10/07/2026
+    - paie . date >= 10/07/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Corse:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Corse:
   titre: Ouvriers, Corse
   description: >-
     Accord du 15 décembre 2025 (IDCC 1596 et 1597), applicable au 1er avril 2026, étendu par
@@ -799,13 +799,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2622.44 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Corse . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Corse . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'corse'
-    - date >= 06/06/2026
+    - paie . date >= 06/06/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Grand Est:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Grand Est:
   titre: Ouvriers, Grand Est
   description: >-
     Accord du 16 janvier 2025 (IDCC 1596 et 1597), applicable au 1er mars 2025, étendu par
@@ -828,13 +828,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2578.38 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Grand Est . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Grand Est . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'grand est'
-    - date >= 03/05/2025
+    - paie . date >= 03/05/2025
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers jusqu'à 10 salariés Hauts-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers jusqu'à 10 salariés Hauts-de-France:
   titre: Ouvriers des entreprises jusqu'à 10 salariés, Hauts-de-France
   description: >-
     Accord du 1er décembre 2025 (IDCC 1596), applicable au 1er janvier 2026, étendu par arrêté
@@ -857,14 +857,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2650 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers jusqu'à 10 salariés Hauts-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers jusqu'à 10 salariés Hauts-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - jusqu'à 10 salariés
     - région = 'hauts de france'
-    - date >= 28/03/2026
+    - paie . date >= 28/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers plus de 10 salariés Hauts-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers plus de 10 salariés Hauts-de-France:
   titre: Ouvriers des entreprises de plus de 10 salariés, Hauts-de-France
   description: >-
     Accord du 25 novembre 2024 (IDCC 1597), étendu par arrêté publié au JORF du 18 mars 2025 :
@@ -888,14 +888,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2616 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers plus de 10 salariés Hauts-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers plus de 10 salariés Hauts-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - jusqu'à 10 salariés = non
     - région = 'hauts de france'
-    - date >= 01/07/2025
+    - paie . date >= 01/07/2025
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Île-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Île-de-France:
   titre: Ouvriers, Île-de-France
   description: >-
     Accord du 5 novembre 2025 (IDCC 1596 et 1597), en vigueur à la publication de ses arrêtés
@@ -918,13 +918,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2510 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Île-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Île-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'île de france'
-    - date >= 05/02/2026
+    - paie . date >= 05/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Normandie:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Normandie:
   titre: Ouvriers, Normandie
   description: >-
     Accord du 10 février 2026 (IDCC 1596 et 1597), applicable au 1er avril 2026, étendu par
@@ -947,13 +947,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2527.04 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Normandie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Normandie . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'normandie'
-    - date >= 10/05/2026
+    - paie . date >= 10/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Nouvelle-Aquitaine:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Nouvelle-Aquitaine:
   titre: Ouvriers, Nouvelle-Aquitaine
   description: >-
     Accord du 22 octobre 2025 (IDCC 1596 et 1597), applicable au 1er janvier 2026, étendu par
@@ -976,13 +976,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2560.19 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Nouvelle-Aquitaine . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Nouvelle-Aquitaine . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'nouvelle aquitaine'
-    - date >= 17/01/2026
+    - paie . date >= 17/01/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Occitanie:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Occitanie:
   titre: Ouvriers, Occitanie
   description: >-
     Accord du 13 février 2026 (IDCC 1596 et 1597), applicable au 1er mai 2026, étendu par arrêté
@@ -1005,13 +1005,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2547.01 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Occitanie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Occitanie . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'occitanie'
-    - date >= 29/05/2026
+    - paie . date >= 29/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Pays de la Loire:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Pays de la Loire:
   titre: Ouvriers, Pays de la Loire
   description: >-
     Accord du 7 novembre 2025 (IDCC 1596 et 1597), en vigueur le premier jour du mois suivant la
@@ -1034,13 +1034,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2607.21 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Pays de la Loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Pays de la Loire . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'pays de la loire'
-    - date >= 01/03/2026
+    - paie . date >= 01/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers PACA:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers PACA:
   titre: Ouvriers, Provence-Alpes-Côte d'Azur
   description: >-
     Accord du 30 septembre 2024 (IDCC 1596 et 1597), applicable au 1er novembre 2024, étendu par
@@ -1063,13 +1063,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 2680.18 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers PACA . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers PACA . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'PACA'
-    - date >= 03/01/2025
+    - paie . date >= 03/01/2025
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Auvergne-Rhône-Alpes:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Auvergne-Rhône-Alpes:
   titre: ETAM, Auvergne-Rhône-Alpes
   description: >-
     Accord du 14 janvier 2026 (IDCC 2609), applicable au 1er janvier 2026, étendu par arrêté
@@ -1094,13 +1094,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3341.81 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Auvergne-Rhône-Alpes . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Auvergne-Rhône-Alpes . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'auvergne rhône alpes'
-    - date >= 17/04/2026
+    - paie . date >= 17/04/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté 2027:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté 2027:
   titre: ETAM, Bourgogne-Franche-Comté, à partir de 2027
   description: >-
     Accord paritaire du 30 avril 2026 (IDCC 2609), barème au 1er janvier 2027, étendu par arrêté
@@ -1125,13 +1125,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3243 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté 2027 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté 2027 . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'bourgogne franche comté'
-    - date >= 01/01/2027
+    - paie . date >= 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté 2026:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté 2026:
   titre: ETAM, Bourgogne-Franche-Comté, 2026
   description: >-
     Accord paritaire du 30 avril 2026 (IDCC 2609), barème au 1er juillet 2026, étendu par arrêté
@@ -1156,14 +1156,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3227 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté 2026 . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'bourgogne franche comté'
-    - date >= 04/09/2026
-    - date < 01/01/2027
+    - paie . date >= 04/09/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Bretagne:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Bretagne:
   titre: ETAM, Bretagne
   description: >-
     Accord du 27 novembre 2025 (IDCC 2609), applicable au 1er janvier 2026, étendu par arrêté
@@ -1188,13 +1188,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3354 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Bretagne . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Bretagne . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'bretagne'
-    - date >= 05/02/2026
+    - paie . date >= 05/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Centre-Val de Loire:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Centre-Val de Loire:
   titre: ETAM, Centre-Val de Loire
   description: >-
     Accord du 3 février 2025 (IDCC 2609), applicable au 1er mars 2025, étendu par arrêté publié
@@ -1220,13 +1220,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3311 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Centre-Val de Loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Centre-Val de Loire . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'centre val de loire'
-    - date >= 26/04/2025
+    - paie . date >= 26/04/2025
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Corse:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Corse:
   titre: ETAM, Corse
   description: >-
     Accord du 15 décembre 2025 (IDCC 2609), applicable au 1er avril 2026, étendu par arrêté
@@ -1251,13 +1251,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3231.05 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Corse . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Corse . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'corse'
-    - date >= 06/06/2026
+    - paie . date >= 06/06/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Grand Est:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Grand Est:
   titre: ETAM, Grand Est
   description: >-
     Accord du 16 janvier 2025 (IDCC 2609), applicable au 1er mars 2025, étendu par arrêté publié
@@ -1282,13 +1282,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3346.39 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Grand Est . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Grand Est . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'grand est'
-    - date >= 03/05/2025
+    - paie . date >= 03/05/2025
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Hauts-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Hauts-de-France:
   titre: ETAM, Hauts-de-France
   description: >-
     Accord du 20 novembre 2025 (IDCC 2609), applicable au 1er janvier 2026, étendu par arrêté
@@ -1313,13 +1313,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3365 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Hauts-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Hauts-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'hauts de france'
-    - date >= 28/03/2026
+    - paie . date >= 28/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Île-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Île-de-France:
   titre: ETAM, Île-de-France
   description: >-
     Accord du 5 novembre 2025 (IDCC 2609), en vigueur à la publication de son arrêté d'extension
@@ -1344,13 +1344,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3357 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Île-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Île-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'île de france'
-    - date >= 05/02/2026
+    - paie . date >= 05/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Normandie:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Normandie:
   titre: ETAM, Normandie
   description: >-
     Accord du 10 février 2026 (IDCC 2609), applicable au 1er avril 2026, étendu par arrêté
@@ -1375,13 +1375,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3386.15 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Normandie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Normandie . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'normandie'
-    - date >= 10/05/2026
+    - paie . date >= 10/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Nouvelle-Aquitaine:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Nouvelle-Aquitaine:
   titre: ETAM, Nouvelle-Aquitaine
   description: >-
     Accord du 22 octobre 2025 (IDCC 2609), applicable au 1er janvier 2026, étendu par arrêté
@@ -1406,13 +1406,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3423.86 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Nouvelle-Aquitaine . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Nouvelle-Aquitaine . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'nouvelle aquitaine'
-    - date >= 17/01/2026
+    - paie . date >= 17/01/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Occitanie:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Occitanie:
   titre: ETAM, Occitanie
   description: >-
     Accord du 13 février 2026 (IDCC 2609), applicable au 1er mai 2026, étendu par arrêté publié
@@ -1437,13 +1437,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3497.50 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Occitanie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Occitanie . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'occitanie'
-    - date >= 29/05/2026
+    - paie . date >= 29/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM PACA:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM PACA:
   titre: ETAM, Provence-Alpes-Côte d'Azur
   description: >-
     Accord du 30 septembre 2024 (IDCC 2609), applicable au 1er novembre 2024, étendu par arrêté
@@ -1468,13 +1468,13 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 3310 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM PACA . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM PACA . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'PACA'
-    - date >= 03/01/2025
+    - paie . date >= 03/01/2025
 
-salarié . convention collective . bâtiment et travaux publics . grille applicable:
+paie . convention collective . bâtiment et travaux publics . grille applicable:
   titre: Une grille régionale s'applique
   description: |
     Une grille de la catégorie, de la région et, pour les ouvriers des régions qui en ont deux, de
@@ -1511,7 +1511,7 @@ salarié . convention collective . bâtiment et travaux publics . grille applica
     - grille . ETAM Occitanie . en vigueur
     - grille . ETAM PACA . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . grille:
+paie . convention collective . bâtiment et travaux publics . grille:
   titre: Salaire minimum mensuel de la grille, à temps complet
   description: Vaut 0 €/mois sans grille applicable, ou pour une classification absente de la grille.
   unité: €/mois
@@ -1576,7 +1576,7 @@ salarié . convention collective . bâtiment et travaux publics . grille:
       alors: grille . ETAM PACA
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . salaire minimum conventionnel:
+paie . convention collective . bâtiment et travaux publics . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: |
     Minimum de la grille régionale, proratisé selon la quotité de travail. Vaut 0 €/mois sans
@@ -1584,9 +1584,9 @@ salarié . convention collective . bâtiment et travaux publics . salaire minimu
   unité: €/mois
   produit:
     - grille
-    - salarié . contrat . temps de travail . quotité
+    - paie . contrat . temps de travail . quotité
 
-salarié . convention collective . bâtiment et travaux publics . classification hors grille:
+paie . convention collective . bâtiment et travaux publics . classification hors grille:
   titre: Classification absente de la grille
   description: Une grille s'applique, mais la classification n'y figure pas.
   # « est non applicable » ne teste pas l'absence de valeur et dépend de l'ordre d'évaluation :
@@ -1595,81 +1595,81 @@ salarié . convention collective . bâtiment et travaux publics . classification
     - grille applicable
     - grille = 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . cotisation congés payés:
+paie . convention collective . bâtiment et travaux publics . cotisation congés payés:
   titre: Cotisation congés payés CIBTP
   description: |
     Taux de la caisse de rattachement de l'entreprise à la date de la période.
   unité: €/mois
   produit:
-    - salarié . cotisations . assiette
+    - paie . assiettes . cotisations
     - taux
 
-salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . taux:
+paie . convention collective . bâtiment et travaux publics . cotisation congés payés . taux:
   titre: Taux de la cotisation congés payés
   unité: '%'
   variations:
-    - si: salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'idf'
+    - si: paie . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'idf'
       alors:
         variations:
-          - si: date >= 01/04/2026
+          - si: paie . date >= 01/04/2026
             alors: 20.20%
-          - si: date >= 01/01/2026
+          - si: paie . date >= 01/01/2026
             alors: 19.70%
           - sinon: 19.80%
-    - si: salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'nord ouest'
+    - si: paie . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'nord ouest'
       alors:
         variations:
-          - si: date >= 01/11/2026
+          - si: paie . date >= 01/11/2026
             alors: 22.85%
-          - si: date >= 01/01/2026
+          - si: paie . date >= 01/01/2026
             alors: 20.70%
           - sinon: 19.95%
-    - si: salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'grand ouest'
+    - si: paie . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'grand ouest'
       alors:
         variations:
-          - si: date >= 01/11/2026
+          - si: paie . date >= 01/11/2026
             alors: 21.95%
-          - si: date >= 01/01/2026
+          - si: paie . date >= 01/01/2026
             alors: 20.70%
-          - si: date >= 01/04/2023
+          - si: paie . date >= 01/04/2023
             alors: 19.70%
           - sinon: 19.95%
-    - si: salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'centre ouest'
+    - si: paie . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'centre ouest'
       alors:
         variations:
-          - si: date >= 01/01/2026
+          - si: paie . date >= 01/01/2026
             alors: 20.70%
           - sinon: 20.30%
-    - si: salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'centre'
+    - si: paie . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'centre'
       alors:
         variations:
-          - si: date >= 01/01/2026
+          - si: paie . date >= 01/01/2026
             alors: 20.70%
           - sinon: 20.40%
-    - si: salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'grand est'
+    - si: paie . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'grand est'
       alors:
         variations:
-          - si: date >= 01/01/2026
+          - si: paie . date >= 01/01/2026
             alors: 20.35%
           - sinon: 20.00%
-    - si: salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'rhône alpes auvergne'
+    - si: paie . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'rhône alpes auvergne'
       alors:
         variations:
-          - si: date >= 01/04/2026
+          - si: paie . date >= 01/04/2026
             alors: 20.30%
           - sinon: 19.80%
-    - si: salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'méditerranée'
+    - si: paie . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'méditerranée'
       alors: 19.60%
-    - si: salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'sud ouest'
+    - si: paie . convention collective . bâtiment et travaux publics . cotisation congés payés . caisse de rattachement = 'sud ouest'
       alors:
         variations:
-          - si: date >= 01/04/2026
+          - si: paie . date >= 01/04/2026
             alors: 20.20%
-          - si: date >= 01/01/2026
+          - si: paie . date >= 01/01/2026
             alors: 19.70%
           - sinon: 19.90%
 
-salarié . convention collective . bâtiment et travaux publics . chômage intempéries:
+paie . convention collective . bâtiment et travaux publics . chômage intempéries:
   titre: Cotisation chômage intempéries
   description: |
     Cotisation patronale versée à la caisse CIBTP, qui indemnise les salariés lorsque les
@@ -1679,11 +1679,11 @@ salarié . convention collective . bâtiment et travaux publics . chômage intem
     l'abattement » l'annule.
   unité: €/mois
   produit:
-    - valeur: salarié . cotisations . assiette
-      plafond: salarié . temps de travail . plafond sécurité sociale
+    - valeur: paie . assiettes . cotisations
+      plafond: paie . assiettes . plafond sécurité sociale
     - taux
 
-salarié . convention collective . bâtiment et travaux publics . chômage intempéries . catégorie:
+paie . convention collective . bâtiment et travaux publics . chômage intempéries . catégorie:
   titre: Catégorie d'affiliation au régime chômage intempéries
   question: Dans quelle catégorie la caisse CIBTP a-t-elle affilié l'entreprise ?
   une possibilité:
@@ -1699,14 +1699,14 @@ salarié . convention collective . bâtiment et travaux publics . chômage intem
     non assujettie:
       titre: Activité non assujettie au régime
 
-salarié . convention collective . bâtiment et travaux publics . chômage intempéries . sous l'abattement:
+paie . convention collective . bâtiment et travaux publics . chômage intempéries . sous l'abattement:
   titre: Masse salariale sous l'abattement annuel
   description: |
     Les salaires plafonnés de l'entreprise depuis le début de la campagne (1er avril) ne
     dépassent pas l'abattement annuel : la cotisation n'est pas appelée.
   par défaut: non
 
-salarié . convention collective . bâtiment et travaux publics . chômage intempéries . taux:
+paie . convention collective . bâtiment et travaux publics . chômage intempéries . taux:
   titre: Taux de la cotisation chômage intempéries
   unité: '%'
   variations:
@@ -1719,7 +1719,7 @@ salarié . convention collective . bâtiment et travaux publics . chômage intem
     - sinon: 0%
 
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC:
+paie . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC:
   titre: Prévoyance des cadres du bâtiment (RNPC)
   description: |
     La cotisation de 1,50 % sur la tranche A, à la charge de l'employeur, vaut cotisation
@@ -1727,16 +1727,16 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . c
     2,40 % sur la tranche B est répartie par l'entreprise (à parts égales ici). La tranche C
     (4 à 8 plafonds) est une garantie optionnelle : sa cotisation de 3,60 %, répartie de même,
     n'est due que si l'entreprise l'a souscrite (`option tranche C`).
-  rend non applicable: salarié . cotisations . prévoyances . employeur . cadres
+  rend non applicable: paie . cotisations . santé . prévoyance . part employeur . cadres
   somme:
     - employeur
     - salarié
   avec:
     employeur:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
       barème:
-        assiette: salarié . cotisations . assiette . sans prévoyance
-        multiplicateur: salarié . temps de travail . plafond sécurité sociale
+        assiette: paie . assiettes . cotisations . sans prévoyance
+        multiplicateur: paie . assiettes . plafond sécurité sociale
         tranches:
           - taux: 1.50%
             plafond: 1
@@ -1745,10 +1745,10 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . c
           - taux: 50% * taux tranche C
             plafond: 8
     salarié:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
       barème:
-        assiette: salarié . cotisations . assiette . sans prévoyance
-        multiplicateur: salarié . temps de travail . plafond sécurité sociale
+        assiette: paie . assiettes . cotisations . sans prévoyance
+        multiplicateur: paie . assiettes . plafond sécurité sociale
         tranches:
           - taux: 0%
             plafond: 1
@@ -1757,7 +1757,7 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . c
           - taux: 50% * taux tranche C
             plafond: 8
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC . option tranche C:
+paie . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC . option tranche C:
   titre: Option « Tranche C » du RNPC
   description: |
     L'entreprise a souscrit l'option « Tranche C » du régime national de prévoyance des cadres :
@@ -1765,7 +1765,7 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . c
   question: L'entreprise a-t-elle souscrit l'option « Tranche C » de la prévoyance des cadres ?
   par défaut: non
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC . taux tranche C:
+paie . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC . taux tranche C:
   titre: Taux de la tranche C du RNPC
   description: |
     3,60 % de la tranche C, taux des entreprises en mode de gestion direct (l'assiette n'intègre
@@ -1776,7 +1776,7 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . c
       alors: 3.60%
     - sinon: 0%
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements:
+paie . convention collective . bâtiment et travaux publics . petits déplacements:
   titre: Petits déplacements
   description: |
     Régime des petits déplacements des ouvriers non sédentaires du bâtiment (titre VIII,
@@ -1786,83 +1786,83 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     repas. Les montants sont ceux du barème régional ou départemental du département de
     l'entreprise, à partir de la publication de son arrêté d'extension.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . département:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . département:
   titre: Département de l'entreprise
   description: Numéro du département du siège, de l'agence ou du bureau, point de départ des petits déplacements (20 pour la Corse).
   question: Dans quel département l'entreprise est-elle située ?
   par défaut: "'non renseigné'"
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1A:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1A:
   titre: Jours de chantier en zone 1A
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 1A ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1B:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1B:
   titre: Jours de chantier en zone 1B
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 1B ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1:
   titre: Jours de chantier en zone 1
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 1 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 2:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 2:
   titre: Jours de chantier en zone 2
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 2 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 3:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 3:
   titre: Jours de chantier en zone 3
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 3 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 4:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 4:
   titre: Jours de chantier en zone 4
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 4 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 5:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 5:
   titre: Jours de chantier en zone 5
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 5 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 6:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 6:
   titre: Jours de chantier en zone 6
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 6 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 7:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 7:
   titre: Jours de chantier en zone 7
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 7 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . repas:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . repas:
   titre: Indemnités de repas
   question: Combien d'indemnités de repas le salarié perçoit-il ce mois-ci ?
   unité: repas/mois
   par défaut: 0 repas/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème:
   titre: Barèmes des petits déplacements
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2024 hors 77:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2024 hors 77:
   titre: Île-de-France hors Seine-et-Marne, accord du 7 novembre 2024
   description: >-
     Île-de-France, accord du 7 novembre 2024 (barème des départements 75, 78, 91, 92, 93, 94 et
     95), étendu par arrêté du 29 janvier 2025 (JORF du 14 février 2025), en vigueur à sa
     publication. KALITEXT000051019449 (1597), KALITEXT000051019429 (1596).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2024 hors 77 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2024 hors 77 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '75'
@@ -1872,28 +1872,28 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '93'
         - département = '94'
         - département = '95'
-    - date >= 01/01/2026
-    - date < 05/02/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 05/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2024 77:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2024 77:
   titre: Seine-et-Marne, accord du 7 novembre 2024
   description: >-
     Île-de-France, accord du 7 novembre 2024 (barème de la Seine-et-Marne).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2024 77 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2024 77 . en vigueur:
   toutes ces conditions:
     - département = '77'
-    - date >= 01/01/2026
-    - date < 05/02/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 05/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2025:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2025:
   titre: Île-de-France, accord du 5 novembre 2025
   description: >-
     Île-de-France, accord du 5 novembre 2025, en vigueur à la publication de son arrêté
     d'extension du 27 janvier 2026 (JORF du 5 février 2026). KALITEXT000053504249 (1597),
     KALITEXT000053504204 (1596).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2025 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . idf 2025 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '75'
@@ -1904,49 +1904,49 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '93'
         - département = '94'
         - département = '95'
-    - date >= 05/02/2026
+    - paie . date >= 05/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne 2025:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne 2025:
   titre: Bretagne, accord du 3 décembre 2024
   description: >-
     Bretagne, accord du 3 décembre 2024 relatif aux indemnités de petits déplacements au 1er
     janvier 2025, étendu par arrêté du 6 février 2025 (JORF du 14 février 2025).
     KALITEXT000051191117 (1596 et 1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne 2025 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne 2025 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '22'
         - département = '29'
         - département = '35'
         - département = '56'
-    - date >= 01/01/2026
-    - date < 05/02/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 05/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne 2026:
   titre: Bretagne, accord du 27 novembre 2025
   description: >-
     Bretagne, accord du 27 novembre 2025 relatif aux indemnités de petits déplacements au 1er
     janvier 2026, étendu par arrêté du 3 février 2026 (JORF du 5 février 2026).
     KALITEXT000053715867 (1596 et 1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne 2026 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '22'
         - département = '29'
         - département = '35'
         - département = '56'
-    - date >= 05/02/2026
+    - paie . date >= 05/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france 2025:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france 2025:
   titre: Hauts-de-France, accord du 25 novembre 2024
   description: >-
     Hauts-de-France, accord du 25 novembre 2024 (repas de 14 € et barème au 1er janvier 2025),
     étendu par arrêté du 25 février 2025 (JORF du 18 mars 2025). KALITEXT000051314728 (1596 et
     1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france 2025 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france 2025 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '02'
@@ -1954,17 +1954,17 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '60'
         - département = '62'
         - département = '80'
-    - date >= 01/01/2026
-    - date < 28/03/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 28/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france 2026:
   titre: Hauts-de-France, accord du 1er décembre 2025
   description: >-
     Hauts-de-France, accords du 1er décembre 2025 (repas de 14 € et barème au 1er janvier 2026),
     étendus par arrêté du 16 mars 2026 (JORF du 28 mars 2026). KALITEXT000053973294 (1597),
     KALITEXT000053973265 (1596).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france 2026 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '02'
@@ -1972,16 +1972,16 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '60'
         - département = '62'
         - département = '80'
-    - date >= 28/03/2026
+    - paie . date >= 28/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie 2025:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie 2025:
   titre: Normandie, accord du 22 janvier 2025
   description: >-
     Normandie, accord du 22 janvier 2025 relatif aux indemnités de petits déplacements au 1er
     avril 2025, étendu par arrêté du 9 avril 2025 (JORF du 26 avril 2025). KALITEXT000051537760
     (1596 et 1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie 2025 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie 2025 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '14'
@@ -1989,16 +1989,16 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '50'
         - département = '61'
         - département = '76'
-    - date >= 01/01/2026
-    - date < 10/05/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 10/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie 2026:
   titre: Normandie, accord du 10 février 2026
   description: >-
     Normandie, accord du 10 février 2026 (barème au 1er avril 2026), étendu par arrêté du 4 mai
     2026 (JORF du 10 mai 2026). KALITEXT000054303871 (1596 et 1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie 2026 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '14'
@@ -2006,54 +2006,54 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '50'
         - département = '61'
         - département = '76'
-    - date >= 10/05/2026
+    - paie . date >= 10/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . alsace:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . alsace:
   titre: Grand Est (Alsace), accord du 16 janvier 2025
   description: >-
     Grand Est, accords du 16 janvier 2025 (en vigueur le 1er mars 2025 ; barèmes de l'Alsace, de
     la Lorraine et de la Champagne-Ardenne, repas de 11,80 €), étendus par arrêté du 29 avril
     2025 (JORF du 3 mai 2025). KALITEXT000051664788 (1597), KALITEXT000051664746 (1596).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . alsace . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . alsace . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '67'
         - département = '68'
-    - date >= 01/01/2026
+    - paie . date >= 01/01/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . lorraine:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . lorraine:
   titre: Grand Est (Lorraine), accord du 16 janvier 2025
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . lorraine . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . lorraine . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '54'
         - département = '55'
         - département = '57'
         - département = '88'
-    - date >= 01/01/2026
+    - paie . date >= 01/01/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . champagne ardenne:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . champagne ardenne:
   titre: Grand Est (Champagne-Ardenne), accord du 16 janvier 2025
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . champagne ardenne . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . champagne ardenne . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '08'
         - département = '10'
         - département = '51'
         - département = '52'
-    - date >= 01/01/2026
+    - paie . date >= 01/01/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2025 plus de 10:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2025 plus de 10:
   titre: Centre-Val de Loire (plus de 10 salariés), avenant du 3 février 2025
   description: >-
     Centre-Val de Loire, plus de 10 salariés (IDCC 1597) : avenant du 3 février 2025, étendu par
     arrêté du 9 avril 2025 (JORF du 26 avril 2025), KALITEXT000051493672 ; avenant du 10 avril
     2026, étendu par arrêté du 6 juillet 2026 (JORF du 10 juillet 2026), KALITEXT000054434524.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2025 plus de 10 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2025 plus de 10 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '18'
@@ -2062,14 +2062,14 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '37'
         - département = '41'
         - département = '45'
-    - date >= 01/01/2026
-    - date < 10/07/2026
-    - salarié . convention collective . bâtiment et travaux publics . jusqu'à 10 salariés = non
+    - paie . date >= 01/01/2026
+    - paie . date < 10/07/2026
+    - paie . convention collective . bâtiment et travaux publics . jusqu'à 10 salariés = non
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2026 plus de 10:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2026 plus de 10:
   titre: Centre-Val de Loire (plus de 10 salariés), avenant du 10 avril 2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2026 plus de 10 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2026 plus de 10 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '18'
@@ -2078,10 +2078,10 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '37'
         - département = '41'
         - département = '45'
-    - date >= 10/07/2026
-    - salarié . convention collective . bâtiment et travaux publics . jusqu'à 10 salariés = non
+    - paie . date >= 10/07/2026
+    - paie . convention collective . bâtiment et travaux publics . jusqu'à 10 salariés = non
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2025 jusqu à 10:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2025 jusqu à 10:
   titre: Centre-Val de Loire (jusqu'à 10 salariés), avenant du 3 février 2025
   description: >-
     Centre-Val de Loire, jusqu'à 10 salariés (IDCC 1596) : avenant du 3 février 2025 au 1er mars
@@ -2089,7 +2089,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     avenant du 10 avril 2026 au 1er mai 2026, étendu par arrêté du 28 juillet 2026 (JORF du 4
     août 2026), KALITEXT000054936683.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2025 jusqu à 10 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2025 jusqu à 10 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '18'
@@ -2098,14 +2098,14 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '37'
         - département = '41'
         - département = '45'
-    - date >= 01/01/2026
-    - date < 04/08/2026
-    - salarié . convention collective . bâtiment et travaux publics . jusqu'à 10 salariés
+    - paie . date >= 01/01/2026
+    - paie . date < 04/08/2026
+    - paie . convention collective . bâtiment et travaux publics . jusqu'à 10 salariés
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2026 jusqu à 10:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2026 jusqu à 10:
   titre: Centre-Val de Loire (jusqu'à 10 salariés), avenant du 10 avril 2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2026 jusqu à 10 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire 2026 jusqu à 10 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '18'
@@ -2114,10 +2114,10 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '37'
         - département = '41'
         - département = '45'
-    - date >= 04/08/2026
-    - salarié . convention collective . bâtiment et travaux publics . jusqu'à 10 salariés
+    - paie . date >= 04/08/2026
+    - paie . convention collective . bâtiment et travaux publics . jusqu'à 10 salariés
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2024:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2024:
   titre: Bourgogne-Franche-Comté, accord du 18 mars 2024
   description: >-
     Bourgogne-Franche-Comté, accord du 18 mars 2024 au 1er juin 2024, étendu par arrêté du 25
@@ -2126,7 +2126,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     arrêté du 24 août 2026 (JORF du 4 septembre 2026), KALITEXT000054887688 (1597),
     KALITEXT000054887668 (1596).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2024 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2024 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '21'
@@ -2137,13 +2137,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '71'
         - département = '89'
         - département = '90'
-    - date >= 01/01/2026
-    - date < 04/09/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 04/09/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2026:
   titre: Bourgogne-Franche-Comté, accord du 30 avril 2026 (2026)
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2026 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '21'
@@ -2154,13 +2154,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '71'
         - département = '89'
         - département = '90'
-    - date >= 04/09/2026
-    - date < 01/01/2027
+    - paie . date >= 04/09/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2027:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2027:
   titre: Bourgogne-Franche-Comté, accord du 30 avril 2026 (2027)
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2027 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne franche comté 2027 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '21'
@@ -2171,9 +2171,9 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '71'
         - département = '89'
         - département = '90'
-    - date >= 01/01/2027
+    - paie . date >= 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire 2023:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire 2023:
   titre: Pays de la Loire, accord du 10 octobre 2023
   description: >-
     Pays de la Loire, accord du 10 octobre 2023 (repas de 11,50 €), en vigueur le premier jour
@@ -2182,7 +2182,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     arrêté du 27 janvier 2026 (JORF du 4 février 2026), donc en vigueur le 1er mars 2026,
     KALITEXT000053504226 (1596 et 1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire 2023 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire 2023 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '44'
@@ -2190,13 +2190,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '53'
         - département = '72'
         - département = '85'
-    - date >= 01/01/2026
-    - date < 01/03/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 01/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire 2025:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire 2025:
   titre: Pays de la Loire, accord du 7 novembre 2025
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire 2025 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire 2025 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '44'
@@ -2204,16 +2204,16 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '53'
         - département = '72'
         - département = '85'
-    - date >= 01/03/2026
+    - paie . date >= 01/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . nouvelle aquitaine 2023:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . nouvelle aquitaine 2023:
   titre: Nouvelle-Aquitaine, accord du 20 juin 2023
   description: >-
     Nouvelle-Aquitaine, accord régional du 20 juin 2023, étendu par arrêté du 16 octobre 2023
     (JORF du 20 octobre 2023), KALITEXT000048255613 ; accord du 22 octobre 2025, étendu par
     arrêté du 13 janvier 2026 (JORF du 17 janvier 2026), KALITEXT000053497386 (1596 et 1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . nouvelle aquitaine 2023 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . nouvelle aquitaine 2023 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '16'
@@ -2228,13 +2228,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '79'
         - département = '86'
         - département = '87'
-    - date >= 01/01/2026
-    - date < 17/01/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 17/01/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . nouvelle aquitaine 2025:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . nouvelle aquitaine 2025:
   titre: Nouvelle-Aquitaine, accord du 22 octobre 2025
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . nouvelle aquitaine 2025 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . nouvelle aquitaine 2025 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '16'
@@ -2249,9 +2249,9 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '79'
         - département = '86'
         - département = '87'
-    - date >= 17/01/2026
+    - paie . date >= 17/01/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie 2024:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie 2024:
   titre: Occitanie, accord du 16 février 2024
   description: >-
     Occitanie, accord du 16 février 2024 (barème au 1er mai 2024), étendu par arrêté du 21 mai
@@ -2259,7 +2259,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     mai 2026), étendu par arrêté du 19 mai 2026 (JORF du 29 mai 2026), KALITEXT000054337431
     (1596 et 1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie 2024 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie 2024 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '09'
@@ -2275,13 +2275,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '66'
         - département = '81'
         - département = '82'
-    - date >= 01/01/2026
-    - date < 29/05/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 29/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie 2026:
   titre: Occitanie, accord du 13 février 2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie 2026 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '09'
@@ -2297,16 +2297,16 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '66'
         - département = '81'
         - département = '82'
-    - date >= 29/05/2026
+    - paie . date >= 29/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . PACA:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . PACA:
   titre: Provence-Alpes-Côte d'Azur, accord du 30 septembre 2024
   description: >-
     Provence-Alpes-Côte d'Azur, accords du 30 septembre 2024 (application au 1er novembre 2024),
     étendus par arrêté du 27 décembre 2024 (JORF du 3 janvier 2025). KALITEXT000050962290
     (1597), KALITEXT000050962265 (1596).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . PACA . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . PACA . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '04'
@@ -2315,9 +2315,9 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '13'
         - département = '83'
         - département = '84'
-    - date >= 01/01/2026
+    - paie . date >= 01/01/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . corse 2023:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . corse 2023:
   titre: Corse, accord régional du 2 juin 2023
   description: >-
     Corse, accord régional du 2 juin 2023 (au 1er septembre 2023), étendu par arrêté du 16
@@ -2325,21 +2325,21 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     (au 1er avril 2026), étendu par arrêté du 20 mai 2026 (JORF du 6 juin 2026),
     KALITEXT000054092035 (1596 et 1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . corse 2023 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . corse 2023 . en vigueur:
   toutes ces conditions:
     - département = '20'
-    - date >= 01/01/2026
-    - date < 06/06/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 06/06/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . corse 2025:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . corse 2025:
   titre: Corse, accord du 15 décembre 2025
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . corse 2025 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . corse 2025 . en vigueur:
   toutes ces conditions:
     - département = '20'
-    - date >= 06/06/2026
+    - paie . date >= 06/06/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . auvergne 2024:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . auvergne 2024:
   titre: Allier, Cantal, Haute-Loire et Puy-de-Dôme, accord du 12 mars 2024
   description: >-
     Auvergne-Rhône-Alpes (Allier, Cantal, Haute-Loire et Puy-de-Dôme), accord du 12 mars 2024 au
@@ -2348,29 +2348,29 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     avril 2026, étendu par arrêté du 12 mai 2026 (JORF du 29 mai 2026), KALITEXT000054177336
     (1597), KALITEXT000054177315 (1596).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . auvergne 2024 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . auvergne 2024 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '03'
         - département = '15'
         - département = '43'
         - département = '63'
-    - date >= 01/01/2026
-    - date < 29/05/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 29/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . auvergne 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . auvergne 2026:
   titre: Allier, Cantal, Haute-Loire et Puy-de-Dôme, accord du 10 février 2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . auvergne 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . auvergne 2026 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '03'
         - département = '15'
         - département = '43'
         - département = '63'
-    - date >= 29/05/2026
+    - paie . date >= 29/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . ain 2024:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . ain 2024:
   titre: Ain, accord du 14 février 2024
   description: >-
     Ain, accord du 14 février 2024 au 1er avril 2024, étendu par arrêté du 13 mai 2024 (JORF du
@@ -2379,21 +2379,21 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     majoration de 25 % des indemnités de transport et de trajet pour les chantiers des communes
     classées en zone de montagne (article 4) n'est pas appliquée.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . ain 2024 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . ain 2024 . en vigueur:
   toutes ces conditions:
     - département = '01'
-    - date >= 01/01/2026
-    - date < 08/05/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 08/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . ain 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . ain 2026:
   titre: Ain, accord du 21 janvier 2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . ain 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . ain 2026 . en vigueur:
   toutes ces conditions:
     - département = '01'
-    - date >= 08/05/2026
+    - paie . date >= 08/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . loire 2024:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . loire 2024:
   titre: Loire, accord du 18 décembre 2023
   description: >-
     Loire, accord du 18 décembre 2023 (à compter du 1er janvier 2024), étendu par arrêté du 15
@@ -2401,21 +2401,21 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     compter du 1er janvier 2026), étendu par arrêté du 19 mai 2026 (JORF du 29 mai 2026),
     KALITEXT000054177325 (1596 et 1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . loire 2024 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . loire 2024 . en vigueur:
   toutes ces conditions:
     - département = '42'
-    - date >= 01/01/2026
-    - date < 29/05/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 29/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . loire 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . loire 2026:
   titre: Loire, accord du 15 janvier 2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . loire 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . loire 2026 . en vigueur:
   toutes ces conditions:
     - département = '42'
-    - date >= 29/05/2026
+    - paie . date >= 29/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . savoie 2025:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . savoie 2025:
   titre: Savoie, accord du 12 décembre 2024
   description: >-
     Savoie, accord du 12 décembre 2024 (au 1er janvier 2025), étendu par arrêté du 9 avril 2025
@@ -2424,21 +2424,21 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     (1596 et 1597). Les zones se déterminent sur le kilométrage routier réel lorsqu'il excède la
     distance à vol d'oiseau.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . savoie 2025 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . savoie 2025 . en vigueur:
   toutes ces conditions:
     - département = '73'
-    - date >= 01/01/2026
-    - date < 24/02/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 24/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . savoie 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . savoie 2026:
   titre: Savoie, accord du 16 décembre 2025
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . savoie 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . savoie 2026 . en vigueur:
   toutes ces conditions:
     - département = '73'
-    - date >= 24/02/2026
+    - paie . date >= 24/02/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . haute savoie 2024:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . haute savoie 2024:
   titre: Haute-Savoie, accord du 30 janvier 2024
   description: >-
     Haute-Savoie, accord du 30 janvier 2024 (au 1er janvier 2024), étendu par arrêté du 11 juin
@@ -2446,21 +2446,21 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     accord du 16 décembre 2025 (au 1er janvier 2026), étendu par arrêté du 13 mars 2026 (JORF du
     20 mars 2026), KALITEXT000053973304 (1597), KALITEXT000053973275 (1596).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . haute savoie 2024 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . haute savoie 2024 . en vigueur:
   toutes ces conditions:
     - département = '74'
-    - date >= 01/01/2026
-    - date < 20/03/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 20/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . haute savoie 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . haute savoie 2026:
   titre: Haute-Savoie, accord du 16 décembre 2025
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . haute savoie 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . haute savoie 2026 . en vigueur:
   toutes ces conditions:
     - département = '74'
-    - date >= 20/03/2026
+    - paie . date >= 20/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . isère 2024:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . isère 2024:
   titre: Isère, accord du 11 décembre 2023
   description: >-
     Isère, accord du 11 décembre 2023 (au 1er janvier 2024), étendu par arrêté du 22 mars 2024
@@ -2469,46 +2469,46 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     2026), KALITEXT000053914168 (1597), KALITEXT000053914156 (1596). Les distances se mesurent
     en kilomètres réels selon le trajet le plus court.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . isère 2024 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . isère 2024 . en vigueur:
   toutes ces conditions:
     - département = '38'
-    - date >= 01/01/2026
-    - date < 19/03/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 19/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . isère 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . isère 2026:
   titre: Isère, accord du 15 décembre 2025
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . isère 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . isère 2026 . en vigueur:
   toutes ces conditions:
     - département = '38'
-    - date >= 19/03/2026
+    - paie . date >= 19/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . drôme ardèche 2025:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . drôme ardèche 2025:
   titre: Drôme-Ardèche, accord du 18 décembre 2024
   description: >-
     Drôme-Ardèche, accord du 18 décembre 2024 (au 1er janvier 2025), étendu par arrêté du 5 août
     2025 (JORF du 9 août 2025), KALITEXT000052119149 ; accord du 10 décembre 2025, étendu par
     arrêté du 18 mai 2026 (JORF du 29 mai 2026), KALITEXT000054370756 (1596 et 1597).
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . drôme ardèche 2025 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . drôme ardèche 2025 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '07'
         - département = '26'
-    - date >= 01/01/2026
-    - date < 29/05/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 29/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . drôme ardèche 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . drôme ardèche 2026:
   titre: Drôme-Ardèche, accord du 10 décembre 2025
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . drôme ardèche 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . drôme ardèche 2026 . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '07'
         - département = '26'
-    - date >= 29/05/2026
+    - paie . date >= 29/05/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . rhône 2025:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . rhône 2025:
   titre: Rhône, accord du 3 décembre 2024
   description: >-
     Rhône, accord du 3 décembre 2024 (à compter du 1er janvier 2025), étendu par arrêté du 17
@@ -2518,21 +2518,21 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     pour une entreprise de la métropole de Lyon, tableau B (zones 1A, de 0 à 4 km, et 1B)
     ailleurs.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . rhône 2025 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . rhône 2025 . en vigueur:
   toutes ces conditions:
     - département = '69'
-    - date >= 01/01/2026
-    - date < 06/03/2026
+    - paie . date >= 01/01/2026
+    - paie . date < 06/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . rhône 2026:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . rhône 2026:
   titre: Rhône, accord du 1er décembre 2025
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . rhône 2026 . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . rhône 2026 . en vigueur:
   toutes ces conditions:
     - département = '69'
-    - date >= 06/03/2026
+    - paie . date >= 06/03/2026
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème applicable:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème applicable:
   titre: Un barème des petits déplacements s'applique
   une de ces conditions:
     - barème . idf 2024 hors 77 . en vigueur
@@ -2580,7 +2580,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . rhône 2025 . en vigueur
     - barème . rhône 2026 . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A:
   titre: Zone 1A
   une de ces conditions:
     - barème . bretagne 2025 . en vigueur
@@ -2610,7 +2610,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . rhône 2025 . en vigueur
     - barème . rhône 2026 . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . trajet:
   titre: Indemnité de trajet journalière de la zone 1A
   unité: €/jour
   variations:
@@ -2668,7 +2668,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 0.98 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . transport:
   titre: Indemnité de transport journalière de la zone 1A
   unité: €/jour
   variations:
@@ -2726,7 +2726,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 3.67 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 1A
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -2788,7 +2788,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 3 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B:
   titre: Zone 1B
   une de ces conditions:
     - barème . bretagne 2025 . en vigueur
@@ -2818,7 +2818,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . rhône 2025 . en vigueur
     - barème . rhône 2026 . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . trajet:
   titre: Indemnité de trajet journalière de la zone 1B
   unité: €/jour
   variations:
@@ -2876,7 +2876,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 1.6 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . transport:
   titre: Indemnité de transport journalière de la zone 1B
   unité: €/jour
   variations:
@@ -2934,7 +2934,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 4.45 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 1B
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -2996,7 +2996,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 6.1 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1:
   titre: Zone 1
   une de ces conditions:
     - barème . idf 2024 hors 77 . en vigueur
@@ -3020,7 +3020,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . rhône 2025 . en vigueur
     - barème . rhône 2026 . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . trajet:
   titre: Indemnité de trajet journalière de la zone 1
   unité: €/jour
   variations:
@@ -3066,7 +3066,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 1.6 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . transport:
   titre: Indemnité de transport journalière de la zone 1
   unité: €/jour
   variations:
@@ -3112,7 +3112,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 4.45 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 1
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -3162,7 +3162,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 6.1 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 2:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 2:
   titre: Zone 2
   une de ces conditions:
     - barème . idf 2024 hors 77 . en vigueur
@@ -3210,7 +3210,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . rhône 2025 . en vigueur
     - barème . rhône 2026 . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . trajet:
   titre: Indemnité de trajet journalière de la zone 2
   unité: €/jour
   variations:
@@ -3304,7 +3304,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 2.94 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . transport:
   titre: Indemnité de transport journalière de la zone 2
   unité: €/jour
   variations:
@@ -3398,7 +3398,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 8.01 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 2
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -3496,7 +3496,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 12.1 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 3:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 3:
   titre: Zone 3
   une de ces conditions:
     - barème . idf 2024 hors 77 . en vigueur
@@ -3544,7 +3544,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . rhône 2025 . en vigueur
     - barème . rhône 2026 . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . trajet:
   titre: Indemnité de trajet journalière de la zone 3
   unité: €/jour
   variations:
@@ -3638,7 +3638,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 4.22 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . transport:
   titre: Indemnité de transport journalière de la zone 3
   unité: €/jour
   variations:
@@ -3732,7 +3732,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 12.13 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 3
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -3830,7 +3830,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 18.2 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 4:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 4:
   titre: Zone 4
   une de ces conditions:
     - barème . idf 2024 hors 77 . en vigueur
@@ -3878,7 +3878,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . rhône 2025 . en vigueur
     - barème . rhône 2026 . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . trajet:
   titre: Indemnité de trajet journalière de la zone 4
   unité: €/jour
   variations:
@@ -3972,7 +3972,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 5.5 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . transport:
   titre: Indemnité de transport journalière de la zone 4
   unité: €/jour
   variations:
@@ -4066,7 +4066,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 16.59 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 4
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -4164,7 +4164,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 24.2 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 5:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 5:
   titre: Zone 5
   une de ces conditions:
     - barème . idf 2024 hors 77 . en vigueur
@@ -4212,7 +4212,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . rhône 2025 . en vigueur
     - barème . rhône 2026 . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . trajet:
   titre: Indemnité de trajet journalière de la zone 5
   unité: €/jour
   variations:
@@ -4306,7 +4306,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 6.7 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . transport:
   titre: Indemnité de transport journalière de la zone 5
   unité: €/jour
   variations:
@@ -4400,7 +4400,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 20.8 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 5
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -4498,7 +4498,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 30.3 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 6:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 6:
   titre: Zone 6
   une de ces conditions:
     - barème . idf 2024 hors 77 . en vigueur
@@ -4509,7 +4509,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . corse 2023 . en vigueur
     - barème . corse 2025 . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . trajet:
   titre: Indemnité de trajet journalière de la zone 6
   unité: €/jour
   variations:
@@ -4529,7 +4529,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 10.89 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . transport:
   titre: Indemnité de transport journalière de la zone 6
   unité: €/jour
   variations:
@@ -4549,7 +4549,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 18.18 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 6
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -4573,7 +4573,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 39.4 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 7:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 7:
   titre: Zone 7
   une de ces conditions:
     - barème . pays de la loire 2023 . en vigueur
@@ -4581,7 +4581,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . corse 2023 . en vigueur
     - barème . corse 2025 . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . trajet:
   titre: Indemnité de trajet journalière de la zone 7
   unité: €/jour
   variations:
@@ -4595,7 +4595,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 12.91 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . transport:
   titre: Indemnité de transport journalière de la zone 7
   unité: €/jour
   variations:
@@ -4609,7 +4609,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 22.25 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 7
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -4627,7 +4627,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 48.5 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . repas . montant:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . repas . montant:
   titre: Indemnité de repas
   unité: €/repas
   variations:
@@ -4721,7 +4721,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 12.35 €/repas
     - sinon: 0 €/repas
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . repas . limite d'exonération:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . repas . limite d'exonération:
   titre: Limite d'exonération de l'indemnité de repas
   description: >-
     Repas hors des locaux de l'entreprise, sans obligation démontrée de le prendre au restaurant
@@ -4729,11 +4729,11 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
   unité: €/repas
   valeur: 10.40 €/repas
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . bénéficiaire:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . bénéficiaire:
   titre: Ouvrier bénéficiaire des petits déplacements
   valeur: catégorie = 'ouvrier'
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . saisie:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . saisie:
   titre: Petits déplacements saisis
   une de ces conditions:
     - jours zone 1A > 0 jour/mois
@@ -4747,7 +4747,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - jours zone 7 > 0 jour/mois
     - repas > 0 repas/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . saisie hors barème:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . saisie hors barème:
   titre: Petits déplacements saisis sans barème
   description: >-
     Des jours ou des repas sont saisis alors qu'aucun barème ne s'applique (département ou
@@ -4785,13 +4785,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
             - jours zone 7 > 0 jour/mois
             - zone 7 = non
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . trajet dû:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . trajet dû:
   titre: Indemnité de trajet due
   description: L'indemnité de trajet est due aux ouvriers seulement.
   valeur: catégorie = 'ouvrier'
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de trajet:
-  remplace: salarié . rémunération . primes . activité . conventionnelles
+paie . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de trajet:
+  remplace: paie . salaire . primes . activité . conventionnelles
   titre: Indemnité de trajet
   description: >-
     Compense la sujétion de se rendre chaque jour sur le chantier et d'en revenir : un élément
@@ -4831,7 +4831,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
               - zone 7 . trajet
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de transport:
   titre: Indemnité de transport
   description: >-
     Remboursement forfaitaire des frais de transport : un frais professionnel, exonéré dans la
@@ -4870,7 +4870,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
               - zone 7 . transport
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de transport . exonérée:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de transport . exonérée:
   titre: Part exonérée de l'indemnité de transport
   unité: €/mois
   variations:
@@ -4915,7 +4915,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
                 plafond: zone 7 . limite d'exonération du transport
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de repas:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de repas:
   titre: Indemnité de repas
   description: Un frais professionnel, exonéré dans la limite du repas pris hors des locaux de l'entreprise.
   unité: €/mois
@@ -4927,7 +4927,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
           - repas . montant
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de repas . exonérée:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de repas . exonérée:
   titre: Part exonérée de l'indemnité de repas
   unité: €/mois
   variations:
@@ -4939,39 +4939,39 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
             plafond: repas . limite d'exonération
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . frais:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . frais:
   titre: Indemnités de transport et de repas
   unité: €/mois
   somme:
     - indemnité de transport
     - indemnité de repas
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . frais . exonérés:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . frais . exonérés:
   titre: Part exonérée des indemnités de transport et de repas
   unité: €/mois
   somme:
     - indemnité de transport . exonérée
     - indemnité de repas . exonérée
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . frais professionnels:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . frais professionnels:
   titre: Frais professionnels avec les petits déplacements
   description: Ajoute les indemnités de transport et de repas aux frais professionnels de modele-social ; leur part non exonérée entre dans la rémunération brute.
   remplace:
-    références à: salarié . rémunération . frais professionnels . trajets domicile travail . employeur
+    références à: paie . frais . trajets domicile travail . part employeur
     dans:
-      - salarié . rémunération . frais professionnels
-      - salarié . rémunération . frais professionnels . non déductible
+      - paie . frais
+      - paie . frais . non déductible
   unité: €/mois
   somme:
-    - salarié . rémunération . frais professionnels . trajets domicile travail . employeur
+    - paie . frais . trajets domicile travail . part employeur
     - frais
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . frais professionnels déductibles:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . frais professionnels déductibles:
   titre: Frais professionnels déductibles avec les petits déplacements
   remplace:
-    références à: salarié . rémunération . frais professionnels . trajets domicile travail . déductible
-    dans: salarié . rémunération . frais professionnels . déductible
+    références à: paie . frais . trajets domicile travail . déductible
+    dans: paie . frais . déductible
   unité: €/mois
   somme:
-    - salarié . rémunération . frais professionnels . trajets domicile travail . déductible
+    - paie . frais . trajets domicile travail . déductible
     - frais . exonérés

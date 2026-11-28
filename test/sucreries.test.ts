@@ -5,24 +5,24 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "2728-sucreries";
-const ns = "salarié . convention collective . sucreries";
+const ns = "paie . convention collective . sucreries";
 
 async function makeEngine() {
   const version = COMPILED_VERSIONS[id]?.find((v) => v.version === "2026.2");
   assert.ok(version, "IDCC 2728 must be exported");
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "sucreries"] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "sucreries"] } as Rule;
   Object.assign(rules, extension);
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
 
 function set(engine: Engine, inputs: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié": "oui",
+    "paie": "oui",
    
-    "salarié . convention collective": "'sucreries'",
+    "paie . convention collective": "'sucreries'",
     [`${ns} . classe`]: "'1A'",
     ...Object.fromEntries(Object.entries(inputs).map(([key, value]) => [key.includes(" . ") ? key : `${ns} . ${key}`, value])),
   });

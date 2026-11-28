@@ -4,7 +4,7 @@
 >
 > La version 2024.3 a été supprimée pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-La convention collective nationale de la presse quotidienne et hebdomadaire en régions du 9 août 2021 (KALITEXT000044339983), en vigueur le 1er janvier 2022, fixe les salaires minima par forme de presse (article 5.6). Le paquet modélise ses trois formes : la presse quotidienne régionale (PQR), la presse hebdomadaire régionale (PHR) et la presse quotidienne départementale (PQD). Les journalistes relèvent de la convention des journalistes ([1480](../1480-journalistes/README.md)), pas de celle-ci. La valeur Publicodes est `presse en régions` ; les règles sont sous `salarié . convention collective . presse en régions`.
+La convention collective nationale de la presse quotidienne et hebdomadaire en régions du 9 août 2021 (KALITEXT000044339983), en vigueur le 1er janvier 2022, fixe les salaires minima par forme de presse (article 5.6). Le paquet modélise ses trois formes : la presse quotidienne régionale (PQR), la presse hebdomadaire régionale (PHR) et la presse quotidienne départementale (PQD). Les journalistes relèvent de la convention des journalistes ([1480](../1480-journalistes/README.md)), pas de celle-ci. La valeur Publicodes est `presse en régions` ; les règles sont sous `paie . convention collective . presse en régions`.
 
 ## Versions
 
@@ -33,7 +33,7 @@ Les deux accords de 2023 et la convention, dont l’annexe 3, ont été étendus
   - PQD, employés : 3 % après 3 ans, 6 %, 9 %, 12 %, 15 %, puis 18 % après 18 ans (annexe 3, article 2.2) ;
   - PQD, cadres administratifs (subalternes et supérieurs) : de 3 % à 18 %, puis 20 % après 20 ans (article 3.2.1) ;
   - PHR, employés des groupes G1 à G6 (2024.3) : 5 % après 5 ans, 10 % après 10 ans (avenant n° 1, article 2).
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois.
 - `niveau hors grille` signale une classification absente de la grille de la forme de presse. La grille retourne alors `0 €/mois` et l’application doit traiter l’anomalie.
 
 Plusieurs minima sont inférieurs au SMIC mensuel en vigueur depuis juin 2026 (1 867,02 €) : l’application doit retenir le plus élevé des deux montants.
@@ -49,4 +49,4 @@ Plusieurs minima sont inférieurs au SMIC mensuel en vigueur depuis juin 2026 (1
 
 ## Financement du paritarisme
 
-La révision 2024.4, à la date d'effet de la version 2024.3, ajoute `financement du paritarisme` : la contribution conventionnelle annuelle des entreprises, quel que soit leur effectif : 0,07 % de la masse salariale brute (article 3 de l'avenant du 18 décembre 2024, KALITEXT000051367412, étendu par arrêté du 22 septembre 2025, en vigueur le 1er janvier 2025), en plus de la contribution légale de 0,016 %. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2024.4, à la date d'effet de la version 2024.3, ajoute `financement du paritarisme` : la contribution conventionnelle annuelle des entreprises, quel que soit leur effectif : 0,07 % de la masse salariale brute (article 3 de l'avenant du 18 décembre 2024, KALITEXT000051367412, étendu par arrêté du 22 septembre 2025, en vigueur le 1er janvier 2025), en plus de la contribution légale de 0,016 %. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

@@ -2,7 +2,7 @@
 
 > La version 2026.1 a été supprimée pendant la bêta, le 2 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2026.1 entre en vigueur le 1er janvier 2026. Le fichier [2026.2](1388-industrie-petrole.2026.2.publicodes) conserve la grille et ajoute la ressource minimale annuelle garantie (RMAG), applicable à la même date. Les deux fichiers reposent sur l’accord du 27 novembre 2025 relatif aux salaires minima, étendu par arrêté du 27 janvier 2026 (JORF n° 0030 du 5 février 2026), cités dans leurs métadonnées. La valeur Publicodes est `industrie pétrole` ; les règles sont sous `salarié . convention collective . industrie pétrole`.
+Le fichier 2026.1 entre en vigueur le 1er janvier 2026. Le fichier [2026.2](1388-industrie-petrole.2026.2.publicodes) conserve la grille et ajoute la ressource minimale annuelle garantie (RMAG), applicable à la même date. Les deux fichiers reposent sur l’accord du 27 novembre 2025 relatif aux salaires minima, étendu par arrêté du 27 janvier 2026 (JORF n° 0030 du 5 février 2026), cités dans leurs métadonnées. La valeur Publicodes est `industrie pétrole` ; les règles sont sous `paie . convention collective . industrie pétrole`.
 
 La convention collective nationale de l’industrie du pétrole du 3 septembre 1985 (brochure 3001) ne fixe pas une grille de montants mais une formule, appliquée au coefficient du salarié.
 
@@ -10,7 +10,7 @@ La convention collective nationale de l’industrie du pétrole du 3 septembre 1
 
 - `coefficient` reçoit le coefficient hiérarchique, de 130 à 880 (défaut : 0).
 - `salaire minimum conventionnel . minimum hiérarchique` calcule le minimum mensuel à temps plein : coefficient × 9,9749 € (valeur minimale du point), plus (880 − coefficient) × 0,2517 € (majoration conventionnelle), plus, pour les coefficients inférieurs à 215, (215 − coefficient) × 3,1855 € (surmajoration). Le résultat est arrondi au centime. Par exemple, le coefficient 200 vaut 2 213,92 € et le coefficient 880 vaut 8 777,91 €.
-- `salaire minimum conventionnel` multiplie ce minimum par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` multiplie ce minimum par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois.
 - `2026.2` expose `ressource minimale annuelle garantie` à 23 550 €/an à partir de six mois de présence continue, proratisée selon la quotité. Elle comprend les primes et gratifications sauf les primes d'ancienneté et de quart ; les éléments effectivement versés restent à fournir par l'application pour la comparaison annuelle.
 - `coefficient hors grille` signale un coefficient inférieur à 130 ou supérieur à 880. Le minimum vaut alors `0 €/mois` et l’application doit traiter l’anomalie.
 

@@ -6,15 +6,15 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3250-commissaires-justice";
 const value = "commissaires de justice et sociétés de ventes volontaires";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf(versionName: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === versionName);
   assert.ok(version, versionName);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   return { version, extension, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
 }
@@ -43,9 +43,9 @@ const GRIDS: Record<string, Record<string, number>> = {
 
 function evaluate(engine: Engine, classification: string | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(classification === undefined ? {} : { [`${namespace} . classification`]: `'${classification}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 function minimum(engine: Engine) {
@@ -109,7 +109,7 @@ describe("IDCC 3250 — minimum salaries", () => {
       assert.ok(!(name in modeleSocial), `Duplicate modele-social rule: ${name}`);
     }
     evaluate(engine, "II-296");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

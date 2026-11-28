@@ -10,17 +10,17 @@ sources:
   - "Avenant n° 31 du 9 février 2026 relatif à la prime d'ancienneté, article 2 (article 40 de la convention), texte KALI KALIARTI000054262205, en vigueur au 1er juin 2026."
   - "Arrêté du 4 mai 2026 portant extension d'avenants à la convention collective nationale des métiers de la transformation des grains (IDCC 1930), publié au Journal officiel du 10 mai 2026, NOR TRST2610625A : les avenants n° 30 et n° 31 sont étendus à tous les employeurs et salariés compris dans leur champ d'application."
 ---
-salarié . convention collective . métiers de la transformation des grains:
+paie . convention collective . métiers de la transformation des grains:
   titre: Métiers de la transformation des grains (IDCC 1930)
   valeur: convention collective = 'métiers de la transformation des grains'
 
-salarié . convention collective . métiers de la transformation des grains . niveau:
+paie . convention collective . métiers de la transformation des grains . niveau:
   titre: Niveau de classification
   description: Niveau I à V, VI.1, VI.2, VII, VIII ou IX de la grille des rémunérations mensuelles minimum.
   applicable si: convention collective = 'métiers de la transformation des grains'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . métiers de la transformation des grains . salaire minimum conventionnel:
+paie . convention collective . métiers de la transformation des grains . salaire minimum conventionnel:
   titre: Rémunération mensuelle minimum
   description: |
     Rémunération mensuelle minimum garantie pour 35 heures par semaine (151,67 heures par mois),
@@ -32,7 +32,7 @@ salarié . convention collective . métiers de la transformation des grains . sa
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . métiers de la transformation des grains . grille:
+paie . convention collective . métiers de la transformation des grains . grille:
   titre: Rémunération mensuelle minimum à temps plein
   description: Grille de l'avenant n° 30 du 9 février 2026, applicable au 1er février 2026.
   applicable si: convention collective = 'métiers de la transformation des grains'
@@ -60,13 +60,13 @@ salarié . convention collective . métiers de la transformation des grains . gr
       alors: 5055.07 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . métiers de la transformation des grains . niveau hors grille:
+paie . convention collective . métiers de la transformation des grains . niveau hors grille:
   titre: Classification absente de la grille
   description: Le niveau ou l'échelon n'existe pas dans la grille des rémunérations mensuelles minimum.
   applicable si: convention collective = 'métiers de la transformation des grains'
   valeur: grille = 0 €/mois
 
-salarié . convention collective . métiers de la transformation des grains . régime de prime d'ancienneté:
+paie . convention collective . métiers de la transformation des grains . régime de prime d'ancienneté:
   titre: Régime de prime d'ancienneté de l'entreprise
   description: |
     L'article 40 accorde la prime « quand elle existe » : l'entreprise peut avoir maintenu
@@ -77,7 +77,7 @@ salarié . convention collective . métiers de la transformation des grains . r�
   applicable si: convention collective = 'métiers de la transformation des grains'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . métiers de la transformation des grains . prime d'ancienneté individuelle:
+paie . convention collective . métiers de la transformation des grains . prime d'ancienneté individuelle:
   titre: Prime d'ancienneté individuelle
   description: |
     Le salarié a un montant de prime propre, versé à la place du régime de l'entreprise : prime
@@ -86,19 +86,19 @@ salarié . convention collective . métiers de la transformation des grains . pr
   applicable si: convention collective = 'métiers de la transformation des grains'
   par défaut: non
 
-salarié . convention collective . métiers de la transformation des grains . prime d'ancienneté individuelle . montant:
+paie . convention collective . métiers de la transformation des grains . prime d'ancienneté individuelle . montant:
   titre: Montant de la prime d'ancienneté individuelle
   unité: €/mois
   par défaut: 0 €/mois
 
-salarié . convention collective . métiers de la transformation des grains . ancienneté dans l'entreprise:
+paie . convention collective . métiers de la transformation des grains . ancienneté dans l'entreprise:
   titre: Ancienneté dans l'entreprise
   description: Années complètes d'ancienneté du salarié, par défaut celle depuis la date d'embauche.
   applicable si: convention collective = 'métiers de la transformation des grains'
   unité: an
-  par défaut: salarié . ancienneté
+  par défaut: paie . contrat . ancienneté
 
-salarié . convention collective . métiers de la transformation des grains . taux de prime d'ancienneté:
+paie . convention collective . métiers de la transformation des grains . taux de prime d'ancienneté:
   titre: Taux de prime d'ancienneté
   description: Taux conventionnel selon l'ancienneté du salarié.
   applicable si: convention collective = 'métiers de la transformation des grains'
@@ -114,7 +114,7 @@ salarié . convention collective . métiers de la transformation des grains . ta
       alors: 1 %
     - sinon: 0 %
 
-salarié . convention collective . métiers de la transformation des grains . prime d'ancienneté:
+paie . convention collective . métiers de la transformation des grains . prime d'ancienneté:
   titre: Prime d'ancienneté
   description: |
     Prime mensuelle : le montant individuel du salarié s'il est renseigné ; sinon, avec le régime

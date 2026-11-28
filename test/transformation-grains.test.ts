@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1930-transformation-grains";
 const value = "métiers de la transformation des grains";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.4");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -34,9 +34,9 @@ const GRID: Record<string, number> = {
 
 function setSituation(level: string | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -86,7 +86,7 @@ describe("IDCC 1930 — 2026.4 minimum salaries and seniority premium", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("IV");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, null);
   });
@@ -103,9 +103,9 @@ describe("IDCC 1930 — 2026.4 seniority premium by company scheme and individua
   // Level IV (2 157,51 €), hired on 1 January 2020: 6 years of seniority on 1 October 2026.
   const premium = (extra: Record<string, string> = {}) => {
     revisionEngine.setSituation({
-      date: "01/10/2026",
-      "salarié . convention collective": `'${value}'`,
-      "salarié . contrat . date d'embauche": "01/01/2020",
+      "paie . date": "01/10/2026",
+      "paie . convention collective": `'${value}'`,
+      "paie . contrat . date d'embauche": "01/01/2020",
       [`${namespace} . niveau`]: "'IV'",
       ...extra,
     });
@@ -124,7 +124,7 @@ describe("IDCC 1930 — 2026.4 seniority premium by company scheme and individua
 
   it("pays the article 40 rate of the REMM with the company scheme « barème »", () => {
     assert.equal(premium(scale), 43.15);
-    assert.equal(premium({ ...scale, "salarié . contrat . temps de travail . quotité": "50%" }), 21.58);
+    assert.equal(premium({ ...scale, "paie . contrat . temps de travail . quotité": "50%" }), 21.58);
   });
 
   it("counts the seniority entered for the company, taken over seniority included", () => {
@@ -144,7 +144,7 @@ describe("IDCC 1930 — 2026.4 seniority premium by company scheme and individua
       premium({
         [`${namespace} . régime de prime d'ancienneté`]: "'aucune prime'",
         ...individual("42 €/mois"),
-        "salarié . contrat . temps de travail . quotité": "50%",
+        "paie . contrat . temps de travail . quotité": "50%",
       }),
       42,
     );

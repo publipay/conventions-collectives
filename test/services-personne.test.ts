@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const model = "3127-services-personne";
 const value = "services à la personne";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === "2024.3");
 assert.ok(version, "IDCC 3127 version 2024.3 must be compiled");
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...new Set([...choice["une possibilité"], value])],
 } as Rule;
@@ -34,7 +34,7 @@ const HOURLY = {
 
 function setSituation(inputs: Record<string, string | number> = {}, context: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . emploi-repère`]: "'jardinage'",
     ...Object.fromEntries(Object.entries(inputs).map(([name, input]) => [`${namespace} . ${name}`, input])),
     ...context,
@@ -66,7 +66,7 @@ describe("IDCC 3127 — 2024.3 services à la personne", () => {
   }
 
   it("prorates its monthly minimum once for part-time work", () => {
-    setSituation({ "emploi-repère": "'auxiliaire-vie-3'" }, { "salarié . contrat . temps de travail . quotité": "50%" });
+    setSituation({ "emploi-repère": "'auxiliaire-vie-3'" }, { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(amount("salaire minimum conventionnel"), Math.round(12.11 * 151.67 * 50) / 100);
   });
 
@@ -76,7 +76,7 @@ describe("IDCC 3127 — 2024.3 services à la personne", () => {
       assert.equal(engine.evaluate(`${namespace} . emploi-repère hors grille`).nodeValue, true, job);
       assert.equal(amount("salaire minimum conventionnel"), 0, job);
     }
-    engine.setSituation({ "salarié . convention collective": `'${value}'` });
+    engine.setSituation({ "paie . convention collective": `'${value}'` });
     assert.equal(engine.evaluate(`${namespace} . emploi-repère hors grille`).nodeValue, true);
   });
 
@@ -115,7 +115,7 @@ describe("IDCC 3127 — 2024.3 services à la personne", () => {
   });
 
   it("is inapplicable outside the agreement", () => {
-    setSituation({}, { "salarié . convention collective": "'droit commun'" });
+    setSituation({}, { "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "emploi-repère hors grille", "prime d'ancienneté", "majoration de nuit"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }

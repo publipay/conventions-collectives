@@ -19,11 +19,11 @@ sources:
     L'accord prévoit une prise d'effet le premier jour du mois suivant lorsque la
     publication intervient à compter du 16 du mois : effet au 1er avril 2024.
 ---
-salarié . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers:
+paie . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers:
   titre: Géomètres-experts, géomètres-topographes, photogrammètres et experts fonciers (IDCC 2543)
   valeur: convention collective = 'géomètres-experts géomètres-topographes photogrammètres experts fonciers'
 
-salarié . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers . classification:
+paie . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers . classification:
   titre: Niveau et échelon de classification
   description: >-
     Classification sous la forme niveau.échelon : I.1, II.1 à II.3, III.1 à III.3,
@@ -31,7 +31,7 @@ salarié . convention collective . géomètres-experts géomètres-topographes p
   applicable si: convention collective = 'géomètres-experts géomètres-topographes photogrammètres experts fonciers'
   par défaut: "'I.1'"
 
-salarié . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers . salaire minimum conventionnel:
+paie . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: >-
     Minimum mensuel brut pour 151,67 heures à compter du 1er avril 2024, proratisé
@@ -42,7 +42,7 @@ salarié . convention collective . géomètres-experts géomètres-topographes p
     - salaire minimum conventionnel . temps plein
     - contrat . temps de travail . quotité
 
-salarié . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers . salaire minimum conventionnel . temps plein:
+paie . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers . salaire minimum conventionnel . temps plein:
   titre: Salaire minimum mensuel à temps plein
   unité: €/mois
   variations:
@@ -70,13 +70,13 @@ salarié . convention collective . géomètres-experts géomètres-topographes p
       alors: 4605.92 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers . classification hors grille:
+paie . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers . classification hors grille:
   titre: Classification absente de la grille modélisée
   description: Les seules classifications calculées sont celles de la grille salariale du 10 janvier 2024.
   applicable si: convention collective = 'géomètres-experts géomètres-topographes photogrammètres experts fonciers'
   valeur: salaire minimum conventionnel . temps plein = 0 €/mois
 
-salarié . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers . audit paie:
+paie . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers . audit paie:
   titre: Audit conventionnel des rubriques de paie
   description: >-
     Audit réalisé sur l'accord salarial du 10 janvier 2024, la convention IDCC 2543

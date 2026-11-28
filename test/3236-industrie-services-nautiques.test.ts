@@ -5,7 +5,7 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 describe("IDCC 3236 industrie et services nautiques — version 2025.2", () => {
-  const namespace = "salarié . convention collective . industrie services nautiques";
+  const namespace = "paie . convention collective . industrie services nautiques";
 
   async function makeEngine() {
     const version = COMPILED_VERSIONS["3236-industrie-services-nautiques"]?.find((v) => v.version === "2025.2");
@@ -16,10 +16,10 @@ describe("IDCC 3236 industrie et services nautiques — version 2025.2", () => {
 
   function minimum(engine: Engine, level: string, quotite?: string) {
     engine.setSituation({
-      "salarié . convention collective": "'industrie services nautiques'",
+      "paie . convention collective": "'industrie services nautiques'",
       [`${namespace} . niveau et échelon`]: `'${level}'`,
-      "salarié . contrat . statut cadre": "non",
-      ...(quotite ? { "salarié . contrat . temps de travail . quotité": quotite } : {}),
+      "paie . contrat . statut cadre": "non",
+      ...(quotite ? { "paie . contrat . temps de travail . quotité": quotite } : {}),
     });
     return Math.round((engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue as number) * 100) / 100;
   }
@@ -50,7 +50,7 @@ describe("IDCC 3236 industrie et services nautiques — version 2025.2", () => {
 });
 
 describe("IDCC 3236 industrie et services nautiques — version 2026.1", () => {
-  const namespace = "salarié . convention collective . industrie services nautiques";
+  const namespace = "paie . convention collective . industrie services nautiques";
   const version = COMPILED_VERSIONS["3236-industrie-services-nautiques"]?.find((v) => v.version === "2026.1");
 
   async function makeEngine() {
@@ -61,10 +61,10 @@ describe("IDCC 3236 industrie et services nautiques — version 2026.1", () => {
 
   function minimum(engine: Engine, level: string, quotite?: string) {
     engine.setSituation({
-      "salarié . convention collective": "'industrie services nautiques'",
+      "paie . convention collective": "'industrie services nautiques'",
       [`${namespace} . niveau et échelon`]: `'${level}'`,
-      "salarié . contrat . statut cadre": "non",
-      ...(quotite ? { "salarié . contrat . temps de travail . quotité": quotite } : {}),
+      "paie . contrat . statut cadre": "non",
+      ...(quotite ? { "paie . contrat . temps de travail . quotité": quotite } : {}),
     });
     return Math.round((engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue as number) * 100) / 100;
   }

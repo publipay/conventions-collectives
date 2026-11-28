@@ -6,13 +6,13 @@ Les versions `2026.1` et `2026.2` modélisent l'accord du **31 mars 2026** relat
 
 La version `2026.2` corrige la version `2026.1` (même date d'effet, la révision la plus haute l'emporte) : le niveau 7, échelon A, est de **37 220 €** par an selon l'article 2 de l'accord (et non 36 220 €). Les 14 autres montants sont inchangés.
 
-La valeur Publicodes est `coopération maritime` et les règles sont sous `salarié . convention collective . coopération maritime`.
+La valeur Publicodes est `coopération maritime` et les règles sont sous `paie . convention collective . coopération maritime`.
 
 ## Règles implémentées
 
 - `niveau et échelon` reçoit la classification contractuelle : `1.1` à `3.3`, `4`, `5`, `6.A`, `6.B`, `7.A`, `7.B`, `8` ou `9`.
 - `grille annuelle` expose les minima bruts annuels de l'accord, sur la base de 35 heures hebdomadaires.
-- `salaire minimum annuel conventionnel` expose le minimum annuel proratisé par `salarié . contrat . temps de travail . quotité`. Le texte fixe une garantie annuelle : aucune conversion mensuelle n'est inventée.
+- `salaire minimum annuel conventionnel` expose le minimum annuel proratisé par `paie . contrat . temps de travail . quotité`. Le texte fixe une garantie annuelle : aucune conversion mensuelle n'est inventée.
 - Pour les niveaux 6 et 7, `A` correspond à moins de trois ans d'ancienneté dans la fonction et `B` à partir de trois ans ; cette ancienneté est fournie dans la classification (`6.A`, `6.B`, `7.A`, `7.B`) et n'est pas déduite automatiquement.
 - `niveau hors grille` signale une classification absente ; l'endpoint minimum retourne alors zéro.
 

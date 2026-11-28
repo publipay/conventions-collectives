@@ -5,36 +5,36 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "2205-notariat";
-const ns = "salarié . convention collective . notariat";
+const ns = "paie . convention collective . notariat";
 
 async function makeEngine() {
   const version = COMPILED_VERSIONS[id]?.find((candidate) => candidate.version === "2026.1");
   assert.ok(version, "IDCC 2205 must be exported");
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], "notariat"],
   } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    salarié: "oui",
+    "paie": "oui",
    
-    "salarié . convention collective": "'notariat'",
+    "paie . convention collective": "'notariat'",
     [`${ns} . niveau`]: "'E'",
-    "salarié . contrat . temps de travail . quotité": "100%",
+    "paie . contrat . temps de travail . quotité": "100%",
   });
   return engine;
 }
 
 const get = (engine: Engine, rule: string) => engine.evaluate(`${ns} . ${rule}`);
 const baseSituation = {
-  salarié: "oui",
+  "paie": "oui",
  
-  "salarié . convention collective": "'notariat'",
-  "salarié . contrat . temps de travail . quotité": "100%",
+  "paie . convention collective": "'notariat'",
+  "paie . contrat . temps de travail . quotité": "100%",
 };
 
 describe("IDCC 2205 — notariat, minima au 1er mars 2026", () => {
@@ -48,7 +48,7 @@ describe("IDCC 2205 — notariat, minima au 1er mars 2026", () => {
 
   it("prorates the monthly minimum and rejects an unknown level", async () => {
     const engine = await makeEngine();
-    engine.setSituation({ ...baseSituation, [`${ns} . niveau`]: "'E'", "salarié . contrat . temps de travail . quotité": "50%" });
+    engine.setSituation({ ...baseSituation, [`${ns} . niveau`]: "'E'", "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(get(engine, "salaire minimum conventionnel").nodeValue, 964);
     engine.setSituation({ ...baseSituation, [`${ns} . niveau`]: "'X'" });
     assert.equal(get(engine, "salaire minimum conventionnel").nodeValue, 0);
@@ -57,7 +57,7 @@ describe("IDCC 2205 — notariat, minima au 1er mars 2026", () => {
 
   it("is isolated from an unrelated collective agreement", async () => {
     const engine = await makeEngine();
-    engine.setSituation({ "salarié . convention collective": "'plasturgie'" });
+    engine.setSituation({ "paie . convention collective": "'plasturgie'" });
     assert.equal(get(engine, "salaire minimum conventionnel").nodeValue, null);
   });
 });

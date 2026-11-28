@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1512-promotion-immobiliere";
 const value = "promotion immobilière";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.6");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -34,9 +34,9 @@ describe("IDCC 1512 — 2026.6 contractual provident rates", async () => {
   const revisionEngine = new Engine({ ...rules, ...(await revision.loadRules()) }, { logger: { log() {}, warn() {}, error() {} } });
   const provident = (salary: string, cadre: string, share: string) => {
     revisionEngine.setSituation({
-      "salarié . convention collective": `'${value}'`,
-      "salarié . contrat . salaire brut": salary,
-      "salarié . contrat . statut cadre": cadre,
+      "paie . convention collective": `'${value}'`,
+      "paie . contrat . salaire de base": salary,
+      "paie . contrat . statut cadre": cadre,
     });
     return Math.round((revisionEngine.evaluate(`${namespace} . prévoyance . ${share}`).nodeValue as number) * 100000) / 100000;
   };
@@ -70,10 +70,10 @@ describe("IDCC 1512 — 2026.6 provident base", async () => {
   const revisionEngine = new Engine({ ...rules, ...(await revision.loadRules()) }, { logger: { log() {}, warn() {}, error() {} } });
   const provident = (salary: string, bonus: string, cadre: string, share: string) => {
     revisionEngine.setSituation({
-      "salarié . convention collective": `'${value}'`,
-      "salarié . contrat . salaire brut": salary,
-      "salarié . rémunération . primes . activité . base": bonus,
-      "salarié . contrat . statut cadre": cadre,
+      "paie . convention collective": `'${value}'`,
+      "paie . contrat . salaire de base": salary,
+      "paie . salaire . primes . activité . base": bonus,
+      "paie . contrat . statut cadre": cadre,
     });
     return Math.round((revisionEngine.evaluate(`${namespace} . prévoyance . ${share}`).nodeValue as number) * 100000) / 100000;
   };

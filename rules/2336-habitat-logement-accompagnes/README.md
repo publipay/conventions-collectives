@@ -47,7 +47,7 @@ Les textes de la CCN HLA, les textes salaires et les accords/avenants dédiés o
 - **Primes et indemnités** : aucune prime ou indemnité 2025 générique n'est calculée sans conditions individuelles ; omission documentée.
 - **Avantages, exonérations et frais professionnels** : aucun montant forfaitaire ou exonération suffisamment déterminé n'est ajouté.
 
-Ces omissions sont intentionnelles : aucun taux salarié/employeur, base, plafond, tranche ou forfait non sourcé n'est mis à zéro. Les règles sont isolées sous `salarié . convention collective . habitat logement accompagnés`.
+Ces omissions sont intentionnelles : aucun taux salarié/employeur, base, plafond, tranche ou forfait non sourcé n'est mis à zéro. Les règles sont isolées sous `paie . convention collective . habitat logement accompagnés`.
 
 ## Sources officielles
 
@@ -59,7 +59,7 @@ Ces omissions sont intentionnelles : aucun taux salarié/employeur, base, plafon
 
 ## Financement du paritarisme
 
-La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financement du paritarisme` : la cotisation des employeurs au fonds d'aide au paritarisme : 0,29 % de la masse salariale brute (article 3.5.1 de la convention, rédigé par l'avenant n° 45 du 14 décembre 2017, KALITEXT000037079586, étendu par arrêté du 17 février 2020 ; la réservation de 0,09 % à la formation est exclue de l'extension, pas le taux). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financement du paritarisme` : la cotisation des employeurs au fonds d'aide au paritarisme : 0,29 % de la masse salariale brute (article 3.5.1 de la convention, rédigé par l'avenant n° 45 du 14 décembre 2017, KALITEXT000037079586, étendu par arrêté du 17 février 2020 ; la réservation de 0,09 % à la formation est exclue de l'extension, pas le taux). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
 
 ## Version 2026.5
 

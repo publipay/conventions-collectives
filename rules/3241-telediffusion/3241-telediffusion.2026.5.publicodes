@@ -32,7 +32,7 @@ sources:
     sur Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000047046214
 ---
-salarié . convention collective . télédiffusion . classification:
+paie . convention collective . télédiffusion . classification:
   titre: Niveau et échelon des salariés permanents
   description: >-
     Niveau I à V et échelon A, B ou C (article 21.2.2 de la CCN), écrits « I-A » à « V-C », ou
@@ -40,7 +40,7 @@ salarié . convention collective . télédiffusion . classification:
   applicable si: convention collective = 'télédiffusion'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . télédiffusion . entreprise d'un groupe:
+paie . convention collective . télédiffusion . entreprise d'un groupe:
   titre: Entreprise d'un groupe de plus de 50 salariés
   description: >-
     L'entreprise appartient à un groupe de sociétés au sens de l'article L. 233-1 du code de
@@ -48,17 +48,17 @@ salarié . convention collective . télédiffusion . entreprise d'un groupe:
   applicable si: convention collective = 'télédiffusion'
   par défaut: non
 
-salarié . convention collective . télédiffusion . grille des entreprises de 50 salariés et plus:
+paie . convention collective . télédiffusion . grille des entreprises de 50 salariés et plus:
   titre: Grille de l'article 22.2
   description: >-
     L'entreprise compte au moins 50 salariés ou appartient à un groupe de plus de 50 salariés
     (article 22.2) ; sinon la grille de l'article 22.1 s'applique.
   applicable si: convention collective = 'télédiffusion'
   une de ces conditions:
-    - entreprise . salariés . effectif >= 50
+    - paie . employeur . effectif >= 50
     - entreprise d'un groupe
 
-salarié . convention collective . télédiffusion . salaire minimum mensuel:
+paie . convention collective . télédiffusion . salaire minimum mensuel:
   titre: Salaire minimum mensuel des salariés permanents, à temps plein
   description: >-
     Minimum conventionnel mensuel brut pour 35 heures du niveau et de l'échelon (articles 22.1 et
@@ -138,7 +138,7 @@ salarié . convention collective . télédiffusion . salaire minimum mensuel:
             alors: 3780.28 €/mois
           - sinon: 0 €/mois
 
-salarié . convention collective . télédiffusion . salaire minimum conventionnel:
+paie . convention collective . télédiffusion . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel des salariés permanents
   description: Minimum mensuel du niveau et de l'échelon, proratisé selon la quotité de travail.
   applicable si: convention collective = 'télédiffusion'
@@ -147,35 +147,35 @@ salarié . convention collective . télédiffusion . salaire minimum conventionn
     - salaire minimum mensuel
     - contrat . temps de travail . quotité
 
-salarié . convention collective . télédiffusion . classification hors grille:
+paie . convention collective . télédiffusion . classification hors grille:
   titre: Classification absente de la grille des salariés permanents
   applicable si: convention collective = 'télédiffusion'
   valeur: salaire minimum mensuel = 0 €/mois
 
-salarié . convention collective . télédiffusion:
+paie . convention collective . télédiffusion:
   titre: Télédiffusion (IDCC 3241)
   valeur: convention collective = 'télédiffusion'
 
-salarié . convention collective . télédiffusion . niveau:
+paie . convention collective . télédiffusion . niveau:
   titre: Niveau CDDU
   description: Niveau de la liste 1 du barème des minima journaliers CDDU applicable au 1er juin 2026.
   applicable si: convention collective = 'télédiffusion'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . télédiffusion . minimum:
+paie . convention collective . télédiffusion . minimum:
   titre: Colonne du barème CDDU
   description: Colonne M1 ou M2 du barème des minima journaliers CDDU, selon la fonction exercée.
   applicable si: convention collective = 'télédiffusion'
   par défaut: "'M1'"
 
-salarié . convention collective . télédiffusion . salaire minimum journalier:
+paie . convention collective . télédiffusion . salaire minimum journalier:
   titre: Salaire minimum journalier CDDU
   description: Minimum brut pour une journée de 8 heures selon la liste 1 et la colonne du barème salarial.
   applicable si: convention collective = 'télédiffusion'
   unité: €/jour
   valeur: grille
 
-salarié . convention collective . télédiffusion . grille:
+paie . convention collective . télédiffusion . grille:
   titre: Grille des minima journaliers CDDU, liste 1
   unité: €/jour
   variations:
@@ -235,13 +235,13 @@ salarié . convention collective . télédiffusion . grille:
       alors: 284.38 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . télédiffusion . niveau hors grille:
+paie . convention collective . télédiffusion . niveau hors grille:
   titre: Niveau absent de la grille CDDU
   description: Le niveau 8 est de gré à gré, avec un plancher égal au M1 du niveau 7-2.
   applicable si: convention collective = 'télédiffusion'
   valeur: niveau = '8'
 
-salarié . convention collective . télédiffusion . financement du paritarisme:
+paie . convention collective . télédiffusion . financement du paritarisme:
   titre: Contribution au paritarisme
   description: |
     Contribution des entreprises au paritarisme : 0,03 % de la masse salariale brute déclarée en
@@ -250,12 +250,12 @@ salarié . convention collective . télédiffusion . financement du paritarisme:
   applicable si: convention collective = 'télédiffusion'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.03%
 
-salarié . convention collective . télédiffusion . cotisations employeur avec paritarisme:
+paie . convention collective . télédiffusion . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'télédiffusion'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

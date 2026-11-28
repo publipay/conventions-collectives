@@ -4,23 +4,23 @@ import Engine, { type Rule } from "publicodes";
 import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
-const namespace = "salarié . convention collective . commerce articles sports loisirs";
+const namespace = "paie . convention collective . commerce articles sports loisirs";
 
 describe("IDCC 1557 commerce des articles de sports et équipements de loisirs", () => {
   async function engine(classification: string) {
     const version = COMPILED_VERSIONS["1557-commerce-articles-sports-loisirs"]?.find((v) => v.version === "2025.2");
     assert.ok(version);
     const rules: Record<string, Rule> = { ...modeleSocial, ...(await version.loadRules()) };
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = {
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...new Set([...choice["une possibilité"], "commerce articles sports loisirs"])],
     } as Rule;
     const result = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     result.setSituation({
-      "salarié . convention collective": "'commerce articles sports loisirs'",
+      "paie . convention collective": "'commerce articles sports loisirs'",
       [`${namespace} . classification`]: `'${classification}'`,
-      "salarié . contrat . temps de travail . quotité": "80%",
+      "paie . contrat . temps de travail . quotité": "80%",
     });
     return result;
   }

@@ -4,7 +4,7 @@ sources:
   - https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000024794551
   - https://www.legifrance.gouv.fr/jorf/jo/2018/12/30/0302
 ---
-salarié . convention collective . bâtiment ETAM Île-de-France:
+paie . convention collective . bâtiment ETAM Île-de-France:
   titre: Bâtiment — ETAM Île-de-France (IDCC 2707)
   valeur: convention collective = 'bâtiment ETAM Île-de-France'
   description: >-
@@ -13,7 +13,7 @@ salarié . convention collective . bâtiment ETAM Île-de-France:
     salarial applicable au 1er janvier 2018 ; elle ne l'étend pas aux autres
     régions ni aux cadres.
 
-salarié . convention collective . bâtiment ETAM Île-de-France . niveau:
+paie . convention collective . bâtiment ETAM Île-de-France . niveau:
   question: Quel est le niveau de l'ETAM ?
   une possibilité:
     - "'A'"
@@ -26,7 +26,7 @@ salarié . convention collective . bâtiment ETAM Île-de-France . niveau:
     - "'H'"
   par défaut: "'A'"
 
-salarié . convention collective . bâtiment ETAM Île-de-France . salaire minimum conventionnel:
+paie . convention collective . bâtiment ETAM Île-de-France . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel brut pour 35 heures, proratisé selon la quotité de travail.
   applicable si:
@@ -38,7 +38,7 @@ salarié . convention collective . bâtiment ETAM Île-de-France . salaire minim
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . bâtiment ETAM Île-de-France . grille:
+paie . convention collective . bâtiment ETAM Île-de-France . grille:
   titre: Grille mensuelle Île-de-France 2018
   unité: €/mois
   variations:
@@ -60,7 +60,7 @@ salarié . convention collective . bâtiment ETAM Île-de-France . grille:
       alors: 2915 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment ETAM Île-de-France . niveau hors grille:
+paie . convention collective . bâtiment ETAM Île-de-France . niveau hors grille:
   titre: Niveau hors grille modélisée
   applicable si: convention collective = 'bâtiment ETAM Île-de-France'
   toutes ces conditions:
@@ -72,13 +72,13 @@ salarié . convention collective . bâtiment ETAM Île-de-France . niveau hors g
     - niveau != 'F'
     - niveau != 'G'
     - niveau != 'H'
-salarié . convention collective . bâtiment ETAM Île-de-France . période hors couverture:
+paie . convention collective . bâtiment ETAM Île-de-France . période hors couverture:
   titre: Date hors couverture de la version
   description: La version couvre l'accord salarial applicable au 1er janvier 2018 ; aucune extrapolation temporelle n'est calculée.
   applicable si: convention collective = 'bâtiment ETAM Île-de-France'
   valeur: non
 
-salarié . convention collective . bâtiment ETAM Île-de-France . audit paie:
+paie . convention collective . bâtiment ETAM Île-de-France . audit paie:
   titre: Audit des rubriques conventionnelles de paie
   description: >-
     Les textes officiels IDCC 2707 et les recherches dédiées ont couvert les

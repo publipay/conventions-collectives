@@ -30,7 +30,7 @@ Les versions `2008.1` à `2025.1` reprennent les accords et protocoles annuels d
 | `2025.1` | 1er janvier 2025 | `KALITEXT000052226917` | 35 210 | 44 670 | 62 310 |
 | `2026.1` | 1er janvier 2026 | `KALITEXT000054887714` | 35 500 | 45 030 | 62 560 |
 
-La valeur Publicodes est `inspection assurance` et les règles sont sous `salarié . convention collective . inspection assurance`.
+La valeur Publicodes est `inspection assurance` et les règles sont sous `paie . convention collective . inspection assurance`.
 
 ## Règles implémentées
 

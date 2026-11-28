@@ -2,7 +2,7 @@
 
 Le fichier [2025.1](3245-operateurs-voyages-guides.2025.1.publicodes) reprend l'accord du 31 janvier 2025 relatif aux salaires minima hiérarchiques, applicables au 1er janvier 2025, publié au Bulletin officiel des conventions collectives 2025/08.
 
-La valeur Publicodes est `opérateurs voyages et guides` ; les règles sont sous `salarié . convention collective . opérateurs voyages et guides`.
+La valeur Publicodes est `opérateurs voyages et guides` ; les règles sont sous `paie . convention collective . opérateurs voyages et guides`.
 
 ## Règles implémentées
 

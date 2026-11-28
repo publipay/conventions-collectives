@@ -2,12 +2,12 @@
 
 Le fichier [2024.1](0303-couture-parisienne.2024.1.publicodes) entre en vigueur le 1er janvier 2024 ; il lie les entreprises non adhérentes aux organisations signataires à partir du 20 juin 2024. Rémunérations minimales annuelles garanties de l'annexe 16 (avenant n° 18 du 2 avril 2024).
 
-La valeur Publicodes est `couture parisienne` ; les règles sont sous `salarié . convention collective . couture parisienne`.
+La valeur Publicodes est `couture parisienne` ; les règles sont sous `paie . convention collective . couture parisienne`.
 
 ## Règles implémentées
 
 - `niveau` : Groupe 1 à 9 et niveau A, B ou C de l'annexe 16 (par exemple 3.B) ; les groupes 7 à 9 n'ont que les niveaux B et C.
-- `salaire minimum annuel conventionnel` : minimum brut à temps plein de la grille (annuel), multiplié par `salarié . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum annuel conventionnel` : minimum brut à temps plein de la grille (annuel), multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
 - `niveau hors grille` signale une classification absente de la grille (minimum à 0).
 
 ## Limites

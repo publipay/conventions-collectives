@@ -11,22 +11,22 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 // and 979,33 € + 2,24 €.
 const id = "2336-habitat-logement-accompagnes";
 const value = "habitat logement accompagnés";
-const ns = `salarié . convention collective . ${value}`;
+const ns = `paie . convention collective . ${value}`;
 
 async function engineOf(revision: string) {
   const version = COMPILED_VERSIONS[id]?.find((entry) => entry.version === revision);
   assert.ok(version, revision);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, await version.loadRules());
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   const evaluate = (name: string, system: string, coefficient: number, extra: Record<string, string> = {}) => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${ns} . système de rémunération`]: `'${system}'`,
       [`${ns} . coefficient`]: `${coefficient} coefficient`,
-      date: "01/06/2026",
+      "paie . date": "01/06/2026",
       ...extra,
     });
     const result = engine.evaluate(`${ns} . ${name}`).nodeValue;
@@ -66,7 +66,7 @@ describe("IDCC 2336 — 2026.4 (avenant n° 70)", async () => {
     assert.equal(evaluate("salaire minimum conventionnel", "PACT ARIM 35 heures payées 35", 300), 1487.28);
     assert.equal(evaluate("salaire minimum conventionnel", "PACT ARIM 35 heures payées 39", 300), 1651.33);
     assert.equal(
-      evaluate("salaire minimum conventionnel", "HLA", 300, { "salarié . contrat . temps de travail . quotité": "50%" }),
+      evaluate("salaire minimum conventionnel", "HLA", 300, { "paie . contrat . temps de travail . quotité": "50%" }),
       921.37,
     );
   });
@@ -84,9 +84,9 @@ describe("IDCC 2336 — 2026.4 (avenant n° 70)", async () => {
 
   it("refuses the former systems from 21 September 2026", () => {
     for (const system of ["PACT ARIM 35 heures payées 35", "PACT ARIM 35 heures payées 39", "FSJT"]) {
-      assert.equal(evaluate("classification hors grille", system, 300, { date: "20/09/2026" }), false, system);
-      assert.equal(evaluate("classification hors grille", system, 300, { date: "01/10/2026" }), true, system);
+      assert.equal(evaluate("classification hors grille", system, 300, { "paie . date": "20/09/2026" }), false, system);
+      assert.equal(evaluate("classification hors grille", system, 300, { "paie . date": "01/10/2026" }), true, system);
     }
-    assert.equal(evaluate("classification hors grille", "HLA", 300, { date: "01/10/2026" }), false);
+    assert.equal(evaluate("classification hors grille", "HLA", 300, { "paie . date": "01/10/2026" }), false);
   });
 });

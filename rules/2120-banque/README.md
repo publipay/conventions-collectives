@@ -2,15 +2,15 @@
 
 > Les versions 2026.1, 2026.2 et 2026.3 ont été supprimées pendant la bêta, le 2 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2026.1 entre en vigueur le 1er avril 2026. Il est fondé sur l’accord du 16 avril 2026 relatif aux salaires minima annuels de branche (revalorisation de 1,1 %, avec une augmentation minimale de 450 € par case), cité dans ses métadonnées. La valeur Publicodes est `banque` ; les règles sont sous `salarié . convention collective . banque`.
+Le fichier 2026.1 entre en vigueur le 1er avril 2026. Il est fondé sur l’accord du 16 avril 2026 relatif aux salaires minima annuels de branche (revalorisation de 1,1 %, avec une augmentation minimale de 450 € par case), cité dans ses métadonnées. La valeur Publicodes est `banque` ; les règles sont sous `paie . convention collective . banque`.
 
 La convention collective nationale de la banque du 10 janvier 2000 (brochure 3161) fixe des salaires annuels minima de branche pour les niveaux A à G (techniciens des métiers de la banque) et H à K (cadres), hors ancienneté puis à partir de 5, 10, 15 et 20 ans d’ancienneté. Le salaire annuel est versé en 13 mensualités égales.
 
 ## Règles implémentées
 
 - `niveau` reçoit le niveau, de `A` à `K` (défaut : `non renseigné`).
-- `salaire minimum conventionnel . grille annuelle` donne le minimum annuel à temps plein selon l’ancienneté, de 23 387 € (niveaux A à D hors ancienneté) à 62 323 € (niveau K à 20 ans). L’ancienneté est celle de `modele-social` (`salarié . ancienneté`), calculée depuis la date d’embauche.
-- `salaire minimum conventionnel` est le treizième de ce minimum annuel, multiplié par `salarié . contrat . temps de travail . quotité` de `modele-social` et arrondi au centime. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le niveau E hors ancienneté vaut 24 240 € / 13 = 1 864,62 €/mois à temps complet et 932,31 €/mois à mi-temps.
+- `salaire minimum conventionnel . grille annuelle` donne le minimum annuel à temps plein selon l’ancienneté, de 23 387 € (niveaux A à D hors ancienneté) à 62 323 € (niveau K à 20 ans). L’ancienneté est celle de `modele-social` (`paie . contrat . ancienneté`), calculée depuis la date d’embauche.
+- `salaire minimum conventionnel` est le treizième de ce minimum annuel, multiplié par `paie . contrat . temps de travail . quotité` de `modele-social` et arrondi au centime. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le niveau E hors ancienneté vaut 24 240 € / 13 = 1 864,62 €/mois à temps complet et 932,31 €/mois à mi-temps.
 - `niveau hors grille` signale un niveau absent des 11 niveaux. La grille retourne alors `0` et l’application doit traiter l’anomalie.
 
 Les minima mensuels vont de 1 799,00 € (niveaux A à D hors ancienneté) à 4 794,08 € (niveau K à 20 ans). Les niveaux A à D hors ancienneté et le niveau E (de 1 799,00 € à 1 864,62 €) sont inférieurs au SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 : l’application doit retenir le plus élevé des deux montants.

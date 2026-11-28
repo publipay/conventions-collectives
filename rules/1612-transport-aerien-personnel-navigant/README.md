@@ -9,7 +9,7 @@ La convention collective nationale du travail aérien du 21 janvier 1991 couvre 
 - `2024.1` : **modèle erroné, remplacé.** Il décrivait le personnel navigant technique des exploitants d'hélicoptères, une autre convention (IDCC 1944), avec une grille FTR1-1 à FTR8-3 dont la source citée n'existe pas sur Légifrance et dont les montants ne correspondent à aucun texte publié. Cette version publiée reste dans le package, car une version publiée ne se modifie pas, mais la révision `2024.2` la remplace dès la même date.
 - `2024.2` : reconstruction complète sur l'**avenant n° 8 du 7 mai 2024** (BO 2024-27, Légifrance `KALITEXT000050130287`), signé par le GIFAS, **en vigueur non étendu** depuis le 4 juillet 2024. Son annexe 1 fixe les planchers de traitement fixe mensuel, en valeurs au **1er janvier 2024** : la version prend effet à cette date.
 
-La valeur publicodes `personnel navigant technique hélicoptères` est historique : elle est conservée pour que les versions publiées restent calculables avec la même valeur de convention. Les règles sont sous `salarié . convention collective . personnel navigant technique hélicoptères`.
+La valeur publicodes `personnel navigant technique hélicoptères` est historique : elle est conservée pour que les versions publiées restent calculables avec la même valeur de convention. Les règles sont sous `paie . convention collective . personnel navigant technique hélicoptères`.
 
 ## Règles implémentées (2024.2)
 

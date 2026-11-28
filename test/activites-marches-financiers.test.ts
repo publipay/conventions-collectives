@@ -6,22 +6,22 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "2931-activites-marches-financiers";
 const value = "activités de marchés financiers";
-const ns = `salarié . convention collective . ${value}`;
+const ns = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[id]?.find((entry: { version: string }) => entry.version === "2026.1");
 assert.ok(version, "IDCC 2931 must be exported");
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 const grid = { "I.A": 1854, "I.B": 2228, "II.A": 2689, "II.B": 2950, "III.A": 3071, "III.B": 3575, "III.C": 4389 } as const;
 function set(category: string, date = "11/10/2026", scope = "oui", quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${ns} . catégorie`]: `'${category}'`,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 const minimum = () => engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue;
@@ -45,7 +45,7 @@ describe("IDCC 2931 — 2026.1 salary minima", () => {
   it("rejects categories outside the sourced grid and unrelated agreements", () => {
     set("IV.A");
     assert.equal(minimum(), null);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

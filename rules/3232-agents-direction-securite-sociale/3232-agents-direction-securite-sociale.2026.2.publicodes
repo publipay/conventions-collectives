@@ -40,7 +40,7 @@ sources:
     septembre 2026, annexe : IDCC 0218, 2603 et 3232). Texte lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000052532200
 ---
-salarié . convention collective . agents de direction sécurité sociale:
+paie . convention collective . agents de direction sécurité sociale:
   titre: Agents de direction des organismes du régime général de sécurité sociale (IDCC 3232)
   valeur: convention collective = 'agents de direction sécurité sociale'
   description: >-
@@ -48,20 +48,20 @@ salarié . convention collective . agents de direction sécurité sociale:
     La nouvelle grille de rémunération du 1er juillet 2025 n'est pas calculée sans les données individuelles
     de classement et de rémunération prévues par le protocole.
 
-salarié . convention collective . agents de direction sécurité sociale . zone double résidence:
+paie . convention collective . agents de direction sécurité sociale . zone double résidence:
   titre: Zone de la double résidence
   question: Dans quelle zone se situe l'hébergement de la double résidence ?
   unité: unité
   applicable si: convention collective = 'agents de direction sécurité sociale'
   par défaut: 3
 
-salarié . convention collective . agents de direction sécurité sociale . enfants à charge:
+paie . convention collective . agents de direction sécurité sociale . enfants à charge:
   titre: Enfants à charge pour la majoration de double résidence
   unité: enfant
   applicable si: convention collective = 'agents de direction sécurité sociale'
   par défaut: 0
 
-salarié . convention collective . agents de direction sécurité sociale . indemnité double résidence:
+paie . convention collective . agents de direction sécurité sociale . indemnité double résidence:
   titre: Indemnité mensuelle de double résidence
   description: Montant maximal conventionnel applicable aux nouvelles situations à compter du 1er janvier 2026.
   unité: €/mois
@@ -70,7 +70,7 @@ salarié . convention collective . agents de direction sécurité sociale . inde
     - montant de base double résidence
     - enfants à charge * 54.29 €/mois
 
-salarié . convention collective . agents de direction sécurité sociale . montant de base double résidence:
+paie . convention collective . agents de direction sécurité sociale . montant de base double résidence:
   titre: Montant de base de la double résidence
   unité: €/mois
   applicable si: convention collective = 'agents de direction sécurité sociale'
@@ -83,21 +83,21 @@ salarié . convention collective . agents de direction sécurité sociale . mont
       alors: 544.97 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . agents de direction sécurité sociale . plafond prêt automobile:
+paie . convention collective . agents de direction sécurité sociale . plafond prêt automobile:
   titre: Plafond du prêt automobile
   description: Plafond maximal du prêt accordé pour l'achat d'un véhicule à compter du 1er janvier 2026.
   unité: €
   applicable si: convention collective = 'agents de direction sécurité sociale'
   valeur: 9051.92 €
 
-salarié . convention collective . agents de direction sécurité sociale . plafond renouvellement prêt automobile:
+paie . convention collective . agents de direction sécurité sociale . plafond renouvellement prêt automobile:
   titre: Plafond du renouvellement du prêt automobile
   description: Plafond maximal en cas de renouvellement dans les situations conventionnelles prévues.
   unité: €
   applicable si: convention collective = 'agents de direction sécurité sociale'
   valeur: 5966.00 €
 
-salarié . convention collective . agents de direction sécurité sociale . audit paie:
+paie . convention collective . agents de direction sécurité sociale . audit paie:
   titre: Audit des rubriques de paie
   description: >-
     Audit explicite des taux salarié/employeur, assiettes, plafonds, tranches, forfaits, santé, prévoyance,
@@ -105,7 +105,7 @@ salarié . convention collective . agents de direction sécurité sociale . audi
   applicable si: convention collective = 'agents de direction sécurité sociale'
   valeur: oui
 
-salarié . convention collective . agents de direction sécurité sociale . formation professionnelle conventionnelle:
+paie . convention collective . agents de direction sécurité sociale . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle supplémentaire de formation professionnelle : 0,15 % de la masse
@@ -115,18 +115,18 @@ salarié . convention collective . agents de direction sécurité sociale . form
   applicable si: convention collective = 'agents de direction sécurité sociale'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - taux
 
-salarié . convention collective . agents de direction sécurité sociale . formation professionnelle conventionnelle . taux:
+paie . convention collective . agents de direction sécurité sociale . formation professionnelle conventionnelle . taux:
   variations:
-    - si: date >= 01/01/2029
+    - si: paie . date >= 01/01/2029
       alors: 0%
     - sinon: 0.15%
 
-salarié . convention collective . agents de direction sécurité sociale . cotisations employeur avec formation conventionnelle:
+paie . convention collective . agents de direction sécurité sociale . cotisations employeur avec formation conventionnelle:
   applicable si: convention collective = 'agents de direction sécurité sociale'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - formation professionnelle conventionnelle

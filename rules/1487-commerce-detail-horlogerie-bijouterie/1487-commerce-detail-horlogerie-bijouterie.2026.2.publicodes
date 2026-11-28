@@ -23,17 +23,17 @@ sources:
     000 € et plus). Le plancher et les plafonds ne sont pas calculés. Texte lu sur Légifrance le
     8 novembre 2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000038616327
 ---
-salarié . convention collective . commerce de détail horlogerie bijouterie:
+paie . convention collective . commerce de détail horlogerie bijouterie:
   titre: Commerce de détail de l'horlogerie-bijouterie (IDCC 1487)
   valeur: convention collective = 'commerce de détail horlogerie bijouterie'
 
-salarié . convention collective . commerce de détail horlogerie bijouterie . niveau:
+paie . convention collective . commerce de détail horlogerie bijouterie . niveau:
   titre: Niveau de classification
   description: Niveau de A à J de la grille des salaires minima.
   applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . commerce de détail horlogerie bijouterie . salaire minimum conventionnel:
+paie . convention collective . commerce de détail horlogerie bijouterie . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire minimum mensuel conventionnel du niveau pour 151,67 heures, proratisé pour un temps
@@ -44,7 +44,7 @@ salarié . convention collective . commerce de détail horlogerie bijouterie . s
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . commerce de détail horlogerie bijouterie . grille:
+paie . convention collective . commerce de détail horlogerie bijouterie . grille:
   titre: Salaire mensuel minimum à temps plein
   description: Grille de l'avenant n° 33 du 21 novembre 2025, applicable au 1er janvier 2026.
   applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
@@ -72,13 +72,13 @@ salarié . convention collective . commerce de détail horlogerie bijouterie . g
       alors: 4467 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . commerce de détail horlogerie bijouterie . niveau hors grille:
+paie . convention collective . commerce de détail horlogerie bijouterie . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
   valeur: grille = 0 €/mois
 
-salarié . convention collective . commerce de détail horlogerie bijouterie . financement du paritarisme:
+paie . convention collective . commerce de détail horlogerie bijouterie . financement du paritarisme:
   titre: Contribution au financement du paritarisme
   description: |
     Contribution des entreprises au financement du paritarisme : 0,08 % de la masse salariale
@@ -87,12 +87,12 @@ salarié . convention collective . commerce de détail horlogerie bijouterie . f
   applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.08%
 
-salarié . convention collective . commerce de détail horlogerie bijouterie . cotisations employeur avec paritarisme:
+paie . convention collective . commerce de détail horlogerie bijouterie . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

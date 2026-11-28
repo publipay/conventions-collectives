@@ -10,7 +10,7 @@ Le fichier 2026.1 entre en vigueur le 20 septembre 2026 avec la grille de l'anne
 
 Le fichier [2026.2](0500-commerces-gros-habillement.2026.2.publicodes), à la même date, a les mêmes règles et remplace la source : le texte de l'avenant du 25 juin 2026 à l'annexe 56 A, publié au BOCC 2026-30 (texte n° 4, NOR ASET2650737M), donne exactement les 19 montants du communiqué de la CFDT.
 
-La valeur Publicodes est `commerces de gros habillement` ; les règles sont sous `salarié . convention collective . commerces de gros habillement`.
+La valeur Publicodes est `commerces de gros habillement` ; les règles sont sous `paie . convention collective . commerces de gros habillement`.
 
 ## Règles implémentées
 

@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0112-industrie-laitiere";
 const value = "industrie laitière";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.2");
 const payrollVersion = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.2");
 assert.ok(version);
@@ -14,8 +14,8 @@ assert.ok(payrollVersion);
 const extension = await version.loadRules();
 const payrollExtension = await payrollVersion.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -38,9 +38,9 @@ const GRID: Record<string, number> = {
 
 function setSituation(level: string | undefined, quota = "100%", forfait = "non") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
     [`${namespace} . forfait annuel`]: forfait,
   });
 }
@@ -123,7 +123,7 @@ describe("IDCC 0112 — 2026.2 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("7.2");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, null);
   });

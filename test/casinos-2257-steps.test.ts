@@ -8,7 +8,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 // avenant n° 24 (KALITEXT000051447213) second column, avenant n° 25 (KALITEXT000054040443).
 const agreement = "2257-casinos";
 const value = "casinos";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 const STEPS: Record<string, { validFrom: string; source: string; grid: Record<number, number> }> = {
   "2025.2": {
@@ -23,17 +23,17 @@ async function engineOf(revision: string) {
   assert.ok(version, revision);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   return { version, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
 }
 
 function minimum(engine: Engine, indice: number | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(indice === undefined ? {} : { [`${namespace} . indice`]: indice }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
   const result = engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue;
   assert.equal(typeof result, "number");

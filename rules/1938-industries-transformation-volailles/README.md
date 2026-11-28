@@ -4,7 +4,7 @@ Le fichier [2026.1](1938-industries-transformation-volailles.2026.1.publicodes) 
 
 Le fichier [2025.1](1938-industries-transformation-volailles.2025.1.publicodes) reste applicable du 1er février 2025 au 31 janvier 2026. Il modélise l'accord du 6 février 2025 relatif aux salaires minima mensuels, étendu par arrêté du 9 avril 2025 publié au Journal officiel le 26 avril 2025. Les références officielles figurent dans les métadonnées du fichier source.
 
-La valeur Publicodes est `industries de la transformation des volailles` ; les règles sont sous `salarié . convention collective . industries de la transformation des volailles`.
+La valeur Publicodes est `industries de la transformation des volailles` ; les règles sont sous `paie . convention collective . industries de la transformation des volailles`.
 
 ## Règles implémentées
 

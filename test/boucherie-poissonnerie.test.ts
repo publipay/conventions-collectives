@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3254-boucherie-poissonnerie";
 const value = "boucherie poissonnerie";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.3");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
@@ -20,9 +20,9 @@ const GRID: Record<string, number> = { "I-A": 1938, "II-C": 2037, "III-C": 2293,
 
 function setSituation(level: string | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -72,7 +72,7 @@ describe("IDCC 3254 — 2026.3 minimum salaries and payroll isolation", () => {
       assert.ok(!(name in modeleSocial), `Duplicate modele-social rule: ${name}`);
     }
     setSituation("II-C");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

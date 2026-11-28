@@ -61,7 +61,7 @@ describe("salary maintenance rules", () => {
 
 describe("IDCC 3248 — 2026.6, articles 91.1 and 92", async () => {
   const { of } = await maintenanceEngine("3248-metallurgie", "2026.6", "métallurgie", { niveau: "'C5'" });
-  const groupF = { "salarié . convention collective . métallurgie . niveau": "'F11'" };
+  const groupF = { "paie . convention collective . métallurgie . niveau": "'F11'" };
 
   it("pays groups A to E at 100 % for 90 to 180 days over the civil year", () => {
     assert.equal(of("maladie", 11).eligible, false);
@@ -104,7 +104,7 @@ describe("IDCC 1979 — 2026.4, article 29.2", async () => {
 
 describe("IDCC 2216 — 2026.6, article 7.4 and annexes I to III", async () => {
   const { of } = await maintenanceEngine("2216-commerce-detail-gros-predominance-alimentaire", "2026.6", "commerce alimentaire", { niveau: "'2B'" });
-  const level = (niveau: string) => ({ "salarié . convention collective . commerce alimentaire . niveau": `'${niveau}'` });
+  const level = (niveau: string) => ({ "paie . convention collective . commerce alimentaire . niveau": `'${niveau}'` });
 
   it("pays employees on their net pay from the 8th day, by seniority", () => {
     const maintenance = of("maladie", 12);
@@ -170,7 +170,7 @@ describe("IDCC 1501 — 2026.10, articles 19 B and 20", async () => {
 
 describe("IDCC 3043 — 2026.3, article 4.9.1", async () => {
   const { of } = await maintenanceEngine("3043-entreprises-proprete", "2026.5", "propreté", { niveau: "'AQS1-A'" });
-  const level = (niveau: string) => ({ "salarié . convention collective . propreté . niveau": `'${niveau}'` });
+  const level = (niveau: string) => ({ "paie . convention collective . propreté . niveau": `'${niveau}'` });
 
   it("pays agents from the 8th day, ETAM from the 4th, executives from the 1st", () => {
     const agent = of("maladie", 12);
@@ -195,13 +195,13 @@ describe("IDCC 1090 — 2026.3, articles 2.10 and 4.08", async () => {
     assert.equal(maintenance.base, "net");
     assert.equal(maintenance.window, "année civile");
     assert.equal(maintenance.waitingDays, 0);
-    assert.deepEqual(of("maladie", 12, {}, { "salarié . convention collective . services automobile . niveau": "'II.B'" }).periods, [[90, 100]]);
+    assert.deepEqual(of("maladie", 12, {}, { "paie . convention collective . services automobile . niveau": "'II.B'" }).periods, [[90, 100]]);
   });
 });
 
 describe("IDCC 44 — 2026.6, avenants n° 1, 2 and 3", async () => {
   const { of } = await maintenanceEngine("0044-industries-chimiques", "2026.6", "industries chimiques", { coefficient: 190 });
-  const coefficient = (value: number) => ({ "salarié . convention collective . industries chimiques . coefficient": value });
+  const coefficient = (value: number) => ({ "paie . convention collective . industries chimiques . coefficient": value });
 
   it("pays workers 2 months full and 2 half, half a month more every 4 years", () => {
     assert.deepEqual(of("maladie", 12).periods, [[60, 100], [60, 50]]);

@@ -2,7 +2,7 @@
 
 La version `2026.1` modélise l’accord du 28 janvier 2026 relatif aux rémunérations minimales conventionnelles au 1er mars 2026. L’accord distingue les rémunérations minimales mensuelles garanties (RMMG) des niveaux I.1 à II.7 et les rémunérations annuelles garanties (RAG) des niveaux III.1 à III.10.
 
-La valeur Publicodes est `produits pharmaceutiques` et les règles sont sous `salarié . convention collective . produits pharmaceutiques`.
+La valeur Publicodes est `produits pharmaceutiques` et les règles sont sous `paie . convention collective . produits pharmaceutiques`.
 
 ## Périmètre juridique
 

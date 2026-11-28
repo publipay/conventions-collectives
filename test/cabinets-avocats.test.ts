@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1000-cabinets-avocats";
 const value = "cabinets d'avocats";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2025.2");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -40,9 +40,9 @@ const MINIMUMS: Record<number, number> = {
 
 function setSituation(coefficient: number | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(coefficient === undefined ? {} : { [`${namespace} . coefficient`]: coefficient }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -87,7 +87,7 @@ describe("IDCC 1000 — 2025.2 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation(300);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     for (const rule of ["salaire minimum conventionnel", "salaire minimum annuel conventionnel", "coefficient hors grille"]) {
       assert.equal(engine.evaluate(`${namespace} . ${rule}`).nodeValue, null, rule);
     }

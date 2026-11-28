@@ -23,18 +23,18 @@ sources:
     Texte lu sur Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000025202009
 ---
-salarié . convention collective . maintenance distribution location:
+paie . convention collective . maintenance distribution location:
   titre: Maintenance, distribution et location de matériels (IDCC 1404)
   valeur: convention collective = 'maintenance distribution location'
 
-salarié . convention collective . maintenance distribution location . niveau:
+paie . convention collective . maintenance distribution location . niveau:
   titre: Niveau de classification
   description: |
     Niveau de classification au format « A10 » à « C60 ».
   applicable si: convention collective = 'maintenance distribution location'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . maintenance distribution location . salaire minimum conventionnel:
+paie . convention collective . maintenance distribution location . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire minimum mensuel conventionnel pour 151,67 heures, proratisé pour un temps partiel.
@@ -45,7 +45,7 @@ salarié . convention collective . maintenance distribution location . salaire m
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . maintenance distribution location . grille:
+paie . convention collective . maintenance distribution location . grille:
   titre: Salaire mensuel minimum à temps plein
   description: Grille de l'avenant n° 16 du 18 février 2026, applicable au 1er mars 2026.
   applicable si: convention collective = 'maintenance distribution location'
@@ -97,13 +97,13 @@ salarié . convention collective . maintenance distribution location . grille:
       alors: 6044.71 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . maintenance distribution location . niveau hors grille:
+paie . convention collective . maintenance distribution location . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'maintenance distribution location'
   valeur: grille = 0 €/mois
 
-salarié . convention collective . maintenance distribution location . financement du paritarisme:
+paie . convention collective . maintenance distribution location . financement du paritarisme:
   titre: Contribution au financement du dialogue social
   description: |
     Contribution des entreprises au financement du dialogue social : 0,07 % de la masse
@@ -113,12 +113,12 @@ salarié . convention collective . maintenance distribution location . financeme
   applicable si: convention collective = 'maintenance distribution location'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.07%
 
-salarié . convention collective . maintenance distribution location . cotisations employeur avec paritarisme:
+paie . convention collective . maintenance distribution location . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'maintenance distribution location'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

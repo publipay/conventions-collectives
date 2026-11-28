@@ -10,25 +10,25 @@ sources:
   - >-
     Convention collective nationale des détaillants et détaillants-fabricants de la confiserie, chocolaterie, biscuiterie du 1er janvier 1984, conteneur KALICONT000005635899.
 ---
-salarié . convention collective . confiserie chocolaterie détaillants:
+paie . convention collective . confiserie chocolaterie détaillants:
   titre: Confiserie, chocolaterie, biscuiterie, détaillants (IDCC 1286)
   valeur: convention collective = 'confiserie chocolaterie détaillants'
 
-salarié . convention collective . confiserie chocolaterie détaillants . coefficient:
+paie . convention collective . confiserie chocolaterie détaillants . coefficient:
   titre: Coefficient
   description: Coefficient de 120 à 500 de la grille.
   applicable si: convention collective = 'confiserie chocolaterie détaillants'
   unité: unité
   par défaut: 0
 
-salarié . convention collective . confiserie chocolaterie détaillants . salaire minimum conventionnel:
+paie . convention collective . confiserie chocolaterie détaillants . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum brut à temps plein de la grille, proratisé selon la quotité de travail. Il vaut 0 pour les coefficients que la grille donne à titre indicatif.
   applicable si: convention collective = 'confiserie chocolaterie détaillants'
   unité: €/mois
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . confiserie chocolaterie détaillants . salaire minimum conventionnel . grille:
+paie . convention collective . confiserie chocolaterie détaillants . salaire minimum conventionnel . grille:
   titre: Minimum brut à temps plein
   description: Coefficients 120 à 170, les seuls dont le montant n'est pas donné à titre indicatif.
   unité: €/mois
@@ -47,7 +47,7 @@ salarié . convention collective . confiserie chocolaterie détaillants . salair
       alors: 2046.03 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . confiserie chocolaterie détaillants . montant indicatif:
+paie . convention collective . confiserie chocolaterie détaillants . montant indicatif:
   titre: Montant mensuel donné à titre indicatif
   description: Coefficients 190 à 500. Montant brut à temps plein, sans valeur de minimum.
   applicable si: convention collective = 'confiserie chocolaterie détaillants'
@@ -67,7 +67,7 @@ salarié . convention collective . confiserie chocolaterie détaillants . montan
       alors: 4735.14 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . confiserie chocolaterie détaillants . coefficient hors grille:
+paie . convention collective . confiserie chocolaterie détaillants . coefficient hors grille:
   titre: Classification absente de la grille
   applicable si: convention collective = 'confiserie chocolaterie détaillants'
   toutes ces conditions:

@@ -15,11 +15,11 @@ sources:
     Accord du 15 décembre 2023 relatif aux salaires minima, KALITEXT000049271441, étendu par arrêté
     du 16 mai 2024 (JORF du 31 mai 2024) : barème des salaires bruts minima au 1er février 2024.
 ---
-salarié . convention collective . télédiffusion:
+paie . convention collective . télédiffusion:
   titre: Télédiffusion (IDCC 3241)
   valeur: convention collective = 'télédiffusion'
 
-salarié . convention collective . télédiffusion . classification:
+paie . convention collective . télédiffusion . classification:
   titre: Niveau et échelon des salariés permanents
   description: >-
     Niveau I à V et échelon A, B ou C (article 21.2.2 de la CCN), écrits « I-A » à « V-C », ou
@@ -27,7 +27,7 @@ salarié . convention collective . télédiffusion . classification:
   applicable si: convention collective = 'télédiffusion'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . télédiffusion . entreprise d'un groupe:
+paie . convention collective . télédiffusion . entreprise d'un groupe:
   titre: Entreprise d'un groupe de plus de 50 salariés
   description: >-
     L'entreprise appartient à un groupe de sociétés au sens de l'article L. 233-1 du code de
@@ -35,17 +35,17 @@ salarié . convention collective . télédiffusion . entreprise d'un groupe:
   applicable si: convention collective = 'télédiffusion'
   par défaut: non
 
-salarié . convention collective . télédiffusion . grille des entreprises de 50 salariés et plus:
+paie . convention collective . télédiffusion . grille des entreprises de 50 salariés et plus:
   titre: Grille de l'article 22.2
   description: >-
     L'entreprise compte au moins 50 salariés ou appartient à un groupe de plus de 50 salariés
     (article 22.2) ; sinon la grille de l'article 22.1 s'applique.
   applicable si: convention collective = 'télédiffusion'
   une de ces conditions:
-    - entreprise . salariés . effectif >= 50
+    - paie . employeur . effectif >= 50
     - entreprise d'un groupe
 
-salarié . convention collective . télédiffusion . salaire minimum mensuel:
+paie . convention collective . télédiffusion . salaire minimum mensuel:
   titre: Salaire minimum mensuel des salariés permanents, à temps plein
   description: >-
     Minimum conventionnel mensuel brut pour 35 heures du niveau et de l'échelon (articles 22.1 et
@@ -125,7 +125,7 @@ salarié . convention collective . télédiffusion . salaire minimum mensuel:
             alors: 3713.15 €/mois
           - sinon: 0 €/mois
 
-salarié . convention collective . télédiffusion . salaire minimum conventionnel:
+paie . convention collective . télédiffusion . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel des salariés permanents
   description: Minimum mensuel du niveau et de l'échelon, proratisé selon la quotité de travail.
   applicable si: convention collective = 'télédiffusion'
@@ -134,7 +134,7 @@ salarié . convention collective . télédiffusion . salaire minimum conventionn
     - salaire minimum mensuel
     - contrat . temps de travail . quotité
 
-salarié . convention collective . télédiffusion . classification hors grille:
+paie . convention collective . télédiffusion . classification hors grille:
   titre: Classification absente de la grille des salariés permanents
   applicable si: convention collective = 'télédiffusion'
   valeur: salaire minimum mensuel = 0 €/mois

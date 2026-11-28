@@ -5,17 +5,17 @@ sources:
   - "Convention collective nationale des industries de fabrication mécanique du verre du 8 juin 1972, IDCC 669 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051947437"
   - "Arrêté du 1er juillet 2025 portant extension, publié au Journal officiel le 3 juillet 2025, JORFTEXT000051837212 : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051837212"
 ---
-salarié . convention collective . industries fabrication mecanique verre:
+paie . convention collective . industries fabrication mecanique verre:
   titre: Industries de fabrication mécanique du verre (IDCC 669)
   valeur: convention collective = 'industries fabrication mecanique verre'
 
-salarié . convention collective . industries fabrication mecanique verre . coefficient:
+paie . convention collective . industries fabrication mecanique verre . coefficient:
   titre: Coefficient hiérarchique
   description: Coefficient de la grille des appointements garantis de l'accord du 6 mars 2025.
   applicable si: convention collective = 'industries fabrication mecanique verre'
   par défaut: 0
 
-salarié . convention collective . industries fabrication mecanique verre . salaire minimum conventionnel:
+paie . convention collective . industries fabrication mecanique verre . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Appointement mensuel garanti à temps complet, proratisé selon la quotité de travail.
   applicable si: convention collective = 'industries fabrication mecanique verre'
@@ -24,7 +24,7 @@ salarié . convention collective . industries fabrication mecanique verre . sala
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . industries fabrication mecanique verre . grille:
+paie . convention collective . industries fabrication mecanique verre . grille:
   titre: Appointement mensuel garanti à temps plein
   description: Les éléments conventionnellement inclus sont le salaire de base, la compensation pour réduction d'horaire et les majorations ayant le caractère de complément de salaire ; les majorations de dimanche, jours fériés, nuit, heures supplémentaires et la prime d'ancienneté sont exclues.
   applicable si: convention collective = 'industries fabrication mecanique verre'
@@ -76,13 +76,13 @@ salarié . convention collective . industries fabrication mecanique verre . gril
       alors: 7035.82 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . industries fabrication mecanique verre . salaire minimum professionnel horaire:
+paie . convention collective . industries fabrication mecanique verre . salaire minimum professionnel horaire:
   titre: Salaire minimum professionnel horaire
   description: SMP horaire fixé par l'accord du 6 mars 2025.
   applicable si: convention collective = 'industries fabrication mecanique verre'
   valeur: 5.265 €/heure
 
-salarié . convention collective . industries fabrication mecanique verre . coefficient hors grille:
+paie . convention collective . industries fabrication mecanique verre . coefficient hors grille:
   titre: Coefficient absent de la grille conventionnelle
   applicable si: convention collective = 'industries fabrication mecanique verre'
   valeur: grille = 0 €/mois

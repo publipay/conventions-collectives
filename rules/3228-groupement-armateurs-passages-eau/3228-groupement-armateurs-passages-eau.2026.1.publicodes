@@ -11,17 +11,17 @@ sources:
   - >-
     Arrêté du 29 septembre 2026 portant extension du protocole, publié au Journal officiel n° 0239 du 13 octobre 2026 (texte n° 27, JORFTEXT000054977790) ; le barème est modélisé à sa date d'effet pour les employeurs membres du GASPE, le 1er janvier 2026 (article 1er : minima revalorisés de 1,18 %).
 ---
-salarié . convention collective . groupement armateurs passages eau:
+paie . convention collective . groupement armateurs passages eau:
   titre: Personnel navigant du GASPE (IDCC 3228)
   valeur: convention collective = 'groupement armateurs passages eau'
 
-salarié . convention collective . groupement armateurs passages eau . fonction:
+paie . convention collective . groupement armateurs passages eau . fonction:
   titre: Fonction navigante
   description: Fonction de l'annexe 1 du barème GASPE au 1er janvier 2026.
   applicable si: convention collective = 'groupement armateurs passages eau'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . groupement armateurs passages eau . salaire minimum conventionnel:
+paie . convention collective . groupement armateurs passages eau . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Salaire mensuel brut minimal hors accessoires, sur la base de 1 607 heures annuelles, proratisé selon la quotité de travail.
   applicable si: convention collective = 'groupement armateurs passages eau'
@@ -30,7 +30,7 @@ salarié . convention collective . groupement armateurs passages eau . salaire m
     - grille mensuelle
     - contrat . temps de travail . quotité
 
-salarié . convention collective . groupement armateurs passages eau . grille mensuelle:
+paie . convention collective . groupement armateurs passages eau . grille mensuelle:
   titre: Barème mensuel GASPE au 1er janvier 2026
   description: Minima mensuels hors accessoires de l'annexe 1 du protocole du 31 mars 2026.
   applicable si: convention collective = 'groupement armateurs passages eau'
@@ -56,13 +56,13 @@ salarié . convention collective . groupement armateurs passages eau . grille me
       alors: 1847.80 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . groupement armateurs passages eau . fonction hors grille:
+paie . convention collective . groupement armateurs passages eau . fonction hors grille:
   titre: Fonction absente du barème
   description: La fonction fournie ne correspond pas à une fonction de l'annexe 1.
   applicable si: convention collective = 'groupement armateurs passages eau'
   valeur: grille mensuelle = 0 €/mois
 
-salarié . convention collective . groupement armateurs passages eau . audit paie:
+paie . convention collective . groupement armateurs passages eau . audit paie:
   titre: Audit des rubriques de paie
   description: L'accord salarial et les textes dédiés ont été recherchés pour les cotisations salarié et employeur, taux, assiettes, plafonds, tranches, forfaits, santé, prévoyance, retraite, formation, AT/MP, primes, avantages et frais ; aucun taux conventionnel générique supplémentaire n'est calculé par cette version.
   applicable si: convention collective = 'groupement armateurs passages eau'

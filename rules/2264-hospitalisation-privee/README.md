@@ -4,7 +4,7 @@
 >
 > Les versions 2023.3 et 2023.4 ont été supprimées pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2023.3 entre en vigueur le 1er janvier 2023. Il reprend la grille de l’avenant n° 32 du 10 novembre 2022 pour les coefficients 176 à 242 et l’avenant du 22 février 2023 pour la valeur du point à 7,26 € à partir du coefficient 243. La valeur Publicodes est `hospitalisation privée` ; les règles sont sous `salarié . convention collective . hospitalisation privée`.
+Le fichier 2023.3 entre en vigueur le 1er janvier 2023. Il reprend la grille de l’avenant n° 32 du 10 novembre 2022 pour les coefficients 176 à 242 et l’avenant du 22 février 2023 pour la valeur du point à 7,26 € à partir du coefficient 243. La valeur Publicodes est `hospitalisation privée` ; les règles sont sous `paie . convention collective . hospitalisation privée`.
 
 La convention collective nationale de l’hospitalisation privée du 18 avril 2002 (brochure 3307, FHP, cliniques privées à but lucratif) ne fixe pas une grille par niveau : chaque emploi a un coefficient et le salaire de base est le coefficient multiplié par la valeur du point.
 
@@ -14,7 +14,7 @@ La convention collective nationale de l’hospitalisation privée du 18 avril 20
 - `valeur du point` vaut 7,26 € (avenant du 22 février 2023, applicable au 1er janvier 2023).
 - `salaire minimum conventionnel . salaire indiciaire` applique la grille mensuelle forfaitaire des coefficients 176 à 242, puis multiplie le coefficient par la valeur du point à partir de 243.
 - `salaire minimum annuel conventionnel` expose la rémunération annuelle garantie de la grille pour les coefficients 176 à 242.
-- `salaire minimum conventionnel` multiplie ce salaire par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient 300 vaut 2 178 €/mois à temps complet et 1 089 €/mois à mi-temps.
+- `salaire minimum conventionnel` multiplie ce salaire par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient 300 vaut 2 178 €/mois à temps complet et 1 089 €/mois à mi-temps.
 - `coefficient hors grille` signale un coefficient absent ou inférieur à 176 : le minimum vaut alors `0 €/mois` et l’application doit traiter l’anomalie.
 
 Les coefficients de 243 à 256 (de 1 764,18 € à 1 858,56 €) donnent un salaire de base inférieur au SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 : l’application doit retenir le plus élevé des deux montants. Le coefficient 258 (1 873,08 €) est le premier à le dépasser, et 257 (1 865,82 €) reste inférieur.
@@ -34,8 +34,8 @@ L’article 84 de la convention institue un régime de prévoyance collective ob
 
 ## Financement du paritarisme
 
-La révision 2023.4, à la date d'effet de la version 2023.3, ajoute `financement du paritarisme` : la contribution des entreprises, quel que soit leur effectif, à l'association paritaire de gestion (FONGESMES) : 0,007 % de la masse salariale brute (article 3 de l'accord du 26 février 2001, KALITEXT000005660662, étendu). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+La révision 2023.4, à la date d'effet de la version 2023.3, ajoute `financement du paritarisme` : la contribution des entreprises, quel que soit leur effectif, à l'association paritaire de gestion (FONGESMES) : 0,007 % de la masse salariale brute (article 3 de l'accord du 26 février 2001, KALITEXT000005660662, étendu). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle n'est pas calculée.
 
 ## Contribution conventionnelle de formation
 
-La révision 2023.5, à la date d'effet de la version 2023.4, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,10 % de la masse salariale brute à partir de 2026 (accord du 3 juillet 2025), versée à l'OPCO Santé. Le montant mensuel est une provision : 0,10 % du brut du mois (KALITEXT000052299667). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+La révision 2023.5, à la date d'effet de la version 2023.4, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,10 % de la masse salariale brute à partir de 2026 (accord du 3 juillet 2025), versée à l'OPCO Santé. Le montant mensuel est une provision : 0,10 % du brut du mois (KALITEXT000052299667). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.

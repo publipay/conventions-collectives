@@ -8,7 +8,7 @@ Les versions `2026.4`, `2026.5` et `2026.6` sont publiées à l'identique pour l
 2609 et 2420, depuis les fichiers communs de [`rules/commun/batiment`](../commun/batiment/) (voir leur
 [README](../commun/batiment/README.md)) ; `2026.6`, de même date d'effet, l'emporte et ajoute les
 indemnités de petits déplacements des ouvriers. Elle complète et corrige la convention du bâtiment
-de modele-social (`salarié . convention collective . BTP`), qui couvre à la fois les ouvriers, les
+de modele-social (`paie . convention collective . BTP`), qui couvre à la fois les ouvriers, les
 ETAM et les cadres : taux de la cotisation congés payés CIBTP par caisse et par date, cotisation
 chômage intempéries, prévoyance des cadres (RNPC) comptée une seule fois, et grilles régionales des
 ouvriers et des ETAM à partir de la publication de leur arrêté d'extension : celles de toutes les
@@ -21,7 +21,7 @@ l'historique ; un consommateur qui choisit la version par date doit partir de `2
 ## Versions antérieures, plus utilisées
 
 Modèles `2609-batiment-etam`, versions `2026.1` et `2026.2`, espace de noms
-`salarié . convention collective . bâtiment ETAM`.
+`paie . convention collective . bâtiment ETAM`.
 
 ## Périmètre juridiquement borné
 

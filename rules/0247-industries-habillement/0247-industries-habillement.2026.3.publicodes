@@ -14,30 +14,30 @@ sources:
     7 septembre 2026 (JORF du 19 septembre 2026). Texte lu par l'API Légifrance le 26 novembre
     2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055045900
 ---
-salarié . convention collective . industries habillement:
+paie . convention collective . industries habillement:
   titre: Industries de l'habillement (IDCC 247)
   valeur: convention collective = 'industries habillement'
 
-salarié . convention collective . industries habillement . annexe:
+paie . convention collective . industries habillement . annexe:
   titre: Annexe de classification
   description: Ouvriers, employés, techniciens et agents de maîtrise, ou ingénieurs et cadres.
   applicable si: convention collective = 'industries habillement'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . industries habillement . niveau:
+paie . convention collective . industries habillement . niveau:
   titre: Niveau et échelon
   description: Niveaux I à VI et échelons publiés par l'avenant S 70.
   applicable si: convention collective = 'industries habillement'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . industries habillement . ancienneté en années:
+paie . convention collective . industries habillement . ancienneté en années:
   titre: Ancienneté retenue
   description: Années de présence dans l'entreprise pour les grilles des employés et ETAM.
   applicable si: convention collective = 'industries habillement'
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . industries habillement . salaire minimum conventionnel:
+paie . convention collective . industries habillement . salaire minimum conventionnel:
   titre: Minimum mensuel conventionnel
   description: Minimum mensuel brut des annexes I à III, pour 151,67 heures, proratisé selon la quotité de travail.
   applicable si: convention collective = 'industries habillement'
@@ -46,7 +46,7 @@ salarié . convention collective . industries habillement . salaire minimum conv
     - minimum mensuel
     - contrat . temps de travail . quotité
 
-salarié . convention collective . industries habillement . minimum mensuel:
+paie . convention collective . industries habillement . minimum mensuel:
   titre: Minimum mensuel à temps complet
   applicable si: convention collective = 'industries habillement'
   unité: €/mois
@@ -388,7 +388,7 @@ salarié . convention collective . industries habillement . minimum mensuel:
                 - sinon: 3161 €/mois
           - sinon: 0 €/mois
 
-salarié . convention collective . industries habillement . salaire minimum annuel conventionnel:
+paie . convention collective . industries habillement . salaire minimum annuel conventionnel:
   titre: Minimum annuel conventionnel des ingénieurs et cadres
   description: Minimum annuel brut 2026 de l’annexe IV, non converti en minimum mensuel.
   applicable si: convention collective = 'industries habillement'
@@ -414,7 +414,7 @@ salarié . convention collective . industries habillement . salaire minimum annu
       alors: 66967 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . industries habillement . niveau hors grille:
+paie . convention collective . industries habillement . niveau hors grille:
   titre: Niveau absent de la grille
   applicable si: convention collective = 'industries habillement'
   valeur: minimum mensuel = 0 €/mois

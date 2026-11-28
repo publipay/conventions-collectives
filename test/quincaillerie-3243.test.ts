@@ -6,21 +6,21 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3243-quincaillerie";
 const value = "quincaillerie fournitures industrielles fers métaux équipement maison";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry: { version: string }) => entry.version === "2026.2");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function setLevel(level: string, quotity = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . niveau et échelon`]: `'${level}'`,
-    "salarié . contrat . temps de travail . quotité": quotity,
+    "paie . contrat . temps de travail . quotité": quotity,
   });
 }
 
@@ -63,7 +63,7 @@ describe("IDCC 3243 — 2026.2 salary minimums and payroll audit", () => {
 
   it("is isolated from another convention", () => {
     setLevel("V.1");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 

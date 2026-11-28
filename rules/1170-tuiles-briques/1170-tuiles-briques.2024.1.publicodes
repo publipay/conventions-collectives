@@ -18,24 +18,24 @@ sources:
   - >-
     Convention collective nationale de l'industrie des tuiles et briques du 17 février 1982, conteneur KALICONT000005635251.
 ---
-salarié . convention collective . tuiles et briques:
+paie . convention collective . tuiles et briques:
   titre: Industrie des tuiles et briques (IDCC 1170)
   valeur: convention collective = 'tuiles et briques'
 
-salarié . convention collective . tuiles et briques . niveau:
+paie . convention collective . tuiles et briques . niveau:
   titre: Classification
   description: Groupe et niveau des ouvriers et ETAM, de 1.A à 5.D, ou coefficient des cadres, de cadre 300 à cadre 652.
   applicable si: convention collective = 'tuiles et briques'
   par défaut: "''"
 
-salarié . convention collective . tuiles et briques . ancienneté dans l'entreprise:
+paie . convention collective . tuiles et briques . ancienneté dans l'entreprise:
   titre: Ancienneté dans l'entreprise
   description: Ancienneté retenue par la prime, avec des paliers à 3, 6, 9, 12 et 15 ans.
   applicable si: convention collective = 'tuiles et briques'
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . tuiles et briques . rémunération minimale annuelle garantie:
+paie . convention collective . tuiles et briques . rémunération minimale annuelle garantie:
   titre: Rémunération minimale annuelle garantie des ouvriers et ETAM
   description: Montant annuel brut à temps plein du groupe et du niveau, 0 pour les cadres.
   applicable si: convention collective = 'tuiles et briques'
@@ -83,7 +83,7 @@ salarié . convention collective . tuiles et briques . rémunération minimale a
       alors: 43257 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . tuiles et briques . salaire minimum des cadres:
+paie . convention collective . tuiles et briques . salaire minimum des cadres:
   titre: Salaire mensuel minimum des cadres
   description: Montant brut à temps plein du coefficient, 0 pour les ouvriers et ETAM.
   applicable si: convention collective = 'tuiles et briques'
@@ -125,21 +125,21 @@ salarié . convention collective . tuiles et briques . salaire minimum des cadre
       alors: 4120.09 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . tuiles et briques . salaire minimum conventionnel:
+paie . convention collective . tuiles et briques . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Douzième de la garantie annuelle des ouvriers et ETAM, ou salaire minimum des cadres, proratisé selon la quotité de travail.
   applicable si: convention collective = 'tuiles et briques'
   unité: €/mois
   valeur: (rémunération minimale annuelle garantie / 12 mois/an + salaire minimum des cadres) * contrat . temps de travail . quotité
 
-salarié . convention collective . tuiles et briques . niveau hors grille:
+paie . convention collective . tuiles et briques . niveau hors grille:
   titre: Classification absente des barèmes
   applicable si: convention collective = 'tuiles et briques'
   toutes ces conditions:
     - rémunération minimale annuelle garantie = 0 €/an
     - salaire minimum des cadres = 0 €/mois
 
-salarié . convention collective . tuiles et briques . groupe:
+paie . convention collective . tuiles et briques . groupe:
   titre: Groupe des ouvriers et ETAM
   description: Premier chiffre de la classification, 0 pour les cadres.
   applicable si: convention collective = 'tuiles et briques'
@@ -182,7 +182,7 @@ salarié . convention collective . tuiles et briques . groupe:
       alors: 5
     - sinon: 0
 
-salarié . convention collective . tuiles et briques . prime d'ancienneté:
+paie . convention collective . tuiles et briques . prime d'ancienneté:
   titre: Prime d'ancienneté
   description: Prime mensuelle des ouvriers et ETAM selon le groupe et l'ancienneté, proratisée selon la quotité de travail, en dehors de la garantie annuelle. Le barème n'en prévoit pas pour les cadres.
   applicable si: convention collective = 'tuiles et briques'
@@ -191,7 +191,7 @@ salarié . convention collective . tuiles et briques . prime d'ancienneté:
     - temps plein
     - contrat . temps de travail . quotité
 
-salarié . convention collective . tuiles et briques . prime d'ancienneté . temps plein:
+paie . convention collective . tuiles et briques . prime d'ancienneté . temps plein:
   titre: Prime d'ancienneté à temps plein
   unité: €/mois
   variations:

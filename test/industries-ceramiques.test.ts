@@ -6,25 +6,25 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const name = "1558-industries-ceramiques";
 const value = "industries céramiques";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 const engineFor = async (classification: string, quotient = "100%", forfait = "non", panier = "non", revision = "2025.1") => {
   const version = COMPILED_VERSIONS[name]?.find((item: { version: string }) => item.version === revision);
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . classification`]: `'${classification}'`,
     // Revision 2025.1 compares the input with the texts 'oui' and 'non', later ones with booleans.
     [`${namespace} . forfait annuel en jours`]: revision === "2025.1" ? `'${forfait}'` : forfait,
     [`${namespace} . salarié éligible à l'indemnité de panier`]: panier,
-    "salarié . contrat . temps de travail . quotité": quotient,
-    "salarié . contrat . statut cadre": "non",
+    "paie . contrat . temps de travail . quotité": quotient,
+    "paie . contrat . statut cadre": "non",
   });
   return engine;
 };
@@ -49,10 +49,10 @@ describe("IDCC 1558 — industries céramiques — 2025.2", () => {
     const version = COMPILED_VERSIONS[name]?.find((item) => item.version === "2025.2");
     assert.ok(version);
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
     const engine = new Engine({ ...rules, ...(await version.loadRules()) }, { logger: { log() {}, warn() {}, error() {} } });
-    engine.setSituation({ "salarié . convention collective": `'${value}'`, [`${namespace} . classification`]: "'NG-E1'" });
+    engine.setSituation({ "paie . convention collective": `'${value}'`, [`${namespace} . classification`]: "'NG-E1'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue, 32222.4);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, false);
   });

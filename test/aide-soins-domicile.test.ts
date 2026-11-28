@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "2941-aide-soins-domicile";
 const value = "aide et soins à domicile";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.4");
 assert.ok(version);
 const extension = await version.loadRules();
@@ -15,8 +15,8 @@ for (const name of Object.keys(extension)) {
   assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
   assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
 }
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -25,11 +25,11 @@ const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }
 
 function setSituation(inputs: Record<string, string | number> = {}, context: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
-    "salarié . contrat . statut cadre": "non",
-    "date": "01/10/2026",
+    "paie . convention collective": `'${value}'`,
+    "paie . contrat . statut cadre": "non",
+    "paie . date": "01/10/2026",
     // Isolate the sourced agreement grid from future national minimum-wage changes.
-    "SMIC": "1800 €/mois",
+    "paie . paramètres . SMIC": "1800 €/mois",
     [`${namespace} . niveau`]: "'employé.2.1'",
     ...Object.fromEntries(Object.entries(inputs).map(([name, input]) => [`${namespace} . ${name}`, input])),
     ...context,
@@ -94,7 +94,7 @@ describe("IDCC 2941 — June 2026 salary grid", () => {
   });
 
   it("leaves the extension inapplicable for another agreement", () => {
-    setSituation({}, { "salarié . convention collective": "'droit commun'" });
+    setSituation({}, { "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 });
@@ -119,7 +119,7 @@ describe("IDCC 2941 — recurring remuneration supplements", () => {
   }
 
   it("applies the SMIC differential before seniority and excludes diploma from its base", () => {
-    setSituation({ "niveau": "'employé.1.1'", "niveau de diplôme": 3, "ancienneté dans la branche": "6 an" }, { "SMIC": "2000 €/mois" });
+    setSituation({ "niveau": "'employé.1.1'", "niveau de diplôme": 3, "ancienneté dans la branche": "6 an" }, { "paie . paramètres . SMIC": "2000 €/mois" });
     assert.equal(amount("salaire de base"), 2000);
     assert.equal(amount("ECR ancienneté"), 40);
     assert.equal(amount("salaire minimum conventionnel"), 2103.47);
@@ -133,7 +133,7 @@ describe("IDCC 2941 — recurring remuneration supplements", () => {
   });
 
   it("prorates base, diploma, seniority and externally attributed cadre ECR once", () => {
-    setSituation({ "niveau": "'cadre.1.1'", "niveau de diplôme": 6, "ancienneté dans la branche": "16 an", "autres ECR pérennes en points": 54 }, { "salarié . contrat . temps de travail . quotité": "50%" });
+    setSituation({ "niveau": "'cadre.1.1'", "niveau de diplôme": 6, "ancienneté dans la branche": "16 an", "autres ECR pérennes en points": 54 }, { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(amount("salaire de base"), 1430.96);
     assert.equal(amount("ECR diplôme"), 43.28);
     assert.equal(amount("ECR ancienneté"), 114.48);
@@ -144,7 +144,7 @@ describe("IDCC 2941 — recurring remuneration supplements", () => {
   it("uses the pinned modele-social SMIC in an unmodified national-wage context", () => {
     setSituation({ "niveau": "'employé.1.1'" });
     const situation = { ...engine.getSituation() };
-    delete situation.SMIC;
+    delete situation["paie . paramètres . SMIC"];
     engine.setSituation(situation);
     assert.equal(amount("salaire de base"), 1867.02);
   });
@@ -154,7 +154,7 @@ describe("IDCC 2941 — recurring remuneration supplements", () => {
 describe("IDCC 2941 — occasional remuneration supplements", () => {
   for (const [count, tutor, apprentice] of [[0, 0, 0], [1, 40.39, 63.47], [2, 51.93, 75.01]]) {
     it(`pays flat tutoring/apprenticeship amounts for ${count} people even part-time`, () => {
-      setSituation({ "personnes tutorées": count!, "apprentis accompagnés": count! }, { "salarié . contrat . temps de travail . quotité": "50%" });
+      setSituation({ "personnes tutorées": count!, "apprentis accompagnés": count! }, { "paie . contrat . temps de travail . quotité": "50%" });
       assert.equal(amount("ECR tutorat"), tutor);
       assert.equal(amount("ECR apprentissage"), apprentice);
     });
@@ -167,7 +167,7 @@ describe("IDCC 2941 — occasional remuneration supplements", () => {
     ["heures astreinte fractionnée majorée", 69.24],
   ] as const) {
     it(`${counter}: EUR ${expected} for 24 hours, no contract proration`, () => {
-      setSituation({ [counter]: "24 heure/mois" }, { "salarié . contrat . temps de travail . quotité": "50%" });
+      setSituation({ [counter]: "24 heure/mois" }, { "paie . contrat . temps de travail . quotité": "50%" });
       assert.equal(amount("ECR astreinte"), expected);
     });
   }

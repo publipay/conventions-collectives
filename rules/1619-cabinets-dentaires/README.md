@@ -2,7 +2,7 @@
 
 > La version 2026.1 a été supprimée pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2026.1 entre en vigueur le 1er janvier 2026. Il est fondé sur l’accord du 12 février 2026 relatif aux salaires minima conventionnels, étendu par arrêté du 15 juillet 2026 (JORF n° 0170 du 23 juillet 2026), cités dans ses métadonnées. La valeur Publicodes est `cabinets dentaires` ; les règles sont sous `salarié . convention collective . cabinets dentaires`.
+Le fichier 2026.1 entre en vigueur le 1er janvier 2026. Il est fondé sur l’accord du 12 février 2026 relatif aux salaires minima conventionnels, étendu par arrêté du 15 juillet 2026 (JORF n° 0170 du 23 juillet 2026), cités dans ses métadonnées. La valeur Publicodes est `cabinets dentaires` ; les règles sont sous `paie . convention collective . cabinets dentaires`.
 
 La convention collective nationale des cabinets dentaires du 17 janvier 1992 (brochure 3255) fixe des taux horaires minima par emploi, sans valeur de point.
 
@@ -23,7 +23,7 @@ La convention collective nationale des cabinets dentaires du 17 janvier 1992 (br
 | `prothesiste-4` | prothésiste niveau 4 | 22,00 € | 3 336,74 € |
 
 - `salaire minimum conventionnel . grille` donne le minimum mensuel à temps plein : le taux horaire multiplié par 151,67 heures, arrondi au centime.
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, l’assistant dentaire vaut 2 112,76 €/mois à temps complet (13,93 € × 151,67 h) et 1 056,38 €/mois à mi-temps.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, l’assistant dentaire vaut 2 112,76 €/mois à temps complet (13,93 € × 151,67 h) et 1 056,38 €/mois à mi-temps.
 - `niveau hors grille` signale un emploi absent des neuf codes. La grille retourne alors `0 €/mois` et l’application doit traiter l’anomalie.
 
 Les emplois d’entretien et de réception (12,02 €/h, soit 1 823,07 €) sont inférieurs au SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 : l’application doit retenir le plus élevé des deux montants.
@@ -38,4 +38,4 @@ Les emplois d’entretien et de réception (12,02 €/h, soit 1 823,07 €) sont
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la cotisation annuelle des employeurs au fonds pour le paritarisme : 0,05 % de la masse salariale brute (accord du 16 mars 2007, KALITEXT000017579573, étendu par arrêté du 4 octobre 2007). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la cotisation annuelle des employeurs au fonds pour le paritarisme : 0,05 % de la masse salariale brute (accord du 16 mars 2007, KALITEXT000017579573, étendu par arrêté du 4 octobre 2007). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle n'est pas calculée.

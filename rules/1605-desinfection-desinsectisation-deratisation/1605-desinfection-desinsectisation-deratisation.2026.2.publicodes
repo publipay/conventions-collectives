@@ -35,18 +35,18 @@ sources:
     aucune cotisation générique supplémentaire calculable avec les seules entrées
     de ce modèle n'est ajoutée.
 ---
-salarié . convention collective . désinfection désinsectisation dératisation:
+paie . convention collective . désinfection désinsectisation dératisation:
   titre: Entreprises de désinfection, désinsectisation, dératisation (3D) (IDCC 1605)
   valeur: convention collective = 'désinfection désinsectisation dératisation'
 
-salarié . convention collective . désinfection désinsectisation dératisation . niveau:
+paie . convention collective . désinfection désinsectisation dératisation . niveau:
   titre: Niveau de classification
   description: >-
     Niveau de 1 à 12 de l'annexe 1 de l'accord, groupe 1 (ouvriers et employés) niveaux 1 à 4, groupe 2 niveaux 5 à 8, groupe 3 (cadres) niveaux 9 à 12.
   applicable si: convention collective = 'désinfection désinsectisation dératisation'
   par défaut: 0
 
-salarié . convention collective . désinfection désinsectisation dératisation . salaire minimum conventionnel:
+paie . convention collective . désinfection désinsectisation dératisation . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: >-
     Minimum mensuel brut du niveau 1 à 12 pour 151,67 heures, proratisé selon la quotité de travail. Vaut 0 €/mois si le niveau est absent de la grille.
@@ -56,7 +56,7 @@ salarié . convention collective . désinfection désinsectisation dératisation
     - salaire minimum conventionnel . temps plein
     - contrat . temps de travail . quotité
 
-salarié . convention collective . désinfection désinsectisation dératisation . salaire minimum conventionnel . temps plein:
+paie . convention collective . désinfection désinsectisation dératisation . salaire minimum conventionnel . temps plein:
   titre: Salaire minimum mensuel à temps plein
   unité: €/mois
   arrondi: 2 décimales
@@ -87,7 +87,7 @@ salarié . convention collective . désinfection désinsectisation dératisation
       alors: 6119.03 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . désinfection désinsectisation dératisation . niveau hors grille:
+paie . convention collective . désinfection désinsectisation dératisation . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau n'existe pas dans la grille de l'annexe 1 de l'accord (niveaux 1 à 12).
   applicable si: convention collective = 'désinfection désinsectisation dératisation'
@@ -105,32 +105,32 @@ salarié . convention collective . désinfection désinsectisation dératisation
     - niveau != 11
     - niveau != 12
 
-salarié . convention collective . désinfection désinsectisation dératisation . tranche d'ancienneté:
+paie . convention collective . désinfection désinsectisation dératisation . tranche d'ancienneté:
   titre: Tranche d'ancienneté de la prime
   description: >-
     Tranche de l'annexe 1 de l'accord de 2026 selon l'ancienneté dans l'entreprise
-    (salarié . ancienneté). Lecture des bornes : de 2 à moins de 3 ans, de 3 à moins de 6 ans,
+    (paie . contrat . ancienneté). Lecture des bornes : de 2 à moins de 3 ans, de 3 à moins de 6 ans,
     de 6 à moins de 9 ans, de 9 à moins de 12 ans, de 12 à moins de 15 ans, de 15 à 20 ans
     inclus, plus de 20 ans. Moins de 2 ans : aucune prime.
   applicable si: convention collective = 'désinfection désinsectisation dératisation'
   variations:
-    - si: salarié . ancienneté > 20 an
+    - si: paie . contrat . ancienneté > 20 an
       alors: "'plus de 20 ans'"
-    - si: salarié . ancienneté >= 15 an
+    - si: paie . contrat . ancienneté >= 15 an
       alors: "'de 15 ans à 20 ans'"
-    - si: salarié . ancienneté >= 12 an
+    - si: paie . contrat . ancienneté >= 12 an
       alors: "'de 12 ans à moins de 15 ans'"
-    - si: salarié . ancienneté >= 9 an
+    - si: paie . contrat . ancienneté >= 9 an
       alors: "'de 9 ans à moins de 12 ans'"
-    - si: salarié . ancienneté >= 6 an
+    - si: paie . contrat . ancienneté >= 6 an
       alors: "'de 6 ans à moins de 9 ans'"
-    - si: salarié . ancienneté >= 3 an
+    - si: paie . contrat . ancienneté >= 3 an
       alors: "'de 3 ans à moins de 6 ans'"
-    - si: salarié . ancienneté >= 2 an
+    - si: paie . contrat . ancienneté >= 2 an
       alors: "'de 2 ans à moins de 3 ans'"
     - sinon: "'moins de 2 ans'"
 
-salarié . convention collective . désinfection désinsectisation dératisation . prime d'ancienneté:
+paie . convention collective . désinfection désinsectisation dératisation . prime d'ancienneté:
   titre: Prime d'ancienneté
   description: >-
     Prime mensuelle des salariés non cadres (niveaux 2 à 8), montants en euros de l'annexe 1 de
@@ -144,7 +144,7 @@ salarié . convention collective . désinfection désinsectisation dératisation
     - prime d'ancienneté . temps plein
     - contrat . temps de travail . quotité
 
-salarié . convention collective . désinfection désinsectisation dératisation . prime d'ancienneté . temps plein:
+paie . convention collective . désinfection désinsectisation dératisation . prime d'ancienneté . temps plein:
   titre: Prime d'ancienneté à temps plein
   unité: €/mois
   variations:
@@ -276,7 +276,7 @@ salarié . convention collective . désinfection désinsectisation dératisation
           - sinon: 0 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . désinfection désinsectisation dératisation . audit paie:
+paie . convention collective . désinfection désinsectisation dératisation . audit paie:
   titre: Éléments conventionnels modélisés et non automatisés
   description: >-
     L'accord salarial 2026 modifie les minima mensuels, les primes d'ancienneté associées, la prime

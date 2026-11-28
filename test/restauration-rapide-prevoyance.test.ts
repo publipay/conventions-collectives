@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1501-restauration-rapide";
 const value = "restauration rapide";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.10");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -21,8 +21,8 @@ const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }
 
 function setSituation(salary: number, convention = value) {
   engine.setSituation({
-    "salarié . convention collective": `'${convention}'`,
-    "salarié . contrat . salaire brut": `${salary} €/mois`,
+    "paie . convention collective": `'${convention}'`,
+    "paie . contrat . salaire de base": `${salary} €/mois`,
   });
 }
 
@@ -44,8 +44,8 @@ describe("IDCC 1501 — 2026.10 prévoyance", () => {
   it("replaces the standard conventionnelle endpoints only for IDCC 1501", () => {
     setSituation(2000);
     const branchEmployer = engine.evaluate(`${namespace} . prévoyance . employeur`).nodeValue;
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
-    assert.equal(engine.evaluate("salarié . cotisations . prévoyances . conventionnelle . employeur").nodeValue, null);
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
+    assert.equal(engine.evaluate("paie . cotisations . santé . prévoyance . conventionnelle . part employeur").nodeValue, null);
     assert.equal(branchEmployer, 5);
   });
 });

@@ -7,12 +7,12 @@
 
 Chaque avenant fixe sa date d'effet au mois de publication de son arrêté d'extension. Il s'applique donc à tous les employeurs du champ à cette date, et les versions ne déclarent pas de champ `extension`.
 
-La valeur Publicodes est `confiserie chocolaterie détaillants` ; les règles sont sous `salarié . convention collective . confiserie chocolaterie détaillants`.
+La valeur Publicodes est `confiserie chocolaterie détaillants` ; les règles sont sous `paie . convention collective . confiserie chocolaterie détaillants`.
 
 ## Règles implémentées
 
 - `coefficient` : coefficient de 120 à 500 de la grille.
-- `salaire minimum conventionnel` : minimum brut à temps plein des coefficients 120 à 170, multiplié par `salarié . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois. Il vaut 0 pour les coefficients 190 à 500.
+- `salaire minimum conventionnel` : minimum brut à temps plein des coefficients 120 à 170, multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois. Il vaut 0 pour les coefficients 190 à 500.
 - `montant indicatif` : montant à temps plein des coefficients 190 à 500, que les avenants donnent « à titre indicatif » ; il n'est pas traité comme un minimum.
 - `coefficient hors grille` signale un coefficient absent de la grille.
 
@@ -31,4 +31,4 @@ La valeur Publicodes est `confiserie chocolaterie détaillants` ; les règles so
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la contribution des entreprises au fonds d'aide au paritarisme, quel que soit leur effectif : 0,15 % des rémunérations comprises dans l'assiette des contributions de sécurité sociale (avenant n° 9 du 8 juin 2004, rédigé par l'avenant n° 1 du 10 avril 2025, KALITEXT000051947464, étendu par arrêté du 27 juin 2025). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la contribution des entreprises au fonds d'aide au paritarisme, quel que soit leur effectif : 0,15 % des rémunérations comprises dans l'assiette des contributions de sécurité sociale (avenant n° 9 du 8 juin 2004, rédigé par l'avenant n° 1 du 10 avril 2025, KALITEXT000051947464, étendu par arrêté du 27 juin 2025). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.

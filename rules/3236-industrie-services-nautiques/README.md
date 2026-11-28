@@ -11,7 +11,7 @@ La version `2025.1` omettait le niveau II, échelon 3 (`II.3` = 1 888,21 €) : 
 ## Périmètre salarial
 
 - `grille` expose les dix-huit minima mensuels de l'annexe, pour les niveaux et échelons `I.1` à `VII.4`.
-- `salaire minimum conventionnel` expose le minimum mensuel brut proratisé une seule fois par `salarié . contrat . temps de travail . quotité`.
+- `salaire minimum conventionnel` expose le minimum mensuel brut proratisé une seule fois par `paie . contrat . temps de travail . quotité`.
 - Une classification absente de la grille est signalée par `niveau et échelon hors grille` et produit un minimum nul.
 
 Le modèle couvre la grille salariale publiée. Les primes, indemnités, frais de santé, prévoyance, formation, AT/MP, forfaits et exonérations ne sont pas calculés automatiquement : l'accord retenu ne fournit pas de règle générique supplémentaire nécessaire aux endpoints standards de paie.

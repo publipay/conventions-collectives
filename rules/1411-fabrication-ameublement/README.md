@@ -2,7 +2,7 @@
 
 > La version 2026.2 a été supprimée pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier [2026.1](1411-fabrication-ameublement.2026.1.publicodes) entre en vigueur le 1er juillet 2026. Le fichier 2026.2 entre en vigueur le 11 juillet 2026, date de publication de l’arrêté d’extension de l’accord du 30 janvier 2026, et ajoute sa contribution conventionnelle de formation professionnelle de 0,50 % pour les entreprises d’au moins 10 salariés. La valeur Publicodes est `fabrication ameublement` ; les règles sont sous `salarié . convention collective . fabrication ameublement`.
+Le fichier [2026.1](1411-fabrication-ameublement.2026.1.publicodes) entre en vigueur le 1er juillet 2026. Le fichier 2026.2 entre en vigueur le 11 juillet 2026, date de publication de l’arrêté d’extension de l’accord du 30 janvier 2026, et ajoute sa contribution conventionnelle de formation professionnelle de 0,50 % pour les entreprises d’au moins 10 salariés. La valeur Publicodes est `fabrication ameublement` ; les règles sont sous `paie . convention collective . fabrication ameublement`.
 
 La convention collective nationale de la fabrication de l’ameublement du 14 janvier 1986 (brochure 3155) classe les salariés en agents de production (AP), agents fonctionnels (AF), agents d’encadrement (AE) et cadres (C).
 
@@ -10,7 +10,7 @@ La convention collective nationale de la fabrication de l’ameublement du 14 ja
 
 - `niveau` reçoit l’échelon, sans espace : `AP11`, `AP21`, `AP22`, `AP31`, `AP32`, `AP41`, `AP42`, `AP43`, `AP51`, `AP52`, `AF1`, `AF3`, `AF5`, `AF7`, `AF9`, `AF11`, `AF12`, `AF14`, `AF15`, `AF16`, `AE1` à `AE7`, `C11`, `C12`, `C13`, `C21`, `C22`, `C23`, `C31`, `C32`, `C33` (défaut : `non renseigné`).
 - `salaire minimum conventionnel . grille` donne le salaire mensuel minimum des 36 échelons, pour 151,67 heures, de 1 867,02 € (`AP11`, `AF1`, `AE1`) à 4 956 € (`C33`).
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, `AP52` vaut 2 117 €/mois à temps complet et 1 058,50 €/mois à mi-temps.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, `AP52` vaut 2 117 €/mois à temps complet et 1 058,50 €/mois à mi-temps.
 - `niveau hors grille` signale un échelon absent des 36 positions. La grille retourne alors `0 €/mois` et l’application doit traiter l’anomalie.
 - `2026.2` remplace l’endpoint standard de formation professionnelle et ajoute 0,50 % de l’assiette des cotisations lorsque l’effectif de l’entreprise est au moins égal à 10.
 
@@ -31,4 +31,4 @@ Aucun montant de la grille n’est inférieur au SMIC mensuel de 1 867,02 € en
 
 ## Contribution conventionnelle de formation
 
-La révision 2026.3, à la date d'effet de la version 2026.2, sort la part conventionnelle de la contribution de formation professionnelle (0,50 % de l'assiette des cotisations à partir de 10 salariés) de la contribution légale : `formation professionnelle conventionnelle` s'ajoute à `salarié . cotisations . employeur`, et `salarié . cotisations . formation professionnelle` redevient la seule contribution légale. Le montant total est inchangé.
+La révision 2026.3, à la date d'effet de la version 2026.2, sort la part conventionnelle de la contribution de formation professionnelle (0,50 % de l'assiette des cotisations à partir de 10 salariés) de la contribution légale : `formation professionnelle conventionnelle` s'ajoute à `paie . cotisations . total employeur`, et `paie . cotisations . autres employeur . formation professionnelle` redevient la seule contribution légale. Le montant total est inchangé.

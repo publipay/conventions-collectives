@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0573-commerces-de-gros";
 const value = "commerces de gros";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.4");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -39,11 +39,11 @@ const ANNUAL: Record<string, number> = {
 
 function setSituation(level: string | undefined, quota = "100%", salary = "0 €/mois", cadre = "non") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
-    "salarié . contrat . salaire brut": salary,
-    "salarié . contrat . statut cadre": cadre,
+    "paie . contrat . temps de travail . quotité": quota,
+    "paie . contrat . salaire de base": salary,
+    "paie . contrat . statut cadre": cadre,
   });
 }
 
@@ -110,19 +110,19 @@ describe("IDCC 573 — 2026.1 minimum salaries", () => {
     assert.ok(Math.abs((engine.evaluate(`${namespace} . prévoyance . employeur`).nodeValue as number) - 10000 * 0.00372) < 1e-9);
     assert.ok(Math.abs((engine.evaluate(`${namespace} . prévoyance . salarié`).nodeValue as number) - 10000 * 0.00248) < 1e-9);
     setSituation("IV.2", "100%", "100000 €/mois", "non");
-    const pass = engine.evaluate("plafond sécurité sociale").nodeValue as number;
+    const pass = engine.evaluate("paie . paramètres . plafond sécurité sociale").nodeValue as number;
     assert.ok(Math.abs((engine.evaluate(`${namespace} . prévoyance . employeur`).nodeValue as number) - 4 * pass * 0.00372) < 1e-9);
   });
 
   it("replaces the inherited cadre prévoyance with 1.50% on tranche A", () => {
     setSituation("VII.1", "100%", "10000 €/mois", "oui");
-    const pass = engine.evaluate("plafond sécurité sociale").nodeValue as number;
+    const pass = engine.evaluate("paie . paramètres . plafond sécurité sociale").nodeValue as number;
     assert.equal(engine.evaluate(`${namespace} . prévoyance cadre`).nodeValue, pass * 0.015);
   });
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("IV.2");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, null);
   });

@@ -23,17 +23,17 @@ sources:
     par entreprise ou établissement. Texte lu sur Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054426672
 ---
-salarié . convention collective . fleuristes animaux:
+paie . convention collective . fleuristes animaux:
   titre: Fleuristes, vente et services des animaux familiers (IDCC 1978)
   valeur: convention collective = 'fleuristes animaux'
 
-salarié . convention collective . fleuristes animaux . niveau:
+paie . convention collective . fleuristes animaux . niveau:
   titre: Niveau et échelon de classification
   description: Niveau I à VII et échelon 1 à 3, par exemple I.1 ou VII.3.
   applicable si: convention collective = 'fleuristes animaux'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . fleuristes animaux . salaire minimum conventionnel:
+paie . convention collective . fleuristes animaux . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: Minimum mensuel pour 151,67 heures, proratisé selon la quotité de travail. Vaut 0 €/mois si la classification est absente de la grille.
   applicable si: convention collective = 'fleuristes animaux'
@@ -42,7 +42,7 @@ salarié . convention collective . fleuristes animaux . salaire minimum conventi
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . fleuristes animaux . grille:
+paie . convention collective . fleuristes animaux . grille:
   titre: Grille mensuelle des minima salariaux
   description: Grille de l'accord du 9 juillet 2026, applicable à compter du 1er novembre 2026.
   applicable si: convention collective = 'fleuristes animaux'
@@ -92,31 +92,31 @@ salarié . convention collective . fleuristes animaux . grille:
       alors: 4113 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . fleuristes animaux . niveau hors grille:
+paie . convention collective . fleuristes animaux . niveau hors grille:
   titre: Classification absente de la grille
   description: Le niveau et l'échelon n'existent pas dans la grille des minima salariaux.
   applicable si: convention collective = 'fleuristes animaux'
   valeur: grille = 0 €/mois
 
-salarié . convention collective . fleuristes animaux . taux de prime d'ancienneté:
+paie . convention collective . fleuristes animaux . taux de prime d'ancienneté:
   titre: Taux de prime d'ancienneté
   description: Taux conventionnel selon la présence effective dans l'établissement.
   applicable si: convention collective = 'fleuristes animaux'
   unité: "%"
   variations:
-    - si: salarié . ancienneté >= 15 an
+    - si: paie . contrat . ancienneté >= 15 an
       alors: 15 %
-    - si: salarié . ancienneté >= 12 an
+    - si: paie . contrat . ancienneté >= 12 an
       alors: 12 %
-    - si: salarié . ancienneté >= 9 an
+    - si: paie . contrat . ancienneté >= 9 an
       alors: 9 %
-    - si: salarié . ancienneté >= 6 an
+    - si: paie . contrat . ancienneté >= 6 an
       alors: 6 %
-    - si: salarié . ancienneté >= 3 an
+    - si: paie . contrat . ancienneté >= 3 an
       alors: 3 %
     - sinon: 0 %
 
-salarié . convention collective . fleuristes animaux . prime d'ancienneté:
+paie . convention collective . fleuristes animaux . prime d'ancienneté:
   titre: Prime d'ancienneté
   description: Prime mensuelle calculée sur le salaire minimum de l'emploi, proratisée selon la quotité de travail.
   applicable si: convention collective = 'fleuristes animaux'
@@ -124,7 +124,7 @@ salarié . convention collective . fleuristes animaux . prime d'ancienneté:
   arrondi: 2 décimales
   valeur: taux de prime d'ancienneté * grille * contrat . temps de travail . quotité
 
-salarié . convention collective . fleuristes animaux . financement du paritarisme:
+paie . convention collective . fleuristes animaux . financement du paritarisme:
   titre: Contribution conventionnelle au paritarisme (ADPFA)
   description: |
     Contribution conventionnelle des entreprises au paritarisme, versée à l'ADPFA : 48 € par
@@ -135,12 +135,12 @@ salarié . convention collective . fleuristes animaux . financement du paritaris
   applicable si: convention collective = 'fleuristes animaux'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.1%
 
-salarié . convention collective . fleuristes animaux . cotisations employeur avec paritarisme:
+paie . convention collective . fleuristes animaux . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'fleuristes animaux'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

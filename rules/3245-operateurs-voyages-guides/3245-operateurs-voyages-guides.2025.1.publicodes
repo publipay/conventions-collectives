@@ -10,17 +10,17 @@ sources:
     Bulletin officiel des conventions collectives 2025/08, texte TRA 155,
     publication officielle de l'accord et de sa grille salariale.
 ---
-salarié . convention collective . opérateurs voyages et guides:
+paie . convention collective . opérateurs voyages et guides:
   titre: Opérateurs de voyages et des guides (IDCC 3245)
   valeur: convention collective = 'opérateurs voyages et guides'
 
-salarié . convention collective . opérateurs voyages et guides . groupe:
+paie . convention collective . opérateurs voyages et guides . groupe:
   titre: Groupe de classification
   description: Groupe de l'emploi selon la grille de l'accord du 31 janvier 2025.
   applicable si: convention collective = 'opérateurs voyages et guides'
   par défaut: "'A'"
 
-salarié . convention collective . opérateurs voyages et guides . salaire minimum conventionnel:
+paie . convention collective . opérateurs voyages et guides . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel brut à temps plein, proratisé selon la quotité de travail.
   applicable si: convention collective = 'opérateurs voyages et guides'
@@ -29,7 +29,7 @@ salarié . convention collective . opérateurs voyages et guides . salaire minim
     - grille mensuelle
     - contrat . temps de travail . quotité
 
-salarié . convention collective . opérateurs voyages et guides . grille mensuelle:
+paie . convention collective . opérateurs voyages et guides . grille mensuelle:
   titre: Minimum mensuel brut à temps plein
   description: Grille de l'accord du 31 janvier 2025, applicable au 1er février 2025.
   applicable si: convention collective = 'opérateurs voyages et guides'
@@ -51,14 +51,14 @@ salarié . convention collective . opérateurs voyages et guides . grille mensue
       alors: 3075.50 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . opérateurs voyages et guides . groupe hors grille:
+paie . convention collective . opérateurs voyages et guides . groupe hors grille:
   titre: Groupe absent de la grille
   applicable si: convention collective = 'opérateurs voyages et guides'
   valeur:
     toutes ces conditions:
       - grille mensuelle = 0 €/mois
 
-salarié . convention collective . opérateurs voyages et guides . audit paie:
+paie . convention collective . opérateurs voyages et guides . audit paie:
   titre: Éléments conventionnels modélisés et non automatisés
   description: >-
     La version modélise les minima mensuels de l'accord du 31 janvier 2025.

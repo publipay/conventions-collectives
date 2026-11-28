@@ -19,7 +19,7 @@ publiées pour l'historique ; un consommateur qui choisit la version par date do
 ## Versions antérieures, plus utilisées
 
 Modèle `3212-travaux-publics-cadres`, version `2024.1`, espace de noms
-`salarié . convention collective . travaux publics cadres`.
+`paie . convention collective . travaux publics cadres`.
 
 ## Statut officiel vérifié au 12 octobre 2026
 

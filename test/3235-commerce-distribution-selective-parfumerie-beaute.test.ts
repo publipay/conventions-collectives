@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const name = "3235-commerce-distribution-selective-parfumerie-beaute";
 const value = "commerce de détail distribution sélective parfumerie beauté";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 describe("IDCC 3235 — 2025.1 formation et audit paie", () => {
   it("calculates sourced employer contributions and stays isolated", async () => {
@@ -20,12 +20,12 @@ describe("IDCC 3235 — 2025.1 formation et audit paie", () => {
       assert.ok(ruleName === namespace || ruleName.startsWith(`${namespace} . `), ruleName);
       assert.ok(!(ruleName in rules), `Duplicate modele-social rule: ${ruleName}`);
     }
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
     Object.assign(rules, extension);
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . effectif entreprise`]: "10 salarié",
       [`${namespace} . assiette annuelle formation`]: "100000 €/an",
       [`${namespace} . assiette annuelle CDD`]: "20000 €/an",
@@ -38,7 +38,7 @@ describe("IDCC 3235 — 2025.1 formation et audit paie", () => {
     assert.equal(Math.round((engine.evaluate(`${namespace} . contribution CPF CDD`).nodeValue as number) * 100) / 100, 200);
     assert.equal(engine.evaluate(`${namespace} . audit paie`).nodeValue, true);
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . effectif entreprise`]: "11 salarié",
       [`${namespace} . assiette annuelle formation`]: "100000 €/an",
       [`${namespace} . assiette annuelle CDD`]: "0 €/an",
@@ -46,7 +46,7 @@ describe("IDCC 3235 — 2025.1 formation et audit paie", () => {
     });
     assert.equal(engine.evaluate(`${namespace} . taux contribution formation`).nodeValue, 1);
     assert.equal(engine.evaluate(`${namespace} . taux taxe apprentissage`).nodeValue, 0.44);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . audit paie`).nodeValue, null);
   });
 });

@@ -16,7 +16,7 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const PMSS = 4005;
-const HEALTH = "salarié . cotisations . prévoyances . santé";
+const HEALTH = "paie . cotisations . santé . complémentaire santé";
 
 const SCHEMES = [
   { agreement: "1261-acteurs-lien-social-familial", version: "2026.13", value: "acteurs du lien social et familial", rate: 0.016, employerShare: 0.6 },
@@ -30,39 +30,39 @@ for (const { agreement, version: name, value, rate, employerShare } of SCHEMES) 
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === name);
   assert.ok(version, `${agreement} ${name}`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], value],
   } as Rule;
   Object.assign(rules, await version.loadRules());
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
-  const namespace = `salarié . convention collective . ${value} . santé`;
+  const namespace = `paie . convention collective . ${value} . santé`;
   const evaluate = (rule: string) => cents(engine.evaluate(`${HEALTH} . ${rule}`).nodeValue);
 
   describe(`${agreement} ${name} — health insurance scheme`, () => {
     it("computes the conventional premium and its employer share", () => {
-      engine.setSituation({ "salarié . convention collective": `'${value}'` });
+      engine.setSituation({ "paie . convention collective": `'${value}'` });
       const premium = PMSS * rate;
       assert.equal(evaluate("montant"), cents(premium));
-      assert.equal(evaluate("employeur"), cents(premium * employerShare));
-      assert.equal(evaluate("salarié"), cents(premium * (1 - employerShare)));
+      assert.equal(evaluate("part employeur"), cents(premium * employerShare));
+      assert.equal(evaluate("part salarié"), cents(premium * (1 - employerShare)));
     });
 
     it("takes a premium and an employer share set on its rules", () => {
       engine.setSituation({
-        "salarié . convention collective": `'${value}'`,
+        "paie . convention collective": `'${value}'`,
         [`${namespace} . montant`]: "120 €/mois",
         [`${namespace} . taux employeur`]: "75 %",
       });
-      assert.equal(evaluate("employeur"), 90);
-      assert.equal(evaluate("salarié"), 30);
+      assert.equal(evaluate("part employeur"), 90);
+      assert.equal(evaluate("part salarié"), 30);
     });
 
     it("leaves modele-social's default to the other agreements", () => {
-      engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+      engine.setSituation({ "paie . convention collective": "'droit commun'" });
       assert.equal(evaluate("montant"), 40);
-      assert.equal(evaluate("employeur"), 20);
+      assert.equal(evaluate("part employeur"), 20);
     });
   });
 }

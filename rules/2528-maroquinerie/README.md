@@ -6,7 +6,7 @@ La version `2026.1` modélise l'accord du **18 février 2026** relatif aux salai
 
 - grille mensuelle de la maroquinerie, articles de voyage, chasse-sellerie, gainerie et bracelets en cuir, pour les catégories ouvrier, employé, technicien/agent de maîtrise (TAM) et cadre ;
 - classifications saisies sous la forme `catégorie niveau` (par exemple `TAM III` ou `cadre IV`) ; les échelons sont définis dans l'entreprise et ne modifient pas le minimum ;
-- proratisation selon `salarié . contrat . temps de travail . quotité` ;
+- proratisation selon `paie . contrat . temps de travail . quotité` ;
 - détection des classifications hors grille.
 
 Les grilles distinctes de la ganterie de peau, de la tannerie-mégisserie et de la cordonnerie multiservice ne sont pas modélisées dans cette version. Les primes, frais de santé, prévoyance, formation, AT/MP, forfaits et exonérations ne sont pas calculés automatiquement : l'accord salarial ne fournit pas de règle générique supplémentaire nécessaire aux endpoints standards de paie.

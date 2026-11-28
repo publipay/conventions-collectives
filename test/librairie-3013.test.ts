@@ -6,23 +6,23 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3013-librairie";
 const value = "librairie";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 // The conventional contributions the agreement adds, on rules of its own.
 const CONVENTIONAL_CONTRIBUTIONS = /financement du paritarisme|cotisations employeur avec|formation professionnelle conventionnelle/;
 const version = COMPILED_VERSIONS[agreement]?.find((entry: { version: string }) => entry.version === "2026.5");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function setLevel(level: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . niveau`]: `'${level}'`,
-    "salarié . contrat . temps de travail . quotité": "100%",
+    "paie . contrat . temps de travail . quotité": "100%",
   });
 }
 
@@ -38,7 +38,7 @@ describe("IDCC 3013 — 2026.5 salary minimums and payroll audit", () => {
 
   it("prorates the minimum once for part-time work", () => {
     setLevel("8");
-    engine.setSituation({ "salarié . convention collective": `'${value}'`, [`${namespace} . niveau`]: "'8'", "salarié . contrat . temps de travail . quotité": "50%" });
+    engine.setSituation({ "paie . convention collective": `'${value}'`, [`${namespace} . niveau`]: "'8'", "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(minimum(), 1213);
   });
 
@@ -49,7 +49,7 @@ describe("IDCC 3013 — 2026.5 salary minimums and payroll audit", () => {
 
   it("is isolated from another convention", () => {
     setLevel("8");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 

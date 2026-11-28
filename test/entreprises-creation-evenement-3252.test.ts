@@ -6,15 +6,15 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3252-entreprises-creation-evenement";
 const value = "entreprises au service de la création et de l'événement";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf(revision: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === revision);
   assert.ok(version, revision);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   return { engine, version };
@@ -28,8 +28,8 @@ type Revision = keyof typeof engines;
 function evaluate(revision: Revision, rule: string, situation: Record<string, string | number> = {}) {
   const { engine } = engines[revision];
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
-    "salarié . contrat . temps de travail . quotité": "100%",
+    "paie . convention collective": `'${value}'`,
+    "paie . contrat . temps de travail . quotité": "100%",
     ...Object.fromEntries(Object.entries(situation).map(([name, v]) => [`${namespace} . ${name}`, v])),
   });
   return engine.evaluate(`${namespace} . ${rule}`).nodeValue;
@@ -38,8 +38,8 @@ const round2 = (x: unknown) => Math.round((x as number) * 100) / 100;
 function minimum(revision: Revision, level: string, seniority = 0, quota = "100%") {
   const { engine } = engines[revision];
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . convention collective": `'${value}'`,
+    "paie . contrat . temps de travail . quotité": quota,
     [`${namespace} . classification`]: `'${level}'`,
     [`${namespace} . ancienneté cumulée sur le poste`]: `${seniority} an`,
   });
@@ -92,7 +92,7 @@ describe("IDCC 3252, monthly minimum by level and seniority", () => {
   it("has the audit flag off and is inapplicable for another agreement", () => {
     assert.equal(evaluate("2026.2", "audit paie"), false);
     const { engine } = engines["2026.2"];
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

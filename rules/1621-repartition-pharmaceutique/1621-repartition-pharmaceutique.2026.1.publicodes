@@ -17,17 +17,17 @@ sources:
     brochure 3262, IDCC 1621 ; le présent modèle couvre les rémunérations mensuelles
     brutes minimales garanties pour 151,67 heures.
 ---
-salarié . convention collective . répartition pharmaceutique:
+paie . convention collective . répartition pharmaceutique:
   titre: Répartition pharmaceutique (IDCC 1621)
   valeur: convention collective = 'répartition pharmaceutique'
 
-salarié . convention collective . répartition pharmaceutique . coefficient:
+paie . convention collective . répartition pharmaceutique . coefficient:
   titre: Coefficient de classification
   description: Coefficient figurant dans la grille conventionnelle des rémunérations minimales garanties.
   applicable si: convention collective = 'répartition pharmaceutique'
   par défaut: 0
 
-salarié . convention collective . répartition pharmaceutique . salaire minimum conventionnel:
+paie . convention collective . répartition pharmaceutique . salaire minimum conventionnel:
   titre: Rémunération mensuelle brute minimale garantie
   description: Minimum mensuel pour 151,67 heures, proratisé selon la quotité de travail.
   applicable si: convention collective = 'répartition pharmaceutique'
@@ -36,7 +36,7 @@ salarié . convention collective . répartition pharmaceutique . salaire minimum
     - salaire minimum conventionnel . temps plein
     - contrat . temps de travail . quotité
 
-salarié . convention collective . répartition pharmaceutique . salaire minimum conventionnel . temps plein:
+paie . convention collective . répartition pharmaceutique . salaire minimum conventionnel . temps plein:
   titre: Rémunération mensuelle brute minimale garantie à temps plein
   unité: €/mois
   arrondi: 2 décimales
@@ -117,7 +117,7 @@ salarié . convention collective . répartition pharmaceutique . salaire minimum
       alors: 7178.9 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . répartition pharmaceutique . coefficient hors grille:
+paie . convention collective . répartition pharmaceutique . coefficient hors grille:
   titre: Coefficient absent de la grille modélisée
   description: Les coefficients non listés dans l'annexe salariale ne sont pas extrapolés.
   applicable si: convention collective = 'répartition pharmaceutique'
@@ -160,7 +160,7 @@ salarié . convention collective . répartition pharmaceutique . coefficient hor
     - coefficient != 700
     - coefficient != 800
 
-salarié . convention collective . répartition pharmaceutique . audit paie:
+paie . convention collective . répartition pharmaceutique . audit paie:
   titre: Éléments conventionnels modélisés et non automatisés
   description: >-
     Le modèle couvre uniquement les rémunérations mensuelles minimales garanties.

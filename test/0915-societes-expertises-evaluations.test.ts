@@ -11,22 +11,22 @@ describe("IDCC 915 — sociétés d'expertises et d'évaluations", () => {
     const extension = await version.loadRules();
     const engine = new Engine({ ...modeleSocial, ...extension }, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'sociétés d'expertises et d'évaluations'",
-      "salarié . convention collective . sociétés d'expertises et d'évaluations . niveau": `'${level}'`,
-      "salarié . contrat . statut cadre": "non",
-      "salarié . contrat . temps de travail . quotité": quotient,
+      "paie . convention collective": "'sociétés d'expertises et d'évaluations'",
+      "paie . convention collective . sociétés d'expertises et d'évaluations . niveau": `'${level}'`,
+      "paie . contrat . statut cadre": "non",
+      "paie . contrat . temps de travail . quotité": quotient,
     } as any);
     return engine;
   }
 
   it("evaluates the sourced N 5 annual minimum and prorates it", async () => {
     const engine = await engineFor("N 5", "50%");
-    assert.equal(engine.evaluate("salarié . convention collective . sociétés d'expertises et d'évaluations . salaire minimum annuel conventionnel").nodeValue, 13519.5);
+    assert.equal(engine.evaluate("paie . convention collective . sociétés d'expertises et d'évaluations . salaire minimum annuel conventionnel").nodeValue, 13519.5);
   });
 
   it("marks a classification outside the modeled grid", async () => {
     const engine = await engineFor("N 11");
-    assert.equal(engine.evaluate("salarié . convention collective . sociétés d'expertises et d'évaluations . niveau hors grille").nodeValue, true);
-    assert.equal(engine.evaluate("salarié . convention collective . sociétés d'expertises et d'évaluations . salaire minimum annuel conventionnel").nodeValue, 0);
+    assert.equal(engine.evaluate("paie . convention collective . sociétés d'expertises et d'évaluations . niveau hors grille").nodeValue, true);
+    assert.equal(engine.evaluate("paie . convention collective . sociétés d'expertises et d'évaluations . salaire minimum annuel conventionnel").nodeValue, 0);
   });
 });

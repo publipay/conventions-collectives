@@ -22,24 +22,24 @@ sources:
     Non vérifié : le texte ne dit pas si le taux s'applique par année révolue entre deux paliers ; le modèle
     retient le dernier palier atteint.
 ---
-salarié . convention collective . distribution logistique énergies:
+paie . convention collective . distribution logistique énergies:
   titre: Distribution, logistique et services de proximité (IDCC 1408)
   valeur: convention collective = 'distribution logistique énergies'
 
-salarié . convention collective . distribution logistique énergies . coefficient:
+paie . convention collective . distribution logistique énergies . coefficient:
   titre: Coefficient de classification
   description: Coefficient de la grille des minima mensuels.
   applicable si: convention collective = 'distribution logistique énergies'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . distribution logistique énergies . salaire minimum conventionnel:
+paie . convention collective . distribution logistique énergies . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel brut à temps plein, proratisé selon la quotité de travail.
   applicable si: convention collective = 'distribution logistique énergies'
   unité: €/mois
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . distribution logistique énergies . grille:
+paie . convention collective . distribution logistique énergies . grille:
   titre: Grille mensuelle 2026
   applicable si: convention collective = 'distribution logistique énergies'
   unité: €/mois
@@ -78,27 +78,27 @@ salarié . convention collective . distribution logistique énergies . grille:
       alors: 7597.85 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . distribution logistique énergies . coefficient hors grille:
+paie . convention collective . distribution logistique énergies . coefficient hors grille:
   titre: Coefficient absent de la grille
   description: Le coefficient n'existe pas dans la grille des minima 2026.
   applicable si: convention collective = 'distribution logistique énergies'
   valeur: grille = 0 €/mois
 
-salarié . convention collective . distribution logistique énergies . ancienneté:
+paie . convention collective . distribution logistique énergies . ancienneté:
   titre: Ancienneté conventionnelle
   description: Ancienneté ouvrant droit à la prime d'ancienneté.
   applicable si: convention collective = 'distribution logistique énergies'
   unité: années
   par défaut: 0 années
 
-salarié . convention collective . distribution logistique énergies . prime d'ancienneté:
+paie . convention collective . distribution logistique énergies . prime d'ancienneté:
   titre: Prime mensuelle d'ancienneté
   description: Prime calculée sur le salaire minimum conventionnel après proratisation.
   applicable si: convention collective = 'distribution logistique énergies'
   unité: €/mois
   valeur: salaire minimum conventionnel * taux prime d'ancienneté
 
-salarié . convention collective . distribution logistique énergies . coefficient ouvrant droit à la prime:
+paie . convention collective . distribution logistique énergies . coefficient ouvrant droit à la prime:
   titre: Coefficient ouvrant droit à la prime d'ancienneté
   description: L'annexe ne publie la prime d'ancienneté que pour les coefficients 200 à 320 ; les coefficients 400 à 460 n'y ouvrent pas droit.
   applicable si: convention collective = 'distribution logistique énergies'
@@ -113,7 +113,7 @@ salarié . convention collective . distribution logistique énergies . coefficie
     - coefficient = 310
     - coefficient = 320
 
-salarié . convention collective . distribution logistique énergies . taux prime d'ancienneté:
+paie . convention collective . distribution logistique énergies . taux prime d'ancienneté:
   titre: Taux de prime d'ancienneté
   applicable si: convention collective = 'distribution logistique énergies'
   unité: '%'

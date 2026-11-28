@@ -9,13 +9,13 @@ describe("IDCC 2972 personnel sédentaire des entreprises de navigation", () => 
     const version = COMPILED_VERSIONS["2972-navigation-personnel-sedentaire"]?.find((v) => v.version === "2026.1");
     assert.ok(version);
     const rules: Record<string, Rule> = { ...modeleSocial, ...(await version.loadRules()) };
-    const namespace = "salarié . convention collective . personnel sédentaire entreprises navigation";
+    const namespace = "paie . convention collective . personnel sédentaire entreprises navigation";
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'personnel sédentaire entreprises navigation'",
+      "paie . convention collective": "'personnel sédentaire entreprises navigation'",
       [`${namespace} . niveau`]: "'I'",
-      "salarié . contrat . statut cadre": "non",
-      "salarié . contrat . temps de travail . quotité": "80 %",
+      "paie . contrat . statut cadre": "non",
+      "paie . contrat . temps de travail . quotité": "80 %",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue, 18083.44);
   });
@@ -24,12 +24,12 @@ describe("IDCC 2972 personnel sédentaire des entreprises de navigation", () => 
     const version = COMPILED_VERSIONS["2972-navigation-personnel-sedentaire"]?.find((v) => v.version === "2026.1");
     assert.ok(version);
     const rules: Record<string, Rule> = { ...modeleSocial, ...(await version.loadRules()) };
-    const namespace = "salarié . convention collective . personnel sédentaire entreprises navigation";
+    const namespace = "paie . convention collective . personnel sédentaire entreprises navigation";
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'personnel sédentaire entreprises navigation'",
+      "paie . convention collective": "'personnel sédentaire entreprises navigation'",
       [`${namespace} . niveau`]: "'X'",
-      "salarié . contrat . statut cadre": "non",
+      "paie . contrat . statut cadre": "non",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue, 0);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, true);

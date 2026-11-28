@@ -17,11 +17,11 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const VALUE = "bâtiment et travaux publics";
 function withValue(rules: Record<string, Rule>): Record<string, Rule> {
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  return { ...rules, "salarié . convention collective": { ...choice, "une possibilité": [...choice["une possibilité"], VALUE] } as Rule };
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  return { ...rules, "paie . convention collective": { ...choice, "une possibilité": [...choice["une possibilité"], VALUE] } as Rule };
 }
 
-const BTP = "salarié . convention collective . bâtiment et travaux publics";
+const BTP = "paie . convention collective . bâtiment et travaux publics";
 const P = `${BTP} . petits déplacements`;
 
 type Scale = {
@@ -114,8 +114,8 @@ type Situation = Record<string, string>;
 
 function evaluate(engine: Engine, rule: string, situation: Situation) {
   engine.setSituation({
-    "salarié . convention collective": "'bâtiment et travaux publics'",
-    "salarié . contrat . salaire brut": "2500 €/mois",
+    "paie . convention collective": "'bâtiment et travaux publics'",
+    "paie . contrat . salaire de base": "2500 €/mois",
     [`${BTP} . catégorie`]: "'ouvrier'",
     ...situation,
   });
@@ -127,7 +127,7 @@ const amount = (engine: Engine, rule: string, situation: Situation) =>
 
 /** One day in a zone, or one meal, on a date in a département. */
 const day = (dept: string, date: string, zone: string | null, extra: Situation = {}): Situation => ({
-  date,
+  "paie . date": date,
   [`${P} . département`]: `'${dept}'`,
   ...(zone === null ? { [`${P} . repas`]: "1 repas/mois" } : { [`${P} . jours zone ${zone}`]: "1 jour/mois" }),
   ...extra,
@@ -144,7 +144,7 @@ function dayBefore(date: string): string {
 function checkScales(engine: Engine, scales: Scale[]) {
   for (const scale of scales) {
     const size: Situation =
-      scale.small === null ? {} : { "entreprise . salariés . effectif": scale.small ? "5 employé" : "50 employé" };
+      scale.small === null ? {} : { "paie . employeur . effectif": scale.small ? "5 employé" : "50 employé" };
     it(`${scale.id}, from ${scale.since}${scale.until ? ` to ${scale.until}` : ""}`, () => {
       for (const dept of scale.depts) {
         for (const date of [scale.since, ...(scale.until ? [dayBefore(scale.until)] : [])]) {
@@ -173,12 +173,12 @@ describe("building agreements — small travel scales (2026.6)", () => {
     for (let n = 1; n <= 95; n++) {
       const dept = String(n).padStart(2, "0");
       assert.ok(depts.has(dept), dept);
-      assert.equal(evaluate(building, `${P} . barème applicable`, day(dept, "01/01/2026", "2", { "entreprise . salariés . effectif": "50 employé" })), true, dept);
+      assert.equal(evaluate(building, `${P} . barème applicable`, day(dept, "01/01/2026", "2", { "paie . employeur . effectif": "50 employé" })), true, dept);
     }
   });
 
   it("has no scale before 2026, overseas, or without a département", () => {
-    for (const situation of [day("75", "31/12/2025", "2"), day("974", "01/10/2026", "2"), { date: "01/10/2026", [`${P} . jours zone 2`]: "1 jour/mois" }]) {
+    for (const situation of [day("75", "31/12/2025", "2"), day("974", "01/10/2026", "2"), { "paie . date": "01/10/2026", [`${P} . jours zone 2`]: "1 jour/mois" }]) {
       assert.equal(evaluate(building, `${P} . saisie hors barème`, situation), true);
       assert.equal(amount(building, `${P} . indemnité de trajet`, situation), 0);
     }
@@ -212,7 +212,7 @@ describe("public works agreements — small travel scales (2026.5)", () => {
 
 describe("small travel allowances — social treatment", () => {
   const month: Situation = {
-    date: "01/10/2026",
+    "paie . date": "01/10/2026",
     [`${P} . département`]: "'75'",
     [`${P} . jours zone 3`]: "10 jour/mois",
     [`${P} . repas`]: "10 repas/mois",
@@ -225,11 +225,11 @@ describe("small travel allowances — social treatment", () => {
   });
 
   it("adds the travel time allowance and the meal excess to the gross, and the exempt part to the net", () => {
-    const gross = (s: Situation) => amount(building, "salarié . rémunération . brut", s);
-    const base = { date: "01/10/2026", [`${P} . département`]: "'75'" };
+    const gross = (s: Situation) => amount(building, "paie . assiettes . brut", s);
+    const base = { "paie . date": "01/10/2026", [`${P} . département`]: "'75'" };
     assert.equal(Math.round((gross(month) - gross(base)) * 100) / 100, 50.7 + 14.5);
-    const exempt = (s: Situation) => amount(building, "salarié . rémunération . frais professionnels . déductible", s);
+    const exempt = (s: Situation) => amount(building, "paie . frais . déductible", s);
     assert.equal(Math.round((exempt(month) - exempt(base)) * 100) / 100, 50.7 + 104);
-    assert.equal(amount(building, "salarié . rémunération . primes . activité . conventionnelles", month), 50.7);
+    assert.equal(amount(building, "paie . salaire . primes . activité . conventionnelles", month), 50.7);
   });
 });

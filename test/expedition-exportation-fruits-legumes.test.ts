@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1405-expedition-exportation-fruits-legumes";
 const value = "expédition exportation fruits légumes";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.1");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
@@ -23,11 +23,11 @@ function setSituation(
   quota = "100%",
 ) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . secteur`]: `'${secteur}'`,
     [`${namespace} . niveau`]: `'${niveau}'`,
     ...(echelon === undefined ? {} : { [`${namespace} . échelon`]: `'${echelon}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -71,7 +71,7 @@ describe("IDCC 1405 — 2026.1 minimum salaries", () => {
 
   it("leaves the model inapplicable for another agreement", () => {
     setSituation("fruits et légumes", "I");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 });
@@ -86,10 +86,10 @@ describe("IDCC 1405 — 2026.3 (avenants n° 33 and n° 14)", async () => {
   const revisedEngine = new Engine(revisedRules, { logger: { log() {}, warn() {}, error() {} } });
   const evaluate = (secteur: string | undefined, niveau: string, rule = "salaire minimum conventionnel", quota = "100%") => {
     revisedEngine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       ...(secteur === undefined ? {} : { [`${namespace} . secteur`]: `'${secteur}'` }),
       [`${namespace} . niveau`]: `'${niveau}'`,
-      "salarié . contrat . temps de travail . quotité": quota,
+      "paie . contrat . temps de travail . quotité": quota,
     });
     return revisedEngine.evaluate(`${namespace} . ${rule}`).nodeValue;
   };

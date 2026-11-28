@@ -16,8 +16,8 @@ async function engineOf(agreement: string, value: string, version: string) {
   const found = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === version);
   assert.ok(found, `${agreement} ${version}`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
@@ -31,14 +31,14 @@ const round = (value: unknown) => {
 };
 
 describe("IDCC 1483 — seniority bonus apart from the minimum", async () => {
-  const namespace = "salarié . convention collective . commerce de détail habillement";
+  const namespace = "paie . convention collective . commerce de détail habillement";
   for (const version of ["2026.3"]) {
     const { found, engine } = await engineOf("1483-commerce-detail-habillement-textiles", "commerce de détail habillement", version);
     const evaluate = (level: string, hireDate: string, extra: Record<string, string> = {}) => {
       engine.setSituation({
-        date: "01/10/2026",
-        "salarié . convention collective": "'commerce de détail habillement'",
-        "salarié . contrat . date d'embauche": hireDate,
+        "paie . date": "01/10/2026",
+        "paie . convention collective": "'commerce de détail habillement'",
+        "paie . contrat . date d'embauche": hireDate,
         [`${namespace} . niveau`]: `'${level}'`,
         ...extra,
       });
@@ -66,8 +66,8 @@ describe("IDCC 1483 — seniority bonus apart from the minimum", async () => {
 
     it(`${version}: prorates the bonus by working time`, () => {
       const halfTime = {
-        "salarié . contrat . temps de travail . temps partiel": "oui",
-        "salarié . contrat . temps de travail . temps partiel . heures par semaine": "17.5 heure/semaine",
+        "paie . contrat . temps de travail . temps partiel": "oui",
+        "paie . contrat . temps de travail . temps partiel . heures par semaine": "17.5 heure/semaine",
       };
       assert.deepEqual(evaluate("3", "01/01/2017", halfTime), { minimum: 921.5, bonus: 32.5 });
     });
@@ -75,12 +75,12 @@ describe("IDCC 1483 — seniority bonus apart from the minimum", async () => {
 });
 
 describe("IDCC 3127 — 2024.3, hourly bonus on the hours of the month", async () => {
-  const namespace = "salarié . convention collective . services à la personne";
+  const namespace = "paie . convention collective . services à la personne";
   const { engine } = await engineOf("3127-services-personne", "services à la personne", "2024.3");
   const bonus = (years: number, extra: Record<string, string> = {}) => {
     engine.setSituation({
-      date: "01/10/2026",
-      "salarié . convention collective": "'services à la personne'",
+      "paie . date": "01/10/2026",
+      "paie . convention collective": "'services à la personne'",
       [`${namespace} . emploi-repère`]: "'jardinage'",
       [`${namespace} . ancienneté`]: `${years} an`,
       ...extra,
@@ -97,10 +97,10 @@ describe("IDCC 3127 — 2024.3, hourly bonus on the hours of the month", async (
 
   it("counts the hours of a part-time contract and the overtime", () => {
     const partTime = {
-      "salarié . contrat . temps de travail . temps partiel": "oui",
-      "salarié . contrat . temps de travail . temps partiel . heures par semaine": "17.5 heure/semaine",
+      "paie . contrat . temps de travail . temps partiel": "oui",
+      "paie . contrat . temps de travail . temps partiel . heures par semaine": "17.5 heure/semaine",
     };
     assert.equal(bonus(10, partTime), round(0.25 * (151.67 / 2)));
-    assert.equal(bonus(10, { "salarié . temps de travail . heures supplémentaires": "10 heure/mois" }), round(0.25 * 161.67));
+    assert.equal(bonus(10, { "paie . temps de travail . heures supplémentaires": "10 heure/mois" }), round(0.25 * 161.67));
   });
 });

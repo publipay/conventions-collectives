@@ -34,25 +34,25 @@ const COLUMN_YEARS = [0, 3, 6, 9, 12, 15];
 
 const agreement = "1607-jeux-jouets";
 const value = "jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf(revision: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry: { version: string }) => entry.version === revision);
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   return { version, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
 }
 
 function minimum(engine: Engine, coefficient: number, years?: number, quota = "100%"): number {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . coefficient`]: coefficient,
     ...(years === undefined ? {} : { [`${namespace} . ancienneté en années`]: `${years} an` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
   const result = engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue;
   assert.equal(typeof result, "number");
@@ -110,13 +110,13 @@ describe("IDCC 1607 — 2026.5 keeps the training contribution of 2026.2", async
   it("applies the contribution by workforce band", () => {
     for (const [effectif, expected] of [[9, 18], [10, 33], [299, 33], [300, 36]] as const) {
       engine.setSituation({
-        "salarié . convention collective": `'${value}'`,
+        "paie . convention collective": `'${value}'`,
         [`${namespace} . coefficient`]: 200,
-        "salarié . cotisations . assiette": "3000 €/mois",
-        "entreprise . salariés . effectif": effectif,
+        "paie . assiettes . cotisations": "3000 €/mois",
+        "paie . employeur . effectif": effectif,
       });
       // The legal contribution and the agreement's own line, together.
-      const total = (engine.evaluate("salarié . cotisations . formation professionnelle").nodeValue as number) +
+      const total = (engine.evaluate("paie . cotisations . autres employeur . formation professionnelle").nodeValue as number) +
         ((engine.evaluate(`${namespace} . formation professionnelle conventionnelle`).nodeValue as number | null) ?? 0);
       assert.equal(Math.round(total * 100) / 100, expected, String(effectif));
     }

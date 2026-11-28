@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1480-journalistes";
 const value = "journalistes";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2025.2");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -32,9 +32,9 @@ const MONTHLY: Record<string, number> = {
 
 function setSituation(group: string | undefined, quota?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(group === undefined ? {} : { [`${namespace} . groupe`]: `'${group}'` }),
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
   });
 }
 
@@ -82,7 +82,7 @@ describe("IDCC 1480 — 2025.2 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("4");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "groupe hors grille"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }
@@ -97,7 +97,7 @@ describe("IDCC 1480 — 2025.2, form of press", async () => {
   const revisionEngine = new Engine(revisionRules, { logger: { log() {}, warn() {}, error() {} } });
   const evaluate = (form: string, group: string, name: string) => {
     revisionEngine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . forme de presse`]: `'${form}'`,
       [`${namespace} . groupe`]: `'${group}'`,
     });

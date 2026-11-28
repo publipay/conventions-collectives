@@ -3,7 +3,7 @@
 > Les versions 2025.1 et 2026.1 ont été supprimées pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
 Modèle `3250-commissaires-justice`, versions `2025.1` et `2026.1`, espace de noms
-`salarié . convention collective . commissaires de justice et sociétés de ventes volontaires`.
+`paie . convention collective . commissaires de justice et sociétés de ventes volontaires`.
 
 ## Périmètre
 
@@ -66,4 +66,4 @@ aussi janvier à mars 2026 ; les versions antérieures à 2025 ne sont pas modé
 
 ## Contribution conventionnelle de formation
 
-Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,12 % de la masse salariale brute sous 11 salariés, 0,35 % à partir de 11 (article 48.1 de la convention, avenant n° 3 du 23 novembre 2023), versée à l'OPCO compétent. Le montant mensuel est une provision sur le brut du mois (KALITEXT000049095645). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,12 % de la masse salariale brute sous 11 salariés, 0,35 % à partir de 11 (article 48.1 de la convention, avenant n° 3 du 23 novembre 2023), versée à l'OPCO compétent. Le montant mensuel est une provision sur le brut du mois (KALITEXT000049095645). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.

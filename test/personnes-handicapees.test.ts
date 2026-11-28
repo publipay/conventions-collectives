@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0413-personnes-handicapees";
 const value = "personnes handicapées et inadaptées";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.1");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -21,12 +21,12 @@ const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }
 
 function setSituation(coefficient: number | undefined, options: { nexem?: boolean; quota?: string; internat?: boolean; cadre?: boolean } = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(coefficient === undefined ? {} : { [`${namespace} . coefficient`]: coefficient }),
     ...(options.nexem === undefined ? {} : { [`${namespace} . adhérent à Nexem`]: options.nexem ? "oui" : "non" }),
     ...(options.internat === undefined ? {} : { [`${namespace} . sujétion d'internat`]: options.internat ? "oui" : "non" }),
-    ...(options.quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": options.quota }),
-    ...(options.cadre === undefined ? {} : { "salarié . contrat . statut cadre": options.cadre ? "oui" : "non" }),
+    ...(options.quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": options.quota }),
+    ...(options.cadre === undefined ? {} : { "paie . contrat . statut cadre": options.cadre ? "oui" : "non" }),
   });
 }
 
@@ -87,7 +87,7 @@ describe("IDCC 413 — 2026.1 indexed salary", { concurrency: false }, () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation(434);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . coefficient hors grille`).nodeValue, null);
   });

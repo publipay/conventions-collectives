@@ -6,14 +6,14 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const model = "1351-prevention-securite";
 const value = "prévention et sécurité";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const list = COMPILED_VERSIONS[model]!;
 const version = list.find((entry) => entry.version === "2026.7");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...new Set([...choice["une possibilité"], value])],
 } as Rule;
@@ -22,8 +22,8 @@ const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }
 
 function setSituation(inputs: Record<string, string | number> = {}, context: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
-    "salarié . contrat . statut cadre": "non",
+    "paie . convention collective": `'${value}'`,
+    "paie . contrat . statut cadre": "non",
     [`${namespace} . catégorie`]: "'exploitation'",
     [`${namespace} . coefficient`]: 120,
     ...Object.fromEntries(Object.entries(inputs).map(([name, input]) => [`${namespace} . ${name}`, input])),
@@ -87,7 +87,7 @@ describe("IDCC 1351 — 2026.7, January to June 2026", () => {
   });
 
   it("prorates once for part-time work", () => {
-    setSituation({ coefficient: 150 }, { "salarié . contrat . temps de travail . quotité": "50%" });
+    setSituation({ coefficient: 150 }, { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(amount("salaire minimum conventionnel"), 1019.67);
   });
 
@@ -116,7 +116,7 @@ describe("IDCC 1351 — 2026.7, January to June 2026", () => {
   });
 
   it("keeps the 2002 provident contribution", () => {
-    setSituation({}, { "salarié . contrat . salaire brut": "3000 €/mois" });
+    setSituation({}, { "paie . contrat . salaire de base": "3000 €/mois" });
     assert.equal(amount("prévoyance"), 31.8);
   });
 });

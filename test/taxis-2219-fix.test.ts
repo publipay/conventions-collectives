@@ -4,14 +4,14 @@ import Engine, { type Rule } from "publicodes";
 import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
-const ns = "salarié . convention collective . taxis";
+const ns = "paie . convention collective . taxis";
 
 async function makeEngine() {
   const version = COMPILED_VERSIONS["2219-taxis"]?.find((v) => v.version === "2025.3");
   assert.ok(version);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], "taxis"])],
   } as Rule;
@@ -21,10 +21,10 @@ async function makeEngine() {
 
 function evaluate(engine: Engine, classification: string, rule: string, quotite?: string) {
   engine.setSituation({
-    "salarié . convention collective": "'taxis'",
+    "paie . convention collective": "'taxis'",
     [`${ns} . classification`]: `'${classification}'`,
-    "salarié . contrat . statut cadre": "non",
-    ...(quotite ? { "salarié . contrat . temps de travail . quotité": quotite } : {}),
+    "paie . contrat . statut cadre": "non",
+    ...(quotite ? { "paie . contrat . temps de travail . quotité": quotite } : {}),
   });
   return engine.evaluate(`${ns} . ${rule}`).nodeValue as number;
 }

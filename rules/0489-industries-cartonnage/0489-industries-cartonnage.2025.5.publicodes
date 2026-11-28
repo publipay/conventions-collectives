@@ -26,22 +26,22 @@ sources:
     lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051843319
 ---
-salarié . convention collective . industries du cartonnage:
+paie . convention collective . industries du cartonnage:
   titre: Industries du cartonnage (IDCC 489)
   valeur: convention collective = 'industries du cartonnage'
 
-salarié . convention collective . industries du cartonnage . catégorie:
+paie . convention collective . industries du cartonnage . catégorie:
   titre: Catégorie professionnelle
   description: Ouvriers, employés et agents de maîtrise, ou cadres.
   applicable si: convention collective = 'industries du cartonnage'
   par défaut: "'ouvriers employés et agents de maîtrise'"
 
-salarié . convention collective . industries du cartonnage . coefficient:
+paie . convention collective . industries du cartonnage . coefficient:
   titre: Coefficient de classification
   applicable si: convention collective = 'industries du cartonnage'
   par défaut: 180
 
-salarié . convention collective . industries du cartonnage . salaire minimum conventionnel:
+paie . convention collective . industries du cartonnage . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minima mensuels des ouvriers, employés et agents de maîtrise pour 151,67 heures, proratisés selon la quotité. Les cadres sont comparés sur leur garantie annuelle.
   applicable si: convention collective = 'industries du cartonnage'
@@ -49,7 +49,7 @@ salarié . convention collective . industries du cartonnage . salaire minimum co
   arrondi: 2 décimales
   valeur: grille mensuelle * contrat . temps de travail . quotité
 
-salarié . convention collective . industries du cartonnage . grille mensuelle:
+paie . convention collective . industries du cartonnage . grille mensuelle:
   titre: Minimum mensuel à temps plein
   applicable si: convention collective = 'industries du cartonnage'
   unité: €/mois
@@ -82,7 +82,7 @@ salarié . convention collective . industries du cartonnage . grille mensuelle:
       alors: 2822.58 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . industries du cartonnage . garantie annuelle cadre:
+paie . convention collective . industries du cartonnage . garantie annuelle cadre:
   titre: Garantie annuelle minimale des cadres
   applicable si: convention collective = 'industries du cartonnage'
   unité: €/an
@@ -101,7 +101,7 @@ salarié . convention collective . industries du cartonnage . garantie annuelle 
       alors: 66053 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . industries du cartonnage . classification hors grille:
+paie . convention collective . industries du cartonnage . classification hors grille:
   titre: Classification absente de la grille modélisée
   description: >-
     Le coefficient ne figure ni dans la grille mensuelle des ouvriers, employés et agents de
@@ -111,7 +111,7 @@ salarié . convention collective . industries du cartonnage . classification hor
     - grille mensuelle = 0 €/mois
     - garantie annuelle cadre = 0 €/an
 
-salarié . convention collective . industries du cartonnage . audit paie:
+paie . convention collective . industries du cartonnage . audit paie:
   titre: Audit conventionnel des rubriques de paie
   description: >-
     Audit explicite du texte salarial et de la convention IDCC 489 pour les cotisations salarié et employeur,
@@ -124,7 +124,7 @@ salarié . convention collective . industries du cartonnage . audit paie:
   applicable si: convention collective = 'industries du cartonnage'
   valeur: oui
 
-salarié . convention collective . industries du cartonnage . financement du paritarisme:
+paie . convention collective . industries du cartonnage . financement du paritarisme:
   titre: Contribution au financement du dialogue social
   description: |
     Contribution des entreprises au financement du dialogue social : 0,02 % de la masse
@@ -133,12 +133,12 @@ salarié . convention collective . industries du cartonnage . financement du par
   applicable si: convention collective = 'industries du cartonnage'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.02%
 
-salarié . convention collective . industries du cartonnage . cotisations employeur avec paritarisme:
+paie . convention collective . industries du cartonnage . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'industries du cartonnage'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

@@ -27,11 +27,11 @@ sources:
     salaire limité à quatre plafonds, répartie à parts égales ; pour les cadres, le financement
     patronal minimal obligatoire de 1,50 % de la tranche A au titre de la prévoyance des cadres.
 ---
-salarié . convention collective . boyauderie:
+paie . convention collective . boyauderie:
   titre: Boyauderie (IDCC 1543)
   valeur: convention collective = 'boyauderie'
 
-salarié . convention collective . boyauderie . coefficient:
+paie . convention collective . boyauderie . coefficient:
   titre: Coefficient hiérarchique
   description: |
     Coefficient de 125 à 345 par pas de 5 (niveaux I à VII : ouvriers et employés, puis
@@ -40,7 +40,7 @@ salarié . convention collective . boyauderie . coefficient:
   applicable si: convention collective = 'boyauderie'
   par défaut: 0
 
-salarié . convention collective . boyauderie . salaire minimum conventionnel:
+paie . convention collective . boyauderie . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire mensuel minimum garanti du coefficient pour 35 heures par semaine (151,67 heures
@@ -52,7 +52,7 @@ salarié . convention collective . boyauderie . salaire minimum conventionnel:
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . boyauderie . salaire minimum conventionnel . grille:
+paie . convention collective . boyauderie . salaire minimum conventionnel . grille:
   titre: Salaire mensuel minimum à temps plein
   description: |
     Article 1 de l'accord du 16 janvier 2026, de 1 835,60 € (coefficient 125) à 5 763,40 €
@@ -159,7 +159,7 @@ salarié . convention collective . boyauderie . salaire minimum conventionnel . 
       alors: 5763.40 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . boyauderie . coefficient hors grille:
+paie . convention collective . boyauderie . coefficient hors grille:
   titre: Coefficient absent de la grille
   description: Le coefficient n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'boyauderie'
@@ -167,7 +167,7 @@ salarié . convention collective . boyauderie . coefficient hors grille:
   # d'évaluation : la grille vaut donc 0 €/mois pour un coefficient inconnu.
   valeur: salaire minimum conventionnel . grille = 0 €/mois
 
-salarié . convention collective . boyauderie . prévoyance:
+paie . convention collective . boyauderie . prévoyance:
   titre: Prévoyance conventionnelle
   applicable si: convention collective = 'boyauderie'
   somme:
@@ -180,36 +180,36 @@ salarié . convention collective . boyauderie . prévoyance:
     1,50 % de la tranche A est calculé ; les garanties et cotisations complémentaires restent
     contractuelles.
 
-salarié . convention collective . boyauderie . prévoyance . employeur:
+paie . convention collective . boyauderie . prévoyance . employeur:
   applicable si: convention collective = 'boyauderie'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
   variations:
     - si: contrat . statut cadre = oui
       alors:
         barème:
-          assiette: salarié . cotisations . assiette . sans prévoyance
-          multiplicateur: salarié . temps de travail . plafond sécurité sociale
+          assiette: paie . assiettes . cotisations . sans prévoyance
+          multiplicateur: paie . assiettes . plafond sécurité sociale
           tranches:
             - taux: 1.50%
               plafond: 1
     - sinon:
         barème:
-          assiette: salarié . cotisations . assiette . sans prévoyance
-          multiplicateur: salarié . temps de travail . plafond sécurité sociale
+          assiette: paie . assiettes . cotisations . sans prévoyance
+          multiplicateur: paie . assiettes . plafond sécurité sociale
           tranches:
             - taux: 0.52%
               plafond: 4
 
-salarié . convention collective . boyauderie . prévoyance . salarié:
+paie . convention collective . boyauderie . prévoyance . salarié:
   applicable si: convention collective = 'boyauderie'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
   variations:
     - si: contrat . statut cadre = oui
       alors: 0 €/mois
     - sinon:
         barème:
-          assiette: salarié . cotisations . assiette . sans prévoyance
-          multiplicateur: salarié . temps de travail . plafond sécurité sociale
+          assiette: paie . assiettes . cotisations . sans prévoyance
+          multiplicateur: paie . assiettes . plafond sécurité sociale
           tranches:
             - taux: 0.52%
               plafond: 4

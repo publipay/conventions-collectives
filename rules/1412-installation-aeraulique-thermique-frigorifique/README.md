@@ -6,7 +6,7 @@
 
 Le fichier 2026.2 est applicable au 1er janvier 2026 et remplace la révision 2026.1 (même date d'effet), dont la grille annuelle était le mensuel multiplié par douze au lieu de la colonne « forfait annuel heures, base 1 607 heures » de l'annexe, et sans la colonne « forfait annuel jours, base 218 jours ». Il reprend l'avenant n° 77 du 26 mars 2026 relatif aux salaires minima, étendu par arrêté du 11 juin 2026 publié au Journal officiel du 27 juin 2026 (NOR TRST2615573A). Les références officielles figurent dans les métadonnées du fichier source.
 
-La valeur Publicodes est `installation aeraulique thermique frigorifique` ; les règles sont sous `salarié . convention collective . installation aeraulique thermique frigorifique`.
+La valeur Publicodes est `installation aeraulique thermique frigorifique` ; les règles sont sous `paie . convention collective . installation aeraulique thermique frigorifique`.
 
 ## Règles implémentées
 
@@ -30,7 +30,7 @@ Les montants des coefficients 370, 375 et 380 concernent les jeunes diplômés d
 
 ## Contribution conventionnelle de formation
 
-La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle des entreprises de moins de 11 salariés : 0,1 % du revenu d'activité, de 2026 à 2030 (avenant n° 4 du 22 mai 2025), versée à l'OPCO des entreprises de proximité. Le montant mensuel est une provision : 0,1 % du brut du mois (KALITEXT000052283480). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle des entreprises de moins de 11 salariés : 0,1 % du revenu d'activité, de 2026 à 2030 (avenant n° 4 du 22 mai 2025), versée à l'OPCO des entreprises de proximité. Le montant mensuel est une provision : 0,1 % du brut du mois (KALITEXT000052283480). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
 
 ## Version 2026.4
 

@@ -6,24 +6,24 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "2494-cooperation-maritime";
 const value = "coopération maritime";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf() {
   const version = COMPILED_VERSIONS[agreement]?.find((entry: { version: string }) => entry.version === "2026.2");
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   return { version, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
 }
 
 function setSituation(engine: Engine, classification: string, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . niveau et échelon`]: `'${classification}'`,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -68,7 +68,7 @@ describe("IDCC 2494 — coopération maritime salary minima", async () => {
 
   it("is inapplicable to another collective agreement", () => {
     setSituation(engine, "3.2");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, null);
   });

@@ -33,15 +33,15 @@ sources:
     salarié », versée à l'OPCO Afdas. Texte lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000045847596
 ---
-salarié . convention collective . hôtellerie de plein air:
+paie . convention collective . hôtellerie de plein air:
   titre: Hôtellerie de plein air (IDCC 1631)
   valeur: convention collective = 'hôtellerie de plein air'
-salarié . convention collective . hôtellerie de plein air . coefficient:
+paie . convention collective . hôtellerie de plein air . coefficient:
   titre: Coefficient de classification
   description: Coefficient fourni par l'application. Seuls les coefficients explicitement sourcés dans cette version sont modélisés.
   applicable si: convention collective = 'hôtellerie de plein air'
   par défaut: 0
-salarié . convention collective . hôtellerie de plein air . salaire minimum conventionnel . grille:
+paie . convention collective . hôtellerie de plein air . salaire minimum conventionnel . grille:
   titre: Salaire minimum mensuel brut à temps plein
   description: Montants mensuels bruts de l'annexe 1 de l'avenant n° 47, applicables à compter du 1er mai 2026.
   applicable si: convention collective = 'hôtellerie de plein air'
@@ -172,7 +172,7 @@ salarié . convention collective . hôtellerie de plein air . salaire minimum co
     - si: coefficient = 700
       alors: 5236.92 €/mois
     - sinon: 0 €/mois
-salarié . convention collective . hôtellerie de plein air . salaire minimum conventionnel:
+paie . convention collective . hôtellerie de plein air . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel brut de la grille modélisée, proratisé selon la quotité de travail. Les autres coefficients de l'avenant restent à fournir par l'appelant tant qu'ils ne sont pas intégrés dans une nouvelle version.
   applicable si:
@@ -180,9 +180,9 @@ salarié . convention collective . hôtellerie de plein air . salaire minimum co
       - convention collective = 'hôtellerie de plein air'
       - salaire minimum conventionnel . grille > 0 €/mois
   unité: €/mois
-  valeur: salaire minimum conventionnel . grille * salarié . contrat . temps de travail . quotité
+  valeur: salaire minimum conventionnel . grille * paie . contrat . temps de travail . quotité
 
-salarié . convention collective . hôtellerie de plein air . financement du paritarisme:
+paie . convention collective . hôtellerie de plein air . financement du paritarisme:
   titre: Contribution au financement du paritarisme
   description: |
     Contribution des entreprises au financement du paritarisme : 25 € par an et par SIRET et
@@ -192,18 +192,18 @@ salarié . convention collective . hôtellerie de plein air . financement du par
   applicable si: convention collective = 'hôtellerie de plein air'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.03%
 
-salarié . convention collective . hôtellerie de plein air . cotisations employeur avec paritarisme:
+paie . convention collective . hôtellerie de plein air . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'hôtellerie de plein air'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme
     - formation professionnelle conventionnelle
 
-salarié . convention collective . hôtellerie de plein air . formation professionnelle conventionnelle:
+paie . convention collective . hôtellerie de plein air . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle de formation professionnelle : 0,18 % de la masse salariale,
@@ -212,5 +212,5 @@ salarié . convention collective . hôtellerie de plein air . formation professi
   applicable si: convention collective = 'hôtellerie de plein air'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.18%

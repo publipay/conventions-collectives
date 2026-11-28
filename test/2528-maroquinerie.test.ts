@@ -4,25 +4,25 @@ import Engine, { type Rule } from "publicodes";
 import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
-const namespace = "salarié . convention collective . maroquinerie";
+const namespace = "paie . convention collective . maroquinerie";
 
 async function createEngine(classification = "TAM III", quotity?: string) {
   const version = COMPILED_VERSIONS["2528-maroquinerie"]?.find((item) => item.version === "2026.1");
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], "maroquinerie"],
   } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": "'maroquinerie'",
+    "paie . convention collective": "'maroquinerie'",
     [`${namespace} . classification`]: `'${classification}'`,
-    ...(quotity ? { "salarié . contrat . temps de travail . quotité": quotity } : {}),
-    "salarié . contrat . statut cadre": "non",
+    ...(quotity ? { "paie . contrat . temps de travail . quotité": quotity } : {}),
+    "paie . contrat . statut cadre": "non",
   });
   return engine;
 }

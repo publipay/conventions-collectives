@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3017-ports-manutention";
 const value = "ports et manutention";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const STEPS = [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33];
 
 // Hard-coded from the annexes of the avenants n° 17 (2024), 19 (2025) and 21 (2026): monthly SBMH
@@ -107,8 +107,8 @@ function makeEngine(version: string) {
   assert.ok(entry, version);
   return entry.loadRules().then((extension: Record<string, Rule>) => {
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
     Object.assign(rules, extension);
     return { entry, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
   });
@@ -116,11 +116,11 @@ function makeEngine(version: string) {
 
 function situation(engine: Engine, grid: string | undefined, classification: string, seniority: number, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(grid === undefined ? {} : { [`${namespace} . grille de salaires`]: `'${grid}'` }),
     [`${namespace} . classification`]: `'${classification}'`,
     [`${namespace} . ancienneté dans la classification`]: `${seniority} années`,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -195,7 +195,7 @@ for (const [version, spec] of Object.entries(GRIDS)) {
 
     it("is inapplicable for another agreement", () => {
       situation(engine, "autres salariés", "B", 0);
-      engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+      engine.setSituation({ "paie . convention collective": "'droit commun'" });
       assert.equal(minimum(engine), null);
     });
   });

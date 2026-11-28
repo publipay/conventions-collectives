@@ -10,35 +10,35 @@ describe("IDCC 2219 — taxis", () => {
     assert.ok(version);
     const extension = await version.loadRules();
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const namespace = "salarié . convention collective . taxis";
+    const namespace = "paie . convention collective . taxis";
     for (const name of Object.keys(extension)) {
       assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
       assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
     }
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = {
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...new Set([...choice["une possibilité"], "taxis"])],
     } as Rule;
     Object.assign(rules, extension);
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'taxis'",
+      "paie . convention collective": "'taxis'",
       [`${namespace} . classification`]: "'niveau 1 — conducteur débutant — titulaire carte professionnelle'",
-      "salarié . contrat . statut cadre": "non",
+      "paie . contrat . statut cadre": "non",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 1837.86);
     engine.setSituation({
-      "salarié . convention collective": "'taxis'",
+      "paie . convention collective": "'taxis'",
       [`${namespace} . classification`]: "'niveau 1 — conducteur débutant — titulaire carte professionnelle'",
-      "salarié . contrat . statut cadre": "non",
-      "salarié . contrat . temps de travail . quotité": "50 %",
+      "paie . contrat . statut cadre": "non",
+      "paie . contrat . temps de travail . quotité": "50 %",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 918.93);
     engine.setSituation({
-      "salarié . convention collective": "'taxis'",
+      "paie . convention collective": "'taxis'",
       [`${namespace} . classification`]: "'niveau 2'",
-      "salarié . contrat . statut cadre": "non",
+      "paie . contrat . statut cadre": "non",
     });
     assert.equal(engine.evaluate(`${namespace} . classification hors grille`).nodeValue, true);
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 0);

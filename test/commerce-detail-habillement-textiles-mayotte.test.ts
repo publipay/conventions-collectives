@@ -6,14 +6,14 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1483-commerce-detail-habillement-textiles";
 const value = "commerce de détail habillement";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function rulesOf(revision: string) {
   const found = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === revision);
   assert.ok(found, revision);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], value],
   } as Rule;
@@ -30,11 +30,11 @@ let engine = makeEngine();
 function setSituation(level: string, years = 0, department = "Mayotte", quota = "100%") {
   engine = makeEngine();
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . niveau`]: `'${level}'`,
-    "salarié . ancienneté": `${years} an`,
-    "salarié . contrat . temps de travail . quotité": quota,
-    "établissement . commune . département": `'${department}'`,
+    "paie . contrat . ancienneté": `${years} an`,
+    "paie . contrat . temps de travail . quotité": quota,
+    "paie . employeur . établissement . commune . département": `'${department}'`,
   });
 }
 

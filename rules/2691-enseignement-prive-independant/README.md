@@ -4,12 +4,12 @@
 
 Le fichier 2026.1 entre en vigueur le 1er mars 2026. Minima annuels des annexes 1-A, 1-B et 1-C de l'avenant n° 69 au 1er mars 2026 ; les annexes 1-D et 1-E ne sont pas modélisées.
 
-La valeur Publicodes est `enseignement privé indépendant` ; les règles sont sous `salarié . convention collective . enseignement privé indépendant`.
+La valeur Publicodes est `enseignement privé indépendant` ; les règles sont sous `paie . convention collective . enseignement privé indépendant`.
 
 ## Règles implémentées
 
 - `catégorie et échelon` : Personnel administratif et de service ou d'encadrement pédagogique : E1 à C3 et échelon A, B ou C (par exemple T2.B) ; personnel enseignant : « enseignant 1.A » à « enseignant 10.C » (niveau 1 à 10 de l'annexe 1-C).
-- `salaire minimum annuel conventionnel` : minimum brut à temps plein de la grille (annuel), multiplié par `salarié . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum annuel conventionnel` : minimum brut à temps plein de la grille (annuel), multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
 - `catégorie et échelon hors grille` signale une classification absente de la grille (minimum à 0).
 
 ## Limites
@@ -25,4 +25,4 @@ La valeur Publicodes est `enseignement privé indépendant` ; les règles sont s
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du paritarisme : 0,07 % de la masse salariale (article 2.3 de la convention, rédigé par l'avenant n° 67 du 8 juillet 2025), gérée par l'APEPI. Le montant mensuel est une provision : 0,07 % du brut du mois (KALITEXT000053504343). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du paritarisme : 0,07 % de la masse salariale (article 2.3 de la convention, rédigé par l'avenant n° 67 du 8 juillet 2025), gérée par l'APEPI. Le montant mensuel est une provision : 0,07 % du brut du mois (KALITEXT000053504343). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

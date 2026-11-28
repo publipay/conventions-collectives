@@ -4,7 +4,7 @@
 
 La version `2026.1` modélise la grille mensuelle de l'avenant n° 9-B du 4 février 2026, applicable au 1er juin 2026 après extension par arrêté du 4 mai 2026. Les montants sont ceux de la branche boucherie-poissonnerie pour 151,67 heures et sont proratisés selon la quotité de travail.
 
-La valeur Publicodes est `boucherie poissonnerie` et les règles sont sous `salarié . convention collective . boucherie poissonnerie`.
+La valeur Publicodes est `boucherie poissonnerie` et les règles sont sous `paie . convention collective . boucherie poissonnerie`.
 
 ## Règles implémentées
 
@@ -51,4 +51,4 @@ Test : `test/boucherie-poissonnerie-2026-2.test.ts`.
 
 ## Contribution au dialogue social
 
-Les révisions 2026.3 et 2026.4, aux dates d'effet des versions 2026.1 et 2026.2, ajoutent `financement du paritarisme` : la contribution obligatoire de toutes les entreprises au dialogue social, de 0,15 % de la masse salariale (article 8 de la convention du 24 septembre 2024, KALITEXT000050700202, étendue par arrêté du 29 septembre 2025), collectée chaque année par l'ACOTA et reversée à l'association de la boucherie ou de la poissonnerie selon le secteur ; l'article 90 maintient pour la poissonnerie la répartition des avenants n° 30 et n° 32. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+Les révisions 2026.3 et 2026.4, aux dates d'effet des versions 2026.1 et 2026.2, ajoutent `financement du paritarisme` : la contribution obligatoire de toutes les entreprises au dialogue social, de 0,15 % de la masse salariale (article 8 de la convention du 24 septembre 2024, KALITEXT000050700202, étendue par arrêté du 29 septembre 2025), collectée chaque année par l'ACOTA et reversée à l'association de la boucherie ou de la poissonnerie selon le secteur ; l'article 90 maintient pour la poissonnerie la répartition des avenants n° 30 et n° 32. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle sur le brut du mois ; la régularisation annuelle n'est pas calculée.

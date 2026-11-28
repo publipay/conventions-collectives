@@ -13,7 +13,7 @@ L'accord fixe 23 minima mensuels pour 151,67 heures :
 - niveaux A à G, avec les positions débutant, maîtrisant et référent/polyvalent ;
 - niveau H, avec les positions maîtrisant et référent.
 
-L'application fournit la combinaison de niveau et de position sous la forme `A débutant`, `G référent` ou `H maîtrisant`. Le minimum est proratisé une seule fois par `salarié . contrat . temps de travail . quotité`. Une classification absente de la grille donne un résultat nul et le signal `niveau hors grille`.
+L'application fournit la combinaison de niveau et de position sous la forme `A débutant`, `G référent` ou `H maîtrisant`. Le minimum est proratisé une seule fois par `paie . contrat . temps de travail . quotité`. Une classification absente de la grille donne un résultat nul et le signal `niveau hors grille`.
 
 Le contrôle porte sur le salaire de base entrant dans le périmètre de l'accord. Les heures supplémentaires, majorations, primes et avantages qui ne constituent pas le salaire de base ne doivent pas servir à atteindre le minimum.
 

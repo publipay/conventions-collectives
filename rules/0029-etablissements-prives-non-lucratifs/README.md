@@ -1,6 +1,6 @@
 # Établissements privés à but non lucratif — IDCC 29 (CCN 51, FEHAP)
 
-Le fichier [2026.1](0029-etablissements-prives-non-lucratifs.2026.1.publicodes) entre en vigueur le 1er janvier 2026. Il est fondé sur l’avenant salarial n° 2025-04, signé en décembre 2025, qui porte la valeur du point à 4,568 €, cité dans ses métadonnées. La valeur Publicodes est `établissements privés non lucratifs` ; les règles sont sous `salarié . convention collective . établissements privés non lucratifs`.
+Le fichier [2026.1](0029-etablissements-prives-non-lucratifs.2026.1.publicodes) entre en vigueur le 1er janvier 2026. Il est fondé sur l’avenant salarial n° 2025-04, signé en décembre 2025, qui porte la valeur du point à 4,568 €, cité dans ses métadonnées. La valeur Publicodes est `établissements privés non lucratifs` ; les règles sont sous `paie . convention collective . établissements privés non lucratifs`.
 
 La convention collective nationale du 31 octobre 1951 (CCN 51, FEHAP) ne fixe pas une grille de salaires par niveau : chaque emploi a un coefficient et le salaire de base est le coefficient multiplié par la valeur du point.
 
@@ -8,7 +8,7 @@ La convention collective nationale du 31 octobre 1951 (CCN 51, FEHAP) ne fixe pa
 
 - `coefficient` reçoit le coefficient de l’emploi occupé (défaut : 0).
 - `valeur du point` vaut 4,568 € (avenant n° 2025-04, applicable au 1er janvier 2026).
-- `salaire minimum conventionnel` multiplie le coefficient par la valeur du point, puis par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient 477 vaut 2 178,94 €/mois à temps complet et 1 089,47 €/mois à mi-temps.
+- `salaire minimum conventionnel` multiplie le coefficient par la valeur du point, puis par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient 477 vaut 2 178,94 €/mois à temps complet et 1 089,47 €/mois à mi-temps.
 - `coefficient hors grille` signale un coefficient absent ou nul : le minimum vaut alors `0 €/mois`.
 
 Le coefficient 409 est le premier dont le salaire de base dépasse le SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 ; en dessous (par exemple 306, 351 ou 376), l’application doit retenir le SMIC.

@@ -5,15 +5,15 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "0275-transport-aerien-personnel-sol";
-const ns = "salarié . convention collective . transport aérien personnel au sol";
+const ns = "paie . convention collective . transport aérien personnel au sol";
 
 async function makeEngine(versionName: string) {
   const version = COMPILED_VERSIONS[id]?.find((v) => v.version === versionName);
   assert.ok(version, versionName);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], "transport aérien personnel au sol"],
   } as Rule;
@@ -23,10 +23,10 @@ async function makeEngine(versionName: string) {
 
 function minimum(engine: Engine, coefficient: number, quotite?: string) {
   engine.setSituation({
-    "salarié . convention collective": "'transport aérien personnel au sol'",
+    "paie . convention collective": "'transport aérien personnel au sol'",
     [`${ns} . coefficient`]: coefficient,
-    "salarié . contrat . statut cadre": "non",
-    ...(quotite ? { "salarié . contrat . temps de travail . quotité": quotite } : {}),
+    "paie . contrat . statut cadre": "non",
+    ...(quotite ? { "paie . contrat . temps de travail . quotité": quotite } : {}),
   });
   return engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue;
 }

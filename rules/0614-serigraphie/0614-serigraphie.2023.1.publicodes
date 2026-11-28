@@ -10,25 +10,25 @@ sources:
   - >-
     Convention collective nationale des industries de la sérigraphie et des procédés d'impression numérique connexes du 23 mars 1971, conteneur KALICONT000005635648.
 ---
-salarié . convention collective . sérigraphie:
+paie . convention collective . sérigraphie:
   titre: Industries de la sérigraphie et procédés d'impression numérique connexes (IDCC 614)
   valeur: convention collective = 'sérigraphie'
 
-salarié . convention collective . sérigraphie . position:
+paie . convention collective . sérigraphie . position:
   titre: Position
   description: >-
     Position A à I de la grille des salaires mensuels minima.
   applicable si: convention collective = 'sérigraphie'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . sérigraphie . salaire minimum conventionnel:
+paie . convention collective . sérigraphie . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum brut à temps plein de la grille, proratisé selon la quotité de travail.
   applicable si: convention collective = 'sérigraphie'
   unité: €/mois
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . sérigraphie . salaire minimum conventionnel . grille:
+paie . convention collective . sérigraphie . salaire minimum conventionnel . grille:
   titre: Minimum brut à temps plein
   unité: €/mois
   variations:
@@ -52,7 +52,7 @@ salarié . convention collective . sérigraphie . salaire minimum conventionnel 
       alors: 3769.87 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . sérigraphie . position hors grille:
+paie . convention collective . sérigraphie . position hors grille:
   titre: Classification absente de la grille
   applicable si: convention collective = 'sérigraphie'
   valeur: salaire minimum conventionnel . grille = 0 €/mois

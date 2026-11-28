@@ -6,24 +6,24 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3231-metallurgie-jura";
 const value = "métallurgie jura";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf() {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2023.1");
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   return { version, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
 }
 
 function setSituation(engine: Engine, coefficient: number, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . coefficient`]: coefficient,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -55,7 +55,7 @@ describe("IDCC 3231 — métallurgie du Jura 2023.1", async () => {
 
   it("is isolated from another agreement", () => {
     setSituation(engine, 240);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . audit paie`).nodeValue, null);
   });

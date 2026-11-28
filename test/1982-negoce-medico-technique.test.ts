@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const model = "1982-negoce-medico-technique";
 const value = "négoce médico-technique";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === "2026.1");
 assert.ok(version, "IDCC 1982 version 2026.1 must be compiled");
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...new Set([...choice["une possibilité"], value])],
 } as Rule;
@@ -38,9 +38,9 @@ const MONTHLY: Record<string, number> = {
 
 function setSituation(level: string | undefined, quota?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
   });
 }
 
@@ -84,7 +84,7 @@ describe("IDCC 1982 — 2026.1 négoce médico-technique", () => {
 
   it("is inapplicable outside the agreement", () => {
     setSituation("E1");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, null);
   });

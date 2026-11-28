@@ -5,7 +5,7 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const value = "expertises automobile";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function makeEngine() {
   const version = COMPILED_VERSIONS["1951-expertises-automobile"]?.find((v) => v.version === "2025.2");
@@ -16,8 +16,8 @@ async function makeEngine() {
     assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
     assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
   }
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
@@ -30,9 +30,9 @@ describe("IDCC 1951 expertises en automobile", () => {
   it("calculates the sourced annual minimum and indicative monthly equivalent", async () => {
     const engine = await makeEngine();
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . niveau`]: "'5'",
-      "salarié . contrat . temps de travail . quotité": "100%",
+      "paie . contrat . temps de travail . quotité": "100%",
     });
     assert.equal(get(engine, "grille annuelle").nodeValue, 34776);
     assert.equal(get(engine, "salaire minimum annuel conventionnel").nodeValue, 34776);
@@ -42,9 +42,9 @@ describe("IDCC 1951 expertises en automobile", () => {
   it("prorates the annual minimum and keeps payroll rubrics external", async () => {
     const engine = await makeEngine();
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . niveau`]: "'10'",
-      "salarié . contrat . temps de travail . quotité": "50%",
+      "paie . contrat . temps de travail . quotité": "50%",
     });
     assert.equal(get(engine, "salaire minimum annuel conventionnel").nodeValue, 26035.5);
     assert.equal(get(engine, "salaire minimum mensuel indicatif").nodeValue, 2169.63);
@@ -54,7 +54,7 @@ describe("IDCC 1951 expertises en automobile", () => {
   it("rejects an unsupported level without leaking rules into unrelated agreements", async () => {
     const engine = await makeEngine();
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . niveau`]: "'11'",
     });
     assert.equal(get(engine, "niveau hors grille").nodeValue, true);

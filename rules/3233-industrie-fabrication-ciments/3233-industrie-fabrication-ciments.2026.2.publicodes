@@ -9,23 +9,23 @@ sources:
   - "Avenant du 16 avril 2026 relatif aux salaires minima garantis 2026, sous-titres II.D et III.B, texte KALI KALITEXT000054872436, publié sur Légifrance."
   - "Arrêté du 6 juillet 2026 portant extension d'un avenant à la convention collective nationale de l'industrie de la fabrication des ciments (IDCC 3233), publié au Journal officiel du 9 juillet 2026, NOR TRST2616906A : l'avenant est étendu à tous les employeurs et salariés compris dans son champ d'application."
 ---
-salarié . convention collective . industrie de la fabrication des ciments:
+paie . convention collective . industrie de la fabrication des ciments:
   titre: Industrie de la fabrication des ciments (IDCC 3233)
   valeur: convention collective = 'industrie de la fabrication des ciments'
 
-salarié . convention collective . industrie de la fabrication des ciments . catégorie:
+paie . convention collective . industrie de la fabrication des ciments . catégorie:
   titre: Catégorie professionnelle
   description: Ouvriers et ETAM, ou ingénieurs et cadres.
   applicable si: convention collective = 'industrie de la fabrication des ciments'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . industrie de la fabrication des ciments . coefficient:
+paie . convention collective . industrie de la fabrication des ciments . coefficient:
   titre: Coefficient hiérarchique
   description: Coefficient de la grille de salaires minima garantis 2026.
   applicable si: convention collective = 'industrie de la fabrication des ciments'
   par défaut: 0
 
-salarié . convention collective . industrie de la fabrication des ciments . salaire minimum conventionnel:
+paie . convention collective . industrie de la fabrication des ciments . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: |
     Salaire minimum garanti mensuel à temps plein selon la catégorie et le coefficient,
@@ -36,7 +36,7 @@ salarié . convention collective . industrie de la fabrication des ciments . sal
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . industrie de la fabrication des ciments . grille:
+paie . convention collective . industrie de la fabrication des ciments . grille:
   titre: Grille mensuelle des salaires minima garantis 2026
   applicable si: convention collective = 'industrie de la fabrication des ciments'
   unité: €/mois
@@ -203,7 +203,7 @@ salarié . convention collective . industrie de la fabrication des ciments . gri
       alors: 6147 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . industrie de la fabrication des ciments . coefficient hors grille:
+paie . convention collective . industrie de la fabrication des ciments . coefficient hors grille:
   titre: Coefficient absent de la grille
   description: Le coefficient n'existe pas dans la grille de la catégorie sélectionnée.
   applicable si: convention collective = 'industrie de la fabrication des ciments'

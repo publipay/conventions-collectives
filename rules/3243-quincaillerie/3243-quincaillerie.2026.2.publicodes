@@ -18,24 +18,24 @@ sources:
     Grille des salaires minima hiérarchiques mensuels bruts à temps plein : niveaux I à IX,
     échelons 1 à 3 sauf niveau IX limité à l'échelon 1.
 ---
-salarié . convention collective . quincaillerie fournitures industrielles fers métaux équipement maison:
+paie . convention collective . quincaillerie fournitures industrielles fers métaux équipement maison:
   titre: Quincaillerie, fournitures industrielles, fers, métaux et équipement de la maison (IDCC 3243)
   valeur: convention collective = 'quincaillerie fournitures industrielles fers métaux équipement maison'
 
-salarié . convention collective . quincaillerie fournitures industrielles fers métaux équipement maison . niveau et échelon:
+paie . convention collective . quincaillerie fournitures industrielles fers métaux équipement maison . niveau et échelon:
   titre: Niveau et échelon de classification
   description: Niveau I à IX et échelon 1 à 3 ; le niveau IX ne comporte que l'échelon 1.
   applicable si: convention collective = 'quincaillerie fournitures industrielles fers métaux équipement maison'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . quincaillerie fournitures industrielles fers métaux équipement maison . salaire minimum conventionnel:
+paie . convention collective . quincaillerie fournitures industrielles fers métaux équipement maison . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel brut à temps plein, proratisé selon la quotité de travail.
   applicable si: convention collective = 'quincaillerie fournitures industrielles fers métaux équipement maison'
   unité: €/mois
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . quincaillerie fournitures industrielles fers métaux équipement maison . salaire minimum conventionnel . grille:
+paie . convention collective . quincaillerie fournitures industrielles fers métaux équipement maison . salaire minimum conventionnel . grille:
   titre: Grille mensuelle à temps plein
   unité: €/mois
   variations:
@@ -91,7 +91,7 @@ salarié . convention collective . quincaillerie fournitures industrielles fers 
       alors: 4753 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . quincaillerie fournitures industrielles fers métaux équipement maison . niveau et échelon hors grille:
+paie . convention collective . quincaillerie fournitures industrielles fers métaux équipement maison . niveau et échelon hors grille:
   titre: Niveau et échelon absent de la grille
   description: La combinaison niveau-échelon n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'quincaillerie fournitures industrielles fers métaux équipement maison'

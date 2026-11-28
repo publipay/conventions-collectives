@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "1909-organismes-tourisme";
 const value = "organismes de tourisme";
-const ns = `salarié . convention collective . ${value}`;
+const ns = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[id]?.find((entry: { version: string }) => entry.version === "2026.5");
 assert.ok(version, "IDCC 1909 must be exported");
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
@@ -29,10 +29,10 @@ const grid = {
 } as const;
 function set(level: string, date = "11/10/2026", quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${ns} . niveau`]: `'${level}'`,
     [`${ns} . date de calcul`]: date,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 const minimum = () => engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue;
@@ -62,7 +62,7 @@ describe("IDCC 1909 — 2026.5 salary minima", () => {
   it("rejects levels outside the sourced grid and unrelated agreements", () => {
     set("4.1");
     assert.equal(minimum(), null);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

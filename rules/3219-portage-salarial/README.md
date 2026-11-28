@@ -2,7 +2,7 @@
 
 > La version 2024.1 a été supprimée pendant la bêta, le 2 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-La version `2024.3` corrige la version `2024.1` en retenant le **17 juillet 2024** comme date d'effet de l'extension de l'avenant n° 12. Elle reprend aussi l'avenant n° 13 du **19 avril 2023**, étendu le **30 novembre 2023** et applicable au **1er janvier 2024**, ainsi que le plafond conventionnel historique de **3 269 € mensuels (base 2017)** et la contribution conventionnelle employeur de formation professionnelle issue de l'avenant n° 10. La version `2024.1` est conservée immuablement dans le registre. La valeur Publicodes est `portage salarial` et les règles sont sous `salarié . convention collective . portage salarial`.
+La version `2024.3` corrige la version `2024.1` en retenant le **17 juillet 2024** comme date d'effet de l'extension de l'avenant n° 12. Elle reprend aussi l'avenant n° 13 du **19 avril 2023**, étendu le **30 novembre 2023** et applicable au **1er janvier 2024**, ainsi que le plafond conventionnel historique de **3 269 € mensuels (base 2017)** et la contribution conventionnelle employeur de formation professionnelle issue de l'avenant n° 10. La version `2024.1` est conservée immuablement dans le registre. La valeur Publicodes est `portage salarial` et les règles sont sous `paie . convention collective . portage salarial`.
 
 ## Règles implémentées
 
@@ -40,8 +40,8 @@ La convention du portage salarial est très dépendante de la mission, du compte
 
 ## Financement du paritarisme
 
-La révision 2024.4, à la date d'effet de la version 2024.3, ajoute `financement du paritarisme` : contribution conventionnelle des entreprises au financement du dialogue social : 0,01 % de la masse salariale (avenant n° 5 du 26 novembre 2018). Le montant mensuel est une provision : 0,01 % du brut du mois (KALITEXT000038330663). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2024.4, à la date d'effet de la version 2024.3, ajoute `financement du paritarisme` : contribution conventionnelle des entreprises au financement du dialogue social : 0,01 % de la masse salariale (avenant n° 5 du 26 novembre 2018). Le montant mensuel est une provision : 0,01 % du brut du mois (KALITEXT000038330663). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
 
 ## Contribution conventionnelle de formation
 
-La révision 2024.5, à la date d'effet de la version 2024.4, ajoute `formation professionnelle conventionnelle` : contribution supplémentaire conventionnelle de formation professionnelle : 1,05 % de la masse salariale sous 11 salariés, 0,60 % à partir de 11 (article 36 de la convention, avenant n° 10 du 15 décembre 2020), versée à l'OPCO de la branche. Le montant mensuel est une provision sur le brut du mois (KALITEXT000043458326). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+La révision 2024.5, à la date d'effet de la version 2024.4, ajoute `formation professionnelle conventionnelle` : contribution supplémentaire conventionnelle de formation professionnelle : 1,05 % de la masse salariale sous 11 salariés, 0,60 % à partir de 11 (article 36 de la convention, avenant n° 10 du 15 décembre 2020), versée à l'OPCO de la branche. Le montant mensuel est une provision sur le brut du mois (KALITEXT000043458326). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.

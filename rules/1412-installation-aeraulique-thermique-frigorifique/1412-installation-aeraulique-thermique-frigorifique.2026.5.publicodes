@@ -36,17 +36,17 @@ sources:
     référence », collectée par l'OPCO des entreprises de proximité. Texte lu sur Légifrance le 9
     novembre 2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000052283480
 ---
-salarié . convention collective . installation aeraulique thermique frigorifique:
+paie . convention collective . installation aeraulique thermique frigorifique:
   titre: Entreprises d'installation sans fabrication de matériel aéraulique, thermique et frigorifique (IDCC 1412)
   valeur: convention collective = 'installation aeraulique thermique frigorifique'
 
-salarié . convention collective . installation aeraulique thermique frigorifique . coefficient:
+paie . convention collective . installation aeraulique thermique frigorifique . coefficient:
   titre: Coefficient de classification
   description: Coefficient de la grille de salaires minima de l'avenant n° 80.
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
   par défaut: 0
 
-salarié . convention collective . installation aeraulique thermique frigorifique . salaire minimum conventionnel:
+paie . convention collective . installation aeraulique thermique frigorifique . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: Minimum mensuel brut à temps plein, proratisé selon la quotité de travail. Les coefficients absents de la grille valent 0.
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
@@ -55,7 +55,7 @@ salarié . convention collective . installation aeraulique thermique frigorifiqu
     - grille mensuelle
     - contrat . temps de travail . quotité
 
-salarié . convention collective . installation aeraulique thermique frigorifique . grille mensuelle:
+paie . convention collective . installation aeraulique thermique frigorifique . grille mensuelle:
   titre: Grille mensuelle des salaires minima au 1er juillet 2026
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
   unité: €/mois
@@ -110,7 +110,7 @@ salarié . convention collective . installation aeraulique thermique frigorifiqu
       alors: 6000.41 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . installation aeraulique thermique frigorifique . salaire minimum annuel conventionnel:
+paie . convention collective . installation aeraulique thermique frigorifique . salaire minimum annuel conventionnel:
   titre: Salaire minimum annuel conventionnel
   description: Rémunération annuelle brute prévue par l'avenant pour les coefficients relevant d'un forfait annuel en heures. Colonne « Forfait annuel heures, base 1 607 heures » de l'annexe (et non douze fois le mensuel). Elle reste exprimée en €/an et est proratisée selon la quotité de travail.
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
@@ -119,7 +119,7 @@ salarié . convention collective . installation aeraulique thermique frigorifiqu
     - grille annuelle
     - contrat . temps de travail . quotité
 
-salarié . convention collective . installation aeraulique thermique frigorifique . salaire minimum annuel forfait jours conventionnel:
+paie . convention collective . installation aeraulique thermique frigorifique . salaire minimum annuel forfait jours conventionnel:
   titre: Salaire minimum annuel conventionnel en forfait jours
   description: Rémunération annuelle brute minimale pour un forfait annuel de 218 jours (coefficients 370 à 700). Elle reste exprimée en €/an et est proratisée selon la quotité de travail.
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
@@ -128,7 +128,7 @@ salarié . convention collective . installation aeraulique thermique frigorifiqu
     - grille forfait jours
     - contrat . temps de travail . quotité
 
-salarié . convention collective . installation aeraulique thermique frigorifique . grille annuelle:
+paie . convention collective . installation aeraulique thermique frigorifique . grille annuelle:
   titre: Grille annuelle des rémunérations minimales (forfait annuel en heures, base 1 607 heures)
   description: Colonne « Forfait annuel heures, base 1 607 heures » de l'annexe de l'avenant n° 80, coefficients 370 à 700.
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
@@ -154,7 +154,7 @@ salarié . convention collective . installation aeraulique thermique frigorifiqu
       alors: 72004.94 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . installation aeraulique thermique frigorifique . grille forfait jours:
+paie . convention collective . installation aeraulique thermique frigorifique . grille forfait jours:
   titre: Grille annuelle des rémunérations minimales (forfait annuel en jours, base 218 jours)
   description: Colonne « Forfait annuel jours, base 218 jours » de l'annexe de l'avenant n° 80, coefficients 370 à 700.
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
@@ -180,7 +180,7 @@ salarié . convention collective . installation aeraulique thermique frigorifiqu
       alors: 82805.68 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . installation aeraulique thermique frigorifique . coefficient hors grille:
+paie . convention collective . installation aeraulique thermique frigorifique . coefficient hors grille:
   titre: Coefficient absent de la grille
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
   valeur:
@@ -189,7 +189,7 @@ salarié . convention collective . installation aeraulique thermique frigorifiqu
       - grille annuelle = 0 €/an
       - grille forfait jours = 0 €/an
 
-salarié . convention collective . installation aeraulique thermique frigorifique . formation professionnelle conventionnelle:
+paie . convention collective . installation aeraulique thermique frigorifique . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle de formation professionnelle des entreprises de moins de 11
@@ -199,20 +199,20 @@ salarié . convention collective . installation aeraulique thermique frigorifiqu
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - taux
 
-salarié . convention collective . installation aeraulique thermique frigorifique . formation professionnelle conventionnelle . taux:
+paie . convention collective . installation aeraulique thermique frigorifique . formation professionnelle conventionnelle . taux:
   variations:
-    - si: date >= 01/01/2031
+    - si: paie . date >= 01/01/2031
       alors: 0%
-    - si: entreprise . salariés . effectif < 11
+    - si: paie . employeur . effectif < 11
       alors: 0.1%
     - sinon: 0%
 
-salarié . convention collective . installation aeraulique thermique frigorifique . cotisations employeur avec formation conventionnelle:
+paie . convention collective . installation aeraulique thermique frigorifique . cotisations employeur avec formation conventionnelle:
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - formation professionnelle conventionnelle

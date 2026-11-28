@@ -2,13 +2,13 @@
 
 > La version 2026.1 a été supprimée pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2026.1 entre en vigueur le 1er juin 2026. Il modélise l'avenant n° 43 du 22 janvier 2026 relatif aux salaires minima, étendu par arrêté du 18 mai 2026 publié au Journal officiel le 28 mai 2026. La valeur Publicodes est `esthétique cosmétique` ; les règles sont sous `salarié . convention collective . esthétique cosmétique`.
+Le fichier 2026.1 entre en vigueur le 1er juin 2026. Il modélise l'avenant n° 43 du 22 janvier 2026 relatif aux salaires minima, étendu par arrêté du 18 mai 2026 publié au Journal officiel le 28 mai 2026. La valeur Publicodes est `esthétique cosmétique` ; les règles sont sous `paie . convention collective . esthétique cosmétique`.
 
 ## Règles implémentées
 
 - `secteur` distingue les instituts de beauté et services généraux de l'enseignement technique et professionnel.
 - `classification` reçoit le coefficient pour les instituts, ou `coefficient-échelon` (`A` ou `B`) pour l'enseignement.
-- `salaire minimum conventionnel` donne le minimum mensuel pour 151,67 heures, proratisé selon `salarié . contrat . temps de travail . quotité`.
+- `salaire minimum conventionnel` donne le minimum mensuel pour 151,67 heures, proratisé selon `paie . contrat . temps de travail . quotité`.
 - La prime d'ancienneté distincte est de 44 €, 75 €, 111 €, 143 €, 179 €, 190 € ou 206 € après 3, 6, 9, 12, 15, 20 ou 25 ans, puis proratisée selon la quotité.
 - `classification hors grille` signale une combinaison secteur-classification absente de l'avenant.
 
@@ -33,4 +33,4 @@ Les autres dispositions conventionnelles (majorations de dimanche et de jours f�
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,06 % de la masse salariale brute soumise à cotisations (article 5, point 1.2.1 de la convention), gérée par l'APANECEP (KALITEXT000027036235). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,06 % de la masse salariale brute soumise à cotisations (article 5, point 1.2.1 de la convention), gérée par l'APANECEP (KALITEXT000027036235). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

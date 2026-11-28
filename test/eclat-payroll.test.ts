@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const name = "1518-eclat";
 const value = "éclat";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[name]?.find((candidate) => candidate.version === "2026.4");
 assert.ok(version);
 const releasedVersion = version;
@@ -15,8 +15,8 @@ function engineFor(agreement = value) {
   const extension = releasedVersion.loadRules();
   return extension.then((loaded) => {
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = {
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...choice["une possibilité"], value],
     } as Rule;
@@ -27,10 +27,10 @@ function engineFor(agreement = value) {
     Object.assign(rules, loaded);
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": `'${agreement}'`,
+      "paie . convention collective": `'${agreement}'`,
       [`${namespace} . groupe`]: "'B'",
-      "salarié . rémunération . brut": "3000 €/mois",
-      "entreprise . salariés . effectif": 20,
+      "paie . assiettes . brut": "3000 €/mois",
+      "paie . employeur . effectif": 20,
     });
     return engine;
   });

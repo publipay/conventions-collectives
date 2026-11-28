@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const SCRIPT = fileURLToPath(new URL("../scripts/compile-collective-agreements.ts", import.meta.url));
 
 const METADATA = "validFrom: 2025-01-01\nsources:\n  - Test legal reference\n---\n";
-const RULES = "salarié . convention collective . demo:\n  valeur: oui\n";
+const RULES = "paie . convention collective . demo:\n  valeur: oui\n";
 
 let dir: string;
 
@@ -37,7 +37,7 @@ describe("compile-collective-agreements", () => {
 
     const compiled = join(dir, "src", "compiled");
     assert.deepEqual(JSON.parse(readFileSync(join(compiled, "0001-demo.2025.1.json"), "utf8")), {
-      "salarié . convention collective . demo": { valeur: "oui" },
+      "paie . convention collective . demo": { valeur: "oui" },
     });
     assert.match(readFileSync(join(compiled, "index.ts"), "utf8"), /version: "2025\.1"/);
     assert.match(lock()["0001-demo.2025.1"], /^[0-9a-f]{16}$/);

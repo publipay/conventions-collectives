@@ -36,17 +36,17 @@ sources:
     l'avenant n° 32 du 6 juin 2002. Texte lu sur Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000050700202
 ---
-salarié . convention collective . boucherie poissonnerie:
+paie . convention collective . boucherie poissonnerie:
   titre: Boucherie-poissonnerie (IDCC 3254)
   valeur: convention collective = 'boucherie poissonnerie'
 
-salarié . convention collective . boucherie poissonnerie . niveau:
+paie . convention collective . boucherie poissonnerie . niveau:
   titre: Niveau et échelon de classification (boucherie)
   description: Niveau et échelon de la grille boucherie de l'avenant n° 13-B du 10 juin 2026 (I-A à VII-B).
   applicable si: convention collective = 'boucherie poissonnerie'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . boucherie poissonnerie . coefficient:
+paie . convention collective . boucherie poissonnerie . coefficient:
   titre: Coefficient de classification (poissonnerie)
   description: >-
     Coefficient de la grille poissonnerie de l'avenant n° 12-P du 10 juin 2026 (130 à 250 et 300 à 450).
@@ -54,7 +54,7 @@ salarié . convention collective . boucherie poissonnerie . coefficient:
   applicable si: convention collective = 'boucherie poissonnerie'
   par défaut: 0
 
-salarié . convention collective . boucherie poissonnerie . salaire minimum conventionnel:
+paie . convention collective . boucherie poissonnerie . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel pour 151,67 heures, proratisé selon la quotité de travail.
   applicable si: convention collective = 'boucherie poissonnerie'
@@ -63,7 +63,7 @@ salarié . convention collective . boucherie poissonnerie . salaire minimum conv
     - grille applicable
     - contrat . temps de travail . quotité
 
-salarié . convention collective . boucherie poissonnerie . grille applicable:
+paie . convention collective . boucherie poissonnerie . grille applicable:
   titre: Minimum mensuel à temps plein, boucherie ou poissonnerie
   unité: €/mois
   variations:
@@ -71,7 +71,7 @@ salarié . convention collective . boucherie poissonnerie . grille applicable:
       alors: grille
     - sinon: grille poissonnerie
 
-salarié . convention collective . boucherie poissonnerie . grille:
+paie . convention collective . boucherie poissonnerie . grille:
   titre: Salaire minimum mensuel à temps plein (boucherie)
   unité: €/mois
   variations:
@@ -113,7 +113,7 @@ salarié . convention collective . boucherie poissonnerie . grille:
       alors: 3992 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . boucherie poissonnerie . grille poissonnerie:
+paie . convention collective . boucherie poissonnerie . grille poissonnerie:
   titre: Salaire minimum mensuel à temps plein (poissonnerie)
   unité: €/mois
   variations:
@@ -167,13 +167,13 @@ salarié . convention collective . boucherie poissonnerie . grille poissonnerie:
       alors: 4104.62 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . boucherie poissonnerie . niveau hors grille:
+paie . convention collective . boucherie poissonnerie . niveau hors grille:
   titre: Classification absente des grilles
   description: Ni le niveau (boucherie) ni le coefficient (poissonnerie) ne correspondent à une ligne de la grille.
   applicable si: convention collective = 'boucherie poissonnerie'
   valeur: grille applicable = 0 €/mois
 
-salarié . convention collective . boucherie poissonnerie . financement du paritarisme:
+paie . convention collective . boucherie poissonnerie . financement du paritarisme:
   titre: Contribution au dialogue social
   description: |
     Contribution obligatoire de toutes les entreprises au dialogue social : 0,15 % de la masse
@@ -182,12 +182,12 @@ salarié . convention collective . boucherie poissonnerie . financement du parit
   applicable si: convention collective = 'boucherie poissonnerie'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.15%
 
-salarié . convention collective . boucherie poissonnerie . cotisations employeur avec paritarisme:
+paie . convention collective . boucherie poissonnerie . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'boucherie poissonnerie'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

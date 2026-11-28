@@ -4,12 +4,12 @@
 
 Le fichier 2026.1 entre en vigueur le 1er janvier 2026 ; il lie les entreprises non adhérentes aux organisations signataires à partir du 17 janvier 2026. Barème des salaires minima conventionnels au 1er janvier 2026.
 
-La valeur Publicodes est `récupération` ; les règles sont sous `salarié . convention collective . récupération`.
+La valeur Publicodes est `récupération` ; les règles sont sous `paie . convention collective . récupération`.
 
 ## Règles implémentées
 
 - `niveau` : Niveau I à VII et échelon A, B ou C (par exemple IV.B).
-- `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `salarié . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
 - `niveau hors grille` signale une classification absente de la grille (minimum à 0).
 
 ## Limites
@@ -25,4 +25,4 @@ La valeur Publicodes est `récupération` ; les règles sont sous `salarié . co
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des employeurs au financement du dialogue social : 0,06 % de la masse salariale brute (paragraphe 1.1 de l'accord du 6 décembre 2017, modifié par l'avenant du 3 octobre 2024). Le montant mensuel est une provision : 0,06 % du brut du mois (KALITEXT000050974559). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des employeurs au financement du dialogue social : 0,06 % de la masse salariale brute (paragraphe 1.1 de l'accord du 6 décembre 2017, modifié par l'avenant du 3 octobre 2024). Le montant mensuel est une provision : 0,06 % du brut du mois (KALITEXT000050974559). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

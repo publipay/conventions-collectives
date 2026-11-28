@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0016-transports-routiers";
 const value = "transports routiers";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.7");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -144,10 +144,10 @@ const expected = (grid: (typeof GRIDS)[number], index: number) =>
 
 function setSituation(level: string | undefined, years = 0, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    "salarié . ancienneté": `${years} an`,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . ancienneté": `${years} an`,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -202,11 +202,11 @@ describe("IDCC 16 — 2026.7 corrected marchandises amounts and compagnon démé
   it("applies the 2 % compagnon déménageur valorisation only to déménagement ouvriers", () => {
     const withCertification = (level: string, years: number, quota = "100%") => {
       engine.setSituation({
-        "salarié . convention collective": `'${value}'`,
+        "paie . convention collective": `'${value}'`,
         [`${namespace} . niveau`]: `'${level}'`,
         [`${namespace} . compagnon déménageur`]: "oui",
-        "salarié . ancienneté": `${years} an`,
-        "salarié . contrat . temps de travail . quotité": quota,
+        "paie . contrat . ancienneté": `${years} an`,
+        "paie . contrat . temps de travail . quotité": quota,
       });
       return engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue as number;
     };
@@ -243,32 +243,32 @@ describe("IDCC 16 — 2026.7 corrected marchandises amounts and compagnon démé
 
   it("does not override standard payroll rubrics without a sourced generic rule", () => {
     const situation = {
-      "salarié": "oui",
+      "paie": "oui",
      
-      "salarié . convention collective": `'${value}'`,
-      "salarié . convention collective . transports routiers . niveau": "'M-O-128'",
-      "salarié . contrat . statut cadre": "non",
-      "salarié . rémunération . brut": "2500 €/mois",
-      "salarié . contrat . salaire brut": "2500 €/mois",
-      "salarié . cotisations . assiette": "2500 €/mois",
-      "plafond sécurité sociale": "4000 €/mois",
-      "entreprise . salariés . effectif": 20,
-      "établissement . taux ATMP": "2%",
+      "paie . convention collective": `'${value}'`,
+      "paie . convention collective . transports routiers . niveau": "'M-O-128'",
+      "paie . contrat . statut cadre": "non",
+      "paie . assiettes . brut": "2500 €/mois",
+      "paie . contrat . salaire de base": "2500 €/mois",
+      "paie . assiettes . cotisations": "2500 €/mois",
+      "paie . paramètres . plafond sécurité sociale": "4000 €/mois",
+      "paie . employeur . effectif": 20,
+      "paie . employeur . établissement . taux AT": "2%",
     };
     // Without the joint bodies contribution of 2026.7, its own line.
-    const joint = "salarié . convention collective . transports routiers . financement du paritarisme";
+    const joint = "paie . convention collective . transports routiers . financement du paritarisme";
     engine.setSituation({ ...situation, [joint]: 0, [`${joint} . part salariale`]: 0 });
-    const { ["salarié . convention collective . transports routiers . niveau"]: _level, ...baselineSituation } = situation;
-    baseline.setSituation({ ...baselineSituation, "salarié . convention collective": "'droit commun'" });
+    const { ["paie . convention collective . transports routiers . niveau"]: _level, ...baselineSituation } = situation;
+    baseline.setSituation({ ...baselineSituation, "paie . convention collective": "'droit commun'" });
     for (const endpoint of [
-      "salarié . cotisations . ATMP",
-      "salarié . cotisations . formation professionnelle",
-      "salarié . cotisations . prévoyances . santé . montant",
-      "salarié . cotisations . prévoyances . santé . employeur",
-      "salarié . cotisations . prévoyances . santé . salarié",
-      "salarié . cotisations . prévoyances . conventionnelle . employeur",
-      "salarié . cotisations . prévoyances . conventionnelle . salarié",
-      "salarié . coût total employeur",
+      "paie . cotisations . accidents du travail",
+      "paie . cotisations . autres employeur . formation professionnelle",
+      "paie . cotisations . santé . complémentaire santé . montant",
+      "paie . cotisations . santé . complémentaire santé . part employeur",
+      "paie . cotisations . santé . complémentaire santé . part salarié",
+      "paie . cotisations . santé . prévoyance . conventionnelle . part employeur",
+      "paie . cotisations . santé . prévoyance . conventionnelle . part salarié",
+      "paie . coût employeur",
     ]) {
       assert.deepEqual(engine.evaluate(endpoint).nodeValue, baseline.evaluate(endpoint).nodeValue, endpoint);
     }
@@ -277,7 +277,7 @@ describe("IDCC 16 — 2026.7 corrected marchandises amounts and compagnon démé
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("M-O-128");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "niveau hors grille"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }

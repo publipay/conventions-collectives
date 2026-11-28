@@ -6,23 +6,23 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1672-societes-assurances";
 const value = "sociétés assurances";
-const ns = `salarié . convention collective . ${value}`;
+const ns = `paie . convention collective . ${value}`;
 
 async function makeEngine(revision = "2026.6") {
   const version = COMPILED_VERSIONS[agreement]?.find((v) => v.version === revision);
   assert.ok(version, revision);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, await version.loadRules());
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
 
 function set(engine: Engine, level: string | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${ns} . niveau`]: `'${level}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 const get = (engine: Engine, rule: string) => engine.evaluate(`${ns} . ${rule}`).nodeValue;

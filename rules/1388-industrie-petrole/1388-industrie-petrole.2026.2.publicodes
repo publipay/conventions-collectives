@@ -28,18 +28,18 @@ sources:
     salarié à temps complet ayant six mois de présence continue ; toutes primes et
     gratifications sont comprises, à l'exclusion des primes d'ancienneté et de quart.
 ---
-salarié . convention collective . industrie pétrole:
+paie . convention collective . industrie pétrole:
   titre: Industrie du pétrole (IDCC 1388)
   valeur: convention collective = 'industrie pétrole'
 
-salarié . convention collective . industrie pétrole . coefficient:
+paie . convention collective . industrie pétrole . coefficient:
   titre: Coefficient hiérarchique
   description: |
     Coefficient de la classification, de 130 à 880.
   applicable si: convention collective = 'industrie pétrole'
   par défaut: 0
 
-salarié . convention collective . industrie pétrole . salaire minimum conventionnel:
+paie . convention collective . industrie pétrole . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire minimum hiérarchique mensuel du coefficient, proratisé pour un temps partiel. Vaut
@@ -51,7 +51,7 @@ salarié . convention collective . industrie pétrole . salaire minimum conventi
     - minimum hiérarchique
     - contrat . temps de travail . quotité
 
-salarié . convention collective . industrie pétrole . salaire minimum conventionnel . minimum hiérarchique:
+paie . convention collective . industrie pétrole . salaire minimum conventionnel . minimum hiérarchique:
   titre: Salaire minimum hiérarchique à temps plein
   description: |
     Coefficient multiplié par la valeur minimale du point (9,9749 €), plus la majoration
@@ -69,7 +69,7 @@ salarié . convention collective . industrie pétrole . salaire minimum conventi
           - (880 - coefficient) * 0.2517 €/mois
           - (215 - coefficient) * 3.1855 €/mois * (coefficient < 215)
 
-salarié . convention collective . industrie pétrole . coefficient hors grille:
+paie . convention collective . industrie pétrole . coefficient hors grille:
   titre: Coefficient hors de la plage de la classification
   description: Le coefficient est inférieur à 130 ou supérieur à 880, ou non renseigné.
   applicable si: convention collective = 'industrie pétrole'
@@ -77,14 +77,14 @@ salarié . convention collective . industrie pétrole . coefficient hors grille:
     - coefficient < 130
     - coefficient > 880
 
-salarié . convention collective . industrie pétrole . ancienneté en mois:
+paie . convention collective . industrie pétrole . ancienneté en mois:
   titre: Présence continue dans l'entreprise
   description: Nombre de mois de présence continue dans l'entreprise pour la RMAG.
   applicable si: convention collective = 'industrie pétrole'
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . industrie pétrole . ressource minimale annuelle garantie:
+paie . convention collective . industrie pétrole . ressource minimale annuelle garantie:
   titre: Ressource minimale annuelle garantie
   description: |
     RMAG annuelle, toutes primes et gratifications comprises à l'exclusion des primes

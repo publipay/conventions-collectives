@@ -10,7 +10,7 @@ Le fichier 2026.1 entre en vigueur le 1er février 2026. Le fichier 2026.2 ajout
 - l’accord Île-de-France n° 61 du 22 janvier 2026 (applicable le 1er février 2026), étendu par arrêté du 8 avril 2026 (JORF n° 0091 du 17 avril 2026, texte n° 80) ;
 - l’avenant n° 20 du 21 janvier 2026 des Bouches-du-Rhône (grille au 1er janvier 2026, effet « dès son extension »), étendu par arrêté du 2 avril 2026 (JORF n° 0091 du 17 avril 2026, texte n° 60).
 
-La valeur Publicodes est `boulangerie-pâtisserie artisanale` ; les règles sont sous `salarié . convention collective . boulangerie-pâtisserie artisanale`. La convention collective nationale du 19 mars 1976 (brochure 3117) couvre les entreprises artisanales. Elle ne couvre pas les activités industrielles de boulangerie-pâtisserie (IDCC 1747).
+La valeur Publicodes est `boulangerie-pâtisserie artisanale` ; les règles sont sous `paie . convention collective . boulangerie-pâtisserie artisanale`. La convention collective nationale du 19 mars 1976 (brochure 3117) couvre les entreprises artisanales. Elle ne couvre pas les activités industrielles de boulangerie-pâtisserie (IDCC 1747).
 
 ## Règles implémentées
 
@@ -19,8 +19,8 @@ La valeur Publicodes est `boulangerie-pâtisserie artisanale` ; les règles sont
 - `taux horaire minimum` donne le salaire horaire minimum du coefficient dans la zone, de 12,41 €/heure (coefficient 155, national) à 17,42 €/heure (coefficient 240, Île-de-France). Il vaut `0 €/heure` pour les cadres.
 - `rémunération minimale annuelle` donne la rémunération annuelle des cadres pour 218 jours de travail : 39 871 € (`C1`) et 57 206 € (`C2`) au niveau national et dans les Bouches-du-Rhône, 39 955 € et 57 328 € en Île-de-France. Elle vaut `0 €/an` pour les coefficients.
 - `salaire minimum conventionnel` additionne les deux :
-  - pour les coefficients, le taux horaire multiplié par `salarié . contrat . temps de travail` de `modele-social`, soit 151,67 heures par mois pour un temps plein, comme le SMIC. Par exemple, le coefficient 170 national vaut 1 938,30 €/mois à temps complet ;
-  - pour les cadres, un douzième du minimum annuel, multiplié par `salarié . contrat . temps de travail . quotité`. Le montant ne doit donc pas être proratisé une seconde fois.
+  - pour les coefficients, le taux horaire multiplié par `paie . contrat . temps de travail` de `modele-social`, soit 151,67 heures par mois pour un temps plein, comme le SMIC. Par exemple, le coefficient 170 national vaut 1 938,30 €/mois à temps complet ;
+  - pour les cadres, un douzième du minimum annuel, multiplié par `paie . contrat . temps de travail . quotité`. Le montant ne doit donc pas être proratisé une seconde fois.
 - `niveau hors grille` signale un coefficient ou un statut absent de la grille. Les deux grilles retournent alors zéro et l’application doit traiter l’anomalie.
 - `prévoyance . rente éducation` expose uniquement la composante étendue de 0,065 % du salaire soumis à cotisations, plafonnée à la tranche A et intégralement patronale pour les non-cadres comme pour les cadres. Les autres garanties de prévoyance ne sont pas modélisées faute d'une assiette complète et de paramètres de contrat sûrs.
 
@@ -47,6 +47,6 @@ La révision 2026.4 ajoute l'indemnité de départ ou de mise à la retraite (ar
 
 ## Financement du paritarisme
 
-La révision 2026.5, à la date d'effet de la version 2026.4, ajoute `financement du paritarisme` : la cotisation des employeurs à l'association paritaire de la branche : 0,15 % des salaires entrant dans l'assiette des cotisations de sécurité sociale, plus 0,10 % depuis le 1er janvier 2026, soit 0,25 % (article 2 de l'accord du 13 juillet 2000, rédigé par l'avenant n° 4 du 26 février 2025, KALITEXT000051664619, étendu par arrêté du 15 mai 2025). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
+La révision 2026.5, à la date d'effet de la version 2026.4, ajoute `financement du paritarisme` : la cotisation des employeurs à l'association paritaire de la branche : 0,15 % des salaires entrant dans l'assiette des cotisations de sécurité sociale, plus 0,10 % depuis le 1er janvier 2026, soit 0,25 % (article 2 de l'accord du 13 juillet 2000, rédigé par l'avenant n° 4 du 26 février 2025, KALITEXT000051664619, étendu par arrêté du 15 mai 2025). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
 
 La révision 2026.6 corrige la 2026.5, à date d'effet identique : la rente éducation des non-cadres (0,065 % du salaire plafonné à la tranche A) est appelée à 0,043 % pour l'employeur et 0,022 % pour le salarié, selon l'article 1er de l'avenant n° 130 du 15 novembre 2022 ([KALITEXT000047211990](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000047211990)), relu sur Légifrance le 13 novembre 2026 ; celle des cadres reste à la charge de l'employeur (article 2). La source citée jusque-là (« avenant n° 130 du 13 juin 2024 ») est corrigée. La composante n'est toujours pas ajoutée aux cotisations du bulletin : le modèle ne couvre pas les autres garanties du régime.

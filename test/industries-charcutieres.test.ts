@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1586-industries-charcutieres";
 const value = "industries charcutières";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.2");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -34,9 +34,9 @@ const GRID: Record<number, number> = {
 
 function setSituation(coefficient: number | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(coefficient === undefined ? {} : { [`${namespace} . coefficient`]: coefficient }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -92,11 +92,11 @@ describe("IDCC 1586 — 2026.1 minimum salaries", () => {
 
   it("calculates the extended non-cadre prévoyance contribution on four PMSS", () => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . coefficient`]: 200,
-      "salarié . contrat . temps de travail . quotité": "100%",
-      "salarié . contrat . salaire brut": "5000 €/mois",
-      "salarié . contrat . statut cadre": "non",
+      "paie . contrat . temps de travail . quotité": "100%",
+      "paie . contrat . salaire de base": "5000 €/mois",
+      "paie . contrat . statut cadre": "non",
     });
     assert.equal(engine.evaluate(`${namespace} . prévoyance . employeur`).nodeValue, 26);
     assert.equal(engine.evaluate(`${namespace} . prévoyance . salarié`).nodeValue, 26);
@@ -104,11 +104,11 @@ describe("IDCC 1586 — 2026.1 minimum salaries", () => {
 
   it("calculates only the mandatory 1.50% employer minimum for cadres", () => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . coefficient`]: 400,
-      "salarié . contrat . temps de travail . quotité": "100%",
-      "salarié . contrat . salaire brut": "5000 €/mois",
-      "salarié . contrat . statut cadre": "oui",
+      "paie . contrat . temps de travail . quotité": "100%",
+      "paie . contrat . salaire de base": "5000 €/mois",
+      "paie . contrat . statut cadre": "oui",
     });
     assert.ok(Math.abs((engine.evaluate(`${namespace} . prévoyance . employeur`).nodeValue as number) - 60.075) < 1e-12);
     assert.equal(engine.evaluate(`${namespace} . prévoyance . salarié`).nodeValue, 0);
@@ -116,7 +116,7 @@ describe("IDCC 1586 — 2026.1 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation(200);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . coefficient hors grille`).nodeValue, null);
   });

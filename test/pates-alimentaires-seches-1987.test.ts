@@ -6,23 +6,23 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const name = "1987-pates-alimentaires-seches";
 const value = "pâtes alimentaires sèches et couscous non préparé";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 const engineFor = async (version: string, coefficient: number, seniority = 0, quotient = "100%") => {
   const found = COMPILED_VERSIONS[name]?.find((item: { version: string }) => item.version === version);
   assert.ok(found, version);
   const extension = await found.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...new Set([...choice["une possibilité"], value])] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...new Set([...choice["une possibilité"], value])] } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . coefficient`]: coefficient,
     [`${namespace} . ancienneté en années`]: seniority,
-    "salarié . contrat . temps de travail . quotité": quotient,
-    "salarié . contrat . statut cadre": "non",
+    "paie . contrat . temps de travail . quotité": quotient,
+    "paie . contrat . statut cadre": "non",
   });
   return engine;
 };

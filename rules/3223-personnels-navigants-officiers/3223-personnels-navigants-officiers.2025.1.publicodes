@@ -12,17 +12,17 @@ sources:
     Arrêté du 16 mars 2026 portant extension de l'avenant, publié au Journal
     officiel du 17 avril 2026.
 ---
-salarié . convention collective . personnels navigants officiers transport maritime:
+paie . convention collective . personnels navigants officiers transport maritime:
   titre: Personnels navigants officiers transport et services maritimes (IDCC 3223)
   valeur: convention collective = 'personnels navigants officiers transport maritime'
 
-salarié . convention collective . personnels navigants officiers transport maritime . fonction et zone:
+paie . convention collective . personnels navigants officiers transport maritime . fonction et zone:
   titre: Fonction et zone de navigation
   description: Fonction de l'officier et catégorie de navigation servant à sélectionner la garantie annuelle.
   applicable si: convention collective = 'personnels navigants officiers transport maritime'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . personnels navigants officiers transport maritime . grille annuelle:
+paie . convention collective . personnels navigants officiers transport maritime . grille annuelle:
   titre: Salaire minimum annuel conventionnel à temps plein
   description: Grille de l'article 2 de l'avenant n° 4, en euros bruts annuels.
   applicable si: convention collective = 'personnels navigants officiers transport maritime'
@@ -92,28 +92,28 @@ salarié . convention collective . personnels navigants officiers transport mari
       alors: 32042.80 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . personnels navigants officiers transport maritime . salaire minimum annuel conventionnel:
+paie . convention collective . personnels navigants officiers transport maritime . salaire minimum annuel conventionnel:
   titre: Salaire minimum annuel conventionnel
   description: Minimum annuel brut proratisé selon la quotité de travail ; la comparaison juridique reste annuelle.
   applicable si: convention collective = 'personnels navigants officiers transport maritime'
   unité: €/an
   valeur: grille annuelle * contrat . temps de travail . quotité
 
-salarié . convention collective . personnels navigants officiers transport maritime . indemnité de nourriture:
+paie . convention collective . personnels navigants officiers transport maritime . indemnité de nourriture:
   titre: Indemnité conventionnelle de nourriture
   description: Forfait journalier brut exposé séparément ; le nombre de jours éligibles doit être fourni par la paie.
   applicable si: convention collective = 'personnels navigants officiers transport maritime'
   unité: €/jour
   valeur: 15.76 €/jour
 
-salarié . convention collective . personnels navigants officiers transport maritime . indemnité frais divers:
+paie . convention collective . personnels navigants officiers transport maritime . indemnité frais divers:
   titre: Indemnité conventionnelle de frais divers
   description: Forfait journalier brut exposé séparément ; le nombre de jours éligibles doit être fourni par la paie.
   applicable si: convention collective = 'personnels navigants officiers transport maritime'
   unité: €/jour
   valeur: 11.20 €/jour
 
-salarié . convention collective . personnels navigants officiers transport maritime . fonction et zone hors grille:
+paie . convention collective . personnels navigants officiers transport maritime . fonction et zone hors grille:
   titre: Fonction et zone absente de la grille
   description: La combinaison ne figure pas dans le barème modélisé.
   applicable si: convention collective = 'personnels navigants officiers transport maritime'

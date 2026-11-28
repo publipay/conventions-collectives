@@ -10,17 +10,17 @@ sources:
   - >-
     Convention collective nationale du 19 janvier 2017, étendue par arrêté du 28 mai 2019.
 ---
-salarié . convention collective . menuiseries charpentes constructions industrialisées portes planes:
+paie . convention collective . menuiseries charpentes constructions industrialisées portes planes:
   titre: Menuiseries, charpentes et constructions industrialisées et portes planes (IDCC 3222)
   valeur: convention collective = 'menuiseries charpentes constructions industrialisées portes planes'
 
-salarié . convention collective . menuiseries charpentes constructions industrialisées portes planes . classification:
+paie . convention collective . menuiseries charpentes constructions industrialisées portes planes . classification:
   titre: Classification conventionnelle
   description: Niveau et échelon de la classification conventionnelle.
   applicable si: convention collective = 'menuiseries charpentes constructions industrialisées portes planes'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . menuiseries charpentes constructions industrialisées portes planes . salaire minimum conventionnel:
+paie . convention collective . menuiseries charpentes constructions industrialisées portes planes . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel brut à 151,67 heures, applicable à compter du 1er septembre 2026 et proratisé selon la quotité de travail.
   applicable si: convention collective = 'menuiseries charpentes constructions industrialisées portes planes'
@@ -29,7 +29,7 @@ salarié . convention collective . menuiseries charpentes constructions industri
     - grille mensuelle
     - contrat . temps de travail . quotité
 
-salarié . convention collective . menuiseries charpentes constructions industrialisées portes planes . grille mensuelle:
+paie . convention collective . menuiseries charpentes constructions industrialisées portes planes . grille mensuelle:
   titre: Grille mensuelle au 1er septembre 2026
   description: Salaires minima mensuels bruts de l'accord du 17 juin 2026, base 151,67 heures.
   applicable si: convention collective = 'menuiseries charpentes constructions industrialisées portes planes'
@@ -85,7 +85,7 @@ salarié . convention collective . menuiseries charpentes constructions industri
       alors: 4644 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . menuiseries charpentes constructions industrialisées portes planes . classification hors grille:
+paie . convention collective . menuiseries charpentes constructions industrialisées portes planes . classification hors grille:
   titre: Classification absente de la grille
   description: La classification n'existe pas dans la grille de l'accord du 17 juin 2026.
   applicable si: convention collective = 'menuiseries charpentes constructions industrialisées portes planes'

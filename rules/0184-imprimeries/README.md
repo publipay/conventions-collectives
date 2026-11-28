@@ -4,11 +4,11 @@
 
 Le fichier 2026.1 entre en vigueur le **1er avril 2026**. Il modélise l'accord du 6 janvier 2026 relatif aux salaires, étendu par arrêté du 12 mars 2026 publié au Journal officiel le 19 mars 2026.
 
-La valeur Publicodes est `imprimeries de labeur et industries graphiques`. Les règles sont sous `salarié . convention collective . imprimeries de labeur et industries graphiques`.
+La valeur Publicodes est `imprimeries de labeur et industries graphiques`. Les règles sont sous `paie . convention collective . imprimeries de labeur et industries graphiques`.
 
 ## Règles implémentées
 
-Le salaire minimum conventionnel est un minimum mensuel brut pour 152,25 heures. Il est proratisé une seule fois par `salarié . contrat . temps de travail . quotité`.
+Le salaire minimum conventionnel est un minimum mensuel brut pour 152,25 heures. Il est proratisé une seule fois par `paie . contrat . temps de travail . quotité`.
 
 | Groupe et échelon | Minimum mensuel |
 |---|---:|
@@ -40,4 +40,4 @@ Un groupe hors de cette grille est signalé par `groupe hors grille` et donne un
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au dialogue social : 0,04 % de la masse salariale (article 2 de l'accord du 23 novembre 2015). Le plancher de 50 € et le plafond de 1 500 € par entreprise ne sont pas calculés ; le montant mensuel est une provision : 0,04 % du brut du mois (KALITEXT000032080921). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au dialogue social : 0,04 % de la masse salariale (article 2 de l'accord du 23 novembre 2015). Le plancher de 50 € et le plafond de 1 500 € par entreprise ne sont pas calculés ; le montant mensuel est une provision : 0,04 % du brut du mois (KALITEXT000032080921). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

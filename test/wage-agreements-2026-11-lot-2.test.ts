@@ -171,7 +171,7 @@ const CASES: Case[] = [
     outOfGridRule: "coefficient hors grille",
     annual: false,
     situation: {
-      "salarié . convention collective . cabinets d'avocats salariés . date de calcul": "01/07/2026",
+      "paie . convention collective . cabinets d'avocats salariés . date de calcul": "01/07/2026",
     },
     grid: {
       "207": 1906.77, "215": 1921.88, "225": 1947.5, "240": 1978.25, "250": 2050.2,
@@ -185,9 +185,9 @@ const CASES: Case[] = [
 
 function engineFor(test: Case, rules: Record<string, Rule>) {
   const all: Record<string, Rule> = { ...modeleSocial };
-  const choice = all["salarié . convention collective"] as Rule & { "une possibilité": string[] };
+  const choice = all["paie . convention collective"] as Rule & { "une possibilité": string[] };
   if (!choice["une possibilité"].includes(test.value)) {
-    all["salarié . convention collective"] = {
+    all["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...choice["une possibilité"], test.value],
     } as Rule;
@@ -197,7 +197,7 @@ function engineFor(test: Case, rules: Record<string, Rule>) {
 }
 
 for (const test of CASES) {
-  const namespace = `salarié . convention collective . ${test.value}`;
+  const namespace = `paie . convention collective . ${test.value}`;
   const version = COMPILED_VERSIONS[test.agreement]?.find((entry) => entry.version === test.version);
 
   describe(`${test.agreement} ${test.version}`, async () => {
@@ -205,9 +205,9 @@ for (const test of CASES) {
     const engine = engineFor(test, await version.loadRules());
     const situation = (classification: string | number, quota = "100%") =>
       engine.setSituation({
-        "salarié . convention collective": `'${test.value}'`,
+        "paie . convention collective": `'${test.value}'`,
         [`${namespace} . ${test.input}`]: test.numeric ? String(classification) : `'${classification}'`,
-        "salarié . contrat . temps de travail . quotité": quota,
+        "paie . contrat . temps de travail . quotité": quota,
         ...test.situation,
       });
     const minimum = () => engine.evaluate(`${namespace} . ${test.minimumRule}`).nodeValue;
@@ -246,11 +246,11 @@ describe("contributions kept from the previous revisions", () => {
     const version = COMPILED_VERSIONS[test.agreement]!.find((entry) => entry.version === test.version)!;
     const engine = engineFor(test, await version.loadRules());
     engine.setSituation({
-      "salarié . convention collective": `'${test.value}'`,
-      "salarié . convention collective . charcuterie de détail . coefficient": "150",
-      "salarié . contrat . salaire brut": "2000 €/mois",
+      "paie . convention collective": `'${test.value}'`,
+      "paie . convention collective . charcuterie de détail . coefficient": "150",
+      "paie . contrat . salaire de base": "2000 €/mois",
     });
-    const amount = engine.evaluate("salarié . convention collective . charcuterie de détail . financement du paritarisme").nodeValue;
+    const amount = engine.evaluate("paie . convention collective . charcuterie de détail . financement du paritarisme").nodeValue;
     assert.ok(Math.abs((amount as number) - 9) < 1e-9);
   });
 
@@ -258,7 +258,7 @@ describe("contributions kept from the previous revisions", () => {
     const test = CASES.find((entry) => entry.agreement === "3253-cabinets-avocats-salaries")!;
     const version = COMPILED_VERSIONS[test.agreement]!.find((entry) => entry.version === test.version)!;
     const rules = await version.loadRules();
-    assert.ok("salarié . convention collective . cabinets d'avocats salariés . financement du paritarisme" in rules);
-    assert.ok("salarié . convention collective . cabinets d'avocats salariés . formation professionnelle conventionnelle" in rules);
+    assert.ok("paie . convention collective . cabinets d'avocats salariés . financement du paritarisme" in rules);
+    assert.ok("paie . convention collective . cabinets d'avocats salariés . formation professionnelle conventionnelle" in rules);
   });
 });

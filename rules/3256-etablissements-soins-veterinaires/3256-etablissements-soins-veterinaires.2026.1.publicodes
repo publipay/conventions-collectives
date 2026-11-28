@@ -20,11 +20,11 @@ sources:
     couvre uniquement la grille commune des salariés non vétérinaires documentée par
     les sources officielles de classification et de valeur du point.
 ---
-salarié . convention collective . établissements de soins vétérinaires:
+paie . convention collective . établissements de soins vétérinaires:
   titre: Établissements de soins vétérinaires (IDCC 3256)
   valeur: convention collective = 'établissements de soins vétérinaires'
 
-salarié . convention collective . établissements de soins vétérinaires . coefficient:
+paie . convention collective . établissements de soins vétérinaires . coefficient:
   titre: Coefficient de classification
   description: >-
     Coefficient du personnel salarié non vétérinaire : 105 (nettoyage et entretien),
@@ -33,13 +33,13 @@ salarié . convention collective . établissements de soins vétérinaires . coe
   applicable si: convention collective = 'établissements de soins vétérinaires'
   par défaut: 0
 
-salarié . convention collective . établissements de soins vétérinaires . valeur du point:
+paie . convention collective . établissements de soins vétérinaires . valeur du point:
   titre: Valeur minimale du point conventionnel
   description: Valeur fixée par l'avenant n° 91 pour 2026, sur la base de 151,67 heures.
   applicable si: convention collective = 'établissements de soins vétérinaires'
   valeur: 17.96 €/point
 
-salarié . convention collective . établissements de soins vétérinaires . salaire minimum conventionnel:
+paie . convention collective . établissements de soins vétérinaires . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: >-
     Coefficient multiplié par la valeur minimale du point, pour 151,67 heures mensuelles,
@@ -50,7 +50,7 @@ salarié . convention collective . établissements de soins vétérinaires . sal
     - salaire minimum conventionnel . temps plein
     - contrat . temps de travail . quotité
 
-salarié . convention collective . établissements de soins vétérinaires . salaire minimum conventionnel . temps plein:
+paie . convention collective . établissements de soins vétérinaires . salaire minimum conventionnel . temps plein:
   titre: Salaire minimum mensuel à temps plein
   unité: €/mois
   arrondi: 2 décimales
@@ -67,7 +67,7 @@ salarié . convention collective . établissements de soins vétérinaires . sal
       alors: 2155.20 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . établissements de soins vétérinaires . coefficient hors grille:
+paie . convention collective . établissements de soins vétérinaires . coefficient hors grille:
   titre: Coefficient absent de la grille modélisée
   description: La version 2026.1 couvre les cinq coefficients salariés non vétérinaires 105, 108, 110, 113 et 120.
   applicable si: convention collective = 'établissements de soins vétérinaires'
@@ -78,7 +78,7 @@ salarié . convention collective . établissements de soins vétérinaires . coe
     - coefficient != 113
     - coefficient != 120
 
-salarié . convention collective . établissements de soins vétérinaires . audit paie:
+paie . convention collective . établissements de soins vétérinaires . audit paie:
   titre: Éléments conventionnels modélisés et non automatisés
   description: >-
     La version modélise la valeur du point et les minima des salariés non vétérinaires.

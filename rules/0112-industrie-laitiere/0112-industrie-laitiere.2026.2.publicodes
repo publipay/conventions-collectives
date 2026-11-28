@@ -26,11 +26,11 @@ sources:
     applicable au 1er janvier 2026 pour trois ans, étendu par arrêté du 16 avril 2026 (JORF du
     23 avril 2026). Aucun taux générique de cotisation calculable n'est ajouté ici.
 ---
-salarié . convention collective . industrie laitière:
+paie . convention collective . industrie laitière:
   titre: Industrie laitière (IDCC 0112)
   valeur: convention collective = 'industrie laitière'
 
-salarié . convention collective . industrie laitière . niveau:
+paie . convention collective . industrie laitière . niveau:
   titre: Niveau et échelon de classification
   description: |
     Saisir le niveau et l'échelon au format « niveau.échelon ». La grille comprend les
@@ -39,7 +39,7 @@ salarié . convention collective . industrie laitière . niveau:
   applicable si: convention collective = 'industrie laitière'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . industrie laitière . salaire minimum conventionnel:
+paie . convention collective . industrie laitière . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: |
     Salaire minimum mensuel du niveau et de l'échelon pour un travail à temps complet,
@@ -51,7 +51,7 @@ salarié . convention collective . industrie laitière . salaire minimum convent
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . industrie laitière . salaire minimum conventionnel . grille:
+paie . convention collective . industrie laitière . salaire minimum conventionnel . grille:
   titre: Salaire minimum mensuel à temps plein
   description: Montants de l'annexe I modifiée par l'avenant n° 57 du 22 janvier 2026.
   unité: €/mois
@@ -117,7 +117,7 @@ salarié . convention collective . industrie laitière . salaire minimum convent
       alors: 4931.15 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . industrie laitière . salaire minimum annuel conventionnel . grille:
+paie . convention collective . industrie laitière . salaire minimum annuel conventionnel . grille:
   titre: Rémunération annuelle minimale à temps plein
   description: Montants de l'annexe I bis modifiée par l'avenant n° 45 du 22 janvier 2026, applicables au 1er janvier 2026.
   unité: €/an
@@ -180,20 +180,20 @@ salarié . convention collective . industrie laitière . salaire minimum annuel 
       alors: 68526.56 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . industrie laitière . salaire minimum annuel conventionnel:
+paie . convention collective . industrie laitière . salaire minimum annuel conventionnel:
   titre: Rémunération annuelle minimale conventionnelle
   description: Minimum annuel brut de l'annexe I bis, exprimé en euros par an. Le modèle ne convertit pas ce minimum annuel en mensualité.
   applicable si: convention collective = 'industrie laitière'
   unité: €/an
   valeur: salaire minimum annuel conventionnel . grille
 
-salarié . convention collective . industrie laitière . forfait annuel:
+paie . convention collective . industrie laitière . forfait annuel:
   titre: Encadrement bénéficiant d'un forfait annuel
   description: Activer pour un salarié relevant de l'annexe I ter relative aux rémunérations annuelles minimales de l'encadrement au forfait annuel.
   applicable si: convention collective = 'industrie laitière'
   par défaut: non
 
-salarié . convention collective . industrie laitière . salaire minimum annuel conventionnel au forfait:
+paie . convention collective . industrie laitière . salaire minimum annuel conventionnel au forfait:
   titre: Rémunération annuelle minimale conventionnelle au forfait
   description: Minimum annuel brut de l'annexe I ter pour l'encadrement bénéficiant d'un forfait annuel. Exprimé en euros par an, sans conversion mensuelle.
   applicable si:
@@ -232,7 +232,7 @@ salarié . convention collective . industrie laitière . salaire minimum annuel 
       alors: 75304.58 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . industrie laitière . niveau hors grille:
+paie . convention collective . industrie laitière . niveau hors grille:
   titre: Niveau et échelon absents de la grille
   description: Le niveau ou l'échelon n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'industrie laitière'

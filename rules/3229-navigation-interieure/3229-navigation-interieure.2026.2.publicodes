@@ -22,11 +22,11 @@ sources:
     Non vérifié : le tableau des cadres sédentaires ne publie que le premier et le dernier coefficient de chaque
     position ; les coefficients intermédiaires ne sont pas modélisés (classification hors grille).
 ---
-salarié . convention collective . navigation intérieure:
+paie . convention collective . navigation intérieure:
   titre: Navigation intérieure (IDCC 3229)
   valeur: convention collective = 'navigation intérieure'
 
-salarié . convention collective . navigation intérieure . classification:
+paie . convention collective . navigation intérieure . classification:
   titre: Classification et ancienneté de navigation
   description: >-
     Clé de classification de l'annexe salariale, voir le README (matelot flotte classique : « matelot — 0 à 3 ans » ;
@@ -34,7 +34,7 @@ salarié . convention collective . navigation intérieure . classification:
   applicable si: convention collective = 'navigation intérieure'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . navigation intérieure . grille annuelle:
+paie . convention collective . navigation intérieure . grille annuelle:
   titre: Rémunération minimale annuelle garantie
   description: >-
     Barème brut annuel toutes primes incluses, hors primes de sujétions particulières (nuit, heures supplémentaires,
@@ -702,20 +702,20 @@ salarié . convention collective . navigation intérieure . grille annuelle:
       alors: 61238 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . navigation intérieure . salaire minimum annuel conventionnel:
+paie . convention collective . navigation intérieure . salaire minimum annuel conventionnel:
   titre: Rémunération minimale annuelle conventionnelle
   description: Minimum annuel brut proratisé selon la quotité de travail.
   applicable si: convention collective = 'navigation intérieure'
   unité: €/an
   valeur: grille annuelle * contrat . temps de travail . quotité
 
-salarié . convention collective . navigation intérieure . classification hors grille:
+paie . convention collective . navigation intérieure . classification hors grille:
   titre: Classification absente de la grille
   description: La clé de classification n'existe pas dans les annexes du protocole du 17 décembre 2025.
   applicable si: convention collective = 'navigation intérieure'
   valeur: grille annuelle = 0 €/an
 
-salarié . convention collective . navigation intérieure . audit paie:
+paie . convention collective . navigation intérieure . audit paie:
   titre: Audit des rubriques de paie
   description: Recherche explicite des cotisations salarié/employeur, taux, assiettes, plafonds, tranches, forfaits, santé, prévoyance, retraite, formation, AT/MP, primes, avantages et frais ; aucun taux conventionnel générique n'est calculé par cette version.
   applicable si: convention collective = 'navigation intérieure'

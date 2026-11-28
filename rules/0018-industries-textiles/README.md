@@ -2,7 +2,7 @@
 
 > La version 2026.1 a été supprimée pendant la bêta, le 2 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-La convention collective nationale de l’industrie textile du 1er février 1951 (brochure 3106) ne doit pas être confondue avec la convention [1483](../1483-commerce-detail-habillement-textiles/README.md), celle du commerce de détail de l’habillement et des articles textiles. La valeur Publicodes est `industries textiles` ; les règles sont sous `salarié . convention collective . industries textiles`.
+La convention collective nationale de l’industrie textile du 1er février 1951 (brochure 3106) ne doit pas être confondue avec la convention [1483](../1483-commerce-detail-habillement-textiles/README.md), celle du commerce de détail de l’habillement et des articles textiles. La valeur Publicodes est `industries textiles` ; les règles sont sous `paie . convention collective . industries textiles`.
 
 Depuis l’accord du 18 juin 2024 de rapprochement avec la convention des textiles artificiels et synthétiques et produits assimilés du 6 juin 1996, la convention a deux barèmes de salaires minima : celui de l’industrie textile et celui du secteur des textiles artificiels et synthétiques, dont les classifications sont maintenues jusqu’au 31 décembre 2026.
 
@@ -23,7 +23,7 @@ L’extension est la date de publication au Journal officiel de l’arrêté d�
   - industrie textile au 1er janvier 2026 : de 1 853 € (niveau 1) à 4 911 € (position IV), base de 152,25 heures pour 35 heures par semaine ;
   - industrie textile au 1er juin 2026 : de 1 898 € à 5 029 € ;
   - secteur artificiel au 1er janvier 2026 : de 1 857 € (coefficient 210) à 6 780 € (coefficient 800), base de 152,19 heures.
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois.
 - `niveau hors grille` signale une classification absente de la grille du secteur (un coefficient dans l’industrie textile, un niveau dans le secteur artificiel). La grille retourne alors `0 €/mois` et l’application doit traiter l’anomalie.
 
 ## Limites

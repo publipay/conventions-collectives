@@ -6,7 +6,7 @@
 
 Les fichiers 2026.1 et 2026.2 entrent en vigueur le **1er juin 2026**, conformément aux accords du 11 mai 2026. La version 2026.2 corrige le barème CDDU et complète la colonne M2.
 
-La valeur Publicodes est `télédiffusion` et les règles sont sous `salarié . convention collective . télédiffusion`.
+La valeur Publicodes est `télédiffusion` et les règles sont sous `paie . convention collective . télédiffusion`.
 
 ## Périmètre modélisé
 
@@ -34,7 +34,7 @@ Le niveau `8` est rémunéré de gré à gré, avec un plancher automatique de 2
 Les versions [2026.3](3241-telediffusion.2026.3.publicodes) et 2026.4 ajoutent les minima mensuels bruts pour 35 heures des salariés permanents (CDI et CDD de droit commun), articles 21.2.2, 22.1 et 22.2 de la CCN :
 
 - `classification` : niveau I à V avec échelon A, B ou C (`'I-A'` à `'V-C'`), ou niveau `'VI'`, sans échelon ;
-- la grille de l'article 22.2 s'applique à partir de 50 salariés (`entreprise . salariés . effectif`), ou quand l'entreprise appartient à un groupe de plus de 50 salariés (`entreprise d'un groupe`, non par défaut) ; sinon celle de l'article 22.1 ;
+- la grille de l'article 22.2 s'applique à partir de 50 salariés (`paie . employeur . effectif`), ou quand l'entreprise appartient à un groupe de plus de 50 salariés (`entreprise d'un groupe`, non par défaut) ; sinon celle de l'article 22.1 ;
 - `salaire minimum conventionnel` (€/mois) est proratisé selon la quotité de travail ; `classification hors grille` est vrai pour une classification absente ;
 - le minimum comprend tous les éléments de rémunération, y compris un éventuel 13e mois (article 22, note) : comparer le seul salaire de base le surestime pour un salarié qui en perçoit.
 
@@ -59,4 +59,4 @@ Ne sont pas calculés ici : la liste 2, les primes et indemnités, les règles d
 
 ## Financement du paritarisme
 
-La révision 2026.5, à la date d'effet de la version 2026.4, ajoute `financement du paritarisme` : la contribution des entreprises au paritarisme : 0,03 % de la masse salariale brute déclarée en retraite complémentaire (article 11.1 de la convention, rédigé par l'avenant n° 5 du 4 novembre 2022, KALITEXT000047046214, étendu par arrêté du 30 juin 2023). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.5, à la date d'effet de la version 2026.4, ajoute `financement du paritarisme` : la contribution des entreprises au paritarisme : 0,03 % de la masse salariale brute déclarée en retraite complémentaire (article 11.1 de la convention, rédigé par l'avenant n° 5 du 4 novembre 2022, KALITEXT000047046214, étendu par arrêté du 30 juin 2023). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

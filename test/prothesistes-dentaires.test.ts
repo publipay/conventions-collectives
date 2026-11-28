@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0993-prothesistes-dentaires";
 const value = "prothésistes dentaires";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 // The conventional contributions the agreement adds, on rules of its own.
 const CONVENTIONAL_CONTRIBUTIONS = /financement du paritarisme|cotisations employeur avec|formation professionnelle conventionnelle/;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.3");
@@ -29,8 +29,8 @@ const MINIMUMS: Record<string, number> = {
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -42,9 +42,9 @@ const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }
 
 function setSituation(level?: string, quota?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
   });
 }
 
@@ -75,7 +75,7 @@ describe("IDCC 993 — 2026.3 minimum salaries and payroll audit", () => {
 
   it("is isolated from another convention", () => {
     setSituation("PHQ1");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, null);
   });

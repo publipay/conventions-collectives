@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1909-organismes-tourisme";
 const value = "organismes de tourisme";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.5");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -21,12 +21,12 @@ const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }
 
 function setSituation(status: "cadre" | "non-cadre" = "non-cadre") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . niveau`]: "'3.3'",
     [`${namespace} . date de calcul`]: "11/10/2026",
-    "salarié . contrat . temps de travail . quotité": "100%",
-    "salarié . contrat . salaire brut": "5000 €/mois",
-    "salarié . contrat . statut cadre": status === "cadre" ? "oui" : "non",
+    "paie . contrat . temps de travail . quotité": "100%",
+    "paie . contrat . salaire de base": "5000 €/mois",
+    "paie . contrat . statut cadre": status === "cadre" ? "oui" : "non",
   });
 }
 
@@ -46,7 +46,7 @@ describe("IDCC 1909 — 2026.5 payroll rubrics", () => {
 
   it("applies the non-cadre employer-only prévoyance rates on T1 and T2", () => {
     setSituation("non-cadre");
-    const pmss = engine.evaluate("plafond sécurité sociale").nodeValue as number;
+    const pmss = engine.evaluate("paie . paramètres . plafond sécurité sociale").nodeValue as number;
     const expected = Math.min(5000, pmss) * 0.86 / 100 + (5000 - pmss) * 0.86 / 100;
     assert.equal(evaluate("prévoyance . employeur"), expected);
     assert.equal(evaluate("prévoyance . salarié"), 0);
@@ -54,7 +54,7 @@ describe("IDCC 1909 — 2026.5 payroll rubrics", () => {
 
   it("applies the cadre employer-only rates on T1 and T2", () => {
     setSituation("cadre");
-    const pmss = engine.evaluate("plafond sécurité sociale").nodeValue as number;
+    const pmss = engine.evaluate("paie . paramètres . plafond sécurité sociale").nodeValue as number;
     const expected = Math.min(5000, pmss) * 1.74 / 100 + (5000 - pmss) * 2.87 / 100;
     assert.equal(evaluate("prévoyance . employeur"), expected);
     assert.equal(evaluate("prévoyance . salarié"), 0);
@@ -68,23 +68,23 @@ describe("IDCC 1909 — 2026.5 without a conventional health rate", async () => 
   assert.ok(revision);
   // From modele-social alone: `rules` already holds revision 2026.3.
   const revisionEngine = new Engine(
-    { ...modeleSocial, "salarié . convention collective": rules["salarié . convention collective"], ...(await revision.loadRules()) } as Record<string, Rule>,
+    { ...modeleSocial, "paie . convention collective": rules["paie . convention collective"], ...(await revision.loadRules()) } as Record<string, Rule>,
     { logger: { log() {}, warn() {}, error() {} } },
   );
   const situation = {
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . niveau`]: "'3.3'",
     [`${namespace} . date de calcul`]: "11/10/2026",
-    "salarié . contrat . temps de travail . quotité": "100%",
-    "salarié . contrat . salaire brut": "5000 €/mois",
-    "salarié . contrat . statut cadre": "non",
+    "paie . contrat . temps de travail . quotité": "100%",
+    "paie . contrat . salaire de base": "5000 €/mois",
+    "paie . contrat . statut cadre": "non",
   };
 
   it("leaves the health contribution to the company's insurance", () => {
     revisionEngine.setSituation(situation);
-    const withAgreement = revisionEngine.evaluate("salarié . cotisations . prévoyances . santé . employeur").nodeValue;
-    revisionEngine.setSituation({ ...situation, "salarié . convention collective": "'droit commun'" });
-    assert.equal(withAgreement, revisionEngine.evaluate("salarié . cotisations . prévoyances . santé . employeur").nodeValue);
+    const withAgreement = revisionEngine.evaluate("paie . cotisations . santé . complémentaire santé . part employeur").nodeValue;
+    revisionEngine.setSituation({ ...situation, "paie . convention collective": "'droit commun'" });
+    assert.equal(withAgreement, revisionEngine.evaluate("paie . cotisations . santé . complémentaire santé . part employeur").nodeValue);
     assert.equal(Object.keys(revisionEngine.getParsedRules()).some((name) => name.startsWith(`${namespace} . santé`)), false);
   });
 

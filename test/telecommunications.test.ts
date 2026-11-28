@@ -4,19 +4,19 @@ import Engine, { type Rule } from "publicodes";
 import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 const id = "2148-telecommunications";
-const ns = "salarié . convention collective . télécommunications";
+const ns = "paie . convention collective . télécommunications";
 async function makeEngine() {
   const version = COMPILED_VERSIONS[id]?.find(v => v.version === "2026.3");
   assert.ok(version, "IDCC 2148 must be exported");
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "télécommunications"] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "télécommunications"] } as Rule;
   Object.assign(rules, extension);
   return { engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }), version, extension };
 }
 function set(engine: Engine, inputs: Record<string, string | number> = {}) {
-  engine.setSituation({ "salarié": "oui", "salarié . convention collective": "'télécommunications'", [`${ns} . niveau`]: "'A.1'", [`${ns} . date de calcul`]: "11/10/2026", ...Object.fromEntries(Object.entries(inputs).map(([k,v]) => [k.includes(" . ") || k === "date" ? k : `${ns} . ${k}`,v])) });
+  engine.setSituation({ "paie": "oui", "paie . convention collective": "'télécommunications'", [`${ns} . niveau`]: "'A.1'", [`${ns} . date de calcul`]: "11/10/2026", ...Object.fromEntries(Object.entries(inputs).map(([k,v]) => [k.includes(" . ") || k === "date" ? k : `${ns} . ${k}`,v])) });
 }
 const get = (e: Engine, k: string) => e.evaluate(`${ns} . ${k}`);
 // Independent transcription of article 1, KALIARTI000054092244 (not generated from implementation).
@@ -37,7 +37,7 @@ describe("IDCC 2148 — annual grid", () => {
     const {engine} = await makeEngine(); set(engine,{"date de calcul":date,"adhésion HumApp validée":member}); assert.equal(get(engine,"minimum annuel").nodeValue,expected);
   });
   for (const contract of ["apprentissage","professionnalisation","stage"]) it(`excludes ${contract}`,async () => {
-    const {engine} = await makeEngine(); set(engine,{[`salarié . contrat . ${contract}`]:"oui"}); assert.equal(get(engine,"minimum annuel").nodeValue,null);
+    const {engine} = await makeEngine(); set(engine,{[`paie . contrat . ${contract}`]:"oui"}); assert.equal(get(engine,"minimum annuel").nodeValue,null);
   });
 });
 
@@ -81,8 +81,8 @@ describe("IDCC 2148 — halfway variable-pay check", () => {
 
 describe("IDCC 2148 — monthly SMIC excluding variable pay", () => {
   it("does not use annual variable remuneration to satisfy the monthly safeguard",async () => {
-    const {engine}=await makeEngine(); set(engine,{date:"11/10/2026","assiette mensuelle hors variable validée":"oui","rémunération mensuelle hors variable":"1000 €/mois","rémunération annuelle retenue":"40000 €/an"});
-    const smic=engine.evaluate("salarié . contrat . temps de travail . SMIC").nodeValue as number;
+    const {engine}=await makeEngine(); set(engine,{"paie . date":"11/10/2026","assiette mensuelle hors variable validée":"oui","rémunération mensuelle hors variable":"1000 €/mois","rémunération annuelle retenue":"40000 €/an"});
+    const smic=engine.evaluate("paie . contrat . temps de travail . SMIC").nodeValue as number;
     assert.ok(smic>1000); assert.equal(get(engine,"régularisation mensuelle SMIC").nodeValue,smic-1000);
   });
   it("retains missing-base information and requires explicit validation",async () => {
@@ -90,8 +90,8 @@ describe("IDCC 2148 — monthly SMIC excluding variable pay", () => {
     set(engine,{"assiette mensuelle hors variable validée":"oui"}); assert.equal(get(engine,"régularisation mensuelle SMIC").nodeValue,undefined);
   });
   it("uses the standard part-time monthly SMIC, never annual divided by twelve",async () => {
-    const {engine}=await makeEngine(); set(engine,{date:"11/10/2026","salarié . contrat . temps de travail . quotité":"50%","assiette mensuelle hors variable validée":"oui","rémunération mensuelle hors variable":"500 €/mois"});
-    const smic=engine.evaluate("salarié . contrat . temps de travail . SMIC").nodeValue as number;
+    const {engine}=await makeEngine(); set(engine,{"paie . date":"11/10/2026","paie . contrat . temps de travail . quotité":"50%","assiette mensuelle hors variable validée":"oui","rémunération mensuelle hors variable":"500 €/mois"});
+    const smic=engine.evaluate("paie . contrat . temps de travail . SMIC").nodeValue as number;
     assert.equal(get(engine,"régularisation mensuelle SMIC").nodeValue,smic-500);
   });
 });

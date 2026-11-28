@@ -65,4 +65,4 @@ La révision 2026.6 ajoute l'indemnité de licenciement (article 16) et les inde
 
 ## Financement du paritarisme
 
-Les révisions 2026.7 (version 2026.3) et 2026.8 (version 2026.6), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution conventionnelle des employeurs au paritarisme : 0,02 % des salaires bruts soumis à cotisations (article 7 de la convention). Le montant mensuel est une provision : 0,02 % du brut du mois (KALITEXT000021180979). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+Les révisions 2026.7 (version 2026.3) et 2026.8 (version 2026.6), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution conventionnelle des employeurs au paritarisme : 0,02 % des salaires bruts soumis à cotisations (article 7 de la convention). Le montant mensuel est une provision : 0,02 % du brut du mois (KALITEXT000021180979). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

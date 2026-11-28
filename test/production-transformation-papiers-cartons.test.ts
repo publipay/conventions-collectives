@@ -6,23 +6,23 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3238-production-transformation-papiers-cartons";
 const value = "production transformation papiers cartons";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineFor(situation: Record<string, string>) {
   const version = COMPILED_VERSIONS[agreement]?.find((candidate) => candidate.version === "2026.2");
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
-    "salarié . contrat . statut cadre": "non",
+    "paie . convention collective": `'${value}'`,
+    "paie . contrat . statut cadre": "non",
     ...situation,
   });
   return engine;
@@ -37,7 +37,7 @@ describe("IDCC 3238 — production et transformation des papiers et cartons", ()
   it("prorates the OETAM minimum for part-time work", async () => {
     const engine = await engineFor({
       [`${namespace} . coefficient`]: "260",
-      "salarié . contrat . temps de travail . quotité": "50 %",
+      "paie . contrat . temps de travail . quotité": "50 %",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 1255);
   });
@@ -52,9 +52,9 @@ describe("IDCC 3238 — production et transformation des papiers et cartons", ()
     const engine = await engineFor({ [`${namespace} . coefficient`]: "185" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue, 22779);
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . coefficient`]: "185",
-      "salarié . contrat . temps de travail . quotité": "50 %",
+      "paie . contrat . temps de travail . quotité": "50 %",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue, 11389.5);
   });

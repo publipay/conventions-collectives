@@ -8,31 +8,31 @@ sources:
     annexe « Salaires minima hiérarchiques au 1er janvier 2025 ». Étendu par arrêté du 17 mars 2025 (JORF du
     29 mars 2025).
 ---
-salarié . convention collective . pompes funèbres:
+paie . convention collective . pompes funèbres:
   titre: Entreprises de pompes funèbres (IDCC 759)
   valeur: convention collective = 'pompes funèbres'
 
-salarié . convention collective . pompes funèbres . niveau:
+paie . convention collective . pompes funèbres . niveau:
   titre: Niveau de classification
   description: Niveau conventionnel attribué par l'employeur (I à VII).
   applicable si: convention collective = 'pompes funèbres'
   par défaut: '''I'''
 
-salarié . convention collective . pompes funèbres . position:
+paie . convention collective . pompes funèbres . position:
   titre: Position de classification
   description: Position conventionnelle attribuée par l'employeur.
   applicable si: convention collective = 'pompes funèbres'
   par défaut: 0
   plancher: 0
 
-salarié . convention collective . pompes funèbres . ancienneté dans l'emploi:
+paie . convention collective . pompes funèbres . ancienneté dans l'emploi:
   titre: Ancienneté dans l'emploi
   description: Ancienneté révolue dans l'emploi, en années, utilisée par la grille.
   applicable si: convention collective = 'pompes funèbres'
   par défaut: 0
   plancher: 0
 
-salarié . convention collective . pompes funèbres . salaire minimum conventionnel:
+paie . convention collective . pompes funèbres . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel mensuel
   description: |
     Minimum mensuel brut à temps plein selon le niveau, la position et l'ancienneté dans l'emploi.
@@ -47,7 +47,7 @@ salarié . convention collective . pompes funèbres . salaire minimum convention
   unité: €/mois
   valeur: salaire minimum conventionnel temps plein * contrat . temps de travail . quotité
 
-salarié . convention collective . pompes funèbres . salaire minimum conventionnel temps plein:
+paie . convention collective . pompes funèbres . salaire minimum conventionnel temps plein:
   applicable si:
     toutes ces conditions:
       - convention collective = 'pompes funèbres'

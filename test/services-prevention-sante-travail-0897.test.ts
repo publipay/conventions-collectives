@@ -6,21 +6,21 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0897-services-prevention-sante-travail-interentreprises";
 const value = "services prévention santé travail interentreprises";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.3");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function setClass(classe: string, quotite = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . classe`]: `'${classe}'`,
-    "salarié . contrat . temps de travail . quotité": quotite,
+    "paie . contrat . temps de travail . quotité": quotite,
   });
 }
 
@@ -68,7 +68,7 @@ describe("IDCC 897 — 2026.3 annual minimums and payroll audit", () => {
 
   it("is isolated from another convention", () => {
     setClass("G");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue, null);
   });
 

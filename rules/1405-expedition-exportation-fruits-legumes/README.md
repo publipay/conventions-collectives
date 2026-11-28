@@ -16,7 +16,7 @@ La convention collective nationale des entreprises d'expédition et d'exportatio
 
 - `secteur` choisit la grille : `fruits et légumes` ou `légumes frais prêt à l’emploi` (apostrophe typographique). Il n'a pas de valeur par défaut.
 - `niveau` reçoit, dans la grille « fruits et légumes », la catégorie et le niveau de l'avenant n° 33 : `ouvrier/employé I`, `ouvrier/employé I bis`, `ouvrier/employé II` à `ouvrier/employé V`, `technicien/AM I`, `technicien/AM II`, `cadre I`, `cadre de direction II`. Dans la grille de l'annexe, il reçoit le niveau et l'échelon de l'avenant n° 14, de `I.1` à `XI.2` (niveaux I à V : ouvrier/employé ; VI : technicien ; VII : agent de maîtrise ; VIII à XI : cadre).
-- `salaire minimum conventionnel` expose le minimum mensuel pour 151,67 heures, proratisé selon `salarié . contrat . temps de travail . quotité`.
+- `salaire minimum conventionnel` expose le minimum mensuel pour 151,67 heures, proratisé selon `paie . contrat . temps de travail . quotité`.
 - `niveau hors grille` signale un niveau absent de la grille choisie, ou une grille non renseignée.
 
 ## Sources officielles
@@ -30,4 +30,4 @@ Les valeurs sont des minima mensuels pour 151,67 heures et ne préjugent pas des
 
 ## Financement du paritarisme
 
-La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `financement du paritarisme` : la cotisation patronale conventionnelle de 1 ‰ (0,1 %) de la masse salariale, versée par toutes les entreprises (article 3 de l'accord du 20 octobre 2023, KALITEXT000049100265, étendu par arrêté du 17 mai 2024, et article 7 de la convention). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `financement du paritarisme` : la cotisation patronale conventionnelle de 1 ‰ (0,1 %) de la masse salariale, versée par toutes les entreprises (article 3 de l'accord du 20 octobre 2023, KALITEXT000049100265, étendu par arrêté du 17 mai 2024, et article 7 de la convention). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle n'est pas calculée.

@@ -47,21 +47,21 @@ sources:
     sociale et quatre fois son montant (même texte, relu sur Légifrance le 13 novembre 2026).
     https://www.legifrance.gouv.fr/conv_coll/id/KALIARTI000047104169
 ---
-salarié . convention collective . prévention et sécurité:
+paie . convention collective . prévention et sécurité:
   titre: Entreprises de prévention et de sécurité (IDCC 1351)
   valeur: convention collective = 'prévention et sécurité'
 
-salarié . convention collective . prévention et sécurité . catégorie:
+paie . convention collective . prévention et sécurité . catégorie:
   applicable si: convention collective = 'prévention et sécurité'
   description: "Exploitation : agents d'exploitation, employés administratifs et techniciens ; maîtrise ou cadre. Le coefficient seul ne distingue pas les catégories."
   par défaut: "'exploitation'"
 
-salarié . convention collective . prévention et sécurité . coefficient:
+paie . convention collective . prévention et sécurité . coefficient:
   applicable si: convention collective = 'prévention et sécurité'
   description: Coefficient de classification à déterminer à partir de l'emploi, du niveau et de l'échelon conventionnels.
   par défaut: 0
 
-salarié . convention collective . prévention et sécurité . minimum mensuel à temps plein:
+paie . convention collective . prévention et sécurité . minimum mensuel à temps plein:
   applicable si: convention collective = 'prévention et sécurité'
   description: Grille brute mensuelle pour 151,67 heures ; aucune interpolation des coefficients. La catégorie distingue les coefficients 150 et 160 présents dans deux grilles.
   unité: €/mois
@@ -130,28 +130,28 @@ salarié . convention collective . prévention et sécurité . minimum mensuel �
           - sinon: 0 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . prévention et sécurité . coefficient hors grille:
+paie . convention collective . prévention et sécurité . coefficient hors grille:
   applicable si: convention collective = 'prévention et sécurité'
   valeur: minimum mensuel à temps plein = 0 €/mois
 
-salarié . convention collective . prévention et sécurité . salaire minimum conventionnel:
+paie . convention collective . prévention et sécurité . salaire minimum conventionnel:
   applicable si: convention collective = 'prévention et sécurité'
   description: Minimum brut du contrat, hors prime d'ancienneté et compléments ponctuels. La grille est proratisée une seule fois par la quotité de modele-social.
   unité: €/mois
   valeur: minimum mensuel à temps plein * contrat . temps de travail . quotité
 
-salarié . convention collective . prévention et sécurité . taux horaire minimum conventionnel:
+paie . convention collective . prévention et sécurité . taux horaire minimum conventionnel:
   applicable si: convention collective = 'prévention et sécurité'
   unité: €/heure
   valeur: minimum mensuel à temps plein / 151.67 heure/mois
 
-salarié . convention collective . prévention et sécurité . ancienneté prise en compte:
+paie . convention collective . prévention et sécurité . ancienneté prise en compte:
   applicable si: convention collective = 'prévention et sécurité'
   description: Années révolues ouvrant droit au palier dans le mois calculé. L'application tient compte du report au mois suivant l'anniversaire, sauf entrée le premier jour travaillé du mois.
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . prévention et sécurité . taux de la prime d'ancienneté:
+paie . convention collective . prévention et sécurité . taux de la prime d'ancienneté:
   applicable si: convention collective = 'prévention et sécurité'
   unité: '%'
   variations:
@@ -169,25 +169,25 @@ salarié . convention collective . prévention et sécurité . taux de la prime 
       alors: 2%
     - sinon: 0%
 
-salarié . convention collective . prévention et sécurité . prime d'ancienneté:
+paie . convention collective . prévention et sécurité . prime d'ancienneté:
   applicable si: convention collective = 'prévention et sécurité'
   description: Supplément brut ajouté au salaire réel des agents d'exploitation, employés, techniciens et agents de maîtrise ; exclu pour les cadres.
   unité: €/mois
   valeur: salaire minimum conventionnel * taux de la prime d'ancienneté
 
-salarié . convention collective . prévention et sécurité . heures de nuit:
+paie . convention collective . prévention et sécurité . heures de nuit:
   applicable si: convention collective = 'prévention et sécurité'
   description: Heures effectivement travaillées entre 21 h et 6 h, y compris lorsqu'elles tombent un dimanche. Compteur en heure/mois.
   unité: heure/mois
   par défaut: 0 heure/mois
 
-salarié . convention collective . prévention et sécurité . heures du dimanche:
+paie . convention collective . prévention et sécurité . heures du dimanche:
   applicable si: convention collective = 'prévention et sécurité'
   description: Heures effectivement travaillées le dimanche de 0 h à 24 h ; elles peuvent aussi figurer dans les heures de nuit.
   unité: heure/mois
   par défaut: 0 heure/mois
 
-salarié . convention collective . prévention et sécurité . majoration de nuit:
+paie . convention collective . prévention et sécurité . majoration de nuit:
   applicable si: convention collective = 'prévention et sécurité'
   description: Supplément brut de 10 % du minimum horaire général, ou 25 % du taux horaire de base en sûreté aérienne et aéroportuaire.
   unité: €/mois
@@ -196,7 +196,7 @@ salarié . convention collective . prévention et sécurité . majoration de nui
       alors: taux horaire de base retenu * heures de nuit * 25%
     - sinon: taux horaire minimum conventionnel * heures de nuit * 10%
 
-salarié . convention collective . prévention et sécurité . majoration du dimanche:
+paie . convention collective . prévention et sécurité . majoration du dimanche:
   applicable si: convention collective = 'prévention et sécurité'
   description: Supplément brut de 10 % du minimum horaire général, ou 50 % du taux horaire de base en sûreté aérienne et aéroportuaire ; sans majoration composée.
   unité: €/mois
@@ -205,13 +205,13 @@ salarié . convention collective . prévention et sécurité . majoration du dim
       alors: taux horaire de base retenu * heures du dimanche * 50%
     - sinon: taux horaire minimum conventionnel * heures du dimanche * 10%
 
-salarié . convention collective . prévention et sécurité . repos compensateur de nuit:
+paie . convention collective . prévention et sécurité . repos compensateur de nuit:
   applicable si: convention collective = 'prévention et sécurité'
   description: Droit exprimé en heures de repos, à raison de 1 % des heures de nuit ; suivi et prise du repos par l'application.
   unité: heure/mois
   valeur: heures de nuit * 1%
 
-salarié . convention collective . prévention et sécurité . compléments salariaux bruts calculés:
+paie . convention collective . prévention et sécurité . compléments salariaux bruts calculés:
   applicable si: convention collective = 'prévention et sécurité'
   description: Somme de la prime d'ancienneté et des majorations de nuit et du dimanche ; à ajouter au salaire réel sans les confondre avec le minimum de base.
   unité: €/mois
@@ -220,17 +220,17 @@ salarié . convention collective . prévention et sécurité . compléments sala
     - majoration de nuit
     - majoration du dimanche
 
-salarié . convention collective . prévention et sécurité . sûreté aérienne et aéroportuaire:
+paie . convention collective . prévention et sécurité . sûreté aérienne et aéroportuaire:
   applicable si: convention collective = 'prévention et sécurité'
   description: Sélectionne le montant de panier de l'annexe VIII ; ne change pas la grille de classification.
   par défaut: non
 
-salarié . convention collective . prévention et sécurité . vacations avec panier:
+paie . convention collective . prévention et sécurité . vacations avec panier:
   applicable si: convention collective = 'prévention et sécurité'
   description: Nombre de vacations avec six heures effectives continues (jusqu'au 30 juin 2026, les heures discontinues d'une même journée n'ouvrent pas droit au panier, règle élargie le 1er juillet 2026 par l'avenant n° 2). Une vacation de douze heures ouvre droit à un seul panier. Exclure un avantage de même objet.
   par défaut: 0
 
-salarié . convention collective . prévention et sécurité . montant du panier:
+paie . convention collective . prévention et sécurité . montant du panier:
   applicable si: convention collective = 'prévention et sécurité'
   description: Montant conventionnel par vacation admissible, distinct de la rémunération brute de base.
   unité: €
@@ -239,29 +239,29 @@ salarié . convention collective . prévention et sécurité . montant du panier
       alors: 6.87 €
     - sinon: 4.48 €
 
-salarié . convention collective . prévention et sécurité . indemnité de panier:
+paie . convention collective . prévention et sécurité . indemnité de panier:
   applicable si: convention collective = 'prévention et sécurité'
   unité: €/mois
   valeur: montant du panier * vacations avec panier
 
-salarié . convention collective . prévention et sécurité . heures équipe homme-chien:
+paie . convention collective . prévention et sécurité . heures équipe homme-chien:
   applicable si: convention collective = 'prévention et sécurité'
   description: Heures de travail effectif de l'équipe homme-chien du mois ; ne renseigner que pour les vacations cynophiles éligibles.
   unité: heure/mois
   par défaut: 0 heure/mois
 
-salarié . convention collective . prévention et sécurité . indemnité d'entretien du chien:
+paie . convention collective . prévention et sécurité . indemnité d'entretien du chien:
   applicable si: convention collective = 'prévention et sécurité'
   description: Indemnité forfaitaire d'amortissement et d'entretien de 1,41 € par heure effective de l'équipe homme-chien.
   unité: €/mois
   valeur: 1.41 €/heure * heures équipe homme-chien
 
-salarié . convention collective . prévention et sécurité . entretien des tenues dû:
+paie . convention collective . prévention et sécurité . entretien des tenues dû:
   applicable si: convention collective = 'prévention et sécurité'
   description: Éligibilité de l'indemnité mensuelle d'entretien des tenues, à établir par l'application.
   par défaut: non
 
-salarié . convention collective . prévention et sécurité . indemnité d'entretien des tenues:
+paie . convention collective . prévention et sécurité . indemnité d'entretien des tenues:
   applicable si: convention collective = 'prévention et sécurité'
   description: Montant général de 8,78 € nets par mois, ou 12,20 € par mois en sûreté aérienne et aéroportuaire sur justificatif pendant onze mois ; hors calcul du minimum brut.
   unité: €/mois
@@ -274,32 +274,32 @@ salarié . convention collective . prévention et sécurité . indemnité d'entr
           - sinon: 8.78 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . prévention et sécurité . heures de complément des périodes:
+paie . convention collective . prévention et sécurité . heures de complément des périodes:
   applicable si: convention collective = 'prévention et sécurité'
   description: Sans effet avant le 1er juillet 2026 (l'article 7.12 et son minimum de six heures par période n'existent pas encore) ; conservée pour garder le même jeu de règles que 2026.1 et 2026.3.
   unité: heure/mois
   par défaut: 0 heure/mois
 
-salarié . convention collective . prévention et sécurité . taux horaire contractuel:
+paie . convention collective . prévention et sécurité . taux horaire contractuel:
   applicable si: convention collective = 'prévention et sécurité'
   description: Taux brut effectif servant à valoriser les heures de complément des périodes ; défaut au minimum conventionnel.
   unité: €/heure
   par défaut: taux horaire minimum conventionnel
 
-salarié . convention collective . prévention et sécurité . taux horaire de base retenu:
+paie . convention collective . prévention et sécurité . taux horaire de base retenu:
   applicable si: convention collective = 'prévention et sécurité'
   unité: €/heure
   le maximum de:
     - taux horaire contractuel
     - taux horaire minimum conventionnel
 
-salarié . convention collective . prévention et sécurité . complément minimum des périodes:
+paie . convention collective . prévention et sécurité . complément minimum des périodes:
   applicable si: convention collective = 'prévention et sécurité'
   description: Vaut toujours 0 avant le 1er juillet 2026, le minimum de six heures rémunérées par période (article 7.12) n'étant pas encore applicable.
   unité: €/mois
   valeur: 0 €/mois
 
-salarié . convention collective . prévention et sécurité . prévoyance:
+paie . convention collective . prévention et sécurité . prévoyance:
   titre: Prévoyance conventionnelle
   applicable si: convention collective = 'prévention et sécurité'
   somme:
@@ -313,23 +313,23 @@ salarié . convention collective . prévention et sécurité . prévoyance:
     réparti à parts égales. Les garanties, l'ancienneté de six mois pour l'ouverture des
     prestations et la portabilité restent gérées par le contrat et l'application.
 
-salarié . convention collective . prévention et sécurité . prévoyance . employeur:
+paie . convention collective . prévention et sécurité . prévoyance . employeur:
   applicable si: convention collective = 'prévention et sécurité'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
   variations:
     - si: contrat . statut cadre = oui
       alors: prévoyance cadre . employeur
     - sinon: prévoyance non cadre . employeur
 
-salarié . convention collective . prévention et sécurité . prévoyance . salarié:
+paie . convention collective . prévention et sécurité . prévoyance . salarié:
   applicable si: convention collective = 'prévention et sécurité'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
   variations:
     - si: contrat . statut cadre = oui
       alors: prévoyance cadre . salarié
     - sinon: prévoyance non cadre . salarié
 
-salarié . convention collective . prévention et sécurité . prévoyance non cadre:
+paie . convention collective . prévention et sécurité . prévoyance non cadre:
   applicable si: convention collective = 'prévention et sécurité'
   somme:
     - employeur
@@ -337,20 +337,20 @@ salarié . convention collective . prévention et sécurité . prévoyance non c
   avec:
     employeur:
       barème:
-        assiette: salarié . cotisations . assiette . sans prévoyance
-        multiplicateur: salarié . temps de travail . plafond sécurité sociale
+        assiette: paie . assiettes . cotisations . sans prévoyance
+        multiplicateur: paie . assiettes . plafond sécurité sociale
         tranches:
           - taux: 0.53%
             plafond: 4
     salarié:
       barème:
-        assiette: salarié . cotisations . assiette . sans prévoyance
-        multiplicateur: salarié . temps de travail . plafond sécurité sociale
+        assiette: paie . assiettes . cotisations . sans prévoyance
+        multiplicateur: paie . assiettes . plafond sécurité sociale
         tranches:
           - taux: 0.53%
             plafond: 4
 
-salarié . convention collective . prévention et sécurité . prévoyance cadre:
+paie . convention collective . prévention et sécurité . prévoyance cadre:
   applicable si: convention collective = 'prévention et sécurité'
   somme:
     - employeur
@@ -358,8 +358,8 @@ salarié . convention collective . prévention et sécurité . prévoyance cadre
   avec:
     employeur:
       barème:
-        assiette: salarié . cotisations . assiette . sans prévoyance
-        multiplicateur: salarié . temps de travail . plafond sécurité sociale
+        assiette: paie . assiettes . cotisations . sans prévoyance
+        multiplicateur: paie . assiettes . plafond sécurité sociale
         tranches:
           - taux: 1.54%
             plafond: 1
@@ -367,8 +367,8 @@ salarié . convention collective . prévention et sécurité . prévoyance cadre
             plafond: 4
     salarié:
       barème:
-        assiette: salarié . cotisations . assiette . sans prévoyance
-        multiplicateur: salarié . temps de travail . plafond sécurité sociale
+        assiette: paie . assiettes . cotisations . sans prévoyance
+        multiplicateur: paie . assiettes . plafond sécurité sociale
         tranches:
           - taux: 0%
             plafond: 1

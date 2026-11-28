@@ -20,24 +20,24 @@ sources:
     Prime d'ancienneté horaire de l'annexe : 3 % (3 à 5 ans), 6 % (6 à 8), 9 % (9 à 11), 12 % (12 à 14), 15 % (plus de 15 ans),
     pour les coefficients 140 à 330 seulement.
 ---
-salarié . convention collective . miroiterie transformation négoce verre:
+paie . convention collective . miroiterie transformation négoce verre:
   titre: Miroiterie, transformation et négoce du verre (IDCC 1499)
   valeur: convention collective = 'miroiterie transformation négoce verre'
 
-salarié . convention collective . miroiterie transformation négoce verre . coefficient:
+paie . convention collective . miroiterie transformation négoce verre . coefficient:
   titre: Coefficient de classification
   description: Coefficients 140 à 880 de la grille des salaires minima professionnels.
   applicable si: convention collective = 'miroiterie transformation négoce verre'
   par défaut: 140
 
-salarié . convention collective . miroiterie transformation négoce verre . ancienneté:
+paie . convention collective . miroiterie transformation négoce verre . ancienneté:
   titre: Ancienneté dans l'entreprise
   description: Ancienneté utilisée pour la prime conventionnelle de 3 % à 15 %.
   unité: années
   applicable si: convention collective = 'miroiterie transformation négoce verre'
   par défaut: 0 années
 
-salarié . convention collective . miroiterie transformation négoce verre . salaire minimum conventionnel:
+paie . convention collective . miroiterie transformation négoce verre . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel brut pour 151,67 heures, proratisé selon la quotité de travail.
   applicable si: convention collective = 'miroiterie transformation négoce verre'
@@ -46,7 +46,7 @@ salarié . convention collective . miroiterie transformation négoce verre . sal
     - grille mensuelle
     - contrat . temps de travail . quotité
 
-salarié . convention collective . miroiterie transformation négoce verre . grille mensuelle:
+paie . convention collective . miroiterie transformation négoce verre . grille mensuelle:
   titre: Grille mensuelle des salaires minima professionnels au 1er mai 2025
   applicable si: convention collective = 'miroiterie transformation négoce verre'
   unité: €/mois
@@ -87,7 +87,7 @@ salarié . convention collective . miroiterie transformation négoce verre . gri
       alors: 5340.49 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . miroiterie transformation négoce verre . salaire minimum horaire:
+paie . convention collective . miroiterie transformation négoce verre . salaire minimum horaire:
   titre: Salaire minimum professionnel horaire
   description: SMP horaire correspondant à la grille mensuelle sur 151,67 heures.
   applicable si: convention collective = 'miroiterie transformation négoce verre'
@@ -96,7 +96,7 @@ salarié . convention collective . miroiterie transformation négoce verre . sal
     - grille horaire
     - 1
 
-salarié . convention collective . miroiterie transformation négoce verre . grille horaire:
+paie . convention collective . miroiterie transformation négoce verre . grille horaire:
   titre: Grille horaire des salaires minima professionnels au 1er mai 2025
   applicable si: convention collective = 'miroiterie transformation négoce verre'
   unité: €/heure
@@ -137,7 +137,7 @@ salarié . convention collective . miroiterie transformation négoce verre . gri
       alors: 35.21 €/heure
     - sinon: 0 €/heure
 
-salarié . convention collective . miroiterie transformation négoce verre . coefficient ouvrant droit à la prime:
+paie . convention collective . miroiterie transformation négoce verre . coefficient ouvrant droit à la prime:
   titre: Coefficient ouvrant droit à la prime d'ancienneté
   description: La grille publiée ne comporte de prime d'ancienneté que pour les coefficients 140 à 330 ; les coefficients 370 et supérieurs n'y ouvrent pas droit.
   applicable si: convention collective = 'miroiterie transformation négoce verre'
@@ -154,7 +154,7 @@ salarié . convention collective . miroiterie transformation négoce verre . coe
     - coefficient = 300
     - coefficient = 330
 
-salarié . convention collective . miroiterie transformation négoce verre . prime ancienneté horaire:
+paie . convention collective . miroiterie transformation négoce verre . prime ancienneté horaire:
   titre: Prime d'ancienneté horaire
   description: Montant horaire conventionnel de la prime selon l'ancienneté (3 %, 6 %, 9 %, 12 % et 15 % du SMP horaire) ; les coefficients 370 et supérieurs n'ont pas de prime.
   applicable si: convention collective = 'miroiterie transformation négoce verre'
@@ -174,14 +174,14 @@ salarié . convention collective . miroiterie transformation négoce verre . pri
       alors: grille horaire * 3%
     - sinon: 0 €/heure
 
-salarié . convention collective . miroiterie transformation négoce verre . smp horaire coefficient 140:
+paie . convention collective . miroiterie transformation négoce verre . smp horaire coefficient 140:
   titre: SMP horaire du coefficient 140
   description: Base de la prime de panier de nuit (article 29 de la convention collective, porté à 1,6 fois par l'accord du 26 mars 2025).
   applicable si: convention collective = 'miroiterie transformation négoce verre'
   unité: €/heure
   valeur: 11.88 €/heure
 
-salarié . convention collective . miroiterie transformation négoce verre . prime de panier de nuit:
+paie . convention collective . miroiterie transformation négoce verre . prime de panier de nuit:
   titre: Prime de panier de nuit
   description: >-
     Prime de panier par poste de nuit (article 29 de la convention collective, services travaillant en continu),
@@ -192,7 +192,7 @@ salarié . convention collective . miroiterie transformation négoce verre . pri
   unité: €
   valeur: 1.6 * smp horaire coefficient 140 * 1 heure
 
-salarié . convention collective . miroiterie transformation négoce verre . coefficient hors grille:
+paie . convention collective . miroiterie transformation négoce verre . coefficient hors grille:
   titre: Coefficient absent de la grille
   applicable si: convention collective = 'miroiterie transformation négoce verre'
   valeur: grille mensuelle = 0 €/mois

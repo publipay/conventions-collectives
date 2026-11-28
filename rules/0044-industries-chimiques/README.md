@@ -15,7 +15,7 @@ Les fichiers `2026.1` (barème 2026 sans règles santé) et `2026.2` (barème 20
 
 L'avenant n° 4 du 2 septembre 2025 (étendu par arrêté du 9 décembre 2025, JORF du 26 décembre 2025, KALITEXT000053041327) fixe le minimum de frais de santé ; les accords salariaux sont KALITEXT000051294779 (étendu par arrêté du 25 février 2025, JORF du 18 mars 2025) et KALITEXT000053721357 (étendu par arrêté du 16 février 2026, JORF du 24 février 2026).
 
-La valeur Publicodes est `industries chimiques` ; les règles sont sous `salarié . convention collective . industries chimiques`.
+La valeur Publicodes est `industries chimiques` ; les règles sont sous `paie . convention collective . industries chimiques`.
 
 La convention collective nationale des industries chimiques et connexes du 30 décembre 1952 (brochure 3108) calcule ses minima à partir de deux paramètres, le salaire de référence (1 848,69 €) et la valeur de référence par point (8,84 €), revalorisés de 1,6 % en 2025 puis de 1,2 % en 2026 (1 826,77 € et 8,74 € en 2025). Le minimum d’un coefficient K est : (salaire de référence + (K − 100) × valeur de référence) × coefficient de calcul.
 
@@ -23,7 +23,7 @@ La convention collective nationale des industries chimiques et connexes du 30 d�
 
 - `coefficient` reçoit le coefficient hiérarchique : 130, 140, 150, 160, 175, 190, 205, 225, 235, 250, 275, 300, 325, 350, 360, 400, 460, 480, 510, 550, 660, 770 ou 880 (défaut : 0).
 - `salaire minimum conventionnel . grille` donne le salaire mensuel minimum des 23 coefficients, pour 35 heures par semaine (151,67 heures), de 1 855,01 € (130) à 7 675,85 € (880) en 2025 et de 1 877,13 € (130) à 7 764,57 € (880) à compter du 1er janvier 2026.
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient 250 vaut 2 244,51 €/mois à temps complet et 1 122,255 €/mois à mi-temps.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient 250 vaut 2 244,51 €/mois à temps complet et 1 122,255 €/mois à mi-temps.
 - `coefficient hors grille` signale un coefficient absent des 23 positions. La grille retourne alors `0 €/mois` et l’application doit traiter l’anomalie.
 
 Tous les montants de la grille dépassent le SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026.

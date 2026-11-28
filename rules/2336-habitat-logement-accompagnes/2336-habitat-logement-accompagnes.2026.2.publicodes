@@ -24,11 +24,11 @@ sources:
     Convention collective nationale de l'habitat et du logement accompagnés du 16 juillet 2003,
     IDCC 2336 : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635560
 ---
-salarié . convention collective . habitat logement accompagnés:
+paie . convention collective . habitat logement accompagnés:
   titre: Habitat et logement accompagnés (IDCC 2336)
   valeur: convention collective = 'habitat logement accompagnés'
 
-salarié . convention collective . habitat logement accompagnés . système de rémunération:
+paie . convention collective . habitat logement accompagnés . système de rémunération:
   titre: Système de rémunération de l'entreprise
   description: |
     Système HLA de l'avenant n° 67, ou, jusqu'à sa mise en application dans l'entreprise, ancien
@@ -43,18 +43,18 @@ salarié . convention collective . habitat logement accompagnés . système de r
     - "'FSJT'"
   par défaut: "'HLA'"
 
-salarié . convention collective . habitat logement accompagnés . anciens systèmes abrogés:
+paie . convention collective . habitat logement accompagnés . anciens systèmes abrogés:
   titre: Les anciens systèmes FSJT et PACT ARIM sont abrogés
   applicable si: convention collective = 'habitat logement accompagnés'
-  valeur: date >= 21/09/2026
+  valeur: paie . date >= 21/09/2026
 
-salarié . convention collective . habitat logement accompagnés . grille applicable:
+paie . convention collective . habitat logement accompagnés . grille applicable:
   titre: Un minimum conventionnel est calculé
   description: Le système HLA et l'ancien système PACT ARIM ; pas l'ancien système FSJT, non modélisé.
   applicable si: convention collective = 'habitat logement accompagnés'
   valeur: système de rémunération != 'FSJT'
 
-salarié . convention collective . habitat logement accompagnés . coefficient:
+paie . convention collective . habitat logement accompagnés . coefficient:
   titre: Coefficient
   description: |
     Système HLA : somme des points des cinq critères classants de la pesée de l'emploi (article
@@ -63,7 +63,7 @@ salarié . convention collective . habitat logement accompagnés . coefficient:
   applicable si: convention collective = 'habitat logement accompagnés'
   par défaut: 0 coefficient
 
-salarié . convention collective . habitat logement accompagnés . salaire minimum conventionnel:
+paie . convention collective . habitat logement accompagnés . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: |
     Système HLA : coefficient × valeur du point + base (article 16.2.2) ; ancien système PACT
@@ -73,7 +73,7 @@ salarié . convention collective . habitat logement accompagnés . salaire minim
   unité: €/mois
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . habitat logement accompagnés . salaire minimum conventionnel . grille:
+paie . convention collective . habitat logement accompagnés . salaire minimum conventionnel . grille:
   titre: Minimum mensuel à temps plein
   unité: €/mois
   variations:
@@ -85,7 +85,7 @@ salarié . convention collective . habitat logement accompagnés . salaire minim
       alors: 971.56 €/mois + coefficient * 2.22 €/coefficient/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . habitat logement accompagnés . classification hors grille:
+paie . convention collective . habitat logement accompagnés . classification hors grille:
   titre: Classification absente
   description: |
     Un coefficient manquant pour un système qui calcule un minimum, ou un ancien système après

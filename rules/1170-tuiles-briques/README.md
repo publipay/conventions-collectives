@@ -2,14 +2,14 @@
 
 Le fichier [2024.1](1170-tuiles-briques.2024.1.publicodes) entre en vigueur le 1er janvier 2024 ; il lie les entreprises non adhérentes aux organisations signataires à partir du 7 novembre 2024. Ouvriers et ETAM : avenant n° 18 du 26 juin 2024. Cadres : avenant n° 53 du 7 juillet 2021, au 1er janvier 2021, le dernier barème des cadres trouvé sur Légifrance au 6 novembre 2026.
 
-La valeur Publicodes est `tuiles et briques` ; les règles sont sous `salarié . convention collective . tuiles et briques`.
+La valeur Publicodes est `tuiles et briques` ; les règles sont sous `paie . convention collective . tuiles et briques`.
 
 ## Règles implémentées
 
 - `niveau` : `1.A` à `5.D` pour les ouvriers et ETAM, `cadre 300` à `cadre 652` pour les cadres.
 - `rémunération minimale annuelle garantie` : montant annuel à temps plein des ouvriers et ETAM.
 - `salaire minimum des cadres` : montant mensuel à temps plein des cadres.
-- `salaire minimum conventionnel` : douzième de la garantie annuelle, ou minimum des cadres, multiplié par `salarié . contrat . temps de travail . quotité` de modele-social.
+- `salaire minimum conventionnel` : douzième de la garantie annuelle, ou minimum des cadres, multiplié par `paie . contrat . temps de travail . quotité` de modele-social.
 - `prime d'ancienneté` : montant mensuel du groupe après 3, 6, 9, 12 et 15 ans, proratisé selon la quotité de travail. L'article 7 de l'accord du 13 février 2004 l'exclut de la garantie annuelle.
 - `niveau hors grille` signale une classification absente des barèmes.
 

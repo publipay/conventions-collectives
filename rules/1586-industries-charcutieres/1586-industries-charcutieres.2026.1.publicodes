@@ -22,11 +22,11 @@ sources:
     Texte de l'accord consulté directement (exemplaire publié par juristique.org), dont les
     montants sont arrondis au dixième d'euro.
 ---
-salarié . convention collective . industries charcutières:
+paie . convention collective . industries charcutières:
   titre: Industries charcutières (IDCC 1586)
   valeur: convention collective = 'industries charcutières'
 
-salarié . convention collective . industries charcutières . coefficient:
+paie . convention collective . industries charcutières . coefficient:
   titre: Coefficient hiérarchique
   description: |
     Coefficient de 125 à 345 par pas de 5 (niveaux I à VII : ouvriers et employés, puis
@@ -35,7 +35,7 @@ salarié . convention collective . industries charcutières . coefficient:
   applicable si: convention collective = 'industries charcutières'
   par défaut: 0
 
-salarié . convention collective . industries charcutières . salaire minimum conventionnel:
+paie . convention collective . industries charcutières . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire mensuel minimum garanti du coefficient pour 35 heures par semaine (151,67 heures
@@ -47,7 +47,7 @@ salarié . convention collective . industries charcutières . salaire minimum co
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . industries charcutières . salaire minimum conventionnel . grille:
+paie . convention collective . industries charcutières . salaire minimum conventionnel . grille:
   titre: Salaire mensuel minimum à temps plein
   description: |
     Article 1 de l'accord du 16 janvier 2026, de 1 835,60 € (coefficient 125) à 5 763,40 €
@@ -154,7 +154,7 @@ salarié . convention collective . industries charcutières . salaire minimum co
       alors: 5763.40 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . industries charcutières . coefficient hors grille:
+paie . convention collective . industries charcutières . coefficient hors grille:
   titre: Coefficient absent de la grille
   description: Le coefficient n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'industries charcutières'

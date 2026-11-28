@@ -9,17 +9,17 @@ sources:
   - Convention collective nationale des coopératives de consommateurs salariés du 23 novembre 2018 (conteneur KALICONT000030185307), étendue par arrêté du 21 mai 2021, JORF du 12 juin 2021.
     https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000030185307
 ---
-salarié . convention collective . coopératives de consommateurs:
+paie . convention collective . coopératives de consommateurs:
   titre: Coopératives de consommateurs salariés (IDCC 3205)
   valeur: convention collective = 'coopératives de consommateurs'
 
-salarié . convention collective . coopératives de consommateurs . groupe:
+paie . convention collective . coopératives de consommateurs . groupe:
   titre: Groupe de classification
   description: Groupe 1 à 7, 8a, 8b, 9a ou 9b, tel que publié par l'avenant salarial.
   applicable si: convention collective = 'coopératives de consommateurs'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . coopératives de consommateurs . salaire minimum conventionnel:
+paie . convention collective . coopératives de consommateurs . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: Minimum mensuel pour 151,67 heures, proratisé selon la quotité de travail. Vaut 0 €/mois si le groupe est absent de la grille.
   applicable si: convention collective = 'coopératives de consommateurs'
@@ -28,7 +28,7 @@ salarié . convention collective . coopératives de consommateurs . salaire mini
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . coopératives de consommateurs . salaire minimum conventionnel . grille:
+paie . convention collective . coopératives de consommateurs . salaire minimum conventionnel . grille:
   titre: Grille mensuelle à temps plein
   description: Grille de l'article 2 de l'avenant n° 934 du 18 juin 2026, de 1 867,50 € (groupe 1) à 3 663,37 € (groupe 9b), applicable au 1er juillet 2026.
   unité: €/mois
@@ -57,13 +57,13 @@ salarié . convention collective . coopératives de consommateurs . salaire mini
       alors: 3663.37 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . coopératives de consommateurs . groupe hors grille:
+paie . convention collective . coopératives de consommateurs . groupe hors grille:
   titre: Groupe absent de la grille
   description: Le groupe n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'coopératives de consommateurs'
   valeur: salaire minimum conventionnel . grille = 0 €/mois
 
-salarié . convention collective . coopératives de consommateurs . audit paie:
+paie . convention collective . coopératives de consommateurs . audit paie:
   titre: Audit de paie de la convention collective
   description: Seule la grille des salaires minima conventionnels est modélisée ; aucun taux ni prime conventionnels n'est calculé par cette version.
   applicable si: convention collective = 'coopératives de consommateurs'

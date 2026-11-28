@@ -3,7 +3,7 @@
 > Les versions 2025.1 et 2026.1 ont été supprimées pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
 Modèle `3255-boulangerie-industrielle`, versions `2025.1` et `2026.1`, espace de noms
-`salarié . convention collective . boulangerie industrielle`.
+`paie . convention collective . boulangerie industrielle`.
 
 La convention collective nationale du 1er octobre 2024 (conteneur `KALICONT000051160618`) est
 issue de la fusion des conventions des activités industrielles de boulangerie et pâtisserie
@@ -55,7 +55,7 @@ n° 4 ne publie plus que la grille de la nouvelle classification : leurs clés s
 
 ## Financement du paritarisme
 
-Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : partie variable de la contribution des entreprises au fonds de financement du paritarisme : 0,04 % des rémunérations soumises à cotisations (article 3 de l'accord du 5 avril 2022). La partie forfaitaire de 300 € par entreprise n'est pas calculée ; le montant mensuel est une provision : 0,04 % du brut du mois (KALITEXT000046100116). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : partie variable de la contribution des entreprises au fonds de financement du paritarisme : 0,04 % des rémunérations soumises à cotisations (article 3 de l'accord du 5 avril 2022). La partie forfaitaire de 300 € par entreprise n'est pas calculée ; le montant mensuel est une provision : 0,04 % du brut du mois (KALITEXT000046100116). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
 
 ## Version 2026.3
 

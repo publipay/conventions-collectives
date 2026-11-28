@@ -8,7 +8,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 // grille générale KALITEXT000051694872, grille ouvriers KALITEXT000051694880.
 const agreement = "1557-commerce-articles-sports-loisirs";
 const value = "commerce articles sports loisirs";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 const GRID: Record<string, number> = {
   "130": 1801.8, "140": 1834, "150": 1840, "160": 1859, "170": 1900, "180": 1902, "190": 1908, "200": 1921,
@@ -21,16 +21,16 @@ const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === 
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function evaluate(classification: string | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(classification === undefined ? {} : { [`${namespace} . classification`]: `'${classification}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
   const amount = engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue;
   assert.equal(typeof amount, "number");

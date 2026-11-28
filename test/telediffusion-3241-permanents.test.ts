@@ -12,14 +12,14 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3241-telediffusion";
 const value = "télédiffusion";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf(versionNumber: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === versionNumber);
   assert.ok(version, versionNumber);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, await version.loadRules());
   return { version, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
 }
@@ -40,11 +40,11 @@ const JUNE_2026 = {
 
 function minimum(engine: Engine, classification: string, { headcount = 10, group = false, quota = "100%" } = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . classification`]: `'${classification}'`,
     [`${namespace} . entreprise d'un groupe`]: group ? "oui" : "non",
-    "entreprise . salariés . effectif": headcount,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . employeur . effectif": headcount,
+    "paie . contrat . temps de travail . quotité": quota,
   });
   const result = engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue;
   return typeof result === "number" ? Math.round(result * 100) / 100 : result;
@@ -88,7 +88,7 @@ for (const [versionNumber, grid, validFrom, extension] of [
 describe("IDCC 3241 — 2026.5 keeps the daily minimums of the CDDU", async () => {
   const { engine } = await engineOf("2026.5");
   it("5-1, column M1: 180,16 €", () => {
-    engine.setSituation({ "salarié . convention collective": `'${value}'`, [`${namespace} . niveau`]: "'5-1'" });
+    engine.setSituation({ "paie . convention collective": `'${value}'`, [`${namespace} . niveau`]: "'5-1'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum journalier`).nodeValue, 180.16);
   });
 });

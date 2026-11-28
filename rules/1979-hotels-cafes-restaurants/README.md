@@ -4,7 +4,7 @@
 >
 > Les versions 2024.5, 2024.6, 2026.4 et 2026.5 ont été supprimées pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2024.1 entre en vigueur le 1er décembre 2024. Ses métadonnées citent l’avenant salarial n° 33 du 19 juin 2024 et son arrêté d’extension. Les règles ci-dessous complètent l’espace `salarié . convention collective . HCR` déjà présent dans `modele-social` ; elles s’appliquent uniquement lorsque la convention `HCR` est sélectionnée.
+Le fichier 2024.1 entre en vigueur le 1er décembre 2024. Ses métadonnées citent l’avenant salarial n° 33 du 19 juin 2024 et son arrêté d’extension. Les règles ci-dessous complètent l’espace `paie . convention collective . HCR` déjà présent dans `modele-social` ; elles s’appliquent uniquement lorsque la convention `HCR` est sélectionnée.
 
 ## Versions
 
@@ -22,11 +22,11 @@ Le fichier 2024.1 entre en vigueur le 1er décembre 2024. Ses métadonnées cite
 
 ## Règles de la grille
 
-Dans `2024.1`, ces règles complètent l'espace `salarié . convention collective . HCR` de modele-social ; dans `2024.2`, elles sont sous `salarié . convention collective . hôtels cafés restaurants`.
+Dans `2024.1`, ces règles complètent l'espace `paie . convention collective . HCR` de modele-social ; dans `2024.2`, elles sont sous `paie . convention collective . hôtels cafés restaurants`.
 
 - `niveau` reçoit un niveau et un échelon au format `I.1` à `V.3` (défaut : `non renseigné`). Les niveaux I à III concernent les employés, IV les agents de maîtrise et V les cadres. L’application détermine la classification effective.
 - `taux horaire minimum` expose les 15 minima horaires bruts de la grille, de 12,00 €/heure au niveau `I.1` à 28,12 €/heure au niveau `V.3`. Par exemple, `II.3` donne 13,17 €/heure.
-- `salaire minimum conventionnel` multiplie ce taux par `salarié . contrat . temps de travail` de `modele-social` : il suit donc la durée du contrat, hors heures supplémentaires (151,67 heures par mois pour un temps plein).
+- `salaire minimum conventionnel` multiplie ce taux par `paie . contrat . temps de travail` de `modele-social` : il suit donc la durée du contrat, hors heures supplémentaires (151,67 heures par mois pour un temps plein).
 - `niveau hors grille` repère une classification absente de la grille. Le taux est alors `0 €/heure` ; l’application doit traiter cette anomalie.
 
 Le fichier ajoute les minima à HCR ; les autres règles HCR déjà définies dans `modele-social` restent distinctes. Il ne calcule pas les repas, heures supplémentaires ou autres éléments de rémunération à partir de cette grille. Les références juridiques détaillées figurent dans les métadonnées du fichier Publicodes.
@@ -47,10 +47,10 @@ Les révisions 2024.5 et 2026.4 ajoute les indemnités de licenciement (article 
 
 ## Contribution conventionnelle de formation
 
-Les révisions 2024.6 (version 2024.5) et 2026.5 (version 2026.4), à la date d'effet de chaque version, ajoutent `formation professionnelle conventionnelle` : contribution conventionnelle supplémentaire de formation professionnelle : 0,2 % du revenu d'activité en 2026, 0,35 % en 2027, puis 0,5 % à partir de 2028 (accord du 19 juin 2024, en application depuis le 1er janvier 2026). Le montant mensuel est une provision sur le brut du mois (KALITEXT000050394754). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+Les révisions 2024.6 (version 2024.5) et 2026.5 (version 2026.4), à la date d'effet de chaque version, ajoutent `formation professionnelle conventionnelle` : contribution conventionnelle supplémentaire de formation professionnelle : 0,2 % du revenu d'activité en 2026, 0,35 % en 2027, puis 0,5 % à partir de 2028 (accord du 19 juin 2024, en application depuis le 1er janvier 2026). Le montant mensuel est une provision sur le brut du mois (KALITEXT000050394754). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
 
 L'accord calcule la contribution d'une année sur la masse salariale de l'année précédente quand l'OPCO la collecte : la provision mensuelle applique le taux de l'année civile du bulletin aux salaires de cette année, sans décalage d'un an (choix du 9 novembre 2026).
 
 ## Contribution de financement du paritarisme
 
-Les révisions 2024.7 et 2026.6, aux dates d'effet des versions 2024.6 et 2026.5, ajoutent `financement du paritarisme` : contribution des employeurs au financement du paritarisme de 0,05 % des rémunérations brutes entrant dans l'assiette des cotisations de sécurité sociale (article 2.3.1 de l'accord du 22 janvier 2019 relatif à la CPPNI, rédigé par l'avenant n° 1 du 13 décembre 2023, KALITEXT000049508705, en vigueur le 1er novembre 2024, et l'avenant n° 2 du 27 février 2025, KALITEXT000051927540), collectée par l'Urssaf depuis le 1er janvier 2026. Le montant mensuel est une provision : 0,05 % du brut du mois ; le minimum de 50 € par an de 2025 n'est pas calculé. Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`.
+Les révisions 2024.7 et 2026.6, aux dates d'effet des versions 2024.6 et 2026.5, ajoutent `financement du paritarisme` : contribution des employeurs au financement du paritarisme de 0,05 % des rémunérations brutes entrant dans l'assiette des cotisations de sécurité sociale (article 2.3.1 de l'accord du 22 janvier 2019 relatif à la CPPNI, rédigé par l'avenant n° 1 du 13 décembre 2023, KALITEXT000049508705, en vigueur le 1er novembre 2024, et l'avenant n° 2 du 27 février 2025, KALITEXT000051927540), collectée par l'Urssaf depuis le 1er janvier 2026. Le montant mensuel est une provision : 0,05 % du brut du mois ; le minimum de 50 € par an de 2025 n'est pas calculé. Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`.

@@ -20,13 +20,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const VALUE = "bâtiment et travaux publics";
 function withValue(rules: Record<string, Rule>): Record<string, Rule> {
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  return { ...rules, "salarié . convention collective": { ...choice, "une possibilité": [...choice["une possibilité"], VALUE] } as Rule };
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  return { ...rules, "paie . convention collective": { ...choice, "une possibilité": [...choice["une possibilité"], VALUE] } as Rule };
 }
 
 const AGREEMENTS = ["1702-travaux-publics-ouvriers", "2614-travaux-publics-etam", "3212-travaux-publics-cadres"];
 const VERSION = "2026.7";
-const BTP = "salarié . convention collective . bâtiment et travaux publics";
+const BTP = "paie . convention collective . bâtiment et travaux publics";
 const CEILING = 4005;
 
 const version = COMPILED_VERSIONS[AGREEMENTS[0]!]!.find((v) => v.version === VERSION);
@@ -38,9 +38,9 @@ type Situation = Record<string, string>;
 
 function evaluate(rule: string, situation: Situation): number | boolean | string | null | undefined {
   engine.setSituation({
-    date: "01/10/2026",
-    "salarié . convention collective": "'bâtiment et travaux publics'",
-    "salarié . contrat . salaire brut": "2500 €/mois",
+    "paie . date": "01/10/2026",
+    "paie . convention collective": "'bâtiment et travaux publics'",
+    "paie . contrat . salaire de base": "2500 €/mois",
     ...situation,
   });
   return engine.evaluate(rule).nodeValue as number | boolean | string | null | undefined;
@@ -74,21 +74,21 @@ describe("public works agreements — contributions", () => {
 
   it("applies 0,68 % of the capped salary for bad weather, unless within the allowance", () => {
     assert.equal(amount(`${BTP} . chômage intempéries`), percentOf(2500, 0.68));
-    assert.equal(amount(`${BTP} . chômage intempéries`, { "salarié . contrat . salaire brut": "6000 €/mois" }), percentOf(CEILING, 0.68));
+    assert.equal(amount(`${BTP} . chômage intempéries`, { "paie . contrat . salaire de base": "6000 €/mois" }), percentOf(CEILING, 0.68));
     assert.equal(amount(`${BTP} . chômage intempéries`, { [`${BTP} . chômage intempéries . sous l'abattement`]: "oui" }), 0);
   });
 
   it("adds the bad weather contribution to the employer contributions", () => {
     const employer = (below: string) =>
-      amount("salarié . cotisations . employeur", { [`${BTP} . chômage intempéries . sous l'abattement`]: below });
+      amount("paie . cotisations . total employeur", { [`${BTP} . chômage intempéries . sous l'abattement`]: below });
     assert.equal(Math.round((employer("non") - employer("oui")) * 100) / 100, percentOf(2500, 0.68));
   });
 
   it("keeps the PRO BTP prévoyance of the workers and ETAM, and counts the RNPC once", () => {
     const insurance = (category: string, gross: number, share: "employeur" | "salarié") =>
-      amount(`salarié . cotisations . prévoyances . incapacité invalidité décès . ${share}`, {
+      amount(`paie . cotisations . santé . prévoyance . incapacité invalidité décès . part ${share}`, {
         [`${BTP} . catégorie`]: `'${category}'`,
-        "salarié . contrat . salaire brut": `${gross} €/mois`,
+        "paie . contrat . salaire de base": `${gross} €/mois`,
       });
     assert.equal(insurance("ouvrier", 2500, "employeur"), percentOf(2500, 1.72));
     assert.equal(insurance("etam", 2500, "employeur"), percentOf(2500, 1.25));
@@ -98,10 +98,10 @@ describe("public works agreements — contributions", () => {
 
   it("adds 3,60 % of the executives' tranche C, shared equally, with the option « Tranche C »", () => {
     const insurance = (share: "employeur" | "salarié", option: string) =>
-      evaluate(`salarié . cotisations . prévoyances . incapacité invalidité décès . ${share}`, {
+      evaluate(`paie . cotisations . santé . prévoyance . incapacité invalidité décès . part ${share}`, {
         [`${BTP} . catégorie`]: "'cadre'",
         [`${BTP} . catégorie . cadre . prévoyance RNPC . option tranche C`]: option,
-        "salarié . contrat . salaire brut": "20000 €/mois",
+        "paie . contrat . salaire de base": "20000 €/mois",
       }) as number;
     const cents = (value: number) => Math.round(value * 100) / 100;
     // 4 005 € at 1,50 %, 12 015 € at 2,40 % by halves; with the option, 3 980 € at 3,60 % by halves.
@@ -151,7 +151,7 @@ function dayBefore(date: string): string {
 
 describe("public works agreements — regional annual minimums", () => {
   const situation = (category: string, region: string, classification: string, date = "01/10/2026", days = false): Situation => ({
-    date,
+    "paie . date": date,
     [`${BTP} . catégorie`]: `'${category}'`,
     [`${BTP} . région`]: `'${region}'`,
     [`${BTP} . classification`]: `'${classification}'`,
@@ -194,8 +194,8 @@ describe("public works agreements — regional annual minimums", () => {
     assert.equal(
       minimum({
         ...situation("etam", "bretagne", "B"),
-        "salarié . contrat . temps de travail . temps partiel": "oui",
-        "salarié . contrat . temps de travail . temps partiel . heures par semaine": "17.5 heure/semaine",
+        "paie . contrat . temps de travail . temps partiel": "oui",
+        "paie . contrat . temps de travail . temps partiel . heures par semaine": "17.5 heure/semaine",
       }),
       Math.round(25034 / 2),
     );

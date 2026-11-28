@@ -25,11 +25,11 @@ sources:
   - Arrêté du 28 juin 2024, NOR TSST2416301A.
     https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049890502
 ---
-salarié . convention collective . grands magasins:
+paie . convention collective . grands magasins:
   titre: Grands magasins et magasins populaires (IDCC 2156)
   valeur: convention collective = 'grands magasins'
 
-salarié . convention collective . grands magasins . niveau:
+paie . convention collective . grands magasins . niveau:
   titre: Niveau de classification
   description: |
     I.1, I.2, II.1, II.2, III.1, III.2, IV.1 et IV.2 (niveau et échelon) pour les employés, V
@@ -37,7 +37,7 @@ salarié . convention collective . grands magasins . niveau:
   applicable si: convention collective = 'grands magasins'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . grands magasins . salaire minimum conventionnel:
+paie . convention collective . grands magasins . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Rémunération minimale mensuelle garantie du niveau pour 151,67 heures, proratisée pour un
@@ -50,7 +50,7 @@ salarié . convention collective . grands magasins . salaire minimum conventionn
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . grands magasins . salaire minimum conventionnel . grille:
+paie . convention collective . grands magasins . salaire minimum conventionnel . grille:
   titre: Rémunération minimale mensuelle à temps plein
   description: |
     Colonne mensuelle de l'article 2 de l'avenant, de 1 766,92 € (I.1) à 4 217 € (VIII).
@@ -82,7 +82,7 @@ salarié . convention collective . grands magasins . salaire minimum conventionn
       alors: 4217.00 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . grands magasins . rémunération minimale annuelle:
+paie . convention collective . grands magasins . rémunération minimale annuelle:
   titre: Rémunération minimale annuelle garantie à temps plein
   description: |
     Colonne annuelle de l'article 2 de l'avenant, de 22 087 € (I.1) à 55 840 € (VIII), pour une
@@ -121,7 +121,7 @@ salarié . convention collective . grands magasins . rémunération minimale ann
         - sinon: 0 €/an
     - contrat . temps de travail . quotité
 
-salarié . convention collective . grands magasins . niveau hors grille:
+paie . convention collective . grands magasins . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau n'existe pas dans la grille des rémunérations minimales.
   applicable si: convention collective = 'grands magasins'

@@ -2,13 +2,13 @@
 
 Le fichier [2024.1](3210-banque-populaire.2024.1.publicodes) entre en vigueur le 1er janvier 2024 ; il lie les entreprises non adhérentes aux organisations signataires à partir du 16 mars 2024. Salaires annuels minima de l'article 40 au 1er janvier 2024, par niveau et ancienneté (en années révolues).
 
-La valeur Publicodes est `banque populaire` ; les règles sont sous `salarié . convention collective . banque populaire`.
+La valeur Publicodes est `banque populaire` ; les règles sont sous `paie . convention collective . banque populaire`.
 
 ## Règles implémentées
 
 - `niveau` : Niveau A à K de la classification.
 - `ancienneté` : ancienneté dans l'entreprise en années révolues, qui fixe la tranche de la grille.
-- `salaire minimum annuel conventionnel` : minimum brut à temps plein de la grille (annuel), multiplié par `salarié . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum annuel conventionnel` : minimum brut à temps plein de la grille (annuel), multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
 - `niveau hors grille` signale une classification absente de la grille (minimum à 0).
 
 ## Limites

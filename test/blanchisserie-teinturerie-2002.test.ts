@@ -6,15 +6,15 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "2002-blanchisserie-teinturerie";
 const value = "blanchisserie teinturerie";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf(revision: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === revision);
   assert.ok(version, revision);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   return { version, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
 }
@@ -49,9 +49,9 @@ describe("IDCC 2002 blanchisserie-teinturerie minimum salaries", () => {
       const { version, engine } = await engineOf(revision);
       const minimum = (classification: string, quota = "100%") => {
         engine.setSituation({
-          "salarié . convention collective": `'${value}'`,
+          "paie . convention collective": `'${value}'`,
           [`${namespace} . classification`]: `'${classification}'`,
-          "salarié . contrat . temps de travail . quotité": quota,
+          "paie . contrat . temps de travail . quotité": quota,
         });
         const result = engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue;
         assert.equal(typeof result, "number");
@@ -89,9 +89,9 @@ describe("IDCC 2002 blanchisserie-teinturerie minimum salaries", () => {
   it("part-time 2026: 2-2 at 80 % gives 1484.30", async () => {
     const { engine } = await engineOf("2026.2");
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . classification`]: "'2-2'",
-      "salarié . contrat . temps de travail . quotité": "80%",
+      "paie . contrat . temps de travail . quotité": "80%",
     });
     const result = engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue as number;
     assert.equal(Math.round(result * 100) / 100, 1484.30);

@@ -19,28 +19,28 @@ sources:
     accord du 6 décembre 2021 relatif aux classifications et rémunérations,
     Légifrance KALITEXT000045396776.
 ---
-salarié . convention collective . branche ferroviaire:
+paie . convention collective . branche ferroviaire:
   titre: Branche ferroviaire (IDCC 3217)
   valeur: convention collective = 'branche ferroviaire'
   description: >-
     Modèle borné au barème des rémunérations annuelles garanties au 1er janvier 2026,
     par classe et seuil d'ancienneté ; la comparaison reste annuelle.
 
-salarié . convention collective . branche ferroviaire . classe:
+paie . convention collective . branche ferroviaire . classe:
   titre: Classe de l'emploi
   question: Quelle est la classe conventionnelle ?
   unité: unité
   applicable si: convention collective = 'branche ferroviaire'
   par défaut: 0
 
-salarié . convention collective . branche ferroviaire . ancienneté:
+paie . convention collective . branche ferroviaire . ancienneté:
   titre: Ancienneté retenue pour le barème
   description: Ancienneté en années révolues ; seuils conventionnels de 0 à 33 ans.
   unité: année
   applicable si: convention collective = 'branche ferroviaire'
   par défaut: 0
 
-salarié . convention collective . branche ferroviaire . salaire minimum annuel conventionnel:
+paie . convention collective . branche ferroviaire . salaire minimum annuel conventionnel:
   titre: Rémunération annuelle garantie conventionnelle
   description: Minimum annuel brut garanti, proratisé selon la quotité de travail.
   unité: €/an
@@ -49,7 +49,7 @@ salarié . convention collective . branche ferroviaire . salaire minimum annuel 
     - grille annuelle
     - contrat . temps de travail . quotité
 
-salarié . convention collective . branche ferroviaire . grille annuelle:
+paie . convention collective . branche ferroviaire . grille annuelle:
   titre: Barème annuel au 1er janvier 2026
   unité: €/an
   applicable si: convention collective = 'branche ferroviaire'
@@ -75,7 +75,7 @@ salarié . convention collective . branche ferroviaire . grille annuelle:
     - sinon: 0 €/an
 
 
-salarié . convention collective . branche ferroviaire . grille classe 1:
+paie . convention collective . branche ferroviaire . grille classe 1:
   titre: Barème annuel de la classe 1
   unité: €/an
   variations:
@@ -105,7 +105,7 @@ salarié . convention collective . branche ferroviaire . grille classe 1:
       alors: 22641 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . branche ferroviaire . grille classe 2:
+paie . convention collective . branche ferroviaire . grille classe 2:
   titre: Barème annuel de la classe 2
   unité: €/an
   variations:
@@ -135,7 +135,7 @@ salarié . convention collective . branche ferroviaire . grille classe 2:
       alors: 23133 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . branche ferroviaire . grille classe 3:
+paie . convention collective . branche ferroviaire . grille classe 3:
   titre: Barème annuel de la classe 3
   unité: €/an
   variations:
@@ -165,7 +165,7 @@ salarié . convention collective . branche ferroviaire . grille classe 3:
       alors: 24839 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . branche ferroviaire . grille classe 4:
+paie . convention collective . branche ferroviaire . grille classe 4:
   titre: Barème annuel de la classe 4
   unité: €/an
   variations:
@@ -195,7 +195,7 @@ salarié . convention collective . branche ferroviaire . grille classe 4:
       alors: 26566 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . branche ferroviaire . grille classe 5:
+paie . convention collective . branche ferroviaire . grille classe 5:
   titre: Barème annuel de la classe 5
   unité: €/an
   variations:
@@ -225,7 +225,7 @@ salarié . convention collective . branche ferroviaire . grille classe 5:
       alors: 28954 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . branche ferroviaire . grille classe 6:
+paie . convention collective . branche ferroviaire . grille classe 6:
   titre: Barème annuel de la classe 6
   unité: €/an
   variations:
@@ -255,7 +255,7 @@ salarié . convention collective . branche ferroviaire . grille classe 6:
       alors: 34129 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . branche ferroviaire . grille classe 7:
+paie . convention collective . branche ferroviaire . grille classe 7:
   titre: Barème annuel de la classe 7
   unité: €/an
   variations:
@@ -285,7 +285,7 @@ salarié . convention collective . branche ferroviaire . grille classe 7:
       alors: 41095 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . branche ferroviaire . grille classe 8:
+paie . convention collective . branche ferroviaire . grille classe 8:
   titre: Barème annuel de la classe 8
   unité: €/an
   variations:
@@ -315,7 +315,7 @@ salarié . convention collective . branche ferroviaire . grille classe 8:
       alors: 51196 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . branche ferroviaire . grille classe 9:
+paie . convention collective . branche ferroviaire . grille classe 9:
   titre: Barème annuel de la classe 9
   unité: €/an
   variations:
@@ -344,7 +344,7 @@ salarié . convention collective . branche ferroviaire . grille classe 9:
     - si: ancienneté >= 0
       alors: 66468 €/an
     - sinon: 0 €/an
-salarié . convention collective . branche ferroviaire . classe hors grille:
+paie . convention collective . branche ferroviaire . classe hors grille:
   titre: Classe absente de la grille modélisée
   applicable si: convention collective = 'branche ferroviaire'
   toutes ces conditions:
@@ -358,7 +358,7 @@ salarié . convention collective . branche ferroviaire . classe hors grille:
     - classe != 8
     - classe != 9
 
-salarié . convention collective . branche ferroviaire . audit paie:
+paie . convention collective . branche ferroviaire . audit paie:
   titre: Audit explicite des rubriques conventionnelles de paie
   description: >-
     Les textes officiels de la branche, l'accord salarial et les textes dédiés ont été

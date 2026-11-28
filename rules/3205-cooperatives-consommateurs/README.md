@@ -1,7 +1,7 @@
 # Coopératives de consommateurs salariés — IDCC 3205
 
 Modèle `3205-cooperatives-consommateurs`, versions `2026.1`, `2026.2` et `2026.3`,
-espace de noms `salarié . convention collective . coopératives de consommateurs`.
+espace de noms `paie . convention collective . coopératives de consommateurs`.
 
 ## Périmètre
 

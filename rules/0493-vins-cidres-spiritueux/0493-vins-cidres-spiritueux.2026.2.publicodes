@@ -25,17 +25,17 @@ sources:
     arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, JORFTEXT000054914142), publié au BOCC n° 2026/32,
     qui n'était pas en ligne au 18 octobre 2026 : sa grille n'a pas pu être lue.
 ---
-salarié . convention collective . vins cidres spiritueux:
+paie . convention collective . vins cidres spiritueux:
   titre: Vins, cidres, jus de fruits, sirops, spiritueux et liqueurs de France (IDCC 493)
   valeur: convention collective = 'vins cidres spiritueux'
 
-salarié . convention collective . vins cidres spiritueux . position:
+paie . convention collective . vins cidres spiritueux . position:
   titre: Position hiérarchique
   description: Position de la grille des salaires minima conventionnels pour l'année 2026.
   applicable si: convention collective = 'vins cidres spiritueux'
   par défaut: "0"
 
-salarié . convention collective . vins cidres spiritueux . salaire minimum conventionnel:
+paie . convention collective . vins cidres spiritueux . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel garanti à temps complet, proratisé selon la quotité de travail.
   applicable si: convention collective = 'vins cidres spiritueux'
@@ -44,7 +44,7 @@ salarié . convention collective . vins cidres spiritueux . salaire minimum conv
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . vins cidres spiritueux . grille:
+paie . convention collective . vins cidres spiritueux . grille:
   titre: Salaire minimum mensuel à temps plein
   description: Grille de l'accord du 10 décembre 2025 relatif aux salaires minima conventionnels pour l'année 2026.
   applicable si: convention collective = 'vins cidres spiritueux'
@@ -94,7 +94,7 @@ salarié . convention collective . vins cidres spiritueux . grille:
       alors: 5023 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . vins cidres spiritueux . position hors grille:
+paie . convention collective . vins cidres spiritueux . position hors grille:
   titre: Position absente de la grille conventionnelle
   description: La position n'existe pas dans la grille des salaires minima modélisée.
   applicable si: convention collective = 'vins cidres spiritueux'

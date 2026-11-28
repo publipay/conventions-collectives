@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1686-commerces-services-audiovisuel";
 const value = "audiovisuel électronique équipement ménager";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.3");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -34,9 +34,9 @@ const ANNUAL: Record<string, number> = {
 
 function setSituation(level: string | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -87,10 +87,10 @@ describe("IDCC 1686 — 2026.1 minimum salaries", () => {
 
   it("calculates the convention-wide prévoyance rate", () => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . niveau`]: "'III.2'",
-      "salarié . contrat . temps de travail . quotité": "100%",
-      "salarié . contrat . salaire brut": "5000 €/mois",
+      "paie . contrat . temps de travail . quotité": "100%",
+      "paie . contrat . salaire de base": "5000 €/mois",
     });
     assert.equal(engine.evaluate(`${namespace} . prévoyance`).nodeValue, 65);
   });
@@ -111,7 +111,7 @@ describe("IDCC 1686 — 2026.1 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("III.2");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, null);
   });

@@ -8,13 +8,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 // Amounts are hard-coded from the Légifrance text: [base 35 h, +15 %, +30 %] in euros per year.
 const agreement = "3248-metallurgie";
 const value = "métallurgie";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.6");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -57,7 +57,7 @@ const BEGINNERS: Record<string, Record<string, [number, number, number]>> = {
 
 function situation(level: string, extra: Record<string, string> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . niveau`]: `'${level}'`,
     ...extra,
   });
@@ -122,11 +122,11 @@ describe("IDCC 3248 revision 2026.6", () => {
   });
 
   it("prorates the monthly minimum for part-time work", () => {
-    situation("C5", { "salarié . contrat . temps de travail . quotité": "50%" });
+    situation("C5", { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(round2(evaluate("salaire minimum conventionnel")), 1021.25);
     situation("F11", {
       [`${namespace} . expérience professionnelle groupe F`]: "'moins de 2 ans'",
-      "salarié . contrat . temps de travail . quotité": "80%",
+      "paie . contrat . temps de travail . quotité": "80%",
     });
     assert.equal(round2(evaluate("salaire minimum conventionnel")), round2((28430 / 12) * 0.8));
     assert.equal(round2(evaluate("salaire minimum conventionnel")), 1895.33);

@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const model = "3043-entreprises-proprete";
 const value = "propreté";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === "2026.5");
 assert.ok(version, "IDCC 3043 version 2026.5 must be compiled");
 const extension = await version.loadRules();
@@ -15,8 +15,8 @@ for (const name of Object.keys(extension)) {
   assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
   assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
 }
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...new Set([...choice["une possibilité"], value])],
 } as Rule;
@@ -43,7 +43,7 @@ const MONTHLY: Record<string, number> = {
 
 function setSituation(inputs: Record<string, string | number> = {}, context: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . niveau`]: "'ASP-A'",
     ...Object.fromEntries(Object.entries(inputs).map(([name, input]) => [`${namespace} . ${name}`, input])),
     ...context,
@@ -82,7 +82,7 @@ describe("IDCC 3043 — 2026.5 entreprises de propreté", () => {
   }
 
   it("prorates the full-time minimum once", () => {
-    setSituation({ niveau: "'ATQS2-B'" }, { "salarié . contrat . temps de travail . quotité": "50%" });
+    setSituation({ niveau: "'ATQS2-B'" }, { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(amount("salaire minimum conventionnel"), Math.round(14.16 * 151.67 * 50) / 100);
   });
 
@@ -92,7 +92,7 @@ describe("IDCC 3043 — 2026.5 entreprises de propreté", () => {
       assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, true, level);
       assert.equal(amount("salaire minimum conventionnel"), 0, level);
     }
-    engine.setSituation({ "salarié . convention collective": `'${value}'` });
+    engine.setSituation({ "paie . convention collective": `'${value}'` });
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, true);
   });
 
@@ -137,7 +137,7 @@ describe("IDCC 3043 — 2026.5 entreprises de propreté", () => {
   });
 
   it("is inapplicable outside the agreement", () => {
-    setSituation({}, { "salarié . convention collective": "'droit commun'" });
+    setSituation({}, { "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "niveau hors grille", "prime d'expérience", "majoration de nuit"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }

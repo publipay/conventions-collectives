@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0045-caoutchouc";
 const value = "caoutchouc";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2025.1");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -36,9 +36,9 @@ const GRID: Record<number, number> = {
 
 function setSituation(coefficient: number | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(coefficient === undefined ? {} : { [`${namespace} . coefficient`]: coefficient }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -93,29 +93,29 @@ describe("IDCC 45 — 2025.1 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation(225);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . coefficient hors grille`).nodeValue, null);
   });
 
   it("does not add convention-specific payroll contributions beyond salary minima", () => {
     const situation = {
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . coefficient`]: 225,
-      "salarié . cotisations . assiette": "3000 €/mois",
-      "entreprise . salariés . effectif": 5,
-      "établissement . taux ATMP": "2%",
+      "paie . assiettes . cotisations": "3000 €/mois",
+      "paie . employeur . effectif": 5,
+      "paie . employeur . établissement . taux AT": "2%",
     };
     engine.setSituation(situation);
     const baseline = new Engine(modeleSocial, { logger: { log() {}, warn() {}, error() {} } });
     const { [`${namespace} . coefficient`]: _coefficient, ...baselineSituation } = situation;
-    baseline.setSituation({ ...baselineSituation, "salarié . convention collective": "'droit commun'" });
+    baseline.setSituation({ ...baselineSituation, "paie . convention collective": "'droit commun'" });
     for (const endpoint of [
-      "salarié . cotisations . ATMP",
-      "salarié . cotisations . formation professionnelle",
-      "salarié . cotisations . prévoyances . conventionnelle . employeur",
-      "salarié . cotisations . prévoyances . conventionnelle . salarié",
-      "salarié . cotisations . assiette forfaitaire",
+      "paie . cotisations . accidents du travail",
+      "paie . cotisations . autres employeur . formation professionnelle",
+      "paie . cotisations . santé . prévoyance . conventionnelle . part employeur",
+      "paie . cotisations . santé . prévoyance . conventionnelle . part salarié",
+      "paie . assiettes . forfaitaire",
     ]) {
       assert.deepEqual(engine.evaluate(endpoint).nodeValue, baseline.evaluate(endpoint).nodeValue, endpoint);
     }

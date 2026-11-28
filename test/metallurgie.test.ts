@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3248-metallurgie";
 const value = "métallurgie";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.6");
 const correctedVersion = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.6");
 assert.ok(version);
@@ -14,15 +14,15 @@ assert.ok(correctedVersion);
 const extension = await version.loadRules();
 const correctedExtension = await correctedVersion.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 const correctedRules: Record<string, Rule> = { ...modeleSocial };
-correctedRules["salarié . convention collective"] = {
+correctedRules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -52,9 +52,9 @@ const ANNUAL: Record<string, number> = {
 
 function setSituation(level: string | undefined, quota?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
   });
 }
 
@@ -100,7 +100,7 @@ describe("IDCC 3248 — 2026.6 hierarchical minimums", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("C5");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "niveau hors grille", "salaire minimum hiérarchique annuel"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }

@@ -8,7 +8,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 // accord du 9 décembre 2024 (KALITEXT000051294779) and accord du 3 décembre 2025 (KALITEXT000053721357).
 const agreement = "0044-industries-chimiques";
 const value = "industries chimiques";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 const COEFFICIENTS = [130, 140, 150, 160, 175, 190, 205, 225, 235, 250, 275, 300, 325, 350, 360, 400, 460, 480, 510, 550, 660, 770, 880];
 const GRID_2025 = [1855.01, 1876.03, 1901.57, 1918.55, 1960.99, 1996.61, 2025.42, 2037.65, 2107.68, 2218.4, 2409.8, 2627.46, 2844.95, 3060.98, 3148.16, 3496.73, 4018.32, 4195.6, 4452.57, 4803.65, 5760.04, 6722.25, 7675.85];
@@ -24,17 +24,17 @@ async function engineOf(revision: string) {
   assert.ok(version, revision);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   return { version, extension, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
 }
 
 function minimum(engine: Engine, coefficient: number | undefined, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(coefficient === undefined ? {} : { [`${namespace} . coefficient`]: coefficient }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
   const result = engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue;
   assert.equal(typeof result, "number");
@@ -86,19 +86,19 @@ describe("IDCC 44 — periods: 2025 grid with health, then 2026 grid with health
       it("carries the branch health minimum", () => {
         assert.equal(`${namespace} . santé 2025` in extension, true);
         engine.setSituation({
-          "salarié . convention collective": `'${value}'`,
+          "paie . convention collective": `'${value}'`,
           [`${namespace} . coefficient`]: 250,
-          "salarié . cotisations . assiette": "3000 €/mois",
-          "plafond sécurité sociale": "4000 €/mois",
-          "salarié . contrat . statut cadre": "non",
+          "paie . assiettes . cotisations": "3000 €/mois",
+          "paie . paramètres . plafond sécurité sociale": "4000 €/mois",
+          "paie . contrat . statut cadre": "non",
         });
         assert.equal(engine.evaluate(`${namespace} . santé 2025 . montant contractuel`).nodeValue, 60);
-        assert.equal(engine.evaluate("salarié . cotisations . prévoyances . santé . employeur").nodeValue, 30);
+        assert.equal(engine.evaluate("paie . cotisations . santé . complémentaire santé . part employeur").nodeValue, 30);
         engine.setSituation({
-          "salarié . convention collective": `'${value}'`,
+          "paie . convention collective": `'${value}'`,
           [`${namespace} . coefficient`]: 250,
-          "plafond sécurité sociale": "4000 €/mois",
-          "salarié . régimes spécifiques . alsace moselle": "oui",
+          "paie . paramètres . plafond sécurité sociale": "4000 €/mois",
+          "paie . régimes spécifiques . Alsace-Moselle": "oui",
         });
         assert.equal(engine.evaluate(`${namespace} . santé 2025 . montant contractuel`).nodeValue, 32.8);
       });

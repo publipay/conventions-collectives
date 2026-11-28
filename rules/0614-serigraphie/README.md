@@ -2,12 +2,12 @@
 
 Le fichier [2023.1](0614-serigraphie.2023.1.publicodes) entre en vigueur le 1er septembre 2023 ; il lie les entreprises non adhérentes aux organisations signataires à partir du 22 septembre 2023. Salaires mensuels minima de l'accord du 21 juin 2023 ; les positions A et B sont sous le SMIC de 2026.
 
-La valeur Publicodes est `sérigraphie` ; les règles sont sous `salarié . convention collective . sérigraphie`.
+La valeur Publicodes est `sérigraphie` ; les règles sont sous `paie . convention collective . sérigraphie`.
 
 ## Règles implémentées
 
 - `position` : Position A à I de la grille des salaires mensuels minima.
-- `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `salarié . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
 - `position hors grille` signale une classification absente de la grille (minimum à 0).
 
 ## Limites

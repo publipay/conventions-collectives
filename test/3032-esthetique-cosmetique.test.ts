@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3032-esthetique-cosmetique";
 const value = "esthétique cosmétique";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.2");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -33,10 +33,10 @@ const TEACHING: Record<string, number> = {
 
 function setSituation(sector: string | undefined, classification?: string, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(sector === undefined ? {} : { [`${namespace} . secteur`]: `'${sector}'` }),
     ...(classification === undefined ? {} : { [`${namespace} . classification`]: `'${classification}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -75,11 +75,11 @@ describe("IDCC 3032 — 2026.2 payroll rules", () => {
     setSituation("instituts de beauté et services généraux", "250", "50%");
     assert.equal(amount(), 1150);
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . secteur`]: "'instituts de beauté et services généraux'",
       [`${namespace} . classification`]: "'250'",
-      "salarié . ancienneté": "12 an",
-      "salarié . contrat . temps de travail . quotité": "50%",
+      "paie . contrat . ancienneté": "12 an",
+      "paie . contrat . temps de travail . quotité": "50%",
     });
     assert.equal(engine.evaluate(`${namespace} . prime d'ancienneté`).nodeValue, 71.5);
     assert.equal(engine.evaluate(`${namespace} . salaire minimum avec prime d'ancienneté`).nodeValue, 1221.5);
@@ -106,7 +106,7 @@ describe("IDCC 3032 — 2026.2 payroll rules", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("instituts de beauté et services généraux", "250");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "classification hors grille", "prime d'ancienneté"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }

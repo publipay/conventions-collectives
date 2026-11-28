@@ -19,8 +19,8 @@ async function engineOf(model: string, value: string, revision: string) {
   assert.ok(version, `${model} ${revision}`);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
@@ -28,10 +28,10 @@ async function engineOf(model: string, value: string, revision: string) {
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   return (rule: string, context: Record<string, string | number> = {}) => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
-      "salarié . contrat . salaire brut": "3000 €/mois",
-      "entreprise . salariés . effectif": 20,
-      date: "01/07/2026",
+      "paie . convention collective": `'${value}'`,
+      "paie . contrat . salaire de base": "3000 €/mois",
+      "paie . employeur . effectif": 20,
+      "paie . date": "01/07/2026",
       ...context,
     });
     const result = engine.evaluate(rule).nodeValue;
@@ -68,27 +68,27 @@ for (const testCase of CASES) {
   describe(`${testCase.model} ${testCase.revision}, conventional training contribution`, async () => {
     const current = await engineOf(testCase.model, testCase.value, testCase.revision);
     const previous = testCase.previous === undefined ? undefined : await engineOf(testCase.model, testCase.value, testCase.previous);
-    const training = `salarié . convention collective . ${testCase.value} . formation professionnelle conventionnelle`;
+    const training = `paie . convention collective . ${testCase.value} . formation professionnelle conventionnelle`;
 
     it(`shows ${testCase.amount} € as its own rule`, () => {
       assert.equal(current(training), testCase.amount);
     });
 
     it("leaves the legal contribution alone", () => {
-      assert.equal(current("salarié . cotisations . formation professionnelle"), 30);
+      assert.equal(current("paie . cotisations . autres employeur . formation professionnelle"), 30);
     });
 
     it("keeps the employer contributions of the previous version", { skip: previous === undefined }, () => {
       if (previous === undefined) return;
-      assert.equal(current("salarié . cotisations . employeur"), previous("salarié . cotisations . employeur"));
+      assert.equal(current("paie . cotisations . total employeur"), previous("paie . cotisations . total employeur"));
       assert.equal(
-        (current("salarié . cotisations . formation professionnelle") as number) + (current(training) as number),
-        previous("salarié . cotisations . formation professionnelle"),
+        (current("paie . cotisations . autres employeur . formation professionnelle") as number) + (current(training) as number),
+        previous("paie . cotisations . autres employeur . formation professionnelle"),
       );
     });
 
     it("does not apply to another agreement", () => {
-      assert.equal(current(training, { "salarié . convention collective": "'droit commun'" }), null);
+      assert.equal(current(training, { "paie . convention collective": "'droit commun'" }), null);
     });
   });
 }
@@ -152,7 +152,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000052299667",
     // 3 000 € × 0.10 % from 2026.
     amount: 3,
-    others: [[{ date: "01/12/2025" }, 0]],
+    others: [[{ "paie . date": "01/12/2025" }, 0]],
   },
   {
     model: "0897-services-prevention-sante-travail-interentreprises",
@@ -161,7 +161,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000052288844",
     // 3 000 € × 0.35 % in 2026 only.
     amount: 10.5,
-    others: [[{ date: "01/01/2027" }, 0]],
+    others: [[{ "paie . date": "01/01/2027" }, 0]],
   },
   {
     model: "1979-hotels-cafes-restaurants",
@@ -170,7 +170,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000050394754",
     // 3 000 € × 0.2 % in 2026, 0.35 % in 2027, 0.5 % from 2028.
     amount: 6,
-    others: [[{ date: "01/12/2025" }, 0], [{ date: "01/03/2027" }, 10.5], [{ date: "01/01/2028" }, 15]],
+    others: [[{ "paie . date": "01/12/2025" }, 0], [{ "paie . date": "01/03/2027" }, 10.5], [{ "paie . date": "01/01/2028" }, 15]],
   },
   {
     model: "1979-hotels-cafes-restaurants",
@@ -179,7 +179,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000050394754",
     // 3 000 € × 0.2 % in 2026, 0.35 % in 2027, 0.5 % from 2028.
     amount: 6,
-    others: [[{ date: "01/12/2025" }, 0], [{ date: "01/03/2027" }, 10.5], [{ date: "01/01/2028" }, 15]],
+    others: [[{ "paie . date": "01/12/2025" }, 0], [{ "paie . date": "01/03/2027" }, 10.5], [{ "paie . date": "01/01/2028" }, 15]],
   },
   {
     model: "0292-plasturgie",
@@ -188,7 +188,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000048150449",
     // 3 000 € × 0.15 % from 10 employees.
     amount: 4.5,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 0]],
+    others: [[{ "paie . employeur . effectif": 5 }, 0]],
   },
   {
     model: "1316-tourisme-social-familial",
@@ -197,7 +197,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000053721440",
     // 3 000 € × 0.40 % below 300 employees, until 2027.
     amount: 12,
-    others: [[{ "entreprise . salariés . effectif": 300 }, 6], [{ date: "01/01/2028" }, 0]],
+    others: [[{ "paie . employeur . effectif": 300 }, 6], [{ "paie . date": "01/01/2028" }, 0]],
   },
   {
     model: "1412-installation-aeraulique-thermique-frigorifique",
@@ -206,7 +206,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000052283480",
     // Below 11 employees only: 3 000 € × 0.1 %, from 2026 to 2030.
     amount: 0,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 3], [{ "entreprise . salariés . effectif": 5, date: "01/01/2031" }, 0]],
+    others: [[{ "paie . employeur . effectif": 5 }, 3], [{ "paie . employeur . effectif": 5, "paie . date": "01/01/2031" }, 0]],
   },
   {
     model: "2098-prestataires-tertiaire",
@@ -215,7 +215,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000054337542",
     // 3 000 € × 0.10 % from 11 to 49 employees, until 2026.
     amount: 3,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 6], [{ "entreprise . salariés . effectif": 60 }, 1.5], [{ date: "01/01/2027" }, 0]],
+    others: [[{ "paie . employeur . effectif": 5 }, 6], [{ "paie . employeur . effectif": 60 }, 1.5], [{ "paie . date": "01/01/2027" }, 0]],
   },
   {
     model: "2148-telecommunications",
@@ -224,7 +224,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000049150488",
     // 3 000 € × 0.05 % from 11 employees, until 2026.
     amount: 1.5,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 0.6], [{ date: "01/01/2027" }, 0]],
+    others: [[{ "paie . employeur . effectif": 5 }, 0.6], [{ "paie . date": "01/01/2027" }, 0]],
   },
   {
     model: "3219-portage-salarial",
@@ -234,7 +234,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000043458326",
     // 3 000 € × 0.60 % from 11 employees.
     amount: 18,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 31.5]],
+    others: [[{ "paie . employeur . effectif": 5 }, 31.5]],
   },
   {
     model: "3250-commissaires-justice",
@@ -243,7 +243,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000049095645",
     // 3 000 € × 0.35 % from 11 employees.
     amount: 10.5,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 3.6]],
+    others: [[{ "paie . employeur . effectif": 5 }, 3.6]],
   },
   {
     model: "3250-commissaires-justice",
@@ -252,7 +252,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000049095645",
     // 3 000 € × 0.35 % from 11 employees.
     amount: 10.5,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 3.6]],
+    others: [[{ "paie . employeur . effectif": 5 }, 3.6]],
   },
   {
     model: "1261-acteurs-lien-social-familial",
@@ -261,7 +261,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000042463667",
     // 3 000 € × 1.10 % from 11 employees.
     amount: 33,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 46.5]],
+    others: [[{ "paie . employeur . effectif": 5 }, 46.5]],
   },
   {
     model: "1261-acteurs-lien-social-familial",
@@ -270,7 +270,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000042463667",
     // 3 000 € × 1.10 % from 11 employees.
     amount: 33,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 46.5]],
+    others: [[{ "paie . employeur . effectif": 5 }, 46.5]],
   },
   {
     model: "1307-exploitation-cinematographique",
@@ -279,7 +279,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000049949410",
     // 3 000 € × 0.30 % from 11 employees.
     amount: 9,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 4.5]],
+    others: [[{ "paie . employeur . effectif": 5 }, 4.5]],
   },
   {
     model: "3225-editeurs-presse-magazine",
@@ -288,7 +288,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000053721776",
     // 3 000 € × 0.1 % from 11 to 49 employees, 2026 to 2028.
     amount: 3,
-    others: [[{ "entreprise . salariés . effectif": 60 }, 12], [{ "entreprise . salariés . effectif": 5 }, 0], [{ date: "01/12/2025" }, 0], [{ date: "01/01/2029" }, 0]],
+    others: [[{ "paie . employeur . effectif": 60 }, 12], [{ "paie . employeur . effectif": 5 }, 0], [{ "paie . date": "01/12/2025" }, 0], [{ "paie . date": "01/01/2029" }, 0]],
   },
   {
     model: "1505-commerce-detail-alimentaire-non-specialise",
@@ -297,7 +297,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000044065645",
     // 3 000 € × 0.60 % from 20 to 49 employees.
     amount: 18,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 4.5], [{ "entreprise . salariés . effectif": 60 }, 21]],
+    others: [[{ "paie . employeur . effectif": 5 }, 4.5], [{ "paie . employeur . effectif": 60 }, 21]],
   },
   {
     model: "3237-commerce-detail-alimentaire-specialise",
@@ -306,7 +306,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000044065250",
     // 3 000 € × 0.60 % from 20 to 49 employees.
     amount: 18,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 4.5], [{ "entreprise . salariés . effectif": 60 }, 21]],
+    others: [[{ "paie . employeur . effectif": 5 }, 4.5], [{ "paie . employeur . effectif": 60 }, 21]],
   },
   {
     model: "3237-commerce-detail-alimentaire-specialise",
@@ -315,7 +315,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000044065250",
     // 3 000 € × 0.60 % from 20 to 49 employees.
     amount: 18,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 4.5], [{ "entreprise . salariés . effectif": 60 }, 21]],
+    others: [[{ "paie . employeur . effectif": 5 }, 4.5], [{ "paie . employeur . effectif": 60 }, 21]],
   },
   {
     model: "2247-courtage-assurances",
@@ -324,7 +324,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000049300720",
     // 3 000 € × 0.30 % from 11 employees, until 2026.
     amount: 9,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 13.5], [{ date: "01/01/2027" }, 0]],
+    others: [[{ "paie . employeur . effectif": 5 }, 13.5], [{ "paie . date": "01/01/2027" }, 0]],
   },
   {
     model: "2335-agences-generales-assurances",
@@ -333,7 +333,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000052283649",
     // 3 000 € × 0.2 % from 11 employees.
     amount: 6,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 19.5]],
+    others: [[{ "paie . employeur . effectif": 5 }, 19.5]],
   },
   {
     model: "2335-agences-generales-assurances",
@@ -342,7 +342,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000052283649",
     // 3 000 € × 0.2 % from 11 employees.
     amount: 6,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 19.5]],
+    others: [[{ "paie . employeur . effectif": 5 }, 19.5]],
   },
   {
     model: "2335-agences-generales-assurances",
@@ -351,7 +351,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000052283649",
     // 3 000 € × 0.2 % from 11 employees.
     amount: 6,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 19.5]],
+    others: [[{ "paie . employeur . effectif": 5 }, 19.5]],
   },
   {
     model: "2596-coiffure",
@@ -360,7 +360,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000047331854",
     // 3 000 € × 0.60 % from 20 employees.
     amount: 18,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 12], [{ "entreprise . salariés . effectif": 15 }, 9]],
+    others: [[{ "paie . employeur . effectif": 5 }, 12], [{ "paie . employeur . effectif": 15 }, 9]],
   },
   {
     model: "1875-cabinets-cliniques-veterinaires",
@@ -369,7 +369,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000039479873",
     // 3 000 € × 0.60 % from 11 employees.
     amount: 18,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 13.5]],
+    others: [[{ "paie . employeur . effectif": 5 }, 13.5]],
   },
   {
     model: "1909-organismes-tourisme",
@@ -378,7 +378,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000043793148",
     // 3 000 € × 0.40 % from 11 employees.
     amount: 12,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 13.5]],
+    others: [[{ "paie . employeur . effectif": 5 }, 13.5]],
   },
   {
     model: "3013-librairie",
@@ -387,7 +387,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000032003321",
     // 3 000 € × 0.1 % from 10 to 299 employees.
     amount: 3,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 0], [{ "entreprise . salariés . effectif": 300 }, 0]],
+    others: [[{ "paie . employeur . effectif": 5 }, 0], [{ "paie . employeur . effectif": 300 }, 0]],
   },
   {
     model: "3016-ateliers-chantiers-insertion",
@@ -404,7 +404,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000051695012",
     // 3 000 € × 0.5 % from 11 employees.
     amount: 15,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 0]],
+    others: [[{ "paie . employeur . effectif": 5 }, 0]],
   },
   {
     model: "3232-agents-direction-securite-sociale",
@@ -413,7 +413,7 @@ const ADDED: AddedCase[] = [
     source: "KALITEXT000052531805",
     // 3 000 € × 0.15 % from 2026 to 2028.
     amount: 4.5,
-    others: [[{ date: "01/12/2028" }, 4.5], [{ date: "01/01/2029" }, 0]],
+    others: [[{ "paie . date": "01/12/2028" }, 4.5], [{ "paie . date": "01/01/2029" }, 0]],
   },
 ];
 
@@ -421,7 +421,7 @@ for (const testCase of ADDED) {
   describe(`${testCase.model} ${testCase.revision}, conventional training contribution added`, async () => {
     const current = await engineOf(testCase.model, testCase.value, testCase.revision);
     const previous = testCase.previous === undefined ? undefined : await engineOf(testCase.model, testCase.value, testCase.previous);
-    const training = `salarié . convention collective . ${testCase.value} . formation professionnelle conventionnelle`;
+    const training = `paie . convention collective . ${testCase.value} . formation professionnelle conventionnelle`;
     const version = COMPILED_VERSIONS[testCase.model]!.find((entry) => entry.version === testCase.revision)!;
     const before = COMPILED_VERSIONS[testCase.model]!.find((entry) => entry.version === testCase.previous);
 
@@ -432,10 +432,10 @@ for (const testCase of ADDED) {
 
     it(`charges ${testCase.amount} € and adds it to the employer contributions`, () => {
       assert.equal(current(training), testCase.amount);
-      const employer = "salarié . cotisations . employeur";
+      const employer = "paie . cotisations . total employeur";
       const added = (current(employer) as number) - ((previous ? previous(employer) : current(employer, { [training]: 0 })) as number);
       assert.equal(Math.round(added * 100) / 100, testCase.amount);
-      assert.equal(current("salarié . cotisations . formation professionnelle"), 30);
+      assert.equal(current("paie . cotisations . autres employeur . formation professionnelle"), 30);
     });
 
     for (const [context, expected] of testCase.others ?? []) {
@@ -445,7 +445,7 @@ for (const testCase of ADDED) {
     }
 
     it("does not apply to another agreement", () => {
-      assert.equal(current(training, { "salarié . convention collective": "'droit commun'" }), null);
+      assert.equal(current(training, { "paie . convention collective": "'droit commun'" }), null);
     });
   });
 }

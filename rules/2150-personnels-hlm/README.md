@@ -2,7 +2,7 @@
 
 La version `2026.1` modélise l'avenant n° **15 du 7 janvier 2026** relatif au barème de rémunérations minimales, applicable au **1er janvier 2026** et étendu par arrêté du **2 avril 2026**, publié au Journal officiel du 17 avril 2026.
 
-La valeur Publicodes est `personnels hlm` et les règles sont sous `salarié . convention collective . personnels hlm`.
+La valeur Publicodes est `personnels hlm` et les règles sont sous `paie . convention collective . personnels hlm`.
 
 ## Règles implémentées
 

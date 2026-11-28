@@ -16,8 +16,8 @@ async function engineOf(model: string, revision: string, warnings: string[] = []
   const rules: Record<string, Rule> = { ...modeleSocial };
   const value = head ? (head[1].valeur as string).match(/'(.*)'/)?.[1] : undefined;
   if (value) {
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = {
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...new Set([...choice["une possibilité"], value])],
     } as Rule;
@@ -44,10 +44,10 @@ const SELF_REFERENCING = new Set([
 // amounts do not depend on them.
 const KNOWN_ENGINE_CYCLES = [
   "NS . chômage intempéries . taux → NS . chômage intempéries . taux",
-  "salarié . rémunération . frais professionnels → NS . petits déplacements . frais professionnels → salarié . rémunération . frais professionnels",
+  "paie . frais → NS . petits déplacements . frais professionnels → paie . frais",
   // The same values as without it: modele-social's dirigeant rule, which paie-legale leaves out,
   // made the professional expenses non applicable in its condition and hid this warning.
-  "NS . petits déplacements . frais professionnels → salarié . rémunération . frais professionnels . trajets domicile travail . employeur → NS . petits déplacements . frais professionnels",
+  "NS . petits déplacements . frais professionnels → paie . frais . trajets domicile travail . part employeur → NS . petits déplacements . frais professionnels",
 ];
 
 describe("rules of every released version", () => {
@@ -57,7 +57,7 @@ describe("rules of every released version", () => {
       it(`${key} has no rule that depends on itself`, async () => {
         const warnings: string[] = [];
         const { engine, extension, namespace, value } = await engineOf(model, version, warnings);
-        if (value) engine.setSituation({ "salarié . convention collective": `'${value}'` });
+        if (value) engine.setSituation({ "paie . convention collective": `'${value}'` });
         for (const name of Object.keys(extension)) engine.evaluate(name);
         const cycles = warnings.filter(
           (warning) =>
@@ -122,8 +122,8 @@ describe("out-of-grid rules fixed by a new revision", () => {
       const { engine, namespace, value } = await engineOf(model, version);
       const evaluate = (classification: string | number) => {
         engine.setSituation({
-          "salarié . convention collective": `'${value}'`,
-          "salarié . contrat . statut cadre": "non",
+          "paie . convention collective": `'${value}'`,
+          "paie . contrat . statut cadre": "non",
           ...Object.fromEntries(Object.entries(situation).map(([name, v]) => [`${namespace} . ${name}`, v])),
           [`${namespace} . ${input}`]: classification,
         });

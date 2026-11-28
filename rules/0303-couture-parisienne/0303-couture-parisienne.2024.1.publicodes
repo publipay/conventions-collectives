@@ -10,25 +10,25 @@ sources:
   - >-
     Convention collective nationale de la couture parisienne et des autres métiers de la mode, conteneur KALICONT000005635552.
 ---
-salarié . convention collective . couture parisienne:
+paie . convention collective . couture parisienne:
   titre: Couture parisienne et autres métiers de la mode (IDCC 303)
   valeur: convention collective = 'couture parisienne'
 
-salarié . convention collective . couture parisienne . niveau:
+paie . convention collective . couture parisienne . niveau:
   titre: Groupe et niveau
   description: >-
     Groupe 1 à 9 et niveau A, B ou C de l'annexe 16 (par exemple 3.B) ; les groupes 7 à 9 n'ont que les niveaux B et C.
   applicable si: convention collective = 'couture parisienne'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . couture parisienne . salaire minimum annuel conventionnel:
+paie . convention collective . couture parisienne . salaire minimum annuel conventionnel:
   titre: Salaire minimum annuel conventionnel
   description: Minimum brut à temps plein de la grille, proratisé selon la quotité de travail.
   applicable si: convention collective = 'couture parisienne'
   unité: €/an
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . couture parisienne . salaire minimum annuel conventionnel . grille:
+paie . convention collective . couture parisienne . salaire minimum annuel conventionnel . grille:
   titre: Minimum brut à temps plein
   unité: €/an
   variations:
@@ -82,7 +82,7 @@ salarié . convention collective . couture parisienne . salaire minimum annuel c
       alors: 74593 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . couture parisienne . niveau hors grille:
+paie . convention collective . couture parisienne . niveau hors grille:
   titre: Classification absente de la grille
   applicable si: convention collective = 'couture parisienne'
   valeur: salaire minimum annuel conventionnel . grille = 0 €/an

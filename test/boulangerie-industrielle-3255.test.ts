@@ -6,15 +6,15 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3255-boulangerie-industrielle";
 const value = "boulangerie industrielle";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf(versionName: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === versionName);
   assert.ok(version, versionName);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   return { version, engine };
@@ -24,9 +24,9 @@ function helpers(engine: Engine) {
   return {
     set(level: string | undefined, quota = "100%") {
       engine.setSituation({
-        "salarié . convention collective": `'${value}'`,
+        "paie . convention collective": `'${value}'`,
         ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-        "salarié . contrat . temps de travail . quotité": quota,
+        "paie . contrat . temps de travail . quotité": quota,
       });
     },
     minimum() {
@@ -117,7 +117,7 @@ describe("IDCC 3255, version 2025.2 (article 21 from 1 December 2025)", async ()
 
   it("is inapplicable for another collective agreement", () => {
     set("A1");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 });
@@ -160,7 +160,7 @@ describe("IDCC 3255, version 2026.2 (avenant n° 4 from 1 March 2026)", async ()
 
   it("is inapplicable for another collective agreement", () => {
     set("A1");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

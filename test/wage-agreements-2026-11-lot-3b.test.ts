@@ -13,23 +13,23 @@ async function load(agreement: string, version: string, value: string) {
   const found = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === version);
   assert.ok(found, `${agreement} ${version} is compiled`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
   if (!choice["une possibilité"].includes(value)) {
-    rules["salarié . convention collective"] = {
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...choice["une possibilité"], value],
     } as Rule;
   }
   Object.assign(rules, await found.loadRules());
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
-  const namespace = `salarié . convention collective . ${value}`;
+  const namespace = `paie . convention collective . ${value}`;
   return {
     version: found as Version,
     namespace,
     set(situation: Record<string, string>, quota = "100%") {
       engine.setSituation({
-        "salarié . convention collective": `'${value}'`,
-        "salarié . contrat . temps de travail . quotité": quota,
+        "paie . convention collective": `'${value}'`,
+        "paie . contrat . temps de travail . quotité": quota,
         ...Object.fromEntries(Object.entries(situation).map(([rule, v]) => [`${namespace} . ${rule}`, v])),
       });
     },

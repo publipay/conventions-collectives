@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3254-boucherie-poissonnerie";
 const value = "boucherie poissonnerie";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.4");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
@@ -32,10 +32,10 @@ const POISSONNERIE: readonly [number, number][] = [
 
 function set(situation: { niveau?: string; coefficient?: number }, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(situation.niveau === undefined ? {} : { [`${namespace} . niveau`]: `'${situation.niveau}'` }),
     ...(situation.coefficient === undefined ? {} : { [`${namespace} . coefficient`]: situation.coefficient }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 const minimum = () => {
@@ -90,7 +90,7 @@ describe("IDCC 3254 — 2026.4 (avenants 13-B and 12-P, from 1 October 2026)", (
   it("stays isolated from another agreement", () => {
     for (const name of Object.keys(extension)) assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
     set({ niveau: "II-C" });
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

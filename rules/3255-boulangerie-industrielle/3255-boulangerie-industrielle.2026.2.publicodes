@@ -20,17 +20,17 @@ sources:
     n'est pas calculée. Texte lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046100116
 ---
-salarié . convention collective . boulangerie industrielle:
+paie . convention collective . boulangerie industrielle:
   titre: Activités industrielles de boulangerie et pâtisserie et professionnels de l'œuf (IDCC 3255)
   valeur: convention collective = 'boulangerie industrielle'
 
-salarié . convention collective . boulangerie industrielle . niveau:
+paie . convention collective . boulangerie industrielle . niveau:
   titre: Niveau et échelon de classification
   description: Niveau et échelon de la grille de la nouvelle classification, de A1 à M (par exemple C2, I ou M).
   applicable si: convention collective = 'boulangerie industrielle'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . boulangerie industrielle . salaire minimum conventionnel:
+paie . convention collective . boulangerie industrielle . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Salaire minimum conventionnel brut mensuel pour 151,67 heures, proratisé selon la quotité de travail. Vaut 0 €/mois si la classification est absente de la grille.
   applicable si: convention collective = 'boulangerie industrielle'
@@ -39,7 +39,7 @@ salarié . convention collective . boulangerie industrielle . salaire minimum co
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . boulangerie industrielle . salaire minimum conventionnel . grille:
+paie . convention collective . boulangerie industrielle . salaire minimum conventionnel . grille:
   titre: Salaire mensuel minimum à temps plein
   description: Grille mensuelle des niveaux A1 à M, article 21 de la convention modifié par l'avenant n° 4 du 22 janvier 2026, applicable au 1er mars 2026 pour 151,67 heures mensuelles.
   applicable si: convention collective = 'boulangerie industrielle'
@@ -113,19 +113,19 @@ salarié . convention collective . boulangerie industrielle . salaire minimum co
       alors: 5222.43 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . boulangerie industrielle . niveau hors grille:
+paie . convention collective . boulangerie industrielle . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau ou l'échelon n'existe pas dans la grille des salaires minima conventionnels.
   applicable si: convention collective = 'boulangerie industrielle'
   valeur: salaire minimum conventionnel . grille = 0 €/mois
 
-salarié . convention collective . boulangerie industrielle . audit paie:
+paie . convention collective . boulangerie industrielle . audit paie:
   titre: Audit des rubriques de paie
   description: Cette version ne modélise que les salaires minima conventionnels ; aucune cotisation, prime ni indemnité conventionnelle n'est calculée.
   applicable si: convention collective = 'boulangerie industrielle'
   valeur: non
 
-salarié . convention collective . boulangerie industrielle . financement du paritarisme:
+paie . convention collective . boulangerie industrielle . financement du paritarisme:
   titre: Contribution au fonds de financement du paritarisme
   description: |
     Partie variable de la contribution des entreprises au fonds de financement du paritarisme :
@@ -135,12 +135,12 @@ salarié . convention collective . boulangerie industrielle . financement du par
   applicable si: convention collective = 'boulangerie industrielle'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.04%
 
-salarié . convention collective . boulangerie industrielle . cotisations employeur avec paritarisme:
+paie . convention collective . boulangerie industrielle . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'boulangerie industrielle'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

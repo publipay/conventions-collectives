@@ -8,8 +8,8 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const models = [
   { name: "1000-cabinets-avocats", value: "cabinets d'avocats", classification: "coefficient", input: 300, minimums: { "2025.2": 2390 } },
-  { name: "3032-esthetique-cosmetique", value: "esthétique cosmétique", classification: "classification", input: "'250'", minimums: { "2026.2": 2300 }, situation: { "salarié . convention collective . esthétique cosmétique . secteur": "'instituts de beauté et services généraux'" } },
-  { name: "3233-industrie-fabrication-ciments", value: "industrie de la fabrication des ciments", classification: "coefficient", input: 205, minimums: { "2026.1": 1993, "2026.2": 1993 }, situation: { "salarié . convention collective . industrie de la fabrication des ciments . catégorie": "'ouvriers et ETAM'" } },
+  { name: "3032-esthetique-cosmetique", value: "esthétique cosmétique", classification: "classification", input: "'250'", minimums: { "2026.2": 2300 }, situation: { "paie . convention collective . esthétique cosmétique . secteur": "'instituts de beauté et services généraux'" } },
+  { name: "3233-industrie-fabrication-ciments", value: "industrie de la fabrication des ciments", classification: "coefficient", input: 205, minimums: { "2026.1": 1993, "2026.2": 1993 }, situation: { "paie . convention collective . industrie de la fabrication des ciments . catégorie": "'ouvriers et ETAM'" } },
   { name: "3238-production-transformation-papiers-cartons", value: "production transformation papiers cartons", classification: "coefficient", input: 185, minimums: { "2026.2": 22779 }, minimumRule: "salaire minimum annuel conventionnel" },
   { name: "0018-industries-textiles", value: "industries textiles", classification: "niveau", input: "'4.2'", minimums: { "2026.2": 1949, "2026.3": 1996 } },
   { name: "0029-etablissements-prives-non-lucratifs", value: "établissements privés non lucratifs", classification: "coefficient", input: 477, minimums: { "2026.1": 2178.94 } },
@@ -22,7 +22,7 @@ const models = [
   { name: "0675-succursales-habillement", value: "succursales habillement", classification: "niveau", input: "'E4'", minimums: { "2026.3": 1900 } },
   { name: "0733-detaillants-chaussures", value: "détaillants chaussures", classification: "niveau", input: 3, minimums: { "2026.2": 1869 } },
   { name: "0468-commerce-succursaliste-chaussure", value: "commerce succursaliste de la chaussure", classification: "niveau et échelon", input: "'5.2'", minimums: { "2025.2": 1918.98, "2026.2": 1965.23 } },
-  { name: "0759-pompes-funebres", value: "pompes funèbres", classification: "niveau", input: "'II'", minimums: { "2025.1": 1843, "2026.1": 1871 }, minimumRule: "salaire minimum conventionnel", situation: { "salarié . convention collective . pompes funèbres . position": 1, "salarié . convention collective . pompes funèbres . ancienneté dans l'emploi": 0 } },
+  { name: "0759-pompes-funebres", value: "pompes funèbres", classification: "niveau", input: "'II'", minimums: { "2025.1": 1843, "2026.1": 1871 }, minimumRule: "salaire minimum conventionnel", situation: { "paie . convention collective . pompes funèbres . position": 1, "paie . convention collective . pompes funèbres . ancienneté dans l'emploi": 0 } },
   { name: "1261-acteurs-lien-social-familial", value: "acteurs du lien social et familial", classification: "points de pesée", input: 100, minimums: { "2026.12": 2375 } },
   { name: "1351-prevention-securite", value: "prévention et sécurité", classification: "coefficient", input: 120, minimums: { "2026.7": 1883.85 } },
   { name: "3242-presse-regions", value: "presse en régions", classification: "niveau", input: "'E5'", minimums: { "2023.5": 1878.55, "2024.4": 1878.55 } },
@@ -40,7 +40,7 @@ const models = [
   { name: "1760-jardineries-graineteries", value: "jardineries graineteries", classification: "classification", input: "'4.2'", minimums: { "2026.1": 1980 } },
   { name: "2264-hospitalisation-privee", value: "hospitalisation privée", classification: "coefficient", input: 300, minimums: { "2023.5": 2178 } },
   { name: "2336-habitat-logement-accompagnes", value: "habitat logement accompagnés", classification: "coefficient", input: 500, minimums: { "2026.2": 2233, "2026.4": 2252.74 } },
-  { name: "1922-radiodiffusion", value: "radiodiffusion", classification: "indice", input: 200, minimums: { "2025.2": 2632 }, situation: { "salarié . convention collective . radiodiffusion . indice": 200 } },
+  { name: "1922-radiodiffusion", value: "radiodiffusion", classification: "indice", input: 200, minimums: { "2025.2": 2632 }, situation: { "paie . convention collective . radiodiffusion . indice": 200 } },
   { name: "1536-distributeurs-conseils-hors-domicile", value: "distributeurs conseils hors domicile", classification: "classification", input: "'III.2'", minimums: { "2026.1": 2024 } },
   { name: "2728-sucreries", value: "sucreries", classification: "classe", input: "'1A'", minimums: { "2026.2": 23005.08 }, minimumRule: "salaire minimum annuel conventionnel" },
   { name: "1607-jeux-jouets", value: "jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme", classification: "coefficient", input: 200, minimums: { "2026.3": 2154, "2026.5": 2154 } },
@@ -50,7 +50,7 @@ const models = [
   { name: "1388-industrie-petrole", value: "industrie pétrole", classification: "coefficient", input: 200, minimums: { "2026.2": 2213.92 } },
   { name: "1411-fabrication-ameublement", value: "fabrication ameublement", classification: "niveau", input: "'AP52'", minimums: { "2026.1": 2117 } },
   { name: "1404-maintenance-distribution-location", value: "maintenance distribution location", classification: "niveau", input: "'B40'", minimums: { "2026.2": 2509.2 } },
-  { name: "1405-expedition-exportation-fruits-legumes", value: "expédition exportation fruits légumes", classification: "niveau", input: "'III'", minimums: { "2026.1": 1876.24 }, situation: { "salarié . convention collective . expédition exportation fruits légumes . secteur": "'fruits et légumes'" } },
+  { name: "1405-expedition-exportation-fruits-legumes", value: "expédition exportation fruits légumes", classification: "niveau", input: "'III'", minimums: { "2026.1": 1876.24 }, situation: { "paie . convention collective . expédition exportation fruits légumes . secteur": "'fruits et légumes'" } },
   { name: "1483-commerce-detail-habillement-textiles", value: "commerce de détail habillement", classification: "niveau", input: "'3'", minimums: { "2026.3": 1843 } },
   { name: "1619-cabinets-dentaires", value: "cabinets dentaires", classification: "niveau", input: "'assistant-dentaire'", minimums: { "2026.2": 2112.76 } },
   { name: "0993-prothesistes-dentaires", value: "prothésistes dentaires", classification: "niveau", input: "'PHQ1'", minimums: { "2026.3": 2293 } },
@@ -64,7 +64,7 @@ const models = [
   { name: "2021-golf", value: "golf", classification: "groupe", input: "'3'", minimums: { "2026.4": 1975.06 } },
   { name: "2205-notariat", value: "notariat", classification: "niveau", input: "'E'", minimums: { "2026.1": 1928 } },
   { name: "2121-edition", value: "édition", classification: "niveau", input: "'C3A'", minimums: { "2026.3": 2964, "2026.4": 2964 } },
-  { name: "2148-telecommunications", value: "télécommunications", classification: "niveau", input: "'A.1'", minimums: { "2026.3": 22757 }, minimumRule: "minimum annuel", situation: { "salarié . convention collective . télécommunications . date de calcul": "11/10/2026" } },
+  { name: "2148-telecommunications", value: "télécommunications", classification: "niveau", input: "'A.1'", minimums: { "2026.3": 22757 }, minimumRule: "minimum annuel", situation: { "paie . convention collective . télécommunications . date de calcul": "11/10/2026" } },
   { name: "2149-activites-dechet", value: "activités du déchet", classification: "coefficient", input: 125, minimums: { "2026.2": 2333.75 } },
   { name: "2156-grands-magasins", value: "grands magasins", classification: "niveau", input: "'IV.2'", minimums: { "2026.1": 1895 } },
   { name: "3237-commerce-detail-alimentaire-specialise", value: "commerce de détail alimentaire spécialisé", classification: "niveau", input: "'E4'", minimums: { "2026.4": 1906.35, "2026.5": 1940.81 } },
@@ -74,11 +74,11 @@ const models = [
   { name: "0573-commerces-de-gros", value: "commerces de gros", classification: "niveau", input: "'IV.2'", minimums: { "2026.1": 1953.23 } },
   { name: "1396-industries-produits-alimentaires-elabores", value: "industries de produits alimentaires élaborés", classification: "coefficient", input: 225, minimums: { "2026.1": 2206.80 } },
   { name: "1412-installation-aeraulique-thermique-frigorifique", value: "installation aeraulique thermique frigorifique", classification: "coefficient", input: 300, minimums: { "2026.3": 2471.98 } },
-  { name: "1043-gardiens-concierges-employes-immeubles", value: "gardiens concierges et employés d'immeubles", classification: "catégorie", input: "'A'", minimums: { "2026.7": 1887 }, situation: { "salarié . convention collective . gardiens concierges et employés d'immeubles . coefficient hiérarchique": 600, "salarié . convention collective . gardiens concierges et employés d'immeubles . heures contractuelles": "151.67 heures/mois" } },
+  { name: "1043-gardiens-concierges-employes-immeubles", value: "gardiens concierges et employés d'immeubles", classification: "catégorie", input: "'A'", minimums: { "2026.7": 1887 }, situation: { "paie . convention collective . gardiens concierges et employés d'immeubles . coefficient hiérarchique": 600, "paie . convention collective . gardiens concierges et employés d'immeubles . heures contractuelles": "151.67 heures/mois" } },
   { name: "1516-organismes-formation", value: "organismes de formation", classification: "coefficient", input: 240, minimums: { "2025.2": 2463.73, "2027.2": 2513 } },
   { name: "1518-eclat", value: "éclat", classification: "groupe", input: "'B'", minimums: { "2026.4": 1912.59 } },
   { name: "1501-restauration-rapide", value: "restauration rapide", classification: "niveau", input: "'III.B'", minimums: { "2025.1": 1961.05 } },
-  { name: "0247-industries-habillement", value: "industries habillement", classification: "niveau", input: "'I.1'", minimums: { "2026.2": 1833 }, situation: { "salarié . convention collective . industries habillement . annexe": "'ouvriers'" } },
+  { name: "0247-industries-habillement", value: "industries habillement", classification: "niveau", input: "'I.1'", minimums: { "2026.2": 1833 }, situation: { "paie . convention collective . industries habillement . annexe": "'ouvriers'" } },
   { name: "1534-industrie-commerces-gros-viandes", value: "industrie et commerces en gros des viandes", classification: "niveau", input: "'IV.2'", minimums: { "2026.2": 2050 } },
   { name: "1930-transformation-grains", value: "métiers de la transformation des grains", classification: "niveau", input: "'VI.1'", minimums: { "2026.1": 2608.23, "2026.4": 2608.23 } },
   { name: "1938-industries-transformation-volailles", value: "industries de la transformation des volailles", classification: "coefficient", input: 400, minimums: { "2025.1": 3268.01, "2026.1": 3308.86 } },
@@ -90,18 +90,18 @@ const models = [
   { name: "1558-industries-ceramiques", value: "industries céramiques", classification: "classification", input: "'NC-E4'", minimums: { "2025.2": 1978.4, "2026.1": 2000.1 } },
   { name: "1580-industrie-chaussure", value: "industrie chaussure", classification: "classification", input: "'2.2'", minimums: { "2026.2": 1864 } },
   { name: "0787-experts-comptables", value: "experts-comptables", classification: "coefficient", input: 180, minimums: { "2024.1": 22205.72 }, minimumRule: "minimum annuel" },
-  { name: "0086-publicite", value: "publicité", classification: "niveau", input: "'4'", minimums: { "2025.5": 1957 }, situation: { "salarié . convention collective . publicité . catégorie": "'employés'" } },
+  { name: "0086-publicite", value: "publicité", classification: "niveau", input: "'4'", minimums: { "2025.5": 1957 }, situation: { "paie . convention collective . publicité . catégorie": "'employés'" } },
   { name: "0184-imprimeries", value: "imprimeries de labeur et industries graphiques", classification: "groupe et échelon", input: "'IIIA'", minimums: { "2026.2": 2369 } },
-  { name: "1431-optique-lunetterie-detail", value: "optique-lunetterie de détail", classification: "coefficient", input: "'K'", minimums: { "2024.4": 3700, "2026.1": 3700 }, situation: { "salarié . convention collective . optique-lunetterie de détail . classification": "'nouvelle'" } },
-  { name: "3090-spectacle-vivant-prive", value: "spectacle vivant privé", classification: "catégorie", input: "'cadres groupe 2'", minimums: { "2025.4": 2950.14 }, situation: { "salarié . convention collective . spectacle vivant privé . filière": "'administrative et commerciale'", "salarié . convention collective . spectacle vivant privé . échelon": 2 } },
+  { name: "1431-optique-lunetterie-detail", value: "optique-lunetterie de détail", classification: "coefficient", input: "'K'", minimums: { "2024.4": 3700, "2026.1": 3700 }, situation: { "paie . convention collective . optique-lunetterie de détail . classification": "'nouvelle'" } },
+  { name: "3090-spectacle-vivant-prive", value: "spectacle vivant privé", classification: "catégorie", input: "'cadres groupe 2'", minimums: { "2025.4": 2950.14 }, situation: { "paie . convention collective . spectacle vivant privé . filière": "'administrative et commerciale'", "paie . convention collective . spectacle vivant privé . échelon": 2 } },
   { name: "3221-agences-presse", value: "agences de presse", classification: "groupe", input: "'1'", minimums: { "2026.2": 1873.86 }, minimumRule: "salaire minimum conventionnel" },
   { name: "3230-presse-information-specialisee", value: "presse information spécialisée", classification: "niveau", input: 1, minimums: { "2024.1": 1800, "2025.1": 1827 } },
-  { name: "1909-organismes-tourisme", value: "organismes de tourisme", classification: "niveau", input: "'3.3'", minimums: { "2026.5": 4281.53 }, minimumRule: "salaire minimum conventionnel", situation: { "salarié . convention collective . organismes de tourisme . date de calcul": "11/10/2026" } },
-  { name: "1316-tourisme-social-familial", value: "tourisme social et familial", classification: "niveau", input: "'G'", minimums: { "2026.3": 3294.5 }, situation: { "salarié . convention collective . tourisme social et familial . date de calcul": "01/05/2026" } },
+  { name: "1909-organismes-tourisme", value: "organismes de tourisme", classification: "niveau", input: "'3.3'", minimums: { "2026.5": 4281.53 }, minimumRule: "salaire minimum conventionnel", situation: { "paie . convention collective . organismes de tourisme . date de calcul": "11/10/2026" } },
+  { name: "1316-tourisme-social-familial", value: "tourisme social et familial", classification: "niveau", input: "'G'", minimums: { "2026.3": 3294.5 }, situation: { "paie . convention collective . tourisme social et familial . date de calcul": "01/05/2026" } },
   { name: "1611-logistique-communication-ecrite-directe", value: "logistique communication écrite directe", classification: "groupe", input: "'III-A'", minimums: { "2026.1": 2501.05 } },
   { name: "0493-vins-cidres-spiritueux", value: "vins cidres spiritueux", classification: "position", input: "'5A'", minimums: { "2026.2": 2233 } },
   { name: "1631-hotellerie-plein-air", value: "hôtellerie de plein air", classification: "coefficient", input: 300, minimums: { "2025.3": 2950.88, "2026.3": 2984.92 } },
-  { name: "3213-economistes-construction", value: "économistes de la construction et métreurs-vérificateurs", classification: "niveau", input: "'I'", minimums: { "2026.3": 4738.91 }, situation: { "salarié . convention collective . économistes de la construction et métreurs-vérificateurs . zone": "'national'", date: "11/10/2026" } },
+  { name: "3213-economistes-construction", value: "économistes de la construction et métreurs-vérificateurs", classification: "niveau", input: "'I'", minimums: { "2026.3": 4738.91 }, situation: { "paie . convention collective . économistes de la construction et métreurs-vérificateurs . zone": "'national'", "paie . date": "11/10/2026" } },
   { name: "1480-journalistes", value: "journalistes", classification: "groupe", input: "'4'", minimums: { "2025.2": 2506.54 } },
   { name: "0275-transport-aerien-personnel-sol", value: "transport aérien personnel au sol", classification: "coefficient", input: 245, minimums: { "2025.4": 2105 } },
   { name: "2931-activites-marches-financiers", value: "activités de marchés financiers", classification: "catégorie", input: "'III.B'", minimums: { "2026.1": 3575 } },
@@ -113,11 +113,11 @@ const models = [
   { name: "2972-navigation-personnel-sedentaire", value: "personnel sédentaire entreprises navigation", classification: "niveau", input: "'I'", minimums: { "2026.1": 22604.30 }, minimumRule: "salaire minimum annuel conventionnel" },
   { name: "1557-commerce-articles-sports-loisirs", value: "commerce articles sports loisirs", classification: "classification", input: "'250'", minimums: { "2025.2": 2152 } },
   { name: "2257-casinos", value: "casinos", classification: "indice", input: 140, minimums: { "2025.2": 2001 } },
-  { name: "3217-branche-ferroviaire", value: "branche ferroviaire", classification: "classe", input: 1, minimums: { "2025.1": 22377, "2026.1": 22641 }, minimumRule: "salaire minimum annuel conventionnel", situation: { "salarié . convention collective . branche ferroviaire . ancienneté": 0 } },
+  { name: "3217-branche-ferroviaire", value: "branche ferroviaire", classification: "classe", input: 1, minimums: { "2025.1": 22377, "2026.1": 22641 }, minimumRule: "salaire minimum annuel conventionnel", situation: { "paie . convention collective . branche ferroviaire . ancienneté": 0 } },
   { name: "3236-industrie-services-nautiques", value: "industrie services nautiques", classification: "niveau et échelon", input: "'VI.2'", minimums: { "2025.2": 2477.87 } },
   { name: "2528-maroquinerie", value: "maroquinerie", classification: "classification", input: "'TAM III'", minimums: { "2026.1": 1953 } },
   { name: "1561-cordonnerie-multiservice", value: "cordonnerie multiservice", classification: "classification", input: "'IV-2'", minimums: { "2026.2": 2291.56 } },
-  { name: "3249-carrieres-materiaux", value: "carrières et matériaux de construction", classification: "niveau et échelon", input: "'5.2'", minimums: { "2026.3": 2252 }, situation: { "salarié . convention collective . carrières et matériaux de construction . région": "'Île-de-France'" } },
+  { name: "3249-carrieres-materiaux", value: "carrières et matériaux de construction", classification: "niveau et échelon", input: "'5.2'", minimums: { "2026.3": 2252 }, situation: { "paie . convention collective . carrières et matériaux de construction . région": "'Île-de-France'" } },
   { name: "3222-menuiseries-charpentes-portes-planes", value: "menuiseries charpentes constructions industrialisées portes planes", classification: "classification", input: "'N8 E2'", minimums: { "2026.1": 3564 } },
   { name: "2147-services-eau-assainissement", value: "services eau assainissement", classification: "groupe", input: "'VI'", minimums: { "2025.1": 40289 }, minimumRule: "salaire minimum annuel conventionnel" },
   { name: "1875-cabinets-cliniques-veterinaires", value: "cabinets et cliniques vétérinaires", classification: "coefficient", input: 120, minimums: { "2026.2": 2155.2 } },
@@ -128,15 +128,15 @@ const models = [
   { name: "1307-exploitation-cinematographique", value: "exploitation cinématographique", classification: "coefficient", input: 300, minimums: { "2025.2": 2203.92 } },
   { name: "2198-commerce-distance", value: "commerce à distance", classification: "niveau", input: "'G référent'", minimums: { "2026.1": 3627 } },
   { name: "3203-structures-associatives-peche", value: "structures associatives de pêche de loisir et de protection du milieu aquatique", classification: "niveau et échelon", input: "'VI.3'", minimums: { "2026.3": 3355 } },
-  { name: "2332-entreprises-architecture", value: "entreprises d'architecture", classification: "coefficient", input: 300, minimums: { "2026.3": 2763 }, situation: { "salarié . convention collective . entreprises d'architecture . zone": "'zone 1'", "salarié . convention collective . entreprises d'architecture . département": "'69'", date: "11/10/2026" } },
+  { name: "2332-entreprises-architecture", value: "entreprises d'architecture", classification: "coefficient", input: 300, minimums: { "2026.3": 2763 }, situation: { "paie . convention collective . entreprises d'architecture . zone": "'zone 1'", "paie . convention collective . entreprises d'architecture . département": "'69'", "paie . date": "11/10/2026" } },
   { name: "3224-distribution-commerce-gros-papiers-cartons", value: "distribution commerce gros papiers cartons", classification: "niveau et échelon", input: "'III.2'", minimums: { "2025.1": 1961.8 } },
   { name: "3223-personnels-navigants-officiers", value: "personnels navigants officiers transport maritime", classification: "fonction et zone", input: "'capitaine ≥15000 UMS — long cours'", minimums: { "2025.1": 63049.92 }, minimumRule: "salaire minimum annuel conventionnel" },
   { name: "1499-miroiterie", value: "miroiterie transformation négoce verre", classification: "coefficient", input: 300, minimums: { "2025.2": 2157.51, "2026.1": 2174.77 } },
-  { name: "1790-espaces-loisirs", value: "espaces loisirs", classification: "niveau", input: "'IV'", minimums: { "2026.4": 2471.61, "2026.5": 2471.61 }, situation: { "salarié . convention collective . espaces loisirs . coefficient": 280 } },
+  { name: "1790-espaces-loisirs", value: "espaces loisirs", classification: "niveau", input: "'IV'", minimums: { "2026.4": 2471.61, "2026.5": 2471.61 }, situation: { "paie . convention collective . espaces loisirs . coefficient": 280 } },
   { name: "2150-personnels-hlm", value: "personnels hlm", classification: "coefficient", input: "'G7'", minimums: { "2026.1": 46776.54 }, minimumRule: "salaire minimum annuel conventionnel" },
   { name: "0959-laboratoires-biologie-medicale", value: "laboratoires biologie médicale", classification: "coefficient", input: 800, minimums: { "2024.1": 5608.31, "2026.2": 5636.05 } },
   { name: "3254-boucherie-poissonnerie", value: "boucherie poissonnerie", classification: "niveau", input: "'IV-D'", minimums: { "2026.3": 2525, "2026.4": 2563 } },
-  { name: "3253-cabinets-avocats-salaries", value: "cabinets d'avocats salariés", classification: "coefficient", input: 300, minimums: { "2025.2": 2390 }, minimumRule: "salaire minimum conventionnel", situation: { "salarié . convention collective . cabinets d'avocats salariés . date de calcul": "01/10/2025" } },
+  { name: "3253-cabinets-avocats-salaries", value: "cabinets d'avocats salariés", classification: "coefficient", input: 300, minimums: { "2025.2": 2390 }, minimumRule: "salaire minimum conventionnel", situation: { "paie . convention collective . cabinets d'avocats salariés . date de calcul": "01/10/2025" } },
   { name: "0454-remontees-mecaniques-domaines-skiables", value: "remontées mécaniques domaines skiables", classification: "niveau de rémunération", input: 200, minimums: { "2026.1": 12.06 }, minimumRule: "salaire minimum horaire conventionnel" },
   { name: "0669-industries-fabrication-mecanique-verre", value: "industries fabrication mecanique verre", classification: "coefficient", input: 250, minimums: { "2025.1": 2252.23 } },
   { name: "3016-ateliers-chantiers-insertion", value: "ateliers et chantiers d'insertion", classification: "coefficient", input: 313, minimums: { "2026.4": 2192.52 } },
@@ -188,22 +188,22 @@ describe("compiled collective agreement models", () => {
         assert.ok(version);
         const extension = await version.loadRules();
         const rules: Record<string, Rule> = { ...modeleSocial };
-        const namespace = `salarié . convention collective . ${model.value}`;
+        const namespace = `paie . convention collective . ${model.value}`;
         for (const name of Object.keys(extension)) {
           assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
           assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
         }
-        const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-        rules["salarié . convention collective"] = {
+        const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+        rules["paie . convention collective"] = {
           ...choice,
           "une possibilité": [...new Set([...choice["une possibilité"], model.value])],
         } as Rule;
         Object.assign(rules, extension);
         const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
         engine.setSituation({
-          "salarié . convention collective": `'${model.value}'`,
+          "paie . convention collective": `'${model.value}'`,
           [`${namespace} . ${model.classification}`]: model.input,
-          "salarié . contrat . statut cadre": "non",
+          "paie . contrat . statut cadre": "non",
           ...(model.name === "0112-industrie-laitiere" && versionNumber === "2026.2"
             ? { [`${namespace} . forfait annuel`]: "non" }
             : {}),
@@ -224,25 +224,25 @@ describe("compiled collective agreement models", () => {
     assert.ok(version);
     const extension = await version.loadRules();
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const namespace = "salarié . convention collective . portage salarial";
+    const namespace = "paie . convention collective . portage salarial";
     for (const name of Object.keys(extension)) {
       assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
       assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
     }
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = {
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...new Set([...choice["une possibilité"], "portage salarial"])],
     } as Rule;
     Object.assign(rules, extension);
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'portage salarial'",
+      "paie . convention collective": "'portage salarial'",
       [`${namespace} . classification`]: "'senior'",
       [`${namespace} . salaire de base de la dernière mission`]: "2000 €/mois",
       [`${namespace} . masse salariale annuelle de référence formation`]: "100000 €/an",
       [`${namespace} . effectif entreprise pour formation`]: "10 salarié",
-      "salarié . contrat . statut cadre": "non",
+      "paie . contrat . statut cadre": "non",
     });
     const rate = engine.evaluate(`${namespace} . taux de rémunération minimale`).nodeValue;
     assert.equal(rate, 75);
@@ -260,22 +260,22 @@ describe("compiled collective agreement models", () => {
     assert.ok(version);
     const extension = await version.loadRules();
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const namespace = "salarié . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers";
+    const namespace = "paie . convention collective . géomètres-experts géomètres-topographes photogrammètres experts fonciers";
     for (const name of Object.keys(extension)) {
       assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
       assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
     }
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = {
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...new Set([...choice["une possibilité"], "géomètres-experts géomètres-topographes photogrammètres experts fonciers"])],
     } as Rule;
     Object.assign(rules, extension);
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'géomètres-experts géomètres-topographes photogrammètres experts fonciers'",
+      "paie . convention collective": "'géomètres-experts géomètres-topographes photogrammètres experts fonciers'",
       [`${namespace} . classification`]: "'II.2'",
-      "salarié . contrat . statut cadre": "non",
+      "paie . contrat . statut cadre": "non",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 1950.53);
     assert.equal(engine.evaluate(`${namespace} . audit paie`).nodeValue, true);
@@ -285,10 +285,10 @@ describe("compiled collective agreement models", () => {
     const version = COMPILED_VERSIONS["7024-production-agricole-cuma"]?.find((v) => v.version === "2025.3");
     assert.ok(version);
     assert.equal(version.validFrom, "2025-07-01");
-    const namespace = "salarié . convention collective . production agricole et cuma";
+    const namespace = "paie . convention collective . production agricole et cuma";
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = {
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...new Set([...choice["une possibilité"], "production agricole et cuma"])],
     } as Rule;
@@ -296,9 +296,9 @@ describe("compiled collective agreement models", () => {
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     const evaluate = (coefficient: number, rule: string) => {
       engine.setSituation({
-        "salarié . convention collective": "'production agricole et cuma'",
+        "paie . convention collective": "'production agricole et cuma'",
         [`${namespace} . coefficient`]: coefficient,
-        "salarié . contrat . statut cadre": "non",
+        "paie . contrat . statut cadre": "non",
       });
       return engine.evaluate(`${namespace} . ${rule}`).nodeValue;
     };
@@ -313,10 +313,10 @@ describe("compiled collective agreement models", () => {
     const version = COMPILED_VERSIONS["7024-production-agricole-cuma"]?.find((v) => v.version === "2026.1");
     assert.ok(version);
     assert.equal(version.validFrom, "2026-05-01");
-    const namespace = "salarié . convention collective . production agricole et cuma";
+    const namespace = "paie . convention collective . production agricole et cuma";
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = {
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...new Set([...choice["une possibilité"], "production agricole et cuma"])],
     } as Rule;
@@ -324,9 +324,9 @@ describe("compiled collective agreement models", () => {
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     const hourly = (coefficient: number) => {
       engine.setSituation({
-        "salarié . convention collective": "'production agricole et cuma'",
+        "paie . convention collective": "'production agricole et cuma'",
         [`${namespace} . coefficient`]: coefficient,
-        "salarié . contrat . statut cadre": "non",
+        "paie . contrat . statut cadre": "non",
       });
       return engine.evaluate(`${namespace} . taux horaire minimum`).nodeValue;
     };
@@ -345,20 +345,20 @@ describe("compiled collective agreement models", () => {
     assert.ok(version);
     const extension = await version.loadRules();
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const namespace = "salarié . convention collective . pâtes alimentaires sèches et couscous non préparé";
+    const namespace = "paie . convention collective . pâtes alimentaires sèches et couscous non préparé";
     for (const name of Object.keys(extension)) {
       assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
       assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
     }
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = { ...choice, "une possibilité": [...new Set([...choice["une possibilité"], "pâtes alimentaires sèches et couscous non préparé"])] } as Rule;
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = { ...choice, "une possibilité": [...new Set([...choice["une possibilité"], "pâtes alimentaires sèches et couscous non préparé"])] } as Rule;
     Object.assign(rules, extension);
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'pâtes alimentaires sèches et couscous non préparé'",
+      "paie . convention collective": "'pâtes alimentaires sèches et couscous non préparé'",
       [`${namespace} . coefficient`]: 200,
       [`${namespace} . ancienneté en années`]: 6,
-      "salarié . contrat . statut cadre": "non",
+      "paie . contrat . statut cadre": "non",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum horaire`).nodeValue, 12.7);
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 1926.2089999999998);
@@ -369,7 +369,7 @@ describe("compiled collective agreement models", () => {
     assert.equal(engine.evaluate(`${namespace} . audit paie`).nodeValue, true);
     assert.equal(engine.evaluate(`${namespace} . coefficient hors grille`).nodeValue, false);
     engine.setSituation({
-      "salarié . convention collective": "'pâtes alimentaires sèches et couscous non préparé'",
+      "paie . convention collective": "'pâtes alimentaires sèches et couscous non préparé'",
       [`${namespace} . coefficient`]: 999,
     });
     assert.equal(engine.evaluate(`${namespace} . coefficient hors grille`).nodeValue, true);

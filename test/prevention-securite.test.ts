@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const model = "1351-prevention-securite";
 const value = "prévention et sécurité";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === "2026.7");
 assert.ok(version);
 const extension = await version.loadRules();
@@ -15,8 +15,8 @@ for (const name of Object.keys(extension)) {
   assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
   assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
 }
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...new Set([...choice["une possibilité"], value])],
 } as Rule;
@@ -25,9 +25,9 @@ const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }
 
 function setSituation(inputs: Record<string, string | number> = {}, context: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
-    "salarié . contrat . statut cadre": "non",
-    "date": "01/10/2026",
+    "paie . convention collective": `'${value}'`,
+    "paie . contrat . statut cadre": "non",
+    "paie . date": "01/10/2026",
     [`${namespace} . catégorie`]: "'exploitation'",
     [`${namespace} . coefficient`]: 120,
     ...Object.fromEntries(Object.entries(inputs).map(([name, input]) => [`${namespace} . ${name}`, input])),
@@ -94,11 +94,11 @@ describe("IDCC 1351 — July 2026 extended agreement", () => {
     });
   }
   it("prorates the grid once using modele-social's contract quota", () => {
-    setSituation({}, { "salarié . contrat . temps de travail . quotité": "50%" });
+    setSituation({}, { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(amount("salaire minimum conventionnel"), 941.93);
   });
   it("uses the sourced grid without silently replacing it with the SMIC", () => {
-    setSituation({}, { "SMIC . horaire": "20 €/heure" });
+    setSituation({}, { "paie . paramètres . SMIC . horaire": "20 €/heure" });
     assert.equal(amount("salaire minimum conventionnel"), 1883.85);
   });
 });
@@ -114,7 +114,7 @@ describe("IDCC 1351 — seniority and work at night or on Sunday", () => {
   }
   it("uses the category's minimum as the seniority base, including at part-time", () => {
     setSituation({ "catégorie": "'maîtrise'", "coefficient": 150, "ancienneté prise en compte": "7 an" },
-      { "salarié . contrat . temps de travail . quotité": "50%" });
+      { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(amount("prime d'ancienneté"), 55.86);
     setSituation({ "catégorie": "'cadre'", "coefficient": 300, "ancienneté prise en compte": "20 an" });
     assert.equal(amount("prime d'ancienneté"), 0);
@@ -159,7 +159,7 @@ describe("IDCC 1351 — allowances and six-hour period minimum", () => {
     assert.equal(amount("compléments salariaux bruts calculés"), 0);
   });
   it("leaves its rules inapplicable for another agreement", () => {
-    setSituation({}, { "salarié . convention collective": "'droit commun'" });
+    setSituation({}, { "paie . convention collective": "'droit commun'" });
     for (const name of Object.keys(extension).filter((name) => name !== namespace)) {
       assert.equal(engine.evaluate(name).nodeValue, null, name);
     }
@@ -169,32 +169,32 @@ describe("IDCC 1351 — allowances and six-hour period minimum", () => {
 describe("IDCC 1351 — conventionally required provident contribution", () => {
   it("splits the non-cadre 1.06% contribution equally on gross salary", () => {
     setSituation({}, {
-      "salarié . contrat . salaire brut": "3000 €/mois",
+      "paie . contrat . salaire de base": "3000 €/mois",
     });
     assert.equal(amount("prévoyance non cadre . employeur"), 15.9);
     assert.equal(amount("prévoyance non cadre . salarié"), 15.9);
     assert.equal(amount("prévoyance"), 31.8);
-    assert.equal(engine.evaluate("salarié . cotisations . prévoyances . conventionnelle . employeur").nodeValue, 15.9);
-    assert.equal(engine.evaluate("salarié . cotisations . prévoyances . conventionnelle . salarié").nodeValue, 15.9);
+    assert.equal(engine.evaluate("paie . cotisations . santé . prévoyance . conventionnelle . part employeur").nodeValue, 15.9);
+    assert.equal(engine.evaluate("paie . cotisations . santé . prévoyance . conventionnelle . part salarié").nodeValue, 15.9);
   });
 
   it("applies the cadre rates by tranche A and B", () => {
     setSituation({}, {
-      "salarié . contrat . statut cadre": "oui",
-      "salarié . contrat . salaire brut": "6000 €/mois",
-      "plafond sécurité sociale": "4000 €/mois",
+      "paie . contrat . statut cadre": "oui",
+      "paie . contrat . salaire de base": "6000 €/mois",
+      "paie . paramètres . plafond sécurité sociale": "4000 €/mois",
     });
     assert.equal(amount("prévoyance cadre . employeur"), 72);
     assert.equal(amount("prévoyance cadre . salarié"), 10.4);
     assert.equal(amount("prévoyance"), 82.4);
-    assert.equal(engine.evaluate("salarié . cotisations . prévoyances . conventionnelle . employeur").nodeValue, 72);
-    assert.equal(engine.evaluate("salarié . cotisations . prévoyances . conventionnelle . salarié").nodeValue, 10.4);
+    assert.equal(engine.evaluate("paie . cotisations . santé . prévoyance . conventionnelle . part employeur").nodeValue, 72);
+    assert.equal(engine.evaluate("paie . cotisations . santé . prévoyance . conventionnelle . part salarié").nodeValue, 10.4);
   });
 
   it("does not expose the convention contribution for another agreement", () => {
-    setSituation({}, { "salarié . convention collective": "'droit commun'" });
+    setSituation({}, { "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . prévoyance`).nodeValue, null);
-    assert.equal(engine.evaluate("salarié . cotisations . prévoyances . conventionnelle . employeur").nodeValue, null);
-    assert.equal(engine.evaluate("salarié . cotisations . prévoyances . conventionnelle . salarié").nodeValue, null);
+    assert.equal(engine.evaluate("paie . cotisations . santé . prévoyance . conventionnelle . part employeur").nodeValue, null);
+    assert.equal(engine.evaluate("paie . cotisations . santé . prévoyance . conventionnelle . part salarié").nodeValue, null);
   });
 });

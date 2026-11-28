@@ -19,17 +19,17 @@ sources:
     Avenant n° 1 du 21 janvier 2026 relatif à la revalorisation des barèmes de rémunération minimale, étendu par arrêté du 2 avril 2026 (JORF du 17 avril 2026). Texte officiel lu sur Légifrance le 22 octobre 2026, montants des règles vérifiés sur ce texte :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054162169
 ---
-salarié . convention collective . offices publics habitat:
+paie . convention collective . offices publics habitat:
   titre: Organismes publics et coopératifs de l'habitat social (IDCC 3220)
   valeur: convention collective = 'offices publics habitat'
 
-salarié . convention collective . offices publics habitat . classe:
+paie . convention collective . offices publics habitat . classe:
   titre: Classe d'emploi
   description: Classe d'emploi de la classification commune OPCHS, de 1 à 13.
   applicable si: convention collective = 'offices publics habitat'
   par défaut: 0
 
-salarié . convention collective . offices publics habitat . salaire minimum conventionnel:
+paie . convention collective . offices publics habitat . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: Salaire minimum hiérarchique mensuel brut à 35 heures, proratisé selon la quotité de travail. Les primes et avantages en nature sont exclus du barème.
   applicable si: convention collective = 'offices publics habitat'
@@ -38,7 +38,7 @@ salarié . convention collective . offices publics habitat . salaire minimum con
     - grille mensuelle
     - contrat . temps de travail . quotité
 
-salarié . convention collective . offices publics habitat . grille mensuelle:
+paie . convention collective . offices publics habitat . grille mensuelle:
   titre: Barème national mensuel à temps plein
   description: Barème national de l'avenant n° 1 du 21 janvier 2026, applicable au 1er janvier 2026.
   applicable si: convention collective = 'offices publics habitat'
@@ -72,7 +72,7 @@ salarié . convention collective . offices publics habitat . grille mensuelle:
       alors: 5359.23 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . offices publics habitat . classe hors grille:
+paie . convention collective . offices publics habitat . classe hors grille:
   titre: Classe absente de la grille
   description: La classe fournie ne correspond pas aux classes 1 à 13 du barème national.
   applicable si: convention collective = 'offices publics habitat'
@@ -91,7 +91,7 @@ salarié . convention collective . offices publics habitat . classe hors grille:
     - classe != 12
     - classe != 13
 
-salarié . convention collective . offices publics habitat . audit paie:
+paie . convention collective . offices publics habitat . audit paie:
   titre: Audit des rubriques de paie
   description: Les textes de base, salaires, avenants dédiés et extensions ont été recherchés pour les taux et assiettes salarié/employeur, plafonds et tranches, forfaits, santé, prévoyance, retraite, formation, AT/MP, primes, avantages et frais ; aucun taux conventionnel générique supplémentaire n'est calculé par cette version.
   applicable si: convention collective = 'offices publics habitat'

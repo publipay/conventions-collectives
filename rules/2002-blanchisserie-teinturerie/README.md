@@ -3,7 +3,7 @@
 > Les versions 2025.1 et 2026.1 ont été supprimées pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
 Modèle `2002-blanchisserie-teinturerie`, versions `2025.1` et `2026.1`, espace de noms
-`salarié . convention collective . blanchisserie teinturerie`.
+`paie . convention collective . blanchisserie teinturerie`.
 
 ## Périmètre
 
@@ -86,4 +86,4 @@ Les arrêtés d'extension sont cités d'après la mention de Légifrance ; leur 
 
 ## Financement du paritarisme
 
-Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,15 % de la masse salariale hors apprentis (avenant n° 1 du 23 janvier 2017). La contribution minimale de 25 € par entreprise n'est pas calculée ; le montant mensuel est une provision : 0,15 % du brut du mois (KALITEXT000035532466). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,15 % de la masse salariale hors apprentis (avenant n° 1 du 23 janvier 2017). La contribution minimale de 25 € par entreprise n'est pas calculée ; le montant mensuel est une provision : 0,15 % du brut du mois (KALITEXT000035532466). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

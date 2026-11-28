@@ -19,7 +19,7 @@ publiées pour l'historique ; un consommateur qui choisit la version par date do
 ## Versions antérieures, plus utilisées
 
 Modèle `1702-travaux-publics-ouvriers`, versions `2026.1` et `2026.3`, espace de noms
-`salarié . convention collective . travaux publics ouvriers`.
+`paie . convention collective . travaux publics ouvriers`.
 
 La version `2026.3` ajoute le régime national de prévoyance des ouvriers : part employeur
 minimale de 1,72 % sur le salaire brut plafonné à trois plafonds de la sécurité sociale,

@@ -1,7 +1,7 @@
 # Eaux embouteillées, boissons rafraîchissantes sans alcool et bière — IDCC 1513
 
 Modèle `1513-eaux-embouteillees-boissons-bieres`, version `2026.1`, espace de noms
-`salarié . convention collective . eaux embouteillées boissons sans alcool et bière`.
+`paie . convention collective . eaux embouteillées boissons sans alcool et bière`.
 
 La convention collective nationale des activités de production des eaux embouteillées et boissons
 rafraîchissantes sans alcool et de bière du 1er septembre 2010 (étendue par arrêté du 30 mai 2012) porte

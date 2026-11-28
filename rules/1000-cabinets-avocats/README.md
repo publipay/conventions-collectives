@@ -4,7 +4,7 @@
 
 Le fichier 2025.1 entre en vigueur le 1er janvier 2025. Il reprend l'avenant n° 136 du 24 janvier 2025 relatif aux salaires minima, étendu par l'arrêté du 9 avril 2025 publié au Journal officiel du 26 avril 2025. Les textes officiels sont cités dans les métadonnées du fichier source.
 
-La convention collective nationale des avocats et de leur personnel du 20 février 1979 (brochure 3078) utilise une classification par coefficients pour le personnel salarié non-avocats. La valeur Publicodes est `cabinets d'avocats` ; les règles sont sous `salarié . convention collective . cabinets d'avocats`.
+La convention collective nationale des avocats et de leur personnel du 20 février 1979 (brochure 3078) utilise une classification par coefficients pour le personnel salarié non-avocats. La valeur Publicodes est `cabinets d'avocats` ; les règles sont sous `paie . convention collective . cabinets d'avocats`.
 
 ## Règles implémentées
 
@@ -29,4 +29,4 @@ Les références figurent également dans l'en-tête du fichier `.publicodes`.
 
 ## Financement du paritarisme
 
-La révision 2025.2, à la date d'effet de la version 2025.1, ajoute `financement du paritarisme` : cotisation des employeurs au financement du paritarisme : 0,06 % de la masse salariale brute plafonnée au plafond de la sécurité sociale (articles 3 et 4 de l'accord du 14 avril 2023), gérée par l'ADDSA (KALITEXT000047865919). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2025.2, à la date d'effet de la version 2025.1, ajoute `financement du paritarisme` : cotisation des employeurs au financement du paritarisme : 0,06 % de la masse salariale brute plafonnée au plafond de la sécurité sociale (articles 3 et 4 de l'accord du 14 avril 2023), gérée par l'ADDSA (KALITEXT000047865919). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

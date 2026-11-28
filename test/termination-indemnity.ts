@@ -26,14 +26,14 @@ export async function terminationEngine(
   const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === revision);
   assert.ok(version, `${model} ${revision}`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
   Object.assign(rules, await version.loadRules());
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
-  const namespace = `salarié . convention collective . ${value}`;
+  const namespace = `paie . convention collective . ${value}`;
   const rule = `${namespace} . indemnité de rupture`;
   const defines = (name: string) => `${rule} . ${name}` in engine.getParsedRules();
   const of = (
@@ -42,9 +42,9 @@ export async function terminationEngine(
   ): TerminationIndemnities => {
     const { age, cadre, ...others } = inputs;
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
-      "salarié . contrat . statut cadre": cadre ? "oui" : "non",
-      "salarié . contrat . salaire brut": "3000 €/mois",
+      "paie . convention collective": `'${value}'`,
+      "paie . contrat . statut cadre": cadre ? "oui" : "non",
+      "paie . contrat . salaire de base": "3000 €/mois",
       ...Object.fromEntries(Object.entries(classification).map(([name, v]) => [`${namespace} . ${name}`, v])),
       [`${rule} . ancienneté`]: `${seniorityMonths} mois`,
       ...(age === undefined ? {} : { [`${rule} . âge`]: `${age} an` }),

@@ -4,7 +4,7 @@
 
 Le fichier 2026.1 entre en vigueur le 1er juillet 2026. Il modélise l'avenant n° 18 du 18 juin 2026 relatif aux salaires minima conventionnels, étendu par arrêté du 24 août 2026 publié au Journal officiel. Les textes officiels ont été consultés dans les bases Légifrance/JORF pour la convention collective nationale de l'édition (brochure 3076).
 
-La valeur Publicodes est `édition` ; les règles sont sous `salarié . convention collective . édition`.
+La valeur Publicodes est `édition` ; les règles sont sous `paie . convention collective . édition`.
 
 ## Règles implémentées
 
@@ -27,4 +27,4 @@ Non modélisés : la garantie annuelle (minima mensuels × 13 / 12, article 2.1)
 
 ## Financement du paritarisme
 
-Les révisions 2026.3 (version 2026.1) et 2026.4 (version 2026.2), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution des employeurs au financement du paritarisme : 0,07 % des salaires déclarés en retraite complémentaire, pour tout le personnel (avenant n° 2 du 2 avril 2025). Le montant mensuel est une provision : 0,07 % du brut du mois (KALITEXT000052483087). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+Les révisions 2026.3 (version 2026.1) et 2026.4 (version 2026.2), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution des employeurs au financement du paritarisme : 0,07 % des salaires déclarés en retraite complémentaire, pour tout le personnel (avenant n° 2 du 2 avril 2025). Le montant mensuel est une provision : 0,07 % du brut du mois (KALITEXT000052483087). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

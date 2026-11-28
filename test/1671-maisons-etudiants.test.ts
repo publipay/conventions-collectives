@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const value = "maisons d'étudiants";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function makeEngine(revision = "2026.3") {
   const version = COMPILED_VERSIONS["1671-maisons-etudiants"]?.find((v) => v.version === revision);
@@ -17,8 +17,8 @@ async function makeEngine(revision = "2026.3") {
     assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
     assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
   }
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
@@ -31,9 +31,9 @@ describe("IDCC 1671 maisons d'étudiants", () => {
   it("calculates the sourced annual minimum and indicative monthly equivalent", async () => {
     const engine = await makeEngine();
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . classe`]: 10,
-      "salarié . contrat . temps de travail . quotité": "100%",
+      "paie . contrat . temps de travail . quotité": "100%",
     });
     assert.equal(get(engine, "coefficient conventionnel").nodeValue, 410);
     assert.equal(get(engine, "valeur annuelle du point").nodeValue, 68.8);
@@ -44,7 +44,7 @@ describe("IDCC 1671 maisons d'étudiants", () => {
   it("applies thirteenth-month ramp-up and health split", async () => {
     const engine = await makeEngine();
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . classe`]: 10,
       [`${namespace} . année du treizième mois`]: 2026,
       [`${namespace} . salaire brut annuel éligible au treizième mois`]: "28208 €/an",
@@ -58,7 +58,7 @@ describe("IDCC 1671 maisons d'étudiants", () => {
   it("rejects an unsupported class without leaking rules into unrelated agreements", async () => {
     const engine = await makeEngine();
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . classe`]: 21,
     });
     assert.equal(get(engine, "classe hors grille").nodeValue, true);
@@ -81,7 +81,7 @@ describe("IDCC 1671 — versions binding non-members before avenant n° 76", () 
     it(`${revision}: classes 1, 10 and 20 at 333, 410 and 677 x 67,78 €`, async () => {
       const engine = await makeEngine(revision);
       for (const [classe, minimum] of [[1, 22570.74], [10, 27789.8], [20, 45887.06]]) {
-        engine.setSituation({ "salarié . convention collective": `'${value}'`, [`${namespace} . classe`]: classe });
+        engine.setSituation({ "paie . convention collective": `'${value}'`, [`${namespace} . classe`]: classe });
         assert.equal(get(engine, "salaire minimum annuel conventionnel").nodeValue, minimum);
       }
     });
@@ -89,7 +89,7 @@ describe("IDCC 1671 — versions binding non-members before avenant n° 76", () 
     it(`${revision}: the employer pays 60 % of the health contribution`, async () => {
       const engine = await makeEngine(revision);
       engine.setSituation({
-        "salarié . convention collective": `'${value}'`,
+        "paie . convention collective": `'${value}'`,
         [`${namespace} . cotisation santé mensuelle conventionnelle`]: "100 €/mois",
       });
       assert.equal(get(engine, "prise en charge employeur santé").nodeValue, 60);

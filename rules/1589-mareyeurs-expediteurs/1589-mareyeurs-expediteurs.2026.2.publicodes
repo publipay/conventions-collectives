@@ -10,24 +10,24 @@ sources:
   - >-
     Convention collective nationale des mareyeurs-expéditeurs du 15 mai 1990, conteneur KALICONT000005635209.
 ---
-salarié . convention collective . mareyeurs expéditeurs:
+paie . convention collective . mareyeurs expéditeurs:
   titre: Mareyeurs-expéditeurs (IDCC 1589)
   valeur: convention collective = 'mareyeurs expéditeurs'
 
-salarié . convention collective . mareyeurs expéditeurs . niveau:
+paie . convention collective . mareyeurs expéditeurs . niveau:
   titre: Niveau
   description: Niveau de I à VIII de la grille. Un salarié de niveau I passe au niveau II après 6 mois d'ancienneté dans l'entreprise.
   applicable si: convention collective = 'mareyeurs expéditeurs'
   par défaut: "''"
 
-salarié . convention collective . mareyeurs expéditeurs . salaire minimum conventionnel:
+paie . convention collective . mareyeurs expéditeurs . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum brut à temps plein de la grille, proratisé selon la quotité de travail.
   applicable si: convention collective = 'mareyeurs expéditeurs'
   unité: €/mois
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . mareyeurs expéditeurs . salaire minimum conventionnel . grille:
+paie . convention collective . mareyeurs expéditeurs . salaire minimum conventionnel . grille:
   titre: Minimum brut à temps plein
   unité: €/mois
   variations:
@@ -49,7 +49,7 @@ salarié . convention collective . mareyeurs expéditeurs . salaire minimum conv
       alors: 3499.03 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . mareyeurs expéditeurs . niveau hors grille:
+paie . convention collective . mareyeurs expéditeurs . niveau hors grille:
   titre: Niveau absent de la grille
   applicable si: convention collective = 'mareyeurs expéditeurs'
   valeur: salaire minimum conventionnel . grille = 0 €/mois

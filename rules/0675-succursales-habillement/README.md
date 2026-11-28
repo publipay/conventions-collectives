@@ -2,7 +2,7 @@
 
 > Les versions 2026.1 et 2026.2 ont été supprimées pendant la bêta, le 2 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier [2026.3](0675-succursales-habillement.2026.3.publicodes) entre en vigueur le 1er mai 2026 et remplace les fichiers `2026.1` et `2026.2` (même date d'effet). Il reprend l'accord du 16 avril 2026 relatif aux salaires mensuels minima garantis (`KALITEXT000054871910`, BO 2026-21), étendu par arrêté du 6 juillet 2026 (JORF du 10 juillet 2026, NOR TRST2616915A). La valeur Publicodes est `succursales habillement` ; les règles sont sous `salarié . convention collective . succursales habillement`.
+Le fichier [2026.3](0675-succursales-habillement.2026.3.publicodes) entre en vigueur le 1er mai 2026 et remplace les fichiers `2026.1` et `2026.2` (même date d'effet). Il reprend l'accord du 16 avril 2026 relatif aux salaires mensuels minima garantis (`KALITEXT000054871910`, BO 2026-21), étendu par arrêté du 6 juillet 2026 (JORF du 10 juillet 2026, NOR TRST2616915A). La valeur Publicodes est `succursales habillement` ; les règles sont sous `paie . convention collective . succursales habillement`.
 
 La convention collective nationale des maisons à succursales de vente au détail d'habillement du 30 juin 1972 (brochure 3065) ne doit pas être confondue avec la convention [1483](../1483-commerce-detail-habillement-textiles/README.md), celle du commerce de détail de l'habillement et des articles textiles.
 
@@ -10,7 +10,7 @@ La convention collective nationale des maisons à succursales de vente au détai
 
 - `niveau` reçoit la catégorie : `E1` à `E4` (employés), `AM1` et `AM2` (agents de maîtrise), `C1` à `C3` (cadres). Défaut : `non renseigné`.
 - `salaire minimum conventionnel . grille` : minimum mensuel de l'article 1er (A.1 et B.1) pour un temps complet, de 1 824 € (`E1`) à 3 044 € (`C3`).
-- `salaire minimum conventionnel` : la grille multipliée par `salarié . contrat . temps de travail . quotité` (ne pas proratiser une seconde fois).
+- `salaire minimum conventionnel` : la grille multipliée par `paie . contrat . temps de travail . quotité` (ne pas proratiser une seconde fois).
 - `montant prime d'ancienneté` : montant fixe en euros de l'article 1er (A.2 et B.2) pour un temps complet, par catégorie et par tranche de 3, 6, 9, 12, 15 et 20 ans d'ancienneté (par exemple `E1` : 30,76 / 61,52 / 92,06 / 122,80 / 153,57 / 204,56 €). La tranche inférieure atteinte s'applique ; 0 € avant 3 ans.
 - `prime d'ancienneté` : ce montant proratisé selon la quotité, pour les employés et agents de maîtrise ; elle remplace `rémunération . primes . ancienneté`. Pour les cadres, la prime est incluse forfaitairement dans la rémunération (article 1er, B.2) : la règle vaut `0 €/mois`.
 - `salaire minimum avec prime d'ancienneté` : minimum conventionnel plus montant de la prime proratisé. Pour les cadres, c'est le seuil à partir duquel la prime est réputée incluse.

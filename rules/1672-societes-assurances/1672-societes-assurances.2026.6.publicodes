@@ -46,18 +46,18 @@ sources:
     de la loi n° 78-49 : indemnité de licenciement après plus de 3 ans de présence effective, hors faute grave ou lourde, de 2,5 %, 3 %, 3,5 % ou 4 % de la rémunération annuelle par année de présence selon l'ancienneté, plus 0,5 % à
     partir de 50 ans ; départ en retraite avec 10 ans de présence, 10 % du douzième des salaires des 12 derniers mois par année ; mise à la retraite avec 2 ans d'ancienneté, le même taux majoré de 1/15 de mois par année au-delà de 10 ans. Textes lus sur Légifrance le 28 octobre 2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALISCTA000005765067
 ---
-salarié . convention collective . sociétés assurances:
+paie . convention collective . sociétés assurances:
   titre: Sociétés d'assurances (IDCC 1672)
   valeur: convention collective = 'sociétés assurances'
 
-salarié . convention collective . sociétés assurances . niveau:
+paie . convention collective . sociétés assurances . niveau:
   titre: Classe de classification
   description: |
     Classe de 1 à 4 pour le personnel non cadre, de 5 à 7 pour les cadres.
   applicable si: convention collective = 'sociétés assurances'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . sociétés assurances . salaire minimum conventionnel:
+paie . convention collective . sociétés assurances . salaire minimum conventionnel:
   titre: Équivalent mensuel indicatif de la rémunération minimale annuelle
   description: |
     Douzième indicatif de la rémunération minimale annuelle de la classe, proratisé pour un
@@ -72,7 +72,7 @@ salarié . convention collective . sociétés assurances . salaire minimum conve
   arrondi: 2 décimales
   valeur: grille annuelle / 12 * contrat . temps de travail . quotité
 
-salarié . convention collective . sociétés assurances . salaire minimum annuel conventionnel:
+paie . convention collective . sociétés assurances . salaire minimum annuel conventionnel:
   titre: Rémunération minimale annuelle conventionnelle
   description: RMA annuelle à temps plein, proratisée selon la quotité de travail. La comparaison
     doit tenir compte des éléments de rémunération et des modalités prévues par le protocole.
@@ -83,7 +83,7 @@ salarié . convention collective . sociétés assurances . salaire minimum annue
   arrondi: 2 décimales
   valeur: salaire minimum conventionnel . grille annuelle * contrat . temps de travail . quotité
 
-salarié . convention collective . sociétés assurances . salaire minimum conventionnel . grille annuelle:
+paie . convention collective . sociétés assurances . salaire minimum conventionnel . grille annuelle:
   titre: Rémunération minimale annuelle à temps plein, en euros
   description: |
     RMA du protocole du 10 juin 2026, de 22 680 € (classe 1) à 60 940 € (classe 7). Nombre sans
@@ -105,7 +105,7 @@ salarié . convention collective . sociétés assurances . salaire minimum conve
       alors: 60940
     - sinon: 0
 
-salarié . convention collective . sociétés assurances . niveau hors grille:
+paie . convention collective . sociétés assurances . niveau hors grille:
   titre: Classe absente de la grille
   description: La classe n'existe pas dans la grille des rémunérations minimales.
   applicable si: convention collective = 'sociétés assurances'
@@ -113,7 +113,7 @@ salarié . convention collective . sociétés assurances . niveau hors grille:
   # d'évaluation : la grille vaut donc 0 pour une classe inconnue.
   valeur: salaire minimum conventionnel . grille annuelle = 0
 
-salarié . convention collective . sociétés assurances . maintien de salaire:
+paie . convention collective . sociétés assurances . maintien de salaire:
   titre: Maintien de salaire conventionnel
   description: |
     Indemnisation complémentaire de l'employeur pendant une absence (articles 82 c et 86 c). L'application de paie
@@ -122,25 +122,25 @@ salarié . convention collective . sociétés assurances . maintien de salaire:
     conventionnel.
   applicable si: convention collective = 'sociétés assurances'
 
-salarié . convention collective . sociétés assurances . maintien de salaire . motif:
+paie . convention collective . sociétés assurances . maintien de salaire . motif:
   titre: Motif de l'absence
   description: |
     maladie, accident du travail (y compris la maladie professionnelle), accident de trajet,
     maternité, paternité ou adoption.
   par défaut: "'maladie'"
 
-salarié . convention collective . sociétés assurances . maintien de salaire . ancienneté:
+paie . convention collective . sociétés assurances . maintien de salaire . ancienneté:
   titre: Ancienneté dans l'entreprise
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . sociétés assurances . maintien de salaire . première période:
+paie . convention collective . sociétés assurances . maintien de salaire . première période:
   titre: Première période d'indemnisation
 
-salarié . convention collective . sociétés assurances . maintien de salaire . seconde période:
+paie . convention collective . sociétés assurances . maintien de salaire . seconde période:
   titre: Seconde période d'indemnisation
 
-salarié . convention collective . sociétés assurances . maintien de salaire . éligible:
+paie . convention collective . sociétés assurances . maintien de salaire . éligible:
   titre: Droit au maintien
   variations:
     - si:
@@ -150,73 +150,73 @@ salarié . convention collective . sociétés assurances . maintien de salaire .
       alors: non
     - sinon: ancienneté >= 12 mois
 
-salarié . convention collective . sociétés assurances . maintien de salaire . ancienneté en cours d'absence:
+paie . convention collective . sociétés assurances . maintien de salaire . ancienneté en cours d'absence:
   valeur: non
 
-salarié . convention collective . sociétés assurances . maintien de salaire . carence:
+paie . convention collective . sociétés assurances . maintien de salaire . carence:
   unité: jour
   valeur: 0 jour
 
-salarié . convention collective . sociétés assurances . maintien de salaire . première période . durée:
+paie . convention collective . sociétés assurances . maintien de salaire . première période . durée:
   unité: jour
   variations:
     - si: motif = 'maternité'
       alors: 365 jour
     - sinon: 90 jour
 
-salarié . convention collective . sociétés assurances . maintien de salaire . première période . taux:
+paie . convention collective . sociétés assurances . maintien de salaire . première période . taux:
   unité: '%'
   valeur: 100%
 
-salarié . convention collective . sociétés assurances . maintien de salaire . seconde période . durée:
+paie . convention collective . sociétés assurances . maintien de salaire . seconde période . durée:
   unité: jour
   valeur: 0 jour
 
-salarié . convention collective . sociétés assurances . maintien de salaire . seconde période . taux:
+paie . convention collective . sociétés assurances . maintien de salaire . seconde période . taux:
   unité: '%'
   valeur: 0%
 
-salarié . convention collective . sociétés assurances . maintien de salaire . fenêtre:
+paie . convention collective . sociétés assurances . maintien de salaire . fenêtre:
   valeur:
     variations:
       - si: motif = 'maternité'
         alors: "'arrêt'"
       - sinon: "'année civile'"
 
-salarié . convention collective . sociétés assurances . maintien de salaire . base:
+paie . convention collective . sociétés assurances . maintien de salaire . base:
   valeur: "'net'"
 
-salarié . convention collective . sociétés assurances . maintien de salaire . plafond net:
+paie . convention collective . sociétés assurances . maintien de salaire . plafond net:
   valeur: non
 
-salarié . convention collective . sociétés assurances . indemnité de rupture:
+paie . convention collective . sociétés assurances . indemnité de rupture:
   titre: Indemnités de rupture du contrat de travail
   description: >-
     Indemnité de licenciement (article 92) et indemnités de départ et de mise à la retraite (article 93), en mois du salaire mensuel de référence (le douzième du total des salaires bruts des 12 derniers mois d'activité, ou la moyenne des 3 derniers mois pour la mise à la retraite si elle est plus favorable) : les pourcentages de la rémunération annuelle du texte sont multipliés par 12. L'application renseigne l'ancienneté et l'âge à la fin du contrat, lit les mois ci-dessous, les multiplie par ce salaire et retient le plus élevé de ce montant et de l'indemnité légale. Les mises à la retraite dans la période d'anticipation, dont l'indemnité dépend de l'âge et de la durée d'assurance, ne sont pas reprises.
   applicable si: convention collective = 'sociétés assurances'
 
-salarié . convention collective . sociétés assurances . indemnité de rupture . ancienneté:
+paie . convention collective . sociétés assurances . indemnité de rupture . ancienneté:
   titre: Ancienneté à la fin du contrat
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . sociétés assurances . indemnité de rupture . âge:
+paie . convention collective . sociétés assurances . indemnité de rupture . âge:
   titre: Âge à la fin du contrat
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . sociétés assurances . indemnité de rupture . années:
+paie . convention collective . sociétés assurances . indemnité de rupture . années:
   titre: Ancienneté en années
   description: >-
     Les mois complets au-delà des années entières comptent pour 1/12 d'année.
   valeur: ancienneté / 12 mois
 
-salarié . convention collective . sociétés assurances . indemnité de rupture . années complètes:
+paie . convention collective . sociétés assurances . indemnité de rupture . années complètes:
   titre: Années complètes d'ancienneté
   valeur: années - 0.5
   arrondi: oui
 
-salarié . convention collective . sociétés assurances . indemnité de rupture . taux de licenciement:
+paie . convention collective . sociétés assurances . indemnité de rupture . taux de licenciement:
   titre: Taux annuel de licenciement
   description: >-
     2,5 % de la rémunération annuelle par année de présence sous 10 ans, 3 % de 10 à moins de 20 ans, 3,5 % de 20 à moins de 30 ans, 4 % au-delà (le taux de l'ancienneté totale s'applique à toutes les années), plus 0,5 % à partir de 50 ans.
@@ -229,7 +229,7 @@ salarié . convention collective . sociétés assurances . indemnité de rupture
       alors: 0.03 + majoration d'âge
     - sinon: 0.025 + majoration d'âge
 
-salarié . convention collective . sociétés assurances . indemnité de rupture . majoration d'âge:
+paie . convention collective . sociétés assurances . indemnité de rupture . majoration d'âge:
   titre: Majoration d'âge
   description: >-
     0,5 % de la rémunération annuelle par année de présence pour un licenciement à 50 ans révolus ou plus.
@@ -238,7 +238,7 @@ salarié . convention collective . sociétés assurances . indemnité de rupture
       alors: 0.005
     - sinon: 0
 
-salarié . convention collective . sociétés assurances . indemnité de rupture . licenciement:
+paie . convention collective . sociétés assurances . indemnité de rupture . licenciement:
   titre: Indemnité de licenciement
   description: >-
     Au-delà de 3 ans de présence effective, hors faute grave ou lourde (article 92), en mois : le taux annuel multiplié par 12 et par les années de présence.
@@ -247,13 +247,13 @@ salarié . convention collective . sociétés assurances . indemnité de rupture
       alors: 0
     - sinon: années * 12 * taux de licenciement
 
-salarié . convention collective . sociétés assurances . indemnité de rupture . rupture conventionnelle:
+paie . convention collective . sociétés assurances . indemnité de rupture . rupture conventionnelle:
   titre: Indemnité de rupture conventionnelle
   description: >-
     La convention ne fixe pas de montant propre, l'indemnité légale s'applique.
   valeur: 0
 
-salarié . convention collective . sociétés assurances . indemnité de rupture . départ volontaire:
+paie . convention collective . sociétés assurances . indemnité de rupture . départ volontaire:
   titre: Indemnité de départ en retraite
   description: >-
     Avec au moins 10 ans de présence : 10 % du douzième du total des salaires bruts des 12 derniers mois par année de présence (article 93, a).
@@ -262,7 +262,7 @@ salarié . convention collective . sociétés assurances . indemnité de rupture
       alors: 0
     - sinon: années / 10
 
-salarié . convention collective . sociétés assurances . indemnité de rupture . mise à la retraite:
+paie . convention collective . sociétés assurances . indemnité de rupture . mise à la retraite:
   titre: Indemnité de mise à la retraite
   description: >-
     À l'âge normal de la retraite, avec au moins 2 ans d'ancienneté : le taux du départ en retraite, majoré de 1/15 de mois par année au-delà de 10 ans (article 93, b).

@@ -5,23 +5,23 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "1431-optique-lunetterie-detail";
-const ns = "salarié . convention collective . optique-lunetterie de détail";
+const ns = "paie . convention collective . optique-lunetterie de détail";
 
 async function makeEngine(revision = "2026.1") {
   const version = COMPILED_VERSIONS[id]?.find((candidate) => candidate.version === revision);
   assert.ok(version, `IDCC 1431 ${revision} must be exported`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "optique-lunetterie de détail"] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "optique-lunetterie de détail"] } as Rule;
   Object.assign(rules, await version.loadRules());
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
 
 const situation = (extra: Record<string, string> = {}) => ({
-  salarié: "oui",
+  "paie": "oui",
  
-  "salarié . convention collective": "'optique-lunetterie de détail'",
-  "salarié . contrat . salaire brut": "2500 €/mois",
+  "paie . convention collective": "'optique-lunetterie de détail'",
+  "paie . contrat . salaire de base": "2500 €/mois",
   [`${ns} . coefficient`]: "'K'",
   ...extra,
 });
@@ -45,8 +45,8 @@ describe("IDCC 1431 — 2026.1", () => {
   it("adds 0.08 % of the gross salary to the employer contributions (avenant du 25 février 2026)", async () => {
     const employer = async (revision: string, gross: number) => {
       const engine = await makeEngine(revision);
-      engine.setSituation(situation({ "salarié . contrat . salaire brut": `${gross} €/mois` }));
-      return engine.evaluate("salarié . cotisations . employeur").nodeValue as number;
+      engine.setSituation(situation({ "paie . contrat . salaire de base": `${gross} €/mois` }));
+      return engine.evaluate("paie . cotisations . total employeur").nodeValue as number;
     };
     for (const gross of [2500, 6000]) {
       assert.equal(round((await employer("2026.1", gross)) - (await employer("2024.4", gross))), round(gross * 0.0008), String(gross));
@@ -55,7 +55,7 @@ describe("IDCC 1431 — 2026.1", () => {
 
   it("is inactive outside the selected convention", async () => {
     const engine = await makeEngine();
-    engine.setSituation(situation({ "salarié . convention collective": "'droit commun'" }));
+    engine.setSituation(situation({ "paie . convention collective": "'droit commun'" }));
     assert.equal(engine.evaluate(`${ns} . financement du paritarisme`).nodeValue, null);
   });
 });

@@ -87,11 +87,11 @@ sources:
     Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051927540
 ---
-salarié . convention collective . hôtels cafés restaurants:
+paie . convention collective . hôtels cafés restaurants:
   titre: Hôtels, cafés, restaurants (IDCC 1979)
   valeur: convention collective = 'hôtels cafés restaurants'
 
-salarié . convention collective . hôtels cafés restaurants . niveau:
+paie . convention collective . hôtels cafés restaurants . niveau:
   titre: Niveau et échelon de classification
   description: |
     Au format « <niveau>.<échelon> » : de I.1 à V.3. Niveaux I à III : employés, niveau
@@ -99,7 +99,7 @@ salarié . convention collective . hôtels cafés restaurants . niveau:
   applicable si: convention collective = 'hôtels cafés restaurants'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . hôtels cafés restaurants . taux horaire minimum:
+paie . convention collective . hôtels cafés restaurants . taux horaire minimum:
   titre: Taux horaire minimum conventionnel
   description: |
     Minimum horaire brut applicable en métropole et dans les DROM. Vaut 0 €/heure si le
@@ -139,7 +139,7 @@ salarié . convention collective . hôtels cafés restaurants . taux horaire min
       alors: 28.12 €/heure
     - sinon: 0 €/heure
 
-salarié . convention collective . hôtels cafés restaurants . salaire minimum conventionnel:
+paie . convention collective . hôtels cafés restaurants . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: |
     Taux horaire minimum appliqué aux heures du contrat hors heures supplémentaires
@@ -150,7 +150,7 @@ salarié . convention collective . hôtels cafés restaurants . salaire minimum 
     - taux horaire minimum
     - contrat . temps de travail
 
-salarié . convention collective . hôtels cafés restaurants . niveau hors grille:
+paie . convention collective . hôtels cafés restaurants . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'hôtels cafés restaurants'
@@ -158,15 +158,15 @@ salarié . convention collective . hôtels cafés restaurants . niveau hors gril
   # d'évaluation : la grille vaut donc 0 €/heure pour un niveau inconnu.
   valeur: taux horaire minimum = 0 €/heure
 
-salarié . convention collective . hôtels cafés restaurants . majoration heures supplémentaires:
+paie . convention collective . hôtels cafés restaurants . majoration heures supplémentaires:
   titre: Majoration conventionnelle des heures supplémentaires
   description: Heures de la 36e à la 39e majorées de 10 %, de la 40e à la 43e de 20 %, puis de 50 % (avenant n° 2 du 5 février 2007, article 4). Comme dans modele-social, les heures supplémentaires du mois sont réparties uniformément sur ses semaines.
   applicable si: convention collective = 'hôtels cafés restaurants'
-  remplace: salarié . temps de travail . heures supplémentaires . majoration
+  remplace: paie . temps de travail . heures supplémentaires . majoration
   unité: heure/mois
   barème:
-    assiette: salarié . temps de travail . heures supplémentaires
-    multiplicateur: période . semaines par mois
+    assiette: paie . temps de travail . heures supplémentaires
+    multiplicateur: paie . période . semaines par mois
     tranches:
       - taux: 10%
         plafond: 4 heure/semaine
@@ -174,7 +174,7 @@ salarié . convention collective . hôtels cafés restaurants . majoration heure
         plafond: 8 heure/semaine
       - taux: 50%
 
-salarié . convention collective . hôtels cafés restaurants . prévoyance:
+paie . convention collective . hôtels cafés restaurants . prévoyance:
   titre: Prévoyance conventionnelle
   description: |
     Cotisation de 0,86 % du salaire limité à la tranche A, pour l'ensemble du personnel, financée par
@@ -186,42 +186,42 @@ salarié . convention collective . hôtels cafés restaurants . prévoyance:
     - employeur
     - salarié
 
-salarié . convention collective . hôtels cafés restaurants . prévoyance . tranche A:
+paie . convention collective . hôtels cafés restaurants . prévoyance . tranche A:
   titre: Salaire limité à la tranche A
   unité: €/mois
   valeur:
-    valeur: cotisations . assiette . sans prévoyance
-    plafond: temps de travail . plafond sécurité sociale
+    valeur: assiettes . cotisations . sans prévoyance
+    plafond: assiettes . plafond sécurité sociale
 
-salarié . convention collective . hôtels cafés restaurants . prévoyance . employeur:
+paie . convention collective . hôtels cafés restaurants . prévoyance . employeur:
   applicable si:
     toutes ces conditions:
       - convention collective = 'hôtels cafés restaurants'
       - contrat . statut cadre = non
-  remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
   unité: €/mois
   produit:
     - tranche A
     - 0.43%
 
-salarié . convention collective . hôtels cafés restaurants . prévoyance . salarié:
+paie . convention collective . hôtels cafés restaurants . prévoyance . salarié:
   applicable si: convention collective = 'hôtels cafés restaurants'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
   unité: €/mois
   produit:
     - tranche A
     - 0.43%
 
-salarié . convention collective . hôtels cafés restaurants . congés payés:
+paie . convention collective . hôtels cafés restaurants . congés payés:
   titre: Congés payés des hôtels, cafés et restaurants
   applicable si: convention collective = 'hôtels cafés restaurants'
 
-salarié . convention collective . hôtels cafés restaurants . congés payés . congé légal:
+paie . convention collective . hôtels cafés restaurants . congés payés . congé légal:
   titre: Congé légal acquis sur la période de référence
   unité: jour
   par défaut: 0 jour
 
-salarié . convention collective . hôtels cafés restaurants . congés payés . jours supplémentaires:
+paie . convention collective . hôtels cafés restaurants . congés payés . jours supplémentaires:
   titre: Congés payés conventionnels
   description: |
     Avenant n° 1 du 13 juillet 2004, article 11 : en sus des congés légaux, 0,5 jour ouvrable de
@@ -234,7 +234,7 @@ salarié . convention collective . hôtels cafés restaurants . congés payés .
       alors: 6 jour
     - sinon: 0 jour
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire:
   titre: Maintien de salaire conventionnel
   description: |
     Indemnisation complémentaire de l'employeur pendant une absence (article 29.2). L'application de paie
@@ -243,25 +243,25 @@ salarié . convention collective . hôtels cafés restaurants . maintien de sala
     conventionnel.
   applicable si: convention collective = 'hôtels cafés restaurants'
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . motif:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . motif:
   titre: Motif de l'absence
   description: |
     maladie, accident du travail (y compris la maladie professionnelle), accident de trajet,
     maternité, paternité ou adoption.
   par défaut: "'maladie'"
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . ancienneté:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . ancienneté:
   titre: Ancienneté dans l'entreprise
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . première période:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . première période:
   titre: Première période d'indemnisation
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . seconde période:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . seconde période:
   titre: Seconde période d'indemnisation
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . éligible:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . éligible:
   titre: Droit au maintien
   description: Après 3 ans d'ancienneté, en cas de maladie ou d'accident.
   valeur:
@@ -272,10 +272,10 @@ salarié . convention collective . hôtels cafés restaurants . maintien de sala
             - motif = 'accident du travail'
             - motif = 'accident de trajet'
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . ancienneté en cours d'absence:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . ancienneté en cours d'absence:
   valeur: non
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . carence:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . carence:
   titre: Délai de carence
   description: Dès le premier jour pour un accident du travail ou une maladie professionnelle, à partir du onzième jour sinon.
   unité: jour
@@ -284,7 +284,7 @@ salarié . convention collective . hôtels cafés restaurants . maintien de sala
       alors: 0 jour
     - sinon: 10 jour
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . durée:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . durée:
   titre: Durée de chaque période selon l'ancienneté
   description: 30 jours, plus 10 jours par période entière de 5 ans au-delà des 3 ans, 90 jours au plus.
   unité: jour
@@ -303,32 +303,32 @@ salarié . convention collective . hôtels cafés restaurants . maintien de sala
       alors: 40 jour
     - sinon: 30 jour
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . première période . durée:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . première période . durée:
   unité: jour
   valeur: durée
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . première période . taux:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . première période . taux:
   unité: '%'
   valeur: 90%
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . seconde période . durée:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . seconde période . durée:
   unité: jour
   valeur: durée
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . seconde période . taux:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . seconde période . taux:
   unité: '%'
   valeur: 200% / 3
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . fenêtre:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . fenêtre:
   valeur: "'douze mois'"
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . base:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . base:
   valeur: "'brut'"
 
-salarié . convention collective . hôtels cafés restaurants . maintien de salaire . plafond net:
+paie . convention collective . hôtels cafés restaurants . maintien de salaire . plafond net:
   valeur: oui
 
-salarié . convention collective . hôtels cafés restaurants . indemnité de rupture:
+paie . convention collective . hôtels cafés restaurants . indemnité de rupture:
   titre: Indemnités de rupture du contrat de travail
   description: |
     Indemnité de licenciement (article 32), de départ volontaire à la retraite (article 33 et
@@ -340,20 +340,20 @@ salarié . convention collective . hôtels cafés restaurants . indemnité de ru
     l'indemnité légale.
   applicable si: convention collective = 'hôtels cafés restaurants'
 
-salarié . convention collective . hôtels cafés restaurants . indemnité de rupture . ancienneté:
+paie . convention collective . hôtels cafés restaurants . indemnité de rupture . ancienneté:
   titre: Ancienneté à la fin du contrat
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . hôtels cafés restaurants . indemnité de rupture . années:
+paie . convention collective . hôtels cafés restaurants . indemnité de rupture . années:
   titre: Ancienneté en années
   valeur: ancienneté / 12 mois
 
-salarié . convention collective . hôtels cafés restaurants . indemnité de rupture . cadre:
+paie . convention collective . hôtels cafés restaurants . indemnité de rupture . cadre:
   titre: Cadres
   valeur: contrat . statut cadre
 
-salarié . convention collective . hôtels cafés restaurants . indemnité de rupture . licenciement:
+paie . convention collective . hôtels cafés restaurants . indemnité de rupture . licenciement:
   titre: Indemnité de licenciement
   description: |
     Après 2 ans d'ancienneté ininterrompue, hors faute grave ou lourde (article 32) : 1/10 de
@@ -369,20 +369,20 @@ salarié . convention collective . hôtels cafés restaurants . indemnité de ru
               plafond: 10
             - taux: 16.666666666666668%
 
-salarié . convention collective . hôtels cafés restaurants . indemnité de rupture . rupture conventionnelle:
+paie . convention collective . hôtels cafés restaurants . indemnité de rupture . rupture conventionnelle:
   titre: Indemnité de rupture conventionnelle
   description: >-
     La convention ne fixe pas de montant propre, l'indemnité légale s'applique.
   valeur: 0
 
-salarié . convention collective . hôtels cafés restaurants . indemnité de rupture . mise à la retraite:
+paie . convention collective . hôtels cafés restaurants . indemnité de rupture . mise à la retraite:
   titre: Indemnité de mise à la retraite
   description: |
     L'indemnité légale ou, si elle est plus favorable, l'indemnité de licenciement de l'article 32
     (article 33, 2).
   valeur: licenciement
 
-salarié . convention collective . hôtels cafés restaurants . indemnité de rupture . départ volontaire:
+paie . convention collective . hôtels cafés restaurants . indemnité de rupture . départ volontaire:
   titre: Indemnité de départ volontaire à la retraite
   description: |
     Article 33, 1 : 10 ans d'ancienneté, 1/2 mois ; 15 ans, 1 mois ; 20 ans, 1 mois et demi ;
@@ -430,7 +430,7 @@ salarié . convention collective . hôtels cafés restaurants . indemnité de ru
       alors: 0.5
     - sinon: 0
 
-salarié . convention collective . hôtels cafés restaurants . formation professionnelle conventionnelle:
+paie . convention collective . hôtels cafés restaurants . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle supplémentaire de formation professionnelle : 0,2 % du revenu
@@ -440,20 +440,20 @@ salarié . convention collective . hôtels cafés restaurants . formation profes
   applicable si: convention collective = 'hôtels cafés restaurants'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - taux
 
-salarié . convention collective . hôtels cafés restaurants . formation professionnelle conventionnelle . taux:
+paie . convention collective . hôtels cafés restaurants . formation professionnelle conventionnelle . taux:
   variations:
-    - si: date < 01/01/2026
+    - si: paie . date < 01/01/2026
       alors: 0%
-    - si: date < 01/01/2027
+    - si: paie . date < 01/01/2027
       alors: 0.2%
-    - si: date < 01/01/2028
+    - si: paie . date < 01/01/2028
       alors: 0.35%
     - sinon: 0.5%
 
-salarié . convention collective . hôtels cafés restaurants . financement du paritarisme:
+paie . convention collective . hôtels cafés restaurants . financement du paritarisme:
   titre: Contribution de financement du paritarisme
   description: |
     Contribution des employeurs au financement du paritarisme de la branche : 0,05 % des
@@ -464,13 +464,13 @@ salarié . convention collective . hôtels cafés restaurants . financement du p
   applicable si: convention collective = 'hôtels cafés restaurants'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.05%
 
-salarié . convention collective . hôtels cafés restaurants . cotisations employeur conventionnelles:
+paie . convention collective . hôtels cafés restaurants . cotisations employeur conventionnelles:
   applicable si: convention collective = 'hôtels cafés restaurants'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - formation professionnelle conventionnelle
     - financement du paritarisme

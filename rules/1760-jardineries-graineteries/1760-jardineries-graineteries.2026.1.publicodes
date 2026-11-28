@@ -4,17 +4,17 @@ sources:
   - "Arrêté du 11 juin 2026 portant extension de l'accord du 2 avril 2026, publié au Journal officiel du 27 juin 2026 ; l'extension prend effet à compter de cette date."
   - "Textes officiels consultés sur Légifrance : KALITEXT000054801832 et JORFTEXT000054322267."
 ---
-salarié . convention collective . jardineries graineteries:
+paie . convention collective . jardineries graineteries:
   titre: Jardineries et graineteries (IDCC 1760)
   valeur: convention collective = 'jardineries graineteries'
 
-salarié . convention collective . jardineries graineteries . classification:
+paie . convention collective . jardineries graineteries . classification:
   titre: Classification
   description: Combinaison niveau-échelon de la grille de l'accord du 2 avril 2026, sous la forme `niveau.échelon`.
   applicable si: convention collective = 'jardineries graineteries'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . jardineries graineteries . salaire minimum conventionnel:
+paie . convention collective . jardineries graineteries . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel pour 151,67 heures, proratisé selon la quotité de travail.
   applicable si: convention collective = 'jardineries graineteries'
@@ -23,7 +23,7 @@ salarié . convention collective . jardineries graineteries . salaire minimum co
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . jardineries graineteries . salaire minimum conventionnel . grille:
+paie . convention collective . jardineries graineteries . salaire minimum conventionnel . grille:
   titre: Salaire minimum mensuel à temps plein
   description: Grille de l'accord du 2 avril 2026, pour 151,67 heures mensuelles.
   unité: €/mois
@@ -66,7 +66,7 @@ salarié . convention collective . jardineries graineteries . salaire minimum co
       alors: 3900 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . jardineries graineteries . classification hors grille:
+paie . convention collective . jardineries graineteries . classification hors grille:
   titre: Classification absente de la grille
   description: La classification ne correspond pas à une combinaison niveau-échelon de la grille modélisée.
   applicable si: convention collective = 'jardineries graineteries'

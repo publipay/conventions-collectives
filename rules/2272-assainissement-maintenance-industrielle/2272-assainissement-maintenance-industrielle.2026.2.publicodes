@@ -16,11 +16,11 @@ sources:
     nationale de l'assainissement et de la maintenance industrielle (n° 2272), publié
     au Journal officiel du 16 mai 2026, JORFTEXT000054104243.
 ---
-salarié . convention collective . assainissement et maintenance industrielle:
+paie . convention collective . assainissement et maintenance industrielle:
   titre: Assainissement et maintenance industrielle (IDCC 2272)
   valeur: convention collective = 'assainissement et maintenance industrielle'
 
-salarié . convention collective . assainissement et maintenance industrielle . coefficient:
+paie . convention collective . assainissement et maintenance industrielle . coefficient:
   titre: Coefficient de classification
   description: |
     Coefficient de la classification des ouvriers, employés, techniciens, agents de maîtrise
@@ -29,7 +29,7 @@ salarié . convention collective . assainissement et maintenance industrielle . 
   applicable si: convention collective = 'assainissement et maintenance industrielle'
   par défaut: 0
 
-salarié . convention collective . assainissement et maintenance industrielle . salaire minimum conventionnel:
+paie . convention collective . assainissement et maintenance industrielle . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire brut mensuel minimum pour 151,67 heures, repris du tableau de l'avenant n° 45,
@@ -40,7 +40,7 @@ salarié . convention collective . assainissement et maintenance industrielle . 
   arrondi: 2 décimales
   valeur: grille mensuelle * contrat . temps de travail . quotité
 
-salarié . convention collective . assainissement et maintenance industrielle . grille mensuelle:
+paie . convention collective . assainissement et maintenance industrielle . grille mensuelle:
   titre: Salaire mensuel minimum à temps plein
   description: |
     Grille applicable au 1er avril 2026 pour 151,67 heures, reprise du tableau publié à
@@ -83,7 +83,7 @@ salarié . convention collective . assainissement et maintenance industrielle . 
       alors: 94341.59 €/mois / 12
     - sinon: 0 €/mois
 
-salarié . convention collective . assainissement et maintenance industrielle . coefficient hors grille:
+paie . convention collective . assainissement et maintenance industrielle . coefficient hors grille:
   titre: Coefficient absent de la grille
   description: Le coefficient n'existe pas dans la grille des salaires minima modélisée.
   applicable si: convention collective = 'assainissement et maintenance industrielle'

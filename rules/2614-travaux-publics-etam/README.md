@@ -19,7 +19,7 @@ publiées pour l'historique ; un consommateur qui choisit la version par date do
 ## Versions antérieures, plus utilisées
 
 Modèle `2614-travaux-publics-etam`, version `2026.2`, espace de noms
-`salarié . convention collective . travaux publics ETAM`.
+`paie . convention collective . travaux publics ETAM`.
 
 ## Périmètre juridiquement borné
 

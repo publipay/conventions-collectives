@@ -10,32 +10,32 @@ sources:
   - >-
     Convention collective de la Banque populaire, conteneur KALICONT000031197865.
 ---
-salarié . convention collective . banque populaire:
+paie . convention collective . banque populaire:
   titre: Banque populaire (IDCC 3210)
   valeur: convention collective = 'banque populaire'
 
-salarié . convention collective . banque populaire . niveau:
+paie . convention collective . banque populaire . niveau:
   titre: Niveau
   description: >-
     Niveau A à K de la classification.
   applicable si: convention collective = 'banque populaire'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . banque populaire . ancienneté:
+paie . convention collective . banque populaire . ancienneté:
   titre: Ancienneté en années révolues
   description: Ancienneté dans l'entreprise en années révolues, qui fixe la tranche de la grille.
   applicable si: convention collective = 'banque populaire'
   unité: année
   par défaut: 0
 
-salarié . convention collective . banque populaire . salaire minimum annuel conventionnel:
+paie . convention collective . banque populaire . salaire minimum annuel conventionnel:
   titre: Salaire minimum annuel conventionnel
   description: Minimum brut à temps plein de la grille, proratisé selon la quotité de travail.
   applicable si: convention collective = 'banque populaire'
   unité: €/an
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . banque populaire . salaire minimum annuel conventionnel . grille:
+paie . convention collective . banque populaire . salaire minimum annuel conventionnel . grille:
   titre: Minimum brut à temps plein
   unité: €/an
   variations:
@@ -153,7 +153,7 @@ salarié . convention collective . banque populaire . salaire minimum annuel con
           - sinon: 58437 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . banque populaire . niveau hors grille:
+paie . convention collective . banque populaire . niveau hors grille:
   titre: Classification absente de la grille
   applicable si: convention collective = 'banque populaire'
   valeur: salaire minimum annuel conventionnel . grille = 0 €/an

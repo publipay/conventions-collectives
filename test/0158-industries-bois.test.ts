@@ -4,24 +4,24 @@ import Engine, { type Rule } from "publicodes";
 import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
-const namespace = "salarié . convention collective . industries du bois";
+const namespace = "paie . convention collective . industries du bois";
 
 async function createEngine(classification = "ACT 6.1", situation: Record<string, string> = {}, revision = "2026.2") {
   const version = COMPILED_VERSIONS["0158-industries-bois"]?.find((item) => item.version === revision);
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], "industries du bois"],
   } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": "'industries du bois'",
+    "paie . convention collective": "'industries du bois'",
     [`${namespace} . classification`]: `'${classification}'`,
-    "salarié . contrat . statut cadre": "non",
+    "paie . contrat . statut cadre": "non",
     ...situation,
   });
   return engine;
@@ -35,7 +35,7 @@ describe("IDCC 158 — industries du bois 2026.2", () => {
 
   it("prorates the minimum once for part-time work", async () => {
     const engine = await createEngine("ACT 6.1", {
-      "salarié . contrat . temps de travail . quotité": "50%",
+      "paie . contrat . temps de travail . quotité": "50%",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 1224);
   });

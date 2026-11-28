@@ -10,7 +10,7 @@
 #
 # Fichier commun : la même version est publiée pour les trois conventions (`agreements`).
 # modele-social n'a pas de convention des travaux publics ; ses règles du bâtiment
-# (`salarié . convention collective . bâtiment et travaux publics`, catégories ouvrier, ETAM et cadre) portent les
+# (`paie . convention collective . bâtiment et travaux publics`, catégories ouvrier, ETAM et cadre) portent les
 # régimes communs au BTP : prévoyance PRO BTP (RNPO, RNPE, RNPC), répartition de la retraite
 # complémentaire des ETAM, OPPBTP. Ce modèle les complète et les corrige pour les travaux
 # publics, sans redéfinir de règle de modele-social (`remplace`).
@@ -210,16 +210,16 @@ sources:
     l'indemnité de fin de CDD.
     https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000006189456
 ---
-salarié . convention collective . bâtiment et travaux publics:
+paie . convention collective . bâtiment et travaux publics:
   titre: Bâtiment et travaux publics
   description: >-
     Conventions du bâtiment (ouvriers, ETAM, cadres) et des travaux publics, à utiliser à la place
     de la convention « BTP » de modele-social : trois catégories de salariés, ouvriers, ETAM
     (employés, techniciens et agents de maîtrise) et cadres.
   valeur: convention collective = 'bâtiment et travaux publics'
-  rend non applicable: salarié . rémunération . indemnités CDD . congés payés
+  rend non applicable: paie . rupture . indemnités CDD . congés payés
 
-salarié . convention collective . bâtiment et travaux publics . catégorie:
+paie . convention collective . bâtiment et travaux publics . catégorie:
   titre: Catégorie du salarié
   question: À quelle catégorie le salarié appartient-il ?
   par défaut: "'ouvrier'"
@@ -228,11 +228,11 @@ salarié . convention collective . bâtiment et travaux publics . catégorie:
     - etam
     - cadre
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . ouvrier:
+paie . convention collective . bâtiment et travaux publics . catégorie . ouvrier:
   titre: Ouvrier
   valeur: catégorie = 'ouvrier'
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . ouvrier . prévoyance RNPO:
+paie . convention collective . bâtiment et travaux publics . catégorie . ouvrier . prévoyance RNPO:
   titre: Prévoyance des ouvriers du BTP (RNPO)
   description: >-
     Taux de référence de 2,59 % sur l'assiette des cotisations de sécurité sociale limitée à trois
@@ -245,38 +245,38 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . o
     assiette:
       unité: €/mois
       valeur:
-        valeur: salarié . cotisations . assiette . sans prévoyance
-        plafond: 3 * salarié . temps de travail . plafond sécurité sociale
+        valeur: paie . assiettes . cotisations . sans prévoyance
+        plafond: 3 * paie . assiettes . plafond sécurité sociale
     employeur:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
       produit:
         - assiette
         - 1.72%
     salarié:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
       produit:
         - assiette
         - 0.87%
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . etam:
+paie . convention collective . bâtiment et travaux publics . catégorie . etam:
   titre: ETAM
   description: Employé, technicien, agent de maîtrise.
   valeur: catégorie = 'etam'
   avec:
     retraite complémentaire employeur taux T1:
-      remplace: salarié . cotisations . retraite complémentaire . employeur . taux T1
+      remplace: paie . cotisations . retraite . complémentaire . part employeur . taux T1
       valeur: 4.47%
     retraite complémentaire employeur taux T2:
-      remplace: salarié . cotisations . retraite complémentaire . employeur . taux T2
+      remplace: paie . cotisations . retraite . complémentaire . part employeur . taux T2
       valeur: 12.70%
     retraite complémentaire salarié taux T1:
-      remplace: salarié . cotisations . retraite complémentaire . salarié . taux T1
+      remplace: paie . cotisations . retraite . complémentaire . part salarié . taux T1
       valeur: 3.40%
     retraite complémentaire salarié taux T2:
-      remplace: salarié . cotisations . retraite complémentaire . salarié . taux T2
+      remplace: paie . cotisations . retraite . complémentaire . part salarié . taux T2
       valeur: 8.89%
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . etam . prévoyance RNPE:
+paie . convention collective . bâtiment et travaux publics . catégorie . etam . prévoyance RNPE:
   titre: Prévoyance des ETAM du BTP (RNPE)
   description: >-
     Cotisation de 1,80 % sur l'assiette des cotisations de sécurité sociale limitée à trois
@@ -290,50 +290,50 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . e
     assiette:
       unité: €/mois
       valeur:
-        valeur: salarié . cotisations . assiette . sans prévoyance
-        plafond: 3 * salarié . temps de travail . plafond sécurité sociale
+        valeur: paie . assiettes . cotisations . sans prévoyance
+        plafond: 3 * paie . assiettes . plafond sécurité sociale
     employeur:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
       produit:
         - assiette
         - 1.25%
     salarié:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
       produit:
         - assiette
         - 0.60%
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . cadre:
+paie . convention collective . bâtiment et travaux publics . catégorie . cadre:
   titre: Cadre
   valeur: catégorie = 'cadre'
   avec:
     statut cadre:
-      remplace: salarié . contrat . statut cadre
+      remplace: paie . contrat . statut cadre
       valeur: oui
 
-salarié . convention collective . bâtiment et travaux publics . OPPBTP:
+paie . convention collective . bâtiment et travaux publics . OPPBTP:
   titre: Cotisation à l'OPPBTP
   description: >-
     0,11 % des salaires versés, y compris les indemnités de congés payés versées par la caisse,
     estimées comme dans modele-social à 13,14 % du salaire (arrêté du 16 décembre 1999 modifié).
   unité: €/mois
   produit:
-    - salarié . cotisations . assiette
+    - paie . assiettes . cotisations
     - 1.1314
     - 0.11%
 
-salarié . convention collective . bâtiment et travaux publics . cotisations employeur:
+paie . convention collective . bâtiment et travaux publics . cotisations employeur:
   titre: Cotisations employeur du BTP
   description: Ajoute aux cotisations employeur la cotisation congés payés, la cotisation à l'OPPBTP et la cotisation chômage intempéries.
   applicable si: convention collective = 'bâtiment et travaux publics'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - cotisation congés payés
     - OPPBTP
     - chômage intempéries
 
-salarié . convention collective . bâtiment et travaux publics . région:
+paie . convention collective . bâtiment et travaux publics . région:
   titre: Région de l'établissement
   description: |
     Région de l'établissement, qui choisit la grille régionale des ouvriers et des ETAM. Sans
@@ -385,28 +385,28 @@ salarié . convention collective . bâtiment et travaux publics . région:
     non renseignée:
       titre: Non renseignée ou hors métropole
 
-salarié . convention collective . bâtiment et travaux publics . classification:
+paie . convention collective . bâtiment et travaux publics . classification:
   titre: Classification
   description: |
     Coefficient de l'ouvrier (100, 110, 125, 140, 150, 165 ou 180, soit les positions I-1 à IV)
     ou niveau de l'ETAM (A à H).
   par défaut: "'non renseignée'"
 
-salarié . convention collective . bâtiment et travaux publics . forfait jours:
+paie . convention collective . bâtiment et travaux publics . forfait jours:
   titre: Forfait annuel en jours
   description: |
     Le salarié a une convention de forfait annuel en jours : les ETAM des niveaux F à H ont alors
     des salaires minima hiérarchiques propres.
   par défaut: non
 
-salarié . convention collective . bâtiment et travaux publics . niveau de forfait:
+paie . convention collective . bâtiment et travaux publics . niveau de forfait:
   titre: Niveau des ETAM au forfait annuel en jours
   une de ces conditions:
     - classification = 'F'
     - classification = 'G'
     - classification = 'H'
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté:
   titre: Ouvriers, Bourgogne-Franche-Comté
   description: >-
     Salaires minima hiérarchiques annuels des ouvriers pour 2026 (accords du 9 décembre 2025,
@@ -429,14 +429,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 34182 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Bourgogne-Franche-Comté . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'bourgogne franche comté'
-    - date >= 05/03/2026
-    - date < 01/01/2027
+    - paie . date >= 05/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Bourgogne-Franche-Comté:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Bourgogne-Franche-Comté:
   titre: ETAM au forfait annuel en jours, Bourgogne-Franche-Comté
   description: >-
     Salaires minima hiérarchiques annuels des ETAM des niveaux F à H en forfait annuel en jours
@@ -452,16 +452,16 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 45797 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Bourgogne-Franche-Comté . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Bourgogne-Franche-Comté . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - forfait jours
     - niveau de forfait
     - région = 'bourgogne franche comté'
-    - date >= 05/03/2026
-    - date < 01/01/2027
+    - paie . date >= 05/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté:
   titre: ETAM, Bourgogne-Franche-Comté
   description: >-
     Salaires minima hiérarchiques annuels des ETAM pour 2026 (accords du 9 décembre 2025, IDCC
@@ -486,14 +486,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 39824 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Bourgogne-Franche-Comté . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'bourgogne franche comté'
-    - date >= 05/03/2026
-    - date < 01/01/2027
+    - paie . date >= 05/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Bretagne:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Bretagne:
   titre: Ouvriers, Bretagne
   description: >-
     Salaires minima hiérarchiques annuels des ouvriers pour 2026 (accords du 9 décembre 2025,
@@ -516,14 +516,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 34529 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Bretagne . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Bretagne . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'bretagne'
-    - date >= 24/02/2026
-    - date < 01/01/2027
+    - paie . date >= 24/02/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Bretagne:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Bretagne:
   titre: ETAM au forfait annuel en jours, Bretagne
   description: >-
     Salaires minima hiérarchiques annuels des ETAM des niveaux F à H en forfait annuel en jours
@@ -539,16 +539,16 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 48226 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Bretagne . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Bretagne . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - forfait jours
     - niveau de forfait
     - région = 'bretagne'
-    - date >= 24/02/2026
-    - date < 01/01/2027
+    - paie . date >= 24/02/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Bretagne:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Bretagne:
   titre: ETAM, Bretagne
   description: >-
     Salaires minima hiérarchiques annuels des ETAM pour 2026 (accords du 9 décembre 2025, IDCC
@@ -573,14 +573,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 41936 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Bretagne . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Bretagne . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'bretagne'
-    - date >= 24/02/2026
-    - date < 01/01/2027
+    - paie . date >= 24/02/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Centre-Val de Loire:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Centre-Val de Loire:
   titre: Ouvriers, Centre-Val de Loire
   description: >-
     Salaires minima hiérarchiques annuels des ouvriers pour 2026 (accords du 11 décembre 2025
@@ -604,14 +604,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 32166 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Centre-Val de Loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Centre-Val de Loire . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'centre val de loire'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Centre-Val de Loire:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Centre-Val de Loire:
   titre: ETAM au forfait annuel en jours, Centre-Val de Loire
   description: >-
     Salaires minima hiérarchiques annuels des ETAM des niveaux F à H en forfait annuel en jours
@@ -627,16 +627,16 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 44833 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Centre-Val de Loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Centre-Val de Loire . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - forfait jours
     - niveau de forfait
     - région = 'centre val de loire'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Centre-Val de Loire:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Centre-Val de Loire:
   titre: ETAM, Centre-Val de Loire
   description: >-
     Salaires minima hiérarchiques annuels des ETAM pour 2026 (accords du 11 décembre 2025
@@ -662,14 +662,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 38985 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Centre-Val de Loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Centre-Val de Loire . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'centre val de loire'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Grand Est:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Grand Est:
   titre: Ouvriers, Grand Est
   description: >-
     Salaires minima hiérarchiques annuels des ouvriers pour 2026 (accords du 28 novembre 2025,
@@ -692,14 +692,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 33525 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Grand Est . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Grand Est . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'grand est'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Grand Est:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Grand Est:
   titre: ETAM au forfait annuel en jours, Grand Est
   description: >-
     Salaires minima hiérarchiques annuels des ETAM des niveaux F à H en forfait annuel en jours
@@ -715,16 +715,16 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 46741 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Grand Est . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Grand Est . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - forfait jours
     - niveau de forfait
     - région = 'grand est'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Grand Est:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Grand Est:
   titre: ETAM, Grand Est
   description: >-
     Salaires minima hiérarchiques annuels des ETAM pour 2026 (accords du 28 novembre 2025, IDCC
@@ -749,14 +749,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 40644 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Grand Est . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Grand Est . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'grand est'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Hauts-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Hauts-de-France:
   titre: Ouvriers, Hauts-de-France
   description: >-
     Salaires minima hiérarchiques annuels des ouvriers pour 2026 (accords du 5 décembre 2025,
@@ -779,14 +779,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 34577 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Hauts-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Hauts-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'hauts de france'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Hauts-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Hauts-de-France:
   titre: ETAM au forfait annuel en jours, Hauts-de-France
   description: >-
     Salaires minima hiérarchiques annuels des ETAM des niveaux F à H en forfait annuel en jours
@@ -802,16 +802,16 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 47383 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Hauts-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Hauts-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - forfait jours
     - niveau de forfait
     - région = 'hauts de france'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Hauts-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Hauts-de-France:
   titre: ETAM, Hauts-de-France
   description: >-
     Salaires minima hiérarchiques annuels des ETAM pour 2026 (accords du 5 décembre 2025, IDCC
@@ -836,14 +836,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 41203 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Hauts-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Hauts-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'hauts de france'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Île-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Île-de-France:
   titre: Ouvriers, Île-de-France
   description: >-
     Salaires minima hiérarchiques annuels des ouvriers pour 2026 (accords du 16 janvier 2026,
@@ -866,14 +866,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 34569 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Île-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Île-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'île de france'
-    - date >= 17/04/2026
-    - date < 01/01/2027
+    - paie . date >= 17/04/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Île-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Île-de-France:
   titre: ETAM au forfait annuel en jours, Île-de-France
   description: >-
     Salaires minima hiérarchiques annuels des ETAM des niveaux F à H en forfait annuel en jours
@@ -889,16 +889,16 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 46718 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Île-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Île-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - forfait jours
     - niveau de forfait
     - région = 'île de france'
-    - date >= 17/04/2026
-    - date < 01/01/2027
+    - paie . date >= 17/04/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Île-de-France:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Île-de-France:
   titre: ETAM, Île-de-France
   description: >-
     Salaires minima hiérarchiques annuels des ETAM pour 2026 (accords du 16 janvier 2026, IDCC
@@ -923,14 +923,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 40624 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Île-de-France . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Île-de-France . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'île de france'
-    - date >= 17/04/2026
-    - date < 01/01/2027
+    - paie . date >= 17/04/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Normandie:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Normandie:
   titre: Ouvriers, Normandie
   description: >-
     Salaires minima hiérarchiques annuels des ouvriers pour 2026 (accords du 26 novembre 2025,
@@ -953,14 +953,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 34634 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Normandie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Normandie . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'normandie'
-    - date >= 24/02/2026
-    - date < 01/01/2027
+    - paie . date >= 24/02/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Normandie:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Normandie:
   titre: ETAM au forfait annuel en jours, Normandie
   description: >-
     Salaires minima hiérarchiques annuels des ETAM des niveaux F à H en forfait annuel en jours
@@ -976,16 +976,16 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 47050 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Normandie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Normandie . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - forfait jours
     - niveau de forfait
     - région = 'normandie'
-    - date >= 24/02/2026
-    - date < 01/01/2027
+    - paie . date >= 24/02/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Normandie:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Normandie:
   titre: ETAM, Normandie
   description: >-
     Salaires minima hiérarchiques annuels des ETAM pour 2026 (accords du 26 novembre 2025, IDCC
@@ -1010,14 +1010,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 40913 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Normandie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Normandie . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'normandie'
-    - date >= 24/02/2026
-    - date < 01/01/2027
+    - paie . date >= 24/02/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Nouvelle-Aquitaine:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Nouvelle-Aquitaine:
   titre: Ouvriers, Nouvelle-Aquitaine
   description: >-
     Salaires minima hiérarchiques annuels des ouvriers pour 2026 (accords du 11 décembre 2025,
@@ -1040,14 +1040,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 34040 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Nouvelle-Aquitaine . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Nouvelle-Aquitaine . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'nouvelle aquitaine'
-    - date >= 17/04/2026
-    - date < 01/01/2027
+    - paie . date >= 17/04/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Nouvelle-Aquitaine:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Nouvelle-Aquitaine:
   titre: ETAM au forfait annuel en jours, Nouvelle-Aquitaine
   description: >-
     Salaires minima hiérarchiques annuels des ETAM des niveaux F à H en forfait annuel en jours
@@ -1063,16 +1063,16 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 46159 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Nouvelle-Aquitaine . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Nouvelle-Aquitaine . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - forfait jours
     - niveau de forfait
     - région = 'nouvelle aquitaine'
-    - date >= 17/04/2026
-    - date < 01/01/2027
+    - paie . date >= 17/04/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Nouvelle-Aquitaine:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Nouvelle-Aquitaine:
   titre: ETAM, Nouvelle-Aquitaine
   description: >-
     Salaires minima hiérarchiques annuels des ETAM pour 2026 (accords du 11 décembre 2025, IDCC
@@ -1097,14 +1097,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 40138 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Nouvelle-Aquitaine . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Nouvelle-Aquitaine . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'nouvelle aquitaine'
-    - date >= 17/04/2026
-    - date < 01/01/2027
+    - paie . date >= 17/04/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Occitanie:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Occitanie:
   titre: Ouvriers, Occitanie
   description: >-
     Salaires minima hiérarchiques annuels des ouvriers pour 2026 (accords du 8 décembre 2025,
@@ -1127,14 +1127,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 33928 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Occitanie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Occitanie . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'occitanie'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Occitanie:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Occitanie:
   titre: ETAM au forfait annuel en jours, Occitanie
   description: >-
     Salaires minima hiérarchiques annuels des ETAM des niveaux F à H en forfait annuel en jours
@@ -1150,16 +1150,16 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 47616 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Occitanie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Occitanie . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - forfait jours
     - niveau de forfait
     - région = 'occitanie'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Occitanie:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Occitanie:
   titre: ETAM, Occitanie
   description: >-
     Salaires minima hiérarchiques annuels des ETAM pour 2026 (accords du 8 décembre 2025, IDCC
@@ -1184,14 +1184,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 41405 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Occitanie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Occitanie . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'occitanie'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Pays de la Loire:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Pays de la Loire:
   titre: Ouvriers, Pays de la Loire
   description: >-
     Salaires minima hiérarchiques annuels des ouvriers pour 2026 (accords du 4 décembre 2025,
@@ -1214,14 +1214,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ouvri
       alors: 34619 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ouvriers Pays de la Loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ouvriers Pays de la Loire . en vigueur:
   toutes ces conditions:
     - catégorie = 'ouvrier'
     - région = 'pays de la loire'
-    - date >= 04/09/2026
-    - date < 01/01/2027
+    - paie . date >= 04/09/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Pays de la Loire:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Pays de la Loire:
   titre: ETAM au forfait annuel en jours, Pays de la Loire
   description: >-
     Salaires minima hiérarchiques annuels des ETAM des niveaux F à H en forfait annuel en jours
@@ -1237,16 +1237,16 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 48774 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Pays de la Loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM forfait jours Pays de la Loire . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - forfait jours
     - niveau de forfait
     - région = 'pays de la loire'
-    - date >= 04/09/2026
-    - date < 01/01/2027
+    - paie . date >= 04/09/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Pays de la Loire:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Pays de la Loire:
   titre: ETAM, Pays de la Loire
   description: >-
     Salaires minima hiérarchiques annuels des ETAM pour 2026 (accords du 4 décembre 2025, IDCC
@@ -1271,14 +1271,14 @@ salarié . convention collective . bâtiment et travaux publics . grille . ETAM 
       alors: 42412 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . grille . ETAM Pays de la Loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . grille . ETAM Pays de la Loire . en vigueur:
   toutes ces conditions:
     - catégorie = 'etam'
     - région = 'pays de la loire'
-    - date >= 04/09/2026
-    - date < 01/01/2027
+    - paie . date >= 04/09/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . grille applicable:
+paie . convention collective . bâtiment et travaux publics . grille applicable:
   titre: Une grille régionale s'applique
   description: |
     Une grille de la catégorie et de la région lie l'entreprise à la date de la période. Sinon,
@@ -1315,7 +1315,7 @@ salarié . convention collective . bâtiment et travaux publics . grille applica
     - grille . ETAM forfait jours Pays de la Loire . en vigueur
     - grille . ETAM Pays de la Loire . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . grille:
+paie . convention collective . bâtiment et travaux publics . grille:
   titre: Salaire minimum annuel de la grille, à temps complet
   description: Vaut 0 €/an sans grille applicable, ou pour une classification absente de la grille.
   unité: €/an
@@ -1382,7 +1382,7 @@ salarié . convention collective . bâtiment et travaux publics . grille:
       alors: grille . ETAM Pays de la Loire
     - sinon: 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . salaire minimum conventionnel:
+paie . convention collective . bâtiment et travaux publics . salaire minimum conventionnel:
   titre: Salaire minimum annuel conventionnel
   description: |
     Salaire minimum hiérarchique annuel de la grille régionale, proratisé selon la quotité de
@@ -1390,9 +1390,9 @@ salarié . convention collective . bâtiment et travaux publics . salaire minimu
   unité: €/an
   produit:
     - grille
-    - salarié . contrat . temps de travail . quotité
+    - paie . contrat . temps de travail . quotité
 
-salarié . convention collective . bâtiment et travaux publics . classification hors grille:
+paie . convention collective . bâtiment et travaux publics . classification hors grille:
   titre: Classification absente de la grille
   description: Une grille s'applique, mais la classification n'y figure pas.
   # « est non applicable » ne teste pas l'absence de valeur et dépend de l'ordre d'évaluation :
@@ -1401,22 +1401,22 @@ salarié . convention collective . bâtiment et travaux publics . classification
     - grille applicable
     - grille = 0 €/an
 
-salarié . convention collective . bâtiment et travaux publics . cotisation congés payés:
+paie . convention collective . bâtiment et travaux publics . cotisation congés payés:
   titre: Cotisation congés payés CNETP
   description: |
     Les entreprises de travaux publics cotisent à la caisse nationale des entreprises de travaux
     publics (CNETP).
   unité: €/mois
   produit:
-    - salarié . cotisations . assiette
+    - paie . assiettes . cotisations
     - taux
 
-salarié . convention collective . bâtiment et travaux publics . cotisation congés payés . taux:
+paie . convention collective . bâtiment et travaux publics . cotisation congés payés . taux:
   titre: Taux de la cotisation congés payés de la CNETP
   unité: '%'
   valeur: 21%
 
-salarié . convention collective . bâtiment et travaux publics . chômage intempéries:
+paie . convention collective . bâtiment et travaux publics . chômage intempéries:
   titre: Cotisation chômage intempéries
   description: |
     Cotisation patronale versée à la CNETP, qui indemnise les salariés lorsque les intempéries
@@ -1425,18 +1425,18 @@ salarié . convention collective . bâtiment et travaux publics . chômage intem
     annuel par entreprise, qu'une paie ne peut pas calculer : « sous l'abattement » l'annule.
   unité: €/mois
   produit:
-    - valeur: salarié . cotisations . assiette
-      plafond: salarié . temps de travail . plafond sécurité sociale
+    - valeur: paie . assiettes . cotisations
+      plafond: paie . assiettes . plafond sécurité sociale
     - taux
 
-salarié . convention collective . bâtiment et travaux publics . chômage intempéries . sous l'abattement:
+paie . convention collective . bâtiment et travaux publics . chômage intempéries . sous l'abattement:
   titre: Masse salariale sous l'abattement annuel
   description: |
     Les salaires plafonnés de l'entreprise depuis le début de la campagne (1er avril) ne
     dépassent pas l'abattement annuel : la cotisation n'est pas appelée.
   par défaut: non
 
-salarié . convention collective . bâtiment et travaux publics . chômage intempéries . taux:
+paie . convention collective . bâtiment et travaux publics . chômage intempéries . taux:
   titre: Taux de la cotisation chômage intempéries
   unité: '%'
   variations:
@@ -1445,7 +1445,7 @@ salarié . convention collective . bâtiment et travaux publics . chômage intem
     - sinon: 0.68%
 
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC:
+paie . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC:
   titre: Prévoyance des cadres du BTP (RNPC)
   description: |
     La cotisation de 1,50 % sur la tranche A, à la charge de l'employeur, vaut cotisation
@@ -1453,16 +1453,16 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . c
     2,40 % sur la tranche B est répartie par l'entreprise (à parts égales ici). La tranche C
     (4 à 8 plafonds) est une garantie optionnelle : sa cotisation de 3,60 %, répartie de même,
     n'est due que si l'entreprise l'a souscrite (`option tranche C`).
-  rend non applicable: salarié . cotisations . prévoyances . employeur . cadres
+  rend non applicable: paie . cotisations . santé . prévoyance . part employeur . cadres
   somme:
     - employeur
     - salarié
   avec:
     employeur:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
       barème:
-        assiette: salarié . cotisations . assiette . sans prévoyance
-        multiplicateur: salarié . temps de travail . plafond sécurité sociale
+        assiette: paie . assiettes . cotisations . sans prévoyance
+        multiplicateur: paie . assiettes . plafond sécurité sociale
         tranches:
           - taux: 1.50%
             plafond: 1
@@ -1471,10 +1471,10 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . c
           - taux: 50% * taux tranche C
             plafond: 8
     salarié:
-      remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+      remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
       barème:
-        assiette: salarié . cotisations . assiette . sans prévoyance
-        multiplicateur: salarié . temps de travail . plafond sécurité sociale
+        assiette: paie . assiettes . cotisations . sans prévoyance
+        multiplicateur: paie . assiettes . plafond sécurité sociale
         tranches:
           - taux: 0%
             plafond: 1
@@ -1483,7 +1483,7 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . c
           - taux: 50% * taux tranche C
             plafond: 8
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC . option tranche C:
+paie . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC . option tranche C:
   titre: Option « Tranche C » du RNPC
   description: |
     L'entreprise a souscrit l'option « Tranche C » du régime national de prévoyance des cadres :
@@ -1491,7 +1491,7 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . c
   question: L'entreprise a-t-elle souscrit l'option « Tranche C » de la prévoyance des cadres ?
   par défaut: non
 
-salarié . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC . taux tranche C:
+paie . convention collective . bâtiment et travaux publics . catégorie . cadre . prévoyance RNPC . taux tranche C:
   titre: Taux de la tranche C du RNPC
   description: |
     3,60 % de la tranche C, taux des entreprises en mode de gestion direct (l'assiette n'intègre
@@ -1502,7 +1502,7 @@ salarié . convention collective . bâtiment et travaux publics . catégorie . c
       alors: 3.60%
     - sinon: 0%
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements:
+paie . convention collective . bâtiment et travaux publics . petits déplacements:
   titre: Petits déplacements
   description: |
     Régime des petits déplacements des travaux publics (chapitre VIII-1 de la convention
@@ -1513,82 +1513,82 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     juillet 2006). Les montants sont ceux du barème régional du département de l'entreprise pour
     2026, de la publication de son arrêté d'extension au 31 décembre 2026.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . département:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . département:
   titre: Département de l'entreprise
   description: Numéro du département du siège, de l'agence ou du bureau, point de départ des petits déplacements (20 pour la Corse).
   question: Dans quel département l'entreprise est-elle située ?
   par défaut: "'non renseigné'"
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1A:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1A:
   titre: Jours de chantier en zone 1A
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 1A ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1B:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1B:
   titre: Jours de chantier en zone 1B
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 1B ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 1:
   titre: Jours de chantier en zone 1
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 1 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 2:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 2:
   titre: Jours de chantier en zone 2
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 2 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 3:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 3:
   titre: Jours de chantier en zone 3
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 3 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 4:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 4:
   titre: Jours de chantier en zone 4
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 4 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 5:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 5:
   titre: Jours de chantier en zone 5
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 5 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 6:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 6:
   titre: Jours de chantier en zone 6
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 6 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 7:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . jours zone 7:
   titre: Jours de chantier en zone 7
   question: Combien de jours le salarié a-t-il travaillé sur un chantier de la zone 7 ce mois-ci ?
   unité: jour/mois
   par défaut: 0 jour/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . repas:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . repas:
   titre: Indemnités de repas
   question: Combien d'indemnités de repas le salarié perçoit-il ce mois-ci ?
   unité: repas/mois
   par défaut: 0 repas/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème:
   titre: Barèmes des petits déplacements
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . île de france:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . île de france:
   titre: Île-de-France
   description: >-
     Île-de-France, accord du 16 janvier 2026 relatif aux indemnités de petits déplacements pour
     2026, étendu par arrêté du 2 avril 2026 (JORF du 17 avril 2026). KALITEXT000054161994.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . île de france . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . île de france . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '75'
@@ -1599,17 +1599,17 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '93'
         - département = '94'
         - département = '95'
-    - date >= 17/04/2026
-    - date < 01/01/2027
+    - paie . date >= 17/04/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . aquitaine:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . aquitaine:
   titre: Aquitaine
   description: >-
     Aquitaine, Limousin (barème et zone 6) et Poitou-Charentes, accords du 11 décembre 2025 pour
     l'année 2026, étendus par arrêtés du 10 avril 2026 (JORF du 17 avril 2026).
     KALITEXT000054092202, KALITEXT000054092164, KALITEXT000054092190, KALITEXT000054092177.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . aquitaine . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . aquitaine . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '24'
@@ -1617,42 +1617,42 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '40'
         - département = '47'
         - département = '64'
-    - date >= 17/04/2026
-    - date < 01/01/2027
+    - paie . date >= 17/04/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . limousin:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . limousin:
   titre: Limousin
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . limousin . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . limousin . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '19'
         - département = '23'
         - département = '87'
-    - date >= 17/04/2026
-    - date < 01/01/2027
+    - paie . date >= 17/04/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . poitou charentes:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . poitou charentes:
   titre: Poitou-Charentes
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . poitou charentes . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . poitou charentes . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '16'
         - département = '17'
         - département = '79'
         - département = '86'
-    - date >= 17/04/2026
-    - date < 01/01/2027
+    - paie . date >= 17/04/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire:
   titre: Centre-Val de Loire
   description: >-
     Centre-Val de Loire, accord du 11 décembre 2025 pour l'année 2026 (zones 6 et 7 : indemnité
     de trajet seule), étendu par arrêté du 12 mars 2026 (JORF du 20 mars 2026).
     KALITEXT000054040372.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . centre val de loire . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '18'
@@ -1661,61 +1661,61 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '37'
         - département = '41'
         - département = '45'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne:
   titre: Bretagne
   description: >-
     Bretagne, accord du 9 décembre 2025 pour 2026, étendu par arrêté du 17 février 2026 (JORF du
     24 février 2026). KALITEXT000054033933.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bretagne . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '22'
         - département = '29'
         - département = '35'
         - département = '56'
-    - date >= 24/02/2026
-    - date < 01/01/2027
+    - paie . date >= 24/02/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne:
   titre: Bourgogne
   description: >-
     Bourgogne et Franche-Comté, accords du 9 décembre 2025 pour 2026, étendus par arrêtés du 24
     février 2026 (JORF du 5 mars 2026). KALITEXT000053748321, KALITEXT000053748308.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . bourgogne . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '21'
         - département = '58'
         - département = '71'
         - département = '89'
-    - date >= 05/03/2026
-    - date < 01/01/2027
+    - paie . date >= 05/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . franche comté:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . franche comté:
   titre: Franche-Comté
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . franche comté . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . franche comté . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '25'
         - département = '39'
         - département = '70'
         - département = '90'
-    - date >= 05/03/2026
-    - date < 01/01/2027
+    - paie . date >= 05/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie:
   titre: Occitanie
   description: >-
     Occitanie, accord du 8 décembre 2025 pour l'année 2026, étendu par arrêté du 12 mars 2026
     (JORF du 20 mars 2026). KALITEXT000054040359.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . occitanie . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '09'
@@ -1731,16 +1731,16 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '66'
         - département = '81'
         - département = '82'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france:
   titre: Hauts-de-France
   description: >-
     Hauts-de-France, accord du 5 décembre 2025 pour l'année 2026, étendu par arrêté du 9 mars
     2026 (JORF du 20 mars 2026). KALITEXT000053914194.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . hauts de france . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '02'
@@ -1748,16 +1748,16 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '60'
         - département = '62'
         - département = '80'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire:
   titre: Pays de la Loire
   description: >-
     Pays de la Loire, accord du 4 décembre 2025 pour 2026, étendu par arrêté du 24 août 2026
     (JORF du 4 septembre 2026). KALITEXT000054886395.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . pays de la loire . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '44'
@@ -1765,27 +1765,27 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '53'
         - département = '72'
         - département = '85'
-    - date >= 04/09/2026
-    - date < 01/01/2027
+    - paie . date >= 04/09/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . alsace:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . alsace:
   titre: Grand Est (Alsace)
   description: >-
     Grand Est, accord du 28 novembre 2025 pour 2026 (zone 6, au-delà de 50 km, pour l'Alsace),
     étendu par arrêté du 17 mars 2026 (JORF du 20 mars 2026). KALITEXT000053973343.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . alsace . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . alsace . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '67'
         - département = '68'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . grand est hors alsace:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . grand est hors alsace:
   titre: Grand Est (hors Alsace)
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . grand est hors alsace . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . grand est hors alsace . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '08'
@@ -1796,16 +1796,16 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '55'
         - département = '57'
         - département = '88'
-    - date >= 20/03/2026
-    - date < 01/01/2027
+    - paie . date >= 20/03/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie:
   titre: Normandie
   description: >-
     Normandie, accord du 26 novembre 2025 pour 2026, étendu par arrêté du 17 février 2026 (JORF
     du 24 février 2026). KALITEXT000054033920.
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie . en vigueur:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème . normandie . en vigueur:
   toutes ces conditions:
     - une de ces conditions:
         - département = '14'
@@ -1813,10 +1813,10 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
         - département = '50'
         - département = '61'
         - département = '76'
-    - date >= 24/02/2026
-    - date < 01/01/2027
+    - paie . date >= 24/02/2026
+    - paie . date < 01/01/2027
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . barème applicable:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . barème applicable:
   titre: Un barème des petits déplacements s'applique
   une de ces conditions:
     - barème . île de france . en vigueur
@@ -1834,13 +1834,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . grand est hors alsace . en vigueur
     - barème . normandie . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A:
   titre: Zone 1A
   une de ces conditions:
     - barème . limousin . en vigueur
     - barème . poitou charentes . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . trajet:
   titre: Indemnité de trajet journalière de la zone 1A
   unité: €/jour
   variations:
@@ -1850,7 +1850,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 1.71 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . transport:
   titre: Indemnité de transport journalière de la zone 1A
   unité: €/jour
   variations:
@@ -1860,7 +1860,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 2.17 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1A . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 1A
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -1874,13 +1874,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 3 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B:
   titre: Zone 1B
   une de ces conditions:
     - barème . limousin . en vigueur
     - barème . poitou charentes . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . trajet:
   titre: Indemnité de trajet journalière de la zone 1B
   unité: €/jour
   variations:
@@ -1890,7 +1890,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 2.07 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . transport:
   titre: Indemnité de transport journalière de la zone 1B
   unité: €/jour
   variations:
@@ -1900,7 +1900,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 3.54 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1B . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 1B
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -1914,7 +1914,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 6.1 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1:
   titre: Zone 1
   une de ces conditions:
     - barème . île de france . en vigueur
@@ -1930,7 +1930,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . grand est hors alsace . en vigueur
     - barème . normandie . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . trajet:
   titre: Indemnité de trajet journalière de la zone 1
   unité: €/jour
   variations:
@@ -1960,7 +1960,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 2.37 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . transport:
   titre: Indemnité de transport journalière de la zone 1
   unité: €/jour
   variations:
@@ -1990,7 +1990,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 4.25 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 1 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 1
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -2024,7 +2024,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 6.1 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 2:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 2:
   titre: Zone 2
   une de ces conditions:
     - barème . île de france . en vigueur
@@ -2042,7 +2042,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . grand est hors alsace . en vigueur
     - barème . normandie . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . trajet:
   titre: Indemnité de trajet journalière de la zone 2
   unité: €/jour
   variations:
@@ -2076,7 +2076,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 4.67 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . transport:
   titre: Indemnité de transport journalière de la zone 2
   unité: €/jour
   variations:
@@ -2110,7 +2110,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 8.52 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 2 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 2
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -2148,7 +2148,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 12.1 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 3:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 3:
   titre: Zone 3
   une de ces conditions:
     - barème . île de france . en vigueur
@@ -2166,7 +2166,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . grand est hors alsace . en vigueur
     - barème . normandie . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . trajet:
   titre: Indemnité de trajet journalière de la zone 3
   unité: €/jour
   variations:
@@ -2200,7 +2200,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 6.78 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . transport:
   titre: Indemnité de transport journalière de la zone 3
   unité: €/jour
   variations:
@@ -2234,7 +2234,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 12.77 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 3 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 3
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -2272,7 +2272,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 18.2 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 4:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 4:
   titre: Zone 4
   une de ces conditions:
     - barème . île de france . en vigueur
@@ -2290,7 +2290,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . grand est hors alsace . en vigueur
     - barème . normandie . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . trajet:
   titre: Indemnité de trajet journalière de la zone 4
   unité: €/jour
   variations:
@@ -2324,7 +2324,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 8.78 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . transport:
   titre: Indemnité de transport journalière de la zone 4
   unité: €/jour
   variations:
@@ -2358,7 +2358,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 17.05 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 4 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 4
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -2396,7 +2396,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 24.2 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 5:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 5:
   titre: Zone 5
   une de ces conditions:
     - barème . île de france . en vigueur
@@ -2414,7 +2414,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . grand est hors alsace . en vigueur
     - barème . normandie . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . trajet:
   titre: Indemnité de trajet journalière de la zone 5
   unité: €/jour
   variations:
@@ -2448,7 +2448,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 10.85 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . transport:
   titre: Indemnité de transport journalière de la zone 5
   unité: €/jour
   variations:
@@ -2482,7 +2482,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 21.31 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 5 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 5
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -2520,7 +2520,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 30.3 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 6:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 6:
   titre: Zone 6
   une de ces conditions:
     - barème . île de france . en vigueur
@@ -2529,7 +2529,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - barème . franche comté . en vigueur
     - barème . alsace . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . trajet:
   titre: Indemnité de trajet journalière de la zone 6
   unité: €/jour
   variations:
@@ -2545,7 +2545,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 11.6 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . transport:
   titre: Indemnité de transport journalière de la zone 6
   unité: €/jour
   variations:
@@ -2559,7 +2559,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 17.75 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 6 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 6
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -2579,12 +2579,12 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 33.3 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 7:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 7:
   titre: Zone 7
   une de ces conditions:
     - barème . centre val de loire . en vigueur
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . trajet:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . trajet:
   titre: Indemnité de trajet journalière de la zone 7
   unité: €/jour
   variations:
@@ -2592,13 +2592,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 12.03 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . transport:
   titre: Indemnité de transport journalière de la zone 7
   unité: €/jour
   variations:
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . limite d'exonération du transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . zone 7 . limite d'exonération du transport:
   titre: Limite d'exonération de l'indemnité de transport de la zone 7
   description: >-
     Montant journalier exonéré pour la distance aller et retour jusqu'à la limite extérieure de
@@ -2610,7 +2610,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 42.4 €/jour
     - sinon: 0 €/jour
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . repas . montant:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . repas . montant:
   titre: Indemnité de repas
   unité: €/repas
   variations:
@@ -2644,7 +2644,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
       alors: 14.5 €/repas
     - sinon: 0 €/repas
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . repas . limite d'exonération:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . repas . limite d'exonération:
   titre: Limite d'exonération de l'indemnité de repas
   description: >-
     Repas hors des locaux de l'entreprise, sans obligation démontrée de le prendre au restaurant
@@ -2652,13 +2652,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
   unité: €/repas
   valeur: 10.40 €/repas
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . bénéficiaire:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . bénéficiaire:
   titre: Ouvrier ou ETAM bénéficiaire des petits déplacements
   une de ces conditions:
     - catégorie = 'ouvrier'
     - catégorie = 'etam'
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . saisie:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . saisie:
   titre: Petits déplacements saisis
   une de ces conditions:
     - jours zone 1A > 0 jour/mois
@@ -2672,7 +2672,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
     - jours zone 7 > 0 jour/mois
     - repas > 0 repas/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . saisie hors barème:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . saisie hors barème:
   titre: Petits déplacements saisis sans barème
   description: >-
     Des jours ou des repas sont saisis alors qu'aucun barème ne s'applique (département ou
@@ -2710,13 +2710,13 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
             - jours zone 7 > 0 jour/mois
             - zone 7 = non
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . trajet dû:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . trajet dû:
   titre: Indemnité de trajet due
   description: L'indemnité de trajet est due aux ouvriers seulement.
   valeur: catégorie = 'ouvrier'
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de trajet:
-  remplace: salarié . rémunération . primes . activité . conventionnelles
+paie . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de trajet:
+  remplace: paie . salaire . primes . activité . conventionnelles
   titre: Indemnité de trajet
   description: >-
     Compense la sujétion de se rendre chaque jour sur le chantier et d'en revenir : un élément
@@ -2756,7 +2756,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
               - zone 7 . trajet
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de transport:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de transport:
   titre: Indemnité de transport
   description: >-
     Remboursement forfaitaire des frais de transport : un frais professionnel, exonéré dans la
@@ -2795,7 +2795,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
               - zone 7 . transport
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de transport . exonérée:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de transport . exonérée:
   titre: Part exonérée de l'indemnité de transport
   unité: €/mois
   variations:
@@ -2840,7 +2840,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
                 plafond: zone 7 . limite d'exonération du transport
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de repas:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de repas:
   titre: Indemnité de repas
   description: Un frais professionnel, exonéré dans la limite du repas pris hors des locaux de l'entreprise.
   unité: €/mois
@@ -2852,7 +2852,7 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
           - repas . montant
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de repas . exonérée:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . indemnité de repas . exonérée:
   titre: Part exonérée de l'indemnité de repas
   unité: €/mois
   variations:
@@ -2864,39 +2864,39 @@ salarié . convention collective . bâtiment et travaux publics . petits déplac
             plafond: repas . limite d'exonération
     - sinon: 0 €/mois
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . frais:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . frais:
   titre: Indemnités de transport et de repas
   unité: €/mois
   somme:
     - indemnité de transport
     - indemnité de repas
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . frais . exonérés:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . frais . exonérés:
   titre: Part exonérée des indemnités de transport et de repas
   unité: €/mois
   somme:
     - indemnité de transport . exonérée
     - indemnité de repas . exonérée
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . frais professionnels:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . frais professionnels:
   titre: Frais professionnels avec les petits déplacements
   description: Ajoute les indemnités de transport et de repas aux frais professionnels de modele-social ; leur part non exonérée entre dans la rémunération brute.
   remplace:
-    références à: salarié . rémunération . frais professionnels . trajets domicile travail . employeur
+    références à: paie . frais . trajets domicile travail . part employeur
     dans:
-      - salarié . rémunération . frais professionnels
-      - salarié . rémunération . frais professionnels . non déductible
+      - paie . frais
+      - paie . frais . non déductible
   unité: €/mois
   somme:
-    - salarié . rémunération . frais professionnels . trajets domicile travail . employeur
+    - paie . frais . trajets domicile travail . part employeur
     - frais
 
-salarié . convention collective . bâtiment et travaux publics . petits déplacements . frais professionnels déductibles:
+paie . convention collective . bâtiment et travaux publics . petits déplacements . frais professionnels déductibles:
   titre: Frais professionnels déductibles avec les petits déplacements
   remplace:
-    références à: salarié . rémunération . frais professionnels . trajets domicile travail . déductible
-    dans: salarié . rémunération . frais professionnels . déductible
+    références à: paie . frais . trajets domicile travail . déductible
+    dans: paie . frais . déductible
   unité: €/mois
   somme:
-    - salarié . rémunération . frais professionnels . trajets domicile travail . déductible
+    - paie . frais . trajets domicile travail . déductible
     - frais . exonérés

@@ -5,7 +5,7 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "0759-pompes-funebres";
-const ns = "salarié . convention collective . pompes funèbres";
+const ns = "paie . convention collective . pompes funèbres";
 
 const get = (engine: Engine, rule: string) => engine.evaluate(`${ns} . ${rule}`);
 
@@ -50,18 +50,18 @@ async function engineFor(revision: string, niveau: string, position: number, anc
   const version = COMPILED_VERSIONS[id]?.find((candidate) => candidate.version === revision);
   assert.ok(version, revision);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "pompes funèbres"] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "pompes funèbres"] } as Rule;
   Object.assign(rules, await version.loadRules());
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    salarié: "oui",
+    "paie": "oui",
    
-    "salarié . convention collective": "'pompes funèbres'",
+    "paie . convention collective": "'pompes funèbres'",
     [`${ns} . niveau`]: `'${niveau}'`,
     [`${ns} . position`]: position,
     [`${ns} . ancienneté dans l'emploi`]: anciennete,
-    "salarié . contrat . temps de travail . quotité": quotite,
+    "paie . contrat . temps de travail . quotité": quotite,
   });
   return engine;
 }

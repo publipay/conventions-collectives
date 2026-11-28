@@ -40,11 +40,11 @@ sources:
     Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000021180979
 ---
-salarié . convention collective . gardiens concierges et employés d'immeubles:
+paie . convention collective . gardiens concierges et employés d'immeubles:
   titre: Gardiens, concierges et employés d'immeubles (IDCC 1043)
   valeur: convention collective = 'gardiens concierges et employés d'immeubles'
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . catégorie:
+paie . convention collective . gardiens concierges et employés d'immeubles . catégorie:
   titre: Catégorie de classification
   description: Catégorie A ou B prévue par l'article 22 de la convention collective.
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
@@ -53,35 +53,35 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
     - "'B'"
   par défaut: "'A'"
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . coefficient hiérarchique:
+paie . convention collective . gardiens concierges et employés d'immeubles . coefficient hiérarchique:
   titre: Coefficient hiérarchique
   description: Coefficient hiérarchique contractuel utilisé par l'article 22 ; il doit être fourni par l'application selon la classification du poste.
   unité: coefficient
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   par défaut: 0 coefficient
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . heures contractuelles:
+paie . convention collective . gardiens concierges et employés d'immeubles . heures contractuelles:
   titre: Heures contractuelles
   description: Nombre mensuel d'heures contractuelles de la catégorie A.
   unité: heure/mois
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   par défaut: 0 heure/mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . unités de valeur:
+paie . convention collective . gardiens concierges et employés d'immeubles . unités de valeur:
   titre: Unités de valeur
   description: Nombre d'unités de valeur de la catégorie B, fourni par l'application selon le contrat.
   unité: unité
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   par défaut: 0 unité
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . lots principaux:
+paie . convention collective . gardiens concierges et employés d'immeubles . lots principaux:
   titre: Lots principaux affectés au tri sélectif
   description: Nombre de lots principaux attribués au salarié pour la prime de tri sélectif.
   unité: lot
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   par défaut: 0 lot
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . catégorie logement:
+paie . convention collective . gardiens concierges et employés d'immeubles . catégorie logement:
   titre: Catégorie du logement de fonction
   description: Catégorie 1, 2 ou 3 de l'avantage en nature logement prévue par l'avenant n° 115.
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
@@ -91,14 +91,14 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
     - "'3'"
   par défaut: "'1'"
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . surface logement:
+paie . convention collective . gardiens concierges et employés d'immeubles . surface logement:
   titre: Surface du logement de fonction
   description: Surface retenue pour l'avantage en nature logement, plafonnée à 60 m² par l'avenant n° 115.
   unité: m²
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   par défaut: 0 m²
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire minimum conventionnel:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: "Minimum brut calculé selon l'article 22 : catégorie A au prorata des heures contractuelles sur 151,67 heures ; catégorie B selon les unités de valeur sur 10 000."
   applicable si:
@@ -112,7 +112,7 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
     - si: catégorie = 'B'
       alors: ((coefficient hiérarchique * 1.79 €/coefficient + 920 €/mois) * unités de valeur / 10000 unité)
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . prime de tri sélectif:
+paie . convention collective . gardiens concierges et employés d'immeubles . prime de tri sélectif:
   titre: Prime de tri sélectif
   description: Prime brute de 1,40 € par lot principal dont le gardien est en charge, avec un minimum de 28 € et un maximum de 224 €. Elle est due aux seuls gardiens de catégorie B chargés du tri sélectif (avenant n° 100, article 3) ; les employés de catégorie A reçoivent les heures nécessaires.
   applicable si:
@@ -128,14 +128,14 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
       alors: 224 €/mois
     - sinon: lots principaux * 1.40 €/lot
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . valeur électricité:
+paie . convention collective . gardiens concierges et employés d'immeubles . valeur électricité:
   titre: Prix conventionnel de l'électricité
   description: Prix du kilowattheure retenu pour l'évaluation du salaire en nature complémentaire.
   unité: €/kWh
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   valeur: 0.1952 €/kWh
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . avantage en nature logement par mètre carré:
+paie . convention collective . gardiens concierges et employés d'immeubles . avantage en nature logement par mètre carré:
   titre: Avantage en nature logement par mètre carré
   description: Valeur conventionnelle mensuelle par mètre carré à compter du 1er janvier 2026, selon la catégorie du logement.
   unité: €/m²/mois
@@ -148,7 +148,7 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
     - si: catégorie logement = '3'
       alors: 2.095 €/m²/mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . surface logement retenue:
+paie . convention collective . gardiens concierges et employés d'immeubles . surface logement retenue:
   titre: Surface du logement retenue
   description: Surface retenue pour l'avantage en nature logement, plafonnée à 60 m².
   unité: m²
@@ -158,7 +158,7 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
       alors: 60 m²
     - sinon: surface logement
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . avantage en nature logement:
+paie . convention collective . gardiens concierges et employés d'immeubles . avantage en nature logement:
   titre: Avantage en nature logement
   description: Évaluation mensuelle conventionnelle selon la surface, limitée à 60 m², sans être inférieure à la valeur minimale.
   applicable si:
@@ -172,13 +172,13 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
       - surface logement retenue
   plancher: valeur minimale
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . avantage en nature logement . valeur minimale:
+paie . convention collective . gardiens concierges et employés d'immeubles . avantage en nature logement . valeur minimale:
   titre: Valeur minimale de l'avantage en nature logement
   description: Valeur fixée par l'Urssaf au 1er janvier 2026 pour la plus faible tranche de rémunération et une pièce unique.
   unité: €/mois
   valeur: 79.70 €/mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire:
   titre: Salaire en nature complémentaire
   description: Électricité, gaz, chauffage et eau chaude fournis, évalués forfaitairement en kilowattheures par mois (article 23) au prix conventionnel de l'électricité.
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
@@ -191,7 +191,7 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
         - eau chaude
     - valeur électricité
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . électricité:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . électricité:
   titre: Électricité fournie
   unité: kWh/mois
   valeur:
@@ -200,11 +200,11 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
         alors: 55 kWh/mois
       - sinon: 0 kWh/mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . électricité fournie:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . électricité fournie:
   titre: L'employeur fournit l'électricité
   par défaut: non
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . gaz:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . gaz:
   titre: Gaz fourni
   unité: kWh/mois
   valeur:
@@ -213,11 +213,11 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
         alors: 92 kWh/mois
       - sinon: 0 kWh/mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . gaz fourni:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . gaz fourni:
   titre: L'employeur fournit le gaz
   par défaut: non
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . chauffage:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . chauffage:
   titre: Chauffage fourni
   unité: kWh/mois
   valeur:
@@ -226,11 +226,11 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
         alors: 120 kWh/mois
       - sinon: 0 kWh/mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . chauffage fourni:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . chauffage fourni:
   titre: L'employeur fournit le chauffage
   par défaut: non
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . eau chaude:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . eau chaude:
   titre: Eau chaude fournie
   unité: kWh/mois
   valeur:
@@ -239,11 +239,11 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
         alors: 98 kWh/mois
       - sinon: 0 kWh/mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . eau chaude fournie:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire en nature complémentaire . eau chaude fournie:
   titre: L'employeur fournit l'eau chaude
   par défaut: non
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . avantages en nature:
+paie . convention collective . gardiens concierges et employés d'immeubles . avantages en nature:
   titre: Salaires en nature conventionnels
   description: Logement de fonction et salaire en nature complémentaire, déduits du salaire net à verser (article 23).
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
@@ -252,26 +252,26 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
     - avantage en nature logement
     - salaire en nature complémentaire
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . salaire minimum hors coefficient:
+paie . convention collective . gardiens concierges et employés d'immeubles . salaire minimum hors coefficient:
   titre: Coefficient hiérarchique absent
   applicable si:
     toutes ces conditions:
       - convention collective = 'gardiens concierges et employés d'immeubles'
       - coefficient hiérarchique <= 0 coefficient
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . calcul bloqué:
+paie . convention collective . gardiens concierges et employés d'immeubles . calcul bloqué:
   titre: Calcul conventionnel bloqué
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   valeur: coefficient hiérarchique <= 0 coefficient
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . ancienneté employeur:
+paie . convention collective . gardiens concierges et employés d'immeubles . ancienneté employeur:
   titre: Ancienneté chez le même employeur
   description: Années complètes de service chez le même employeur (article 24).
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . taux d'ancienneté:
+paie . convention collective . gardiens concierges et employés d'immeubles . taux d'ancienneté:
   titre: Taux de la prime d'ancienneté
   description: 3 % après 3 ans de service chez le même employeur, puis 3 points de plus tous les 3 ans, jusqu'à 18 % après 18 ans (article 24).
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
@@ -290,7 +290,7 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
       alors: 3%
     - sinon: 0%
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . prime d'ancienneté:
+paie . convention collective . gardiens concierges et employés d'immeubles . prime d'ancienneté:
   titre: Prime d'ancienneté
   description: Article 24 - calculée sur le salaire minimum brut mensuel conventionnel multiplié par le taux d'emploi (article 22.2 a), soit les heures contractuelles sur 151,67 en catégorie A et les unités de valeur sur 10 000 en catégorie B ; elle s'y ajoute et figure explicitement sur le bulletin.
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
@@ -301,13 +301,13 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
       alors: 0 €/mois
     - sinon: salaire minimum conventionnel * taux d'ancienneté
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . treizième mois:
+paie . convention collective . gardiens concierges et employés d'immeubles . treizième mois:
   titre: Gratification de 13e mois
   description: Article 22.4 - les salariés présents toute l'année civile (une absence indemnisée à 90 % comptant comme présence) perçoivent avec la paie de décembre une gratification égale au salaire global brut mensuel contractuel de l'article 22.2 (minimum conventionnel multiplié par le taux d'emploi, prime d'ancienneté et salaire supplémentaire contractuel) ; prorata temporis pour moins de 12 mois de présence, versée au départ en cours d'année. Le montant est calculé par l'application, qui connaît le salaire contractuel et la présence.
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   valeur: oui
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire:
   titre: Maintien de salaire conventionnel
   description: |
     Indemnisation complémentaire de l'employeur pendant une absence (article 30.1). L'application de paie
@@ -316,31 +316,31 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
     conventionnel.
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . motif:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . motif:
   titre: Motif de l'absence
   description: |
     maladie, accident du travail (y compris la maladie professionnelle), accident de trajet,
     maternité, paternité ou adoption.
   par défaut: "'maladie'"
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . ancienneté:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . ancienneté:
   titre: Ancienneté dans l'entreprise
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . première période:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . première période:
   titre: Première période d'indemnisation
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . seconde période:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . seconde période:
   titre: Seconde période d'indemnisation
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . parentalité:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . parentalité:
   valeur:
     une de ces conditions:
         - motif = 'maternité'
         - motif = 'adoption'
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . éligible:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . éligible:
   titre: Droit au maintien
   variations:
     - si:
@@ -352,18 +352,18 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
       alors: non
     - sinon: ancienneté >= 12 mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . ancienneté en cours d'absence:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . ancienneté en cours d'absence:
   valeur: non
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . accidents du travail à part:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . accidents du travail à part:
   titre: Jours d'accident du travail décomptés à part
   valeur: oui
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . carence:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . carence:
   unité: jour
   valeur: 0 jour
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . première période . durée:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . première période . durée:
   unité: jour
   variations:
     - si: parentalité
@@ -382,61 +382,61 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
       alors: 90 jour
     - sinon: 30 jour
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . première période . taux:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . première période . taux:
   unité: '%'
   variations:
     - si: parentalité
       alors: 100%
     - sinon: 90%
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . seconde période . durée:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . seconde période . durée:
   unité: jour
   valeur: 0 jour
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . seconde période . taux:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . seconde période . taux:
   unité: '%'
   valeur: 0%
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . fenêtre:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . fenêtre:
   valeur:
     variations:
       - si: parentalité
         alors: "'arrêt'"
       - sinon: "'douze mois'"
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . base:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . base:
   valeur: "'brut'"
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . plafond net:
+paie . convention collective . gardiens concierges et employés d'immeubles . maintien de salaire . plafond net:
   valeur: non
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture:
+paie . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture:
   titre: Indemnités de rupture du contrat de travail
   description: >-
     Indemnité de licenciement (article 16) et indemnités de départ et de mise à la retraite (article 17), en mois de salaire (la rémunération globale brute mensuelle contractuelle de l'article 22.2, 1/12 de la rémunération des 12 derniers mois ou 1/3 de celle des 3 derniers mois, la plus favorable, les primes annuelles ou exceptionnelles au prorata). L'application renseigne l'ancienneté à la fin du contrat, lit les mois ci-dessous, les multiplie par ce salaire et retient le plus élevé de ce montant et de l'indemnité légale.
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . ancienneté:
+paie . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . ancienneté:
   titre: Ancienneté à la fin du contrat
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . années:
+paie . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . années:
   titre: Ancienneté en années
   description: >-
     Les mois complets au-delà des années entières comptent pour 1/12 d'année.
   valeur: ancienneté / 12 mois
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . années complètes:
+paie . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . années complètes:
   titre: Années complètes d'ancienneté
   valeur: années - 0.5
   arrondi: oui
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . catégorie B:
+paie . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . catégorie B:
   titre: Employés de catégorie B
-  valeur: salarié . convention collective . gardiens concierges et employés d'immeubles . catégorie = 'B'
+  valeur: paie . convention collective . gardiens concierges et employés d'immeubles . catégorie = 'B'
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . barème:
+paie . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . barème:
   titre: Barème de l'article 16
   description: >-
     1/5 de mois par année sur la totalité des années, plus 2/15 de mois par année au-delà de la 7e année, plus 1/10 de mois par année au-delà de la 19e année ; les années incomplètes au prorata des mois.
@@ -449,7 +449,7 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
         plafond: 19
       - taux: 43.3333333333%
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . licenciement:
+paie . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . licenciement:
   titre: Indemnité de licenciement
   description: >-
     Après un an d'ancienneté chez le même employeur, hors faute grave ou lourde (article 16).
@@ -458,19 +458,19 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
       alors: 0
     - sinon: barème
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . rupture conventionnelle:
+paie . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . rupture conventionnelle:
   titre: Indemnité de rupture conventionnelle
   description: >-
     La convention ne fixe pas de montant propre, l'indemnité légale s'applique.
   valeur: 0
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . mise à la retraite:
+paie . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . mise à la retraite:
   titre: Indemnité de mise à la retraite
   description: >-
     Pour les catégories A et B, le barème de l'article 16 (article 17, B).
   valeur: barème
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . départ volontaire:
+paie . convention collective . gardiens concierges et employés d'immeubles . indemnité de rupture . départ volontaire:
   titre: Indemnité de départ à la retraite
   description: >-
     Catégorie A : l'indemnité de départ en retraite de la mensualisation (D1237-1), 1/2 mois à 10 ans, 1 mois à 15 ans, 1 mois et demi à 20 ans, 2 mois à 30 ans ; catégorie B : le barème de l'article 16 (article 17, B).
@@ -487,7 +487,7 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
       alors: 0.5
     - sinon: 0
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . financement du paritarisme:
+paie . convention collective . gardiens concierges et employés d'immeubles . financement du paritarisme:
   titre: Contribution conventionnelle au paritarisme
   description: |
     Contribution conventionnelle des employeurs au paritarisme : 0,02 % des salaires bruts
@@ -496,12 +496,12 @@ salarié . convention collective . gardiens concierges et employés d'immeubles 
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.02%
 
-salarié . convention collective . gardiens concierges et employés d'immeubles . cotisations employeur avec paritarisme:
+paie . convention collective . gardiens concierges et employés d'immeubles . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

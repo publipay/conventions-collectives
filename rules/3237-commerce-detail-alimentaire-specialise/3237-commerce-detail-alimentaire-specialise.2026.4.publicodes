@@ -19,17 +19,17 @@ sources:
     % » à partir de 50 salariés. Texte lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000044065250
 ---
-salarié . convention collective . commerce de détail alimentaire spécialisé:
+paie . convention collective . commerce de détail alimentaire spécialisé:
   titre: Commerce de détail alimentaire spécialisé (IDCC 3237)
   valeur: convention collective = 'commerce de détail alimentaire spécialisé'
 
-salarié . convention collective . commerce de détail alimentaire spécialisé . niveau:
+paie . convention collective . commerce de détail alimentaire spécialisé . niveau:
   titre: Niveau de classification
   description: Niveaux E1 à E7, AM1, AM2, C1 et C2 de la grille des salaires minima conventionnels.
   applicable si: convention collective = 'commerce de détail alimentaire spécialisé'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . commerce de détail alimentaire spécialisé . salaire minimum conventionnel:
+paie . convention collective . commerce de détail alimentaire spécialisé . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: |
     Salaire minimum mensuel conventionnel pour 35 heures par semaine. Il est proratisé
@@ -41,7 +41,7 @@ salarié . convention collective . commerce de détail alimentaire spécialisé 
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . commerce de détail alimentaire spécialisé . grille:
+paie . convention collective . commerce de détail alimentaire spécialisé . grille:
   titre: Salaire minimum conventionnel à temps plein
   description: Grille de l'avenant n° 9 du 13 janvier 2026, étendu par arrêté du 2 avril 2026.
   applicable si: convention collective = 'commerce de détail alimentaire spécialisé'
@@ -71,13 +71,13 @@ salarié . convention collective . commerce de détail alimentaire spécialisé 
       alors: 3425.90 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . commerce de détail alimentaire spécialisé . niveau hors grille:
+paie . convention collective . commerce de détail alimentaire spécialisé . niveau hors grille:
   titre: Classification absente de la grille
   description: Le niveau n'existe pas dans la grille des salaires minima conventionnels.
   applicable si: convention collective = 'commerce de détail alimentaire spécialisé'
   valeur: grille = 0 €/mois
 
-salarié . convention collective . commerce de détail alimentaire spécialisé . formation professionnelle conventionnelle:
+paie . convention collective . commerce de détail alimentaire spécialisé . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle supplémentaire de formation professionnelle : 0,15 % de la
@@ -86,20 +86,20 @@ salarié . convention collective . commerce de détail alimentaire spécialisé 
   applicable si: convention collective = 'commerce de détail alimentaire spécialisé'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - taux
 
-salarié . convention collective . commerce de détail alimentaire spécialisé . formation professionnelle conventionnelle . taux:
+paie . convention collective . commerce de détail alimentaire spécialisé . formation professionnelle conventionnelle . taux:
   variations:
-    - si: entreprise . salariés . effectif >= 50
+    - si: paie . employeur . effectif >= 50
       alors: 0.70%
-    - si: entreprise . salariés . effectif >= 20
+    - si: paie . employeur . effectif >= 20
       alors: 0.60%
     - sinon: 0.15%
 
-salarié . convention collective . commerce de détail alimentaire spécialisé . cotisations employeur avec formation conventionnelle:
+paie . convention collective . commerce de détail alimentaire spécialisé . cotisations employeur avec formation conventionnelle:
   applicable si: convention collective = 'commerce de détail alimentaire spécialisé'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - formation professionnelle conventionnelle

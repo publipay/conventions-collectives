@@ -19,8 +19,8 @@ async function engineOf(agreement: string, versionName: string, value: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === versionName);
   assert.ok(version, `${agreement} ${versionName}`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, await version.loadRules());
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
@@ -29,14 +29,14 @@ const cents = (value: unknown) => Math.round((value as number) * 100) / 100;
 
 describe("IDCC 843 — education annuity split (2026.6)", async () => {
   const value = "boulangerie-pâtisserie artisanale";
-  const namespace = `salarié . convention collective . ${value}`;
+  const namespace = `paie . convention collective . ${value}`;
   const engine = await engineOf("0843-boulangerie-patisserie-artisanale", "2026.6", value);
   const evaluate = (rule: string, salary: number, executive: boolean) => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . niveau`]: executive ? "'C1'" : "'170'",
-      "salarié . contrat . salaire brut": `${salary} €/mois`,
-      "salarié . contrat . statut cadre": executive ? "oui" : "non",
+      "paie . contrat . salaire de base": `${salary} €/mois`,
+      "paie . contrat . statut cadre": executive ? "oui" : "non",
     });
     return engine.evaluate(rule).nodeValue;
   };
@@ -60,7 +60,7 @@ describe("IDCC 843 — education annuity split (2026.6)", async () => {
   });
 
   it("is still not added to the payslip's contributions", () => {
-    assert.equal(evaluate("salarié . cotisations . prévoyances . conventionnelle", 2000, false), 0);
+    assert.equal(evaluate("paie . cotisations . santé . prévoyance . conventionnelle", 2000, false), 0);
   });
 });
 
@@ -69,13 +69,13 @@ describe("IDCC 1922 — provident contribution on the payslip (2025.2)", async (
   const engine = await engineOf("1922-radiodiffusion", "2025.2", value);
   const contribution = (share: "employeur" | "salarié", salary: number, executive: boolean) => {
     engine.setSituation({
-      date: "01/10/2026",
-      "salarié . convention collective": `'${value}'`,
-      "salarié . convention collective . radiodiffusion . indice": 200,
-      "salarié . contrat . salaire brut": `${salary} €/mois`,
-      "salarié . contrat . statut cadre": executive ? "oui" : "non",
+      "paie . date": "01/10/2026",
+      "paie . convention collective": `'${value}'`,
+      "paie . convention collective . radiodiffusion . indice": 200,
+      "paie . contrat . salaire de base": `${salary} €/mois`,
+      "paie . contrat . statut cadre": executive ? "oui" : "non",
     });
-    return cents(engine.evaluate(`salarié . cotisations . prévoyances . conventionnelle . ${share}`).nodeValue);
+    return cents(engine.evaluate(`paie . cotisations . santé . prévoyance . conventionnelle . part ${share}`).nodeValue);
   };
 
   it("takes 0,44 % from each for a non-executive, as in the text's examples", () => {
@@ -93,7 +93,7 @@ describe("IDCC 1922 — provident contribution on the payslip (2025.2)", async (
 
   it("adds nothing for an executive, within the 1,50 % of tranche A", () => {
     assert.equal(contribution("salarié", 6000, true), 0);
-    const executive = engine.evaluate("salarié . cotisations . prévoyances . employeur . cadres").nodeValue;
+    const executive = engine.evaluate("paie . cotisations . santé . prévoyance . part employeur . cadres").nodeValue;
     assert.equal(cents(executive), 60.08);
   });
 });

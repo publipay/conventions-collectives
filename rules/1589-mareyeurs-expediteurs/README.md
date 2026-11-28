@@ -3,12 +3,12 @@
 - [2024.1](1589-mareyeurs-expediteurs.2024.1.publicodes) : 1er décembre 2024, autres employeurs à partir du 18 mars 2025 (avenant du 29 novembre 2024).
 - [2026.1](1589-mareyeurs-expediteurs.2026.1.publicodes) : 1er janvier 2026, autres employeurs à partir du 17 avril 2026 (avenant du 18 décembre 2025).
 
-La valeur Publicodes est `mareyeurs expéditeurs` ; les règles sont sous `salarié . convention collective . mareyeurs expéditeurs`.
+La valeur Publicodes est `mareyeurs expéditeurs` ; les règles sont sous `paie . convention collective . mareyeurs expéditeurs`.
 
 ## Règles implémentées
 
 - `niveau` : niveau de I à VIII de la grille.
-- `salaire minimum conventionnel` : salaire mensuel de la grille pour 151,67 heures, multiplié par `salarié . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` : salaire mensuel de la grille pour 151,67 heures, multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
 - `niveau hors grille` signale un niveau absent de la grille.
 
 ## Limites

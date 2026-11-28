@@ -3,7 +3,7 @@
 > La version 2026.1 a été supprimée pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
 Modèle `1880-commerce-ameublement`, version `2026.1`, espace de noms
-`salarié . convention collective . commerce de l'ameublement`.
+`paie . convention collective . commerce de l'ameublement`.
 
 Convention collective nationale du négoce de l'ameublement du 31 mai 1995
 (intitulé Légifrance).
@@ -52,4 +52,4 @@ réserve) et le choix de la version applicable restent à la charge de l'applica
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du paritarisme : 0,02 % de la masse salariale brute (article 1er de l'accord du 21 septembre 2010). Le minimum de 50 € et le forfait de 45 € par établissement ne sont pas calculés (KALITEXT000023556576). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du paritarisme : 0,02 % de la masse salariale brute (article 1er de l'accord du 21 septembre 2010). Le minimum de 50 € et le forfait de 45 € par établissement ne sont pas calculés (KALITEXT000023556576). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

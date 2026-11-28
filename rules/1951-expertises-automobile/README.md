@@ -4,7 +4,7 @@
 
 La version `2025.1` modélise l'avenant n° 92 du **19 juin 2025**, applicable au **1er janvier 2025**. L'avenant a été étendu par arrêté du **4 septembre 2025**, publié au Journal officiel du **10 septembre 2025**.
 
-La valeur Publicodes est `expertises automobile` et les règles sont sous `salarié . convention collective . expertises automobile`.
+La valeur Publicodes est `expertises automobile` et les règles sont sous `paie . convention collective . expertises automobile`.
 
 ## Règles implémentées
 
@@ -39,4 +39,4 @@ Les revenus annuels de niveau 1 peuvent être inférieurs au SMIC applicable à 
 
 ## Financement du paritarisme
 
-La révision 2025.2, à la date d'effet de la version 2025.1, ajoute `financement du paritarisme` : les contributions annuelles des employeurs au paritarisme : 0,08 ‰ de la masse salariale et, pour chaque salarié, 1 % du plafond mensuel de la sécurité sociale au 1er janvier (article 14.4 de la convention, KALIARTI000018159482, rédigé par l'avenant n° 25 du 19 décembre 2006). Le montant mensuel est 0,008 % du brut du mois plus un douzième de 1 % du plafond mensuel de l'année, sans proratisation pour un temps partiel ou un mois incomplet ; la contribution due par les non-salariés exerçant l'expertise n'est pas calculée. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2025.2, à la date d'effet de la version 2025.1, ajoute `financement du paritarisme` : les contributions annuelles des employeurs au paritarisme : 0,08 ‰ de la masse salariale et, pour chaque salarié, 1 % du plafond mensuel de la sécurité sociale au 1er janvier (article 14.4 de la convention, KALIARTI000018159482, rédigé par l'avenant n° 25 du 19 décembre 2006). Le montant mensuel est 0,008 % du brut du mois plus un douzième de 1 % du plafond mensuel de l'année, sans proratisation pour un temps partiel ou un mois incomplet ; la contribution due par les non-salariés exerçant l'expertise n'est pas calculée. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

@@ -9,13 +9,13 @@ describe("IDCC 1922 radiodiffusion", () => {
     const version = COMPILED_VERSIONS["1922-radiodiffusion"]?.find((v) => v.version === "2025.2");
     assert.ok(version);
     const rules: Record<string, Rule> = { ...modeleSocial, ...(await version.loadRules()) };
-    const namespace = "salarié . convention collective . radiodiffusion";
+    const namespace = "paie . convention collective . radiodiffusion";
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'radiodiffusion'",
+      "paie . convention collective": "'radiodiffusion'",
       [`${namespace} . indice`]: 200,
-      "salarié . contrat . statut cadre": "non",
-      "salarié . contrat . temps de travail . quotité": "80 %",
+      "paie . contrat . statut cadre": "non",
+      "paie . contrat . temps de travail . quotité": "80 %",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 2105.6);
     assert.equal(engine.evaluate(`${namespace} . prévoyance non cadre`).nodeValue, 0.88);
@@ -29,11 +29,11 @@ describe("IDCC 1922 radiodiffusion", () => {
     assert.ok(version);
     const extension = await version.loadRules();
     const rules: Record<string, Rule> = { ...modeleSocial, ...extension };
-    const namespace = "salarié . convention collective . radiodiffusion";
+    const namespace = "paie . convention collective . radiodiffusion";
     for (const name of Object.keys(extension)) assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'radiodiffusion'",
+      "paie . convention collective": "'radiodiffusion'",
       [`${namespace} . indice`]: 119,
     });
     assert.equal(engine.evaluate(`${namespace} . indice hors grille`).nodeValue, true);

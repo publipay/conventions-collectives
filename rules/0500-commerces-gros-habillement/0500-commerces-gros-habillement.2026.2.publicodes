@@ -24,11 +24,11 @@ sources:
     Avenant du 25 juin 2026 à l'annexe 56 A sur les salaires minima mensuels, étendu par arrêté du 7 septembre 2026 (JORF du 19 septembre 2026). Texte officiel lu sur Légifrance le 22 octobre 2026, montants des règles vérifiés sur ce texte :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054981798
 ---
-salarié . convention collective . commerces de gros habillement:
+paie . convention collective . commerces de gros habillement:
   titre: Commerces de gros de l'habillement, mercerie, chaussure et jouet (IDCC 500)
   valeur: convention collective = 'commerces de gros habillement'
 
-salarié . convention collective . commerces de gros habillement . classification:
+paie . convention collective . commerces de gros habillement . classification:
   titre: Classification
   description: |
     Code de la catégorie, du niveau et de l'échelon de la grille des salaires minima :
@@ -54,7 +54,7 @@ salarié . convention collective . commerces de gros habillement . classificatio
   applicable si: convention collective = 'commerces de gros habillement'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . commerces de gros habillement . salaire minimum conventionnel:
+paie . convention collective . commerces de gros habillement . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: |
     Salaire minimum mensuel conventionnel pour 35 heures par semaine. Il est proratisé
@@ -67,7 +67,7 @@ salarié . convention collective . commerces de gros habillement . salaire minim
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . commerces de gros habillement . grille:
+paie . convention collective . commerces de gros habillement . grille:
   titre: Salaire minimum conventionnel à temps plein
   description: Grille de l'annexe 56/A du 25 juin 2026, applicable à tous les employeurs le 20 septembre 2026.
   applicable si: convention collective = 'commerces de gros habillement'
@@ -113,7 +113,7 @@ salarié . convention collective . commerces de gros habillement . grille:
       alors: 4625 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . commerces de gros habillement . classification hors grille:
+paie . convention collective . commerces de gros habillement . classification hors grille:
   titre: Classification absente de la grille modélisée
   description: La classification saisie n'existe pas dans la grille de l'annexe 56/A du 25 juin 2026.
   applicable si: convention collective = 'commerces de gros habillement'

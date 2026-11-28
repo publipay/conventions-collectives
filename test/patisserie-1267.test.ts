@@ -6,15 +6,15 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1267-patisserie";
 const value = "pâtisserie";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf(revision: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === revision);
   assert.ok(version, revision);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   return { engine, version };
@@ -44,9 +44,9 @@ for (const [revision, grid, validFrom, sourceIds] of [
     const { engine, version } = await engineOf(revision);
     function setSituation(coefficient: number, quota = "100%") {
       engine.setSituation({
-        "salarié . convention collective": `'${value}'`,
+        "paie . convention collective": `'${value}'`,
         [`${namespace} . coefficient`]: coefficient,
-        "salarié . contrat . temps de travail . quotité": quota,
+        "paie . contrat . temps de travail . quotité": quota,
       });
     }
     function minimum() {
@@ -77,7 +77,7 @@ for (const [revision, grid, validFrom, sourceIds] of [
       }
     });
     it("leaves the extension inapplicable for another agreement", () => {
-      engine.setSituation({ "salarié . convention collective": "'non renseigné'", [`${namespace} . coefficient`]: 220 });
+      engine.setSituation({ "paie . convention collective": "'non renseigné'", [`${namespace} . coefficient`]: 220 });
       assert.notEqual(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, grid[220]);
     });
   });

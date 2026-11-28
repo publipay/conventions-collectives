@@ -5,26 +5,26 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const name = "1316-tourisme-social-familial";
-const namespace = "salarié . convention collective . tourisme social et familial";
+const namespace = "paie . convention collective . tourisme social et familial";
 
 const engineFor = async (niveau: string, date: string, quotient = "100%") => {
   const version = COMPILED_VERSIONS[name]?.find((item: { version: string }) => item.version === "2026.3");
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], "tourisme social et familial"],
   } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": "'tourisme social et familial'",
+    "paie . convention collective": "'tourisme social et familial'",
     [`${namespace} . niveau`]: `'${niveau}'`,
     [`${namespace} . date de calcul`]: date,
-    "salarié . contrat . temps de travail . quotité": quotient,
-    "salarié . contrat . statut cadre": "non",
+    "paie . contrat . temps de travail . quotité": quotient,
+    "paie . contrat . statut cadre": "non",
   });
   return engine;
 };

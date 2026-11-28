@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1527-immobilier";
 const value = "immobilier";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.5");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
@@ -26,7 +26,7 @@ const MONTHLY: Record<string, number> = {
 };
 
 function evaluate(rule: string, situation: Record<string, string | number>) {
-  engine.setSituation({ "salarié . convention collective": `'${value}'`, ...situation });
+  engine.setSituation({ "paie . convention collective": `'${value}'`, ...situation });
   return engine.evaluate(`${namespace} . ${rule}`).nodeValue;
 }
 const cents = (n: unknown) => Math.round((n as number) * 100) / 100;
@@ -42,8 +42,8 @@ describe("IDCC 1527 immobilier 2026.5", () => {
     }
   });
   it("prorates the minimum by the working time", () => {
-    assert.equal(cents(evaluate("salaire minimum conventionnel", { [`${namespace} . niveau`]: "'C4'", "salarié . contrat . temps de travail . quotité": "50%" })), 1915.39);
-    assert.equal(cents(evaluate("salaire minimum conventionnel", { [`${namespace} . niveau`]: "'E1'", "salarié . contrat . temps de travail . quotité": "80%" })), 1493.66);
+    assert.equal(cents(evaluate("salaire minimum conventionnel", { [`${namespace} . niveau`]: "'C4'", "paie . contrat . temps de travail . quotité": "50%" })), 1915.39);
+    assert.equal(cents(evaluate("salaire minimum conventionnel", { [`${namespace} . niveau`]: "'E1'", "paie . contrat . temps de travail . quotité": "80%" })), 1493.66);
   });
   it("flags a level absent from the grid", () => {
     assert.equal(evaluate("niveau hors grille", { [`${namespace} . niveau`]: "'E4'" }), true);

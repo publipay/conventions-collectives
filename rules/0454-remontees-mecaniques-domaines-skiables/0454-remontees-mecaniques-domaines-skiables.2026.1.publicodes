@@ -7,18 +7,18 @@ sources:
   - https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000053576535
   - https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053499914
 ---
-salarié . convention collective . remontées mécaniques domaines skiables:
+paie . convention collective . remontées mécaniques domaines skiables:
   titre: Remontées mécaniques et domaines skiables (IDCC 454)
   valeur: convention collective = 'remontées mécaniques domaines skiables'
 
-salarié . convention collective . remontées mécaniques domaines skiables . niveau de rémunération:
+paie . convention collective . remontées mécaniques domaines skiables . niveau de rémunération:
   titre: Niveau de rémunération (NR)
   description: Niveau de rémunération conventionnel compris entre 200 et 409.
   unité: NR
   applicable si: convention collective = 'remontées mécaniques domaines skiables'
   par défaut: 200
 
-salarié . convention collective . remontées mécaniques domaines skiables . salaire minimum horaire conventionnel:
+paie . convention collective . remontées mécaniques domaines skiables . salaire minimum horaire conventionnel:
   titre: Salaire minimum horaire conventionnel
   description: Minimum horaire brut garanti au 1er décembre 2025, à temps plein.
   unité: €/heure
@@ -28,7 +28,7 @@ salarié . convention collective . remontées mécaniques domaines skiables . sa
       - salaire horaire grille > 0 €/heure
   valeur: salaire horaire grille
 
-salarié . convention collective . remontées mécaniques domaines skiables . salaire minimum mensuel conventionnel:
+paie . convention collective . remontées mécaniques domaines skiables . salaire minimum mensuel conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Équivalent du minimum horaire pour 151,67 heures mensuelles, proratisé selon la quotité ; la source fixe un minimum horaire.
   unité: €/mois
@@ -41,7 +41,7 @@ salarié . convention collective . remontées mécaniques domaines skiables . sa
     - 151.67 heures/mois
     - contrat . temps de travail . quotité
 
-salarié . convention collective . remontées mécaniques domaines skiables . salaire horaire grille:
+paie . convention collective . remontées mécaniques domaines skiables . salaire horaire grille:
   titre: Grille horaire au 1er décembre 2025
   unité: €/heure
   applicable si: convention collective = 'remontées mécaniques domaines skiables'
@@ -468,41 +468,41 @@ salarié . convention collective . remontées mécaniques domaines skiables . sa
       alors: 32.8528 €/heure
     - sinon: 0 €/heure
 
-salarié . convention collective . remontées mécaniques domaines skiables . niveau hors grille:
+paie . convention collective . remontées mécaniques domaines skiables . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau fourni ne correspond pas à un NR compris entre 200 et 409.
   applicable si: convention collective = 'remontées mécaniques domaines skiables'
   valeur: salaire horaire grille = 0 €/heure
 
-salarié . convention collective . remontées mécaniques domaines skiables . indemnité compensatrice de panier:
+paie . convention collective . remontées mécaniques domaines skiables . indemnité compensatrice de panier:
   titre: Indemnité compensatrice de panier
   unité: €/mois
   description: Montant conventionnel forfaitaire exposé séparément ; son déclenchement dépend de la situation de travail.
   applicable si: convention collective = 'remontées mécaniques domaines skiables'
   valeur: 7.94 €/mois
 
-salarié . convention collective . remontées mécaniques domaines skiables . indemnité compensatrice d'équipement skis et bâtons:
+paie . convention collective . remontées mécaniques domaines skiables . indemnité compensatrice d'équipement skis et bâtons:
   titre: Indemnité compensatrice d'équipement — skis et bâtons
   unité: €/an
   description: Montant conventionnel exposé séparément ; non ajouté automatiquement au salaire.
   applicable si: convention collective = 'remontées mécaniques domaines skiables'
   valeur: 51.55 €/an
 
-salarié . convention collective . remontées mécaniques domaines skiables . indemnité compensatrice d'équipement chaussures:
+paie . convention collective . remontées mécaniques domaines skiables . indemnité compensatrice d'équipement chaussures:
   titre: Indemnité compensatrice d'équipement — chaussures
   unité: €/an
   description: Montant conventionnel exposé séparément ; non ajouté automatiquement au salaire.
   applicable si: convention collective = 'remontées mécaniques domaines skiables'
   valeur: 30 €/an
 
-salarié . convention collective . remontées mécaniques domaines skiables . prime de langue étrangère:
+paie . convention collective . remontées mécaniques domaines skiables . prime de langue étrangère:
   titre: Prime de langue étrangère
   unité: €/mois
   description: Montant conventionnel exposé séparément ; éligibilité à fournir par l'application.
   applicable si: convention collective = 'remontées mécaniques domaines skiables'
   valeur: 65.10 €/mois
 
-salarié . convention collective . remontées mécaniques domaines skiables . prime d'artificier:
+paie . convention collective . remontées mécaniques domaines skiables . prime d'artificier:
   titre: Prime d'artificier
   unité: €/mois
   description: Montant conventionnel exposé séparément ; éligibilité à fournir par l'application.

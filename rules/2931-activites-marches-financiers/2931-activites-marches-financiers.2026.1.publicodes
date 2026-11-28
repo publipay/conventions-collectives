@@ -8,17 +8,17 @@ sources:
   - "Accord du 9 décembre 2025 relatif à la revalorisation des salaires minima hiérarchiques 2026, texte officiel Légifrance : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000053715956"
   - "Convention collective nationale des activités de marchés financiers du 11 juin 2010, IDCC 2931, texte officiel Légifrance : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000025496787"
 ---
-salarié . convention collective . activités de marchés financiers:
+paie . convention collective . activités de marchés financiers:
   titre: Activités de marchés financiers (IDCC 2931)
   valeur: convention collective = 'activités de marchés financiers'
 
-salarié . convention collective . activités de marchés financiers . catégorie:
+paie . convention collective . activités de marchés financiers . catégorie:
   titre: Catégorie de classification
   description: Catégorie I.A à III.C prévue par le barème des salaires minima hiérarchiques de l'accord du 9 décembre 2025.
   applicable si: convention collective = 'activités de marchés financiers'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . activités de marchés financiers . grille:
+paie . convention collective . activités de marchés financiers . grille:
   titre: Salaire minimum mensuel à temps plein
   description: Barème mensuel des salaires minima hiérarchiques de l'accord du 9 décembre 2025, pour un temps plein.
   applicable si:
@@ -42,7 +42,7 @@ salarié . convention collective . activités de marchés financiers . grille:
       alors: 4389 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . activités de marchés financiers . salaire minimum conventionnel:
+paie . convention collective . activités de marchés financiers . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Salaire minimum mensuel de la catégorie pour un temps plein, proratisé selon la quotité de travail.
   applicable si:
@@ -54,13 +54,13 @@ salarié . convention collective . activités de marchés financiers . salaire m
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . activités de marchés financiers . catégorie hors grille:
+paie . convention collective . activités de marchés financiers . catégorie hors grille:
   titre: Catégorie absente de la grille
   description: La catégorie n'existe pas dans le barème des salaires minima hiérarchiques modélisé.
   applicable si: convention collective = 'activités de marchés financiers'
   valeur: grille = 0 €/mois
 
-salarié . convention collective . activités de marchés financiers . calcul bloqué:
+paie . convention collective . activités de marchés financiers . calcul bloqué:
   titre: Calcul du minimum bloqué
   applicable si: convention collective = 'activités de marchés financiers'
   une de ces conditions:

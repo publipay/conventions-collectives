@@ -6,23 +6,23 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "2583-societes-autoroutes";
 const value = "sociétés autoroutes";
-const ns = `salarié . convention collective . ${value}`;
+const ns = `paie . convention collective . ${value}`;
 
 async function makeEngine(revision: string) {
   const version = COMPILED_VERSIONS[id]?.find((v) => v.version === revision);
   assert.ok(version, revision);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, await version.loadRules());
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
 
 function evaluate(engine: Engine, classe: string | undefined, quota = "100%", rule = "salaire minimum annuel conventionnel") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(classe === undefined ? {} : { [`${ns} . classe`]: `'${classe}'` }),
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
   return engine.evaluate(`${ns} . ${rule}`).nodeValue;
 }

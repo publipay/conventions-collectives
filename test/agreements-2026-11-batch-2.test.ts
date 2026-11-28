@@ -8,10 +8,10 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 async function engineOf(agreement: string, versionName: string, value: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === versionName);
   assert.ok(version, `${agreement} ${versionName}`);
-  const ns = `salarié . convention collective . ${value}`;
+  const ns = `paie . convention collective . ${value}`;
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   const extension = await version.loadRules();
   for (const name of Object.keys(extension)) {
     assert.ok(name === ns || name.startsWith(`${ns} . `), name);
@@ -41,9 +41,9 @@ describe("confiserie, chocolaterie, biscuiterie, détaillants (IDCC 1286)", () =
       assert.equal(version.extension, undefined);
       const evaluate = (coefficient: number, quota = "100%") => {
         engine.setSituation({
-          "salarié . convention collective": `'${value}'`,
+          "paie . convention collective": `'${value}'`,
           [`${ns} . coefficient`]: coefficient,
-          "salarié . contrat . temps de travail . quotité": quota,
+          "paie . contrat . temps de travail . quotité": quota,
         });
         return {
           minimum: cents(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue),
@@ -141,11 +141,11 @@ describe("réseaux de transports publics urbains (IDCC 1424)", () => {
       assert.equal(version.extension, grid.extension);
       const evaluate = (category: string, coefficient: number, months: number, quota = "100%") => {
         engine.setSituation({
-          "salarié . convention collective": `'${value}'`,
+          "paie . convention collective": `'${value}'`,
           [`${ns} . catégorie`]: `'${category}'`,
           [`${ns} . coefficient`]: coefficient,
           [`${ns} . ancienneté dans l'entreprise`]: months,
-          "salarié . contrat . temps de travail . quotité": quota,
+          "paie . contrat . temps de travail . quotité": quota,
         });
         return cents(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue);
       };
@@ -173,7 +173,7 @@ describe("réseaux de transports publics urbains (IDCC 1424)", () => {
       const { engine, ns } = await engineOf(agreement, grid.version, value);
       const outOfGrid = (category: string, coefficient: number) => {
         engine.setSituation({
-          "salarié . convention collective": `'${value}'`,
+          "paie . convention collective": `'${value}'`,
           [`${ns} . catégorie`]: `'${category}'`,
           [`${ns} . coefficient`]: coefficient,
         });
@@ -205,9 +205,9 @@ describe("mareyeurs-expéditeurs (IDCC 1589)", () => {
       assert.equal(version.extension, extension);
       const evaluate = (level: string, quota = "100%") => {
         engine.setSituation({
-          "salarié . convention collective": `'${value}'`,
+          "paie . convention collective": `'${value}'`,
           [`${ns} . niveau`]: `'${level}'`,
-          "salarié . contrat . temps de travail . quotité": quota,
+          "paie . contrat . temps de travail . quotité": quota,
         });
         return cents(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue);
       };
@@ -238,10 +238,10 @@ describe("éditeurs de la presse magazine (IDCC 3225)", () => {
     assert.equal(version.extension, "2024-09-12");
     const evaluate = (group: number, years: number, quota = "100%") => {
       engine.setSituation({
-        "salarié . convention collective": `'${value}'`,
+        "paie . convention collective": `'${value}'`,
         [`${ns} . groupe`]: group,
         [`${ns} . ancienneté dans l'entreprise`]: years,
-        "salarié . contrat . temps de travail . quotité": quota,
+        "paie . contrat . temps de travail . quotité": quota,
       });
       return cents(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue);
     };
@@ -278,10 +278,10 @@ describe("industrie des tuiles et briques (IDCC 1170)", () => {
     const { engine, ns, version } = await engineOf("1170-tuiles-briques", "2024.1", value);
     const set = (classification: string, years = 0, quota = "100%") =>
       engine.setSituation({
-        "salarié . convention collective": `'${value}'`,
+        "paie . convention collective": `'${value}'`,
         [`${ns} . niveau`]: `'${classification}'`,
         [`${ns} . ancienneté dans l'entreprise`]: years,
-        "salarié . contrat . temps de travail . quotité": quota,
+        "paie . contrat . temps de travail . quotité": quota,
       });
     return { engine, ns, version, set };
   }

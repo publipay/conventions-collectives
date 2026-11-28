@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0843-boulangerie-patisserie-artisanale";
 const value = "boulangerie-pâtisserie artisanale";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.6");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -21,10 +21,10 @@ const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }
 
 function setSituation(cadre: "oui" | "non") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . niveau`]: cadre === "oui" ? "'C1'" : "'170'",
-    "salarié . contrat . salaire brut": "2000 €/mois",
-    "salarié . contrat . statut cadre": cadre,
+    "paie . contrat . salaire de base": "2000 €/mois",
+    "paie . contrat . statut cadre": cadre,
   });
 }
 
@@ -40,6 +40,6 @@ describe("IDCC 843 — rente éducation conventionnelle", () => {
 
   it("does not alter the standard social contribution endpoint", () => {
     setSituation("non");
-    assert.equal(engine.evaluate("salarié . cotisations . prévoyances . conventionnelle").nodeValue, 0);
+    assert.equal(engine.evaluate("paie . cotisations . santé . prévoyance . conventionnelle").nodeValue, 0);
   });
 });

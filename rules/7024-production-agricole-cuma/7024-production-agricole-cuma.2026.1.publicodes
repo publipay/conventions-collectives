@@ -28,17 +28,17 @@ sources:
     palier 11 de 271 à 399, palier 12 à partir de 400 sans borne supérieure, Légifrance :
     https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000042949918
 ---
-salarié . convention collective . production agricole et cuma:
+paie . convention collective . production agricole et cuma:
   titre: Production agricole et CUMA (IDCC 7024)
   valeur: convention collective = 'production agricole et cuma'
 
-salarié . convention collective . production agricole et cuma . coefficient:
+paie . convention collective . production agricole et cuma . coefficient:
   titre: Coefficient de l'emploi
   description: Coefficient de l'emploi servant à déterminer le palier salarial national.
   applicable si: convention collective = 'production agricole et cuma'
   par défaut: 0
 
-salarié . convention collective . production agricole et cuma . taux horaire minimum:
+paie . convention collective . production agricole et cuma . taux horaire minimum:
   titre: Taux horaire minimum conventionnel
   description: Minimum horaire brut de l'annexe 1 pour un emploi à temps plein ; le salaire réel doit respecter au moins ce minimum pour les heures rémunérées.
   applicable si: convention collective = 'production agricole et cuma'
@@ -71,7 +71,7 @@ salarié . convention collective . production agricole et cuma . taux horaire mi
       alors: 12.02 €/heure
     - sinon: 0 €/heure
 
-salarié . convention collective . production agricole et cuma . salaire minimum conventionnel:
+paie . convention collective . production agricole et cuma . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: Minimum mensuel calculé à partir du taux horaire conventionnel et des heures contractuelles.
   applicable si: convention collective = 'production agricole et cuma'
@@ -80,7 +80,7 @@ salarié . convention collective . production agricole et cuma . salaire minimum
     - taux horaire minimum
     - contrat . temps de travail
 
-salarié . convention collective . production agricole et cuma . coefficient hors grille:
+paie . convention collective . production agricole et cuma . coefficient hors grille:
   titre: Coefficient absent de la grille modélisée
   description: >-
     Les paliers de l'article 4.5 commencent au coefficient 9 (palier 1) et le palier 12
@@ -88,7 +88,7 @@ salarié . convention collective . production agricole et cuma . coefficient hor
   applicable si: convention collective = 'production agricole et cuma'
   valeur: coefficient < 9
 
-salarié . convention collective . production agricole et cuma . audit paie:
+paie . convention collective . production agricole et cuma . audit paie:
   titre: Éléments conventionnels modélisés et non automatisés
   description: >-
     L'avenant n° 10 modifie les minima horaires ; le présent modèle ne calcule

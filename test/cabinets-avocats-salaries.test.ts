@@ -5,15 +5,15 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "3253-cabinets-avocats-salaries";
-const ns = "salarié . convention collective . cabinets d'avocats salariés";
+const ns = "paie . convention collective . cabinets d'avocats salariés";
 
 async function makeEngine(revision = "2025.2") {
   const version = COMPILED_VERSIONS[id]?.find((v) => v.version === revision);
   assert.ok(version, "IDCC 3253 must be exported");
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], "cabinets d'avocats salariés"],
   } as Rule;
@@ -26,10 +26,10 @@ async function makeEngine(revision = "2025.2") {
 
 function set(engine: Engine, values: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié . convention collective": "'cabinets d'avocats salariés'",
+    "paie . convention collective": "'cabinets d'avocats salariés'",
     [`${ns} . coefficient`]: 300,
     [`${ns} . date de calcul`]: "01/10/2025",
-    "salarié . contrat . statut cadre": "non",
+    "paie . contrat . statut cadre": "non",
     ...values,
   });
 }
@@ -39,7 +39,7 @@ const get = (engine: Engine, rule: string) => engine.evaluate(`${ns} . ${rule}`)
 describe("IDCC 3253 — salariés des cabinets d'avocats", () => {
   it("applies the sourced monthly minimum and prorates once", async () => {
     const engine = await makeEngine();
-    set(engine, { [`${ns} . coefficient`]: 300, "salarié . contrat . temps de travail . quotité": "50%" });
+    set(engine, { [`${ns} . coefficient`]: 300, "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(get(engine, "salaire minimum conventionnel").nodeValue, 1195);
   });
 
@@ -74,7 +74,7 @@ describe("IDCC 3253 — salariés des cabinets d'avocats", () => {
 // KALIARTI000047865926), 0.06 % of the gross salaries capped at the social security ceiling.
 describe("IDCC 3253 — 2025.2, joint bodies contribution", () => {
   const joint = "financement du paritarisme";
-  const employer = (engine: Engine) => engine.evaluate("salarié . cotisations . employeur").nodeValue as number;
+  const employer = (engine: Engine) => engine.evaluate("paie . cotisations . total employeur").nodeValue as number;
 
   it("cites the accord and keeps the 2025.2 date", () => {
     const version = COMPILED_VERSIONS[id]?.find((v) => v.version === "2025.2");
@@ -85,7 +85,7 @@ describe("IDCC 3253 — 2025.2, joint bodies contribution", () => {
   it("charges 0.06 % of the gross salary, capped at the ceiling, and adds it to the employer contributions", async () => {
     const engine = await makeEngine("2025.2");
     for (const [gross, expected] of [[3000, 1.8], [8000, 2.4]] as const) {
-      const values = { "salarié . contrat . salaire brut": `${gross} €/mois` };
+      const values = { "paie . contrat . salaire de base": `${gross} €/mois` };
       set(engine, { ...values, [`${ns} . ${joint}`]: 0 });
       const without = employer(engine);
       set(engine, values);
@@ -97,7 +97,7 @@ describe("IDCC 3253 — 2025.2, joint bodies contribution", () => {
 
   it("does not apply to another agreement", async () => {
     const engine = await makeEngine("2025.2");
-    set(engine, { "salarié . convention collective": "'droit commun'" });
+    set(engine, { "paie . convention collective": "'droit commun'" });
     assert.equal(get(engine, joint).nodeValue, null);
   });
 });
@@ -106,7 +106,7 @@ describe("IDCC 3253 — 2025.2, joint bodies contribution", () => {
 // 0.35 % of the gross payroll for the entities of 1 to 299 employees, on top of the legal
 // contribution (0.55 % below 11 employees, 1 % from 11).
 describe("IDCC 3253 — 2026.2, conventional training contribution", () => {
-  const formation = "salarié . cotisations . formation professionnelle";
+  const formation = "paie . cotisations . autres employeur . formation professionnelle";
   const conventional = `${ns} . formation professionnelle conventionnelle`;
   const amount = (engine: Engine, rule = formation) =>
     Math.round((engine.evaluate(rule).nodeValue as number) * 100) / 100;
@@ -121,7 +121,7 @@ describe("IDCC 3253 — 2026.2, conventional training contribution", () => {
     const engine = await makeEngine("2026.2");
     // 3 000 € × (0.55 % + 0.35 %), 3 000 € × (1 % + 0.35 %), 3 000 € × 1 %.
     for (const [effectif, expected] of [[5, 27], [50, 40.5], [299, 40.5], [300, 30]] as const) {
-      set(engine, { "salarié . contrat . salaire brut": "3000 €/mois", "entreprise . salariés . effectif": effectif });
+      set(engine, { "paie . contrat . salaire de base": "3000 €/mois", "paie . employeur . effectif": effectif });
       const total = amount(engine) + (amount(engine, conventional) || 0);
       assert.equal(Math.round(total * 100) / 100, expected, `effectif ${effectif}`);
     }
@@ -129,8 +129,8 @@ describe("IDCC 3253 — 2026.2, conventional training contribution", () => {
 
   it("adds it to the employer contributions, besides the joint bodies contribution", async () => {
     const engine = await makeEngine("2026.2");
-    const values = { "salarié . contrat . salaire brut": "3000 €/mois", "entreprise . salariés . effectif": 20 };
-    const employer = "salarié . cotisations . employeur";
+    const values = { "paie . contrat . salaire de base": "3000 €/mois", "paie . employeur . effectif": 20 };
+    const employer = "paie . cotisations . total employeur";
     set(engine, { ...values, [conventional]: 0 });
     const without = amount(engine, employer);
     set(engine, values);
@@ -141,7 +141,7 @@ describe("IDCC 3253 — 2026.2, conventional training contribution", () => {
 
   it("does not alter the formation contribution of another agreement", async () => {
     const engine = await makeEngine("2026.2");
-    set(engine, { "salarié . convention collective": "'droit commun'", "salarié . contrat . salaire brut": "3000 €/mois", "entreprise . salariés . effectif": 50 });
+    set(engine, { "paie . convention collective": "'droit commun'", "paie . contrat . salaire de base": "3000 €/mois", "paie . employeur . effectif": 50 });
     assert.equal(amount(engine), 30);
   });
 });

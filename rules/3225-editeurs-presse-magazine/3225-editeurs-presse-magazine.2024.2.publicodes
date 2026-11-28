@@ -21,32 +21,32 @@ sources:
     ajouté pour ces années. Texte lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000053721776
 ---
-salarié . convention collective . presse magazine:
+paie . convention collective . presse magazine:
   titre: Éditeurs de la presse magazine, employés et cadres (IDCC 3225)
   valeur: convention collective = 'presse magazine'
 
-salarié . convention collective . presse magazine . groupe:
+paie . convention collective . presse magazine . groupe:
   titre: Groupe de classification
   description: Groupes 1 à 5 pour les employés, 6 à 9 pour les cadres.
   applicable si: convention collective = 'presse magazine'
   unité: unité
   par défaut: 0
 
-salarié . convention collective . presse magazine . ancienneté dans l'entreprise:
+paie . convention collective . presse magazine . ancienneté dans l'entreprise:
   titre: Ancienneté dans l'entreprise
   description: Ancienneté retenue par le barème, avec des paliers à 3, 6 et 10 ans.
   applicable si: convention collective = 'presse magazine'
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . presse magazine . salaire minimum conventionnel:
+paie . convention collective . presse magazine . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum brut à temps plein du barème, proratisé selon la quotité de travail.
   applicable si: convention collective = 'presse magazine'
   unité: €/mois
   valeur: barème * contrat . temps de travail . quotité
 
-salarié . convention collective . presse magazine . barème:
+paie . convention collective . presse magazine . barème:
   titre: Minimum brut à temps plein
   applicable si: convention collective = 'presse magazine'
   unité: €/mois
@@ -143,12 +143,12 @@ salarié . convention collective . presse magazine . barème:
           - sinon: 3490.51 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . presse magazine . groupe hors grille:
+paie . convention collective . presse magazine . groupe hors grille:
   titre: Groupe absent du barème
   applicable si: convention collective = 'presse magazine'
   valeur: barème = 0 €/mois
 
-salarié . convention collective . presse magazine . formation professionnelle conventionnelle:
+paie . convention collective . presse magazine . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle mutualisée de formation professionnelle des entreprises de 11
@@ -158,24 +158,24 @@ salarié . convention collective . presse magazine . formation professionnelle c
   applicable si: convention collective = 'presse magazine'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - taux
 
-salarié . convention collective . presse magazine . formation professionnelle conventionnelle . taux:
+paie . convention collective . presse magazine . formation professionnelle conventionnelle . taux:
   variations:
-    - si: date < 01/01/2026
+    - si: paie . date < 01/01/2026
       alors: 0%
-    - si: date >= 01/01/2029
+    - si: paie . date >= 01/01/2029
       alors: 0%
-    - si: entreprise . salariés . effectif >= 50
+    - si: paie . employeur . effectif >= 50
       alors: 0.4%
-    - si: entreprise . salariés . effectif >= 11
+    - si: paie . employeur . effectif >= 11
       alors: 0.1%
     - sinon: 0%
 
-salarié . convention collective . presse magazine . cotisations employeur avec formation conventionnelle:
+paie . convention collective . presse magazine . cotisations employeur avec formation conventionnelle:
   applicable si: convention collective = 'presse magazine'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - formation professionnelle conventionnelle

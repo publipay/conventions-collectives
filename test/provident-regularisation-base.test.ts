@@ -17,9 +17,9 @@ import Engine, { type Rule } from "publicodes";
 import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
-const BASE = "salarié . cotisations . assiette . sans prévoyance";
-const CEILING = "salarié . temps de travail . plafond sécurité sociale";
-const CONVENTIONAL = "salarié . cotisations . prévoyances . conventionnelle";
+const BASE = "paie . assiettes . cotisations . sans prévoyance";
+const CEILING = "paie . assiettes . plafond sécurité sociale";
+const CONVENTIONAL = "paie . cotisations . santé . prévoyance . conventionnelle";
 
 type Case = {
   model: string;
@@ -32,9 +32,9 @@ type Case = {
   employee: number;
 };
 
-const ns = (value: string) => `salarié . convention collective . ${value}`;
-const nonExecutive = { "salarié . contrat . statut cadre": "non" };
-const executive = { "salarié . contrat . statut cadre": "oui" };
+const ns = (value: string) => `paie . convention collective . ${value}`;
+const nonExecutive = { "paie . contrat . statut cadre": "non" };
+const executive = { "paie . contrat . statut cadre": "oui" };
 
 const CASES: Case[] = [
   // 0,62 % within 4 ceilings, 60 % employer, 40 % employee.
@@ -103,8 +103,8 @@ async function engineOf(model: string, versionName: string, value: string) {
   const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === versionName);
   assert.ok(version, `${model} ${versionName}`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
@@ -117,18 +117,18 @@ const date = (iso: string) => iso.split("-").reverse().join("/");
 
 describe("agreements' provident tranches on the regularised base and ceiling", () => {
   for (const c of CASES) {
-    const label = `${c.model} ${c.version}${c.situation?.["salarié . contrat . statut cadre"] === "oui" ? " (executive)" : ""}`;
+    const label = `${c.model} ${c.version}${c.situation?.["paie . contrat . statut cadre"] === "oui" ? " (executive)" : ""}`;
     it(`${label}: follows the base and the ceiling it is given`, async () => {
       const { version, engine } = await engineOf(c.model, c.version, c.value);
       engine.setSituation({
-        date: date(version.validFrom),
-        "salarié . convention collective": `'${c.value}'`,
-        "salarié . contrat . salaire brut": "2500 €/mois",
+        "paie . date": date(version.validFrom),
+        "paie . convention collective": `'${c.value}'`,
+        "paie . contrat . salaire de base": "2500 €/mois",
         ...c.situation,
         [BASE]: "30000 €/mois",
         [CEILING]: "10000 €/mois",
       });
-      const rules = c.rules ?? { employer: `${CONVENTIONAL} . employeur`, employee: `${CONVENTIONAL} . salarié` };
+      const rules = c.rules ?? { employer: `${CONVENTIONAL} . part employeur`, employee: `${CONVENTIONAL} . part salarié` };
       assert.equal(cents(engine.evaluate(rules.employer).nodeValue), c.employer, "employer");
       assert.equal(cents(engine.evaluate(rules.employee).nodeValue), c.employee, "employee");
     });

@@ -5,7 +5,7 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "1431-optique-lunetterie-detail";
-const ns = "salarié . convention collective . optique-lunetterie de détail";
+const ns = "paie . convention collective . optique-lunetterie de détail";
 
 async function makeEngine() {
   const version = COMPILED_VERSIONS[id]?.find((candidate) => candidate.version === "2024.4");
@@ -14,8 +14,8 @@ async function makeEngine() {
   assert.ok(version.sources.some((source) => source.includes("KALIARTI000039748563")));
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "optique-lunetterie de détail"] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "optique-lunetterie de détail"] } as Rule;
   Object.assign(rules, extension);
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
@@ -23,13 +23,13 @@ async function makeEngine() {
 type Options = { seniority?: number; quotité?: string; cadre?: boolean };
 
 const situation = (coefficient: string, { seniority = 0, quotité = "100%", cadre = false }: Options = {}) => ({
-  salarié: "oui",
+  "paie": "oui",
  
-  "salarié . convention collective": "'optique-lunetterie de détail'",
+  "paie . convention collective": "'optique-lunetterie de détail'",
   [`${ns} . coefficient`]: `'${coefficient}'`,
   [`${ns} . ancienneté entreprise`]: `${seniority} an`,
-  "salarié . contrat . temps de travail . quotité": quotité,
-  "salarié . contrat . statut cadre": cadre ? "oui" : "non",
+  "paie . contrat . temps de travail . quotité": quotité,
+  "paie . contrat . statut cadre": cadre ? "oui" : "non",
 });
 
 describe("IDCC 1431 — 2024.4", () => {
@@ -88,7 +88,7 @@ describe("IDCC 1431 — 2024.4", () => {
 
   it("keeps the non-cadre pension plan", async () => {
     const engine = await makeEngine();
-    engine.setSituation({ ...situation("1.1"), "salarié . contrat . salaire brut": "5000 €/mois" });
+    engine.setSituation({ ...situation("1.1"), "paie . contrat . salaire de base": "5000 €/mois" });
     assert.equal(engine.evaluate(`${ns} . prévoyance . employeur`).nodeValue, 16.8);
     assert.equal(engine.evaluate(`${ns} . prévoyance . salarié`).nodeValue, 11.2);
   });

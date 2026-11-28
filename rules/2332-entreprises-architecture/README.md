@@ -15,7 +15,7 @@ Le minimum mensuel brut à temps plein est calculé comme le maximum entre :
 - le coefficient hiérarchique multiplié par la valeur du point ;
 - le plancher mensuel de **1 945 € en zone 1** ou **1 892 € en zone 2**.
 
-L'accord fixe une valeur du point de **9,13 € en zone 1** (Ain, Isère, Rhône, Savoie et Haute-Savoie) et **9,02 € en zone 2** (Ardèche, Drôme et Loire). Le résultat est proratisé une seule fois par `salarié . contrat . temps de travail . quotité`.
+L'accord fixe une valeur du point de **9,13 € en zone 1** (Ain, Isère, Rhône, Savoie et Haute-Savoie) et **9,02 € en zone 2** (Ardèche, Drôme et Loire). Le résultat est proratisé une seule fois par `paie . contrat . temps de travail . quotité`.
 
 La zone et le coefficient sont des données d'entrée : les intitulés d'emploi et le classement ne sont pas déduits automatiquement. Une zone absente de l'accord est signalée par `zone hors accord` et retourne zéro.
 
@@ -93,4 +93,4 @@ Les identifiants KALITEXT des accords et leurs arrêtés d'extension sont listé
 
 ## Financement du paritarisme
 
-La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `financement du paritarisme` : la cotisation annuelle des employeurs au fonds du paritarisme : 0,11 % de la masse salariale brute de l'année précédente (article XV.4.2 de la convention, rédigé par l'avenant du 16 novembre 2023, KALITEXT000048954007, étendu par arrêté du 22 mars 2024). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `financement du paritarisme` : la cotisation annuelle des employeurs au fonds du paritarisme : 0,11 % de la masse salariale brute de l'année précédente (article XV.4.2 de la convention, rédigé par l'avenant du 16 novembre 2023, KALITEXT000048954007, étendu par arrêté du 22 mars 2024). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle n'est pas calculée.

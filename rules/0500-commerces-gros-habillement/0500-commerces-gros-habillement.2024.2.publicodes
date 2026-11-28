@@ -23,11 +23,11 @@ sources:
     sont saisies par un code sans espace (E-IA pour « employés I A », AM-VIA pour « agents de
     maîtrise VI A », C-IA pour « cadres I A »).
 ---
-salarié . convention collective . commerces de gros habillement:
+paie . convention collective . commerces de gros habillement:
   titre: Commerces de gros de l'habillement, mercerie, chaussure et jouet (IDCC 500)
   valeur: convention collective = 'commerces de gros habillement'
 
-salarié . convention collective . commerces de gros habillement . classification:
+paie . convention collective . commerces de gros habillement . classification:
   titre: Classification
   description: |
     Code de la catégorie, du niveau et de l'échelon de la grille des salaires minima :
@@ -53,7 +53,7 @@ salarié . convention collective . commerces de gros habillement . classificatio
   applicable si: convention collective = 'commerces de gros habillement'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . commerces de gros habillement . salaire minimum conventionnel:
+paie . convention collective . commerces de gros habillement . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: |
     Salaire minimum mensuel conventionnel pour 35 heures par semaine. Il est proratisé
@@ -66,7 +66,7 @@ salarié . convention collective . commerces de gros habillement . salaire minim
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . commerces de gros habillement . grille:
+paie . convention collective . commerces de gros habillement . grille:
   titre: Salaire minimum conventionnel à temps plein
   description: Grille de l'avenant n° 56 A du 26 novembre 2024, applicable au 1er décembre 2024.
   applicable si: convention collective = 'commerces de gros habillement'
@@ -112,7 +112,7 @@ salarié . convention collective . commerces de gros habillement . grille:
       alors: 4579 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . commerces de gros habillement . classification hors grille:
+paie . convention collective . commerces de gros habillement . classification hors grille:
   titre: Classification absente de la grille modélisée
   description: La classification saisie n'existe pas dans la grille de l'avenant n° 56 A.
   applicable si: convention collective = 'commerces de gros habillement'

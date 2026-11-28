@@ -17,22 +17,22 @@ async function engineOf(model: string, revision: string, value: string) {
   const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === revision);
   assert.ok(version, `${model} ${revision}`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
   Object.assign(rules, await version.loadRules());
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   return (situation: Record<string, string>) => {
-    engine.setSituation({ "salarié . convention collective": `'${value}'`, ...situation });
-    return engine.evaluate(`salarié . convention collective . ${value} . congés payés . jours supplémentaires`).nodeValue;
+    engine.setSituation({ "paie . convention collective": `'${value}'`, ...situation });
+    return engine.evaluate(`paie . convention collective . ${value} . congés payés . jours supplémentaires`).nodeValue;
   };
 }
 
 describe("Syntec seniority days (1486 revision 2026.5)", async () => {
   const days = await engineOf("1486-syntec", "2026.7", "syntec");
-  const at = (years: number) => days({ "salarié . convention collective . syntec . congés payés . ancienneté": `${years} an` });
+  const at = (years: number) => days({ "paie . convention collective . syntec . congés payés . ancienneté": `${years} an` });
 
   it("grants 1 to 4 jours ouvrés after 5, 10, 15 and 20 years", () => {
     assert.deepEqual([0, 4, 5, 9, 10, 14, 15, 19, 20, 30].map(at), [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]);
@@ -43,7 +43,7 @@ describe("Commerce alimentaire seniority days (2216 revisions 2025.2 and 2026.6)
   for (const revision of ["2025.2", "2026.6"]) {
     const days = await engineOf("2216-commerce-detail-gros-predominance-alimentaire", revision, "commerce alimentaire");
     const at = (years: number) =>
-      days({ "salarié . convention collective . commerce alimentaire . congés payés . ancienneté": `${years} an` });
+      days({ "paie . convention collective . commerce alimentaire . congés payés . ancienneté": `${years} an` });
 
     it(`grants 1 to 3 days after 10, 15 and 20 years (${revision})`, () => {
       assert.deepEqual([0, 9, 10, 14, 15, 19, 20, 40].map(at), [0, 0, 1, 1, 2, 2, 3, 3]);
@@ -53,7 +53,7 @@ describe("Commerce alimentaire seniority days (2216 revisions 2025.2 and 2026.6)
 
 describe("Banque 26th day (2120 revision 2026.4)", async () => {
   const days = await engineOf("2120-banque", "2026.4", "banque");
-  const rule = "salarié . convention collective . banque . congés payés . période de référence complète";
+  const rule = "paie . convention collective . banque . congés payés . période de référence complète";
 
   it("grants one jour ouvré for a complete reference period only", () => {
     assert.equal(days({ [rule]: "oui" }), 1);
@@ -64,7 +64,7 @@ describe("Banque 26th day (2120 revision 2026.4)", async () => {
 
 describe("Métallurgie extra days (3248 revision 2026.6)", async () => {
   const days = await engineOf("3248-metallurgie", "2026.6", "métallurgie");
-  const ns = "salarié . convention collective . métallurgie . congés payés";
+  const ns = "paie . convention collective . métallurgie . congés payés";
   const at = (seniority: number, age: number, packageOrDirector = false) =>
     days({
       [`${ns} . ancienneté`]: `${seniority} an`,
@@ -92,7 +92,7 @@ describe("Métallurgie extra days (3248 revision 2026.6)", async () => {
 describe("HCR conventional days (1979 revisions 2024.7 and 2026.6)", async () => {
   for (const revision of ["2024.7", "2026.6"]) {
     const days = await engineOf("1979-hotels-cafes-restaurants", revision, "hôtels cafés restaurants");
-    const rule = "salarié . convention collective . hôtels cafés restaurants . congés payés . congé légal";
+    const rule = "paie . convention collective . hôtels cafés restaurants . congés payés . congé légal";
 
     it(`grants 6 jours ouvrables a year after a month of work (${revision})`, () => {
       assert.equal(days({ [rule]: "30 jour" }), 6);

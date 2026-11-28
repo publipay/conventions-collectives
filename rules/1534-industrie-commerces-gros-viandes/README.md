@@ -2,7 +2,7 @@
 
 > La version 2026.1 a été supprimée pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2026.1 entre en vigueur le 1er février 2026. Il est fondé sur l’avenant n° 100 du 12 février 2026 relatif à la revalorisation des salaires minima au 1er février 2026 et de la prime à l’obtention d’un CQP, étendu par arrêté du 20 mai 2026 (JORF n° 0131 du 6 juin 2026, texte n° 88, NOR TRST2612791A), cités dans ses métadonnées. La valeur Publicodes est `industrie et commerces en gros des viandes` ; les règles sont sous `salarié . convention collective . industrie et commerces en gros des viandes`.
+Le fichier 2026.1 entre en vigueur le 1er février 2026. Il est fondé sur l’avenant n° 100 du 12 février 2026 relatif à la revalorisation des salaires minima au 1er février 2026 et de la prime à l’obtention d’un CQP, étendu par arrêté du 20 mai 2026 (JORF n° 0131 du 6 juin 2026, texte n° 88, NOR TRST2612791A), cités dans ses métadonnées. La valeur Publicodes est `industrie et commerces en gros des viandes` ; les règles sont sous `paie . convention collective . industrie et commerces en gros des viandes`.
 
 La convention collective nationale des entreprises de l’industrie et des commerces en gros des viandes du 20 février 1969 (brochure 3179) couvre les entreprises relevant de l’IDCC 1534. Elle ne couvre pas les industries de la salaison, charcuterie et conserves de viandes (IDCC 1586).
 
@@ -13,7 +13,7 @@ La convention collective nationale des entreprises de l’industrie et des comme
   - `V.1` à `VII.3` pour les techniciens et agents de maîtrise ;
   - `VIII.1` à `X.3` pour les cadres.
 - `salaire minimum conventionnel . grille` donne le salaire de base mensuel minimum des 30 positions, pour 35 heures par semaine, de 1 835 € (`I.1`) à 6 361 € (`X.3`).
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, `IV.2` vaut 2 050 € à temps complet et 1 025 € à mi-temps.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, `IV.2` vaut 2 050 € à temps complet et 1 025 € à mi-temps.
 - `niveau hors grille` signale un niveau ou un échelon absent des 30 positions. La grille retourne alors `0 €/mois` et l’application doit traiter l’anomalie.
 
 Les positions `I.1` à `I.3` (de 1 835 € à 1 859 €) sont inférieures au SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 : l’application doit retenir le plus élevé des deux montants.
@@ -28,4 +28,4 @@ Les positions `I.1` à `I.3` (de 1 835 € à 1 859 €) sont inférieures au SM
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : les contributions annuelles des employeurs de 0,1 % des rémunérations soumises à cotisations pour le financement du paritarisme et 0,01 % pour la politique emploi-formation de la CPNEFP, soit 0,11 % (article 4 de l'accord du 10 février 2021, KALITEXT000043925608, étendu par arrêté du 17 septembre 2021). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : les contributions annuelles des employeurs de 0,1 % des rémunérations soumises à cotisations pour le financement du paritarisme et 0,01 % pour la politique emploi-formation de la CPNEFP, soit 0,11 % (article 4 de l'accord du 10 février 2021, KALITEXT000043925608, étendu par arrêté du 17 septembre 2021). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

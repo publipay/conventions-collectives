@@ -5,25 +5,25 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const name = "3203-structures-associatives-peche";
-const namespace = "salarié . convention collective . structures associatives de pêche de loisir et de protection du milieu aquatique";
+const namespace = "paie . convention collective . structures associatives de pêche de loisir et de protection du milieu aquatique";
 
 async function engineFor(positionnement: string, quotité = 1, revision = "2026.3", situation: Record<string, string> = {}) {
   const version = COMPILED_VERSIONS[name]?.find((candidate) => candidate.version === revision);
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], "structures associatives de pêche de loisir et de protection du milieu aquatique"],
   } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": "'structures associatives de pêche de loisir et de protection du milieu aquatique'",
+    "paie . convention collective": "'structures associatives de pêche de loisir et de protection du milieu aquatique'",
     [`${namespace} . niveau et échelon`]: `'${positionnement}'`,
-    "salarié . contrat . statut cadre": "non",
-    "salarié . contrat . temps de travail . quotité": `${quotité * 100}%`,
+    "paie . contrat . statut cadre": "non",
+    "paie . contrat . temps de travail . quotité": `${quotité * 100}%`,
     ...situation,
   });
   return { engine, version };
@@ -54,8 +54,8 @@ describe("IDCC 3203 — 2026.3 minimum salaries", () => {
 
   it("is isolated from another convention and does not redefine payroll endpoints", async () => {
     const { engine } = await engineFor("I");
-    engine.setSituation({ "salarié . convention collective": "'boyauderie'" });
+    engine.setSituation({ "paie . convention collective": "'boyauderie'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
-    assert.equal(engine.evaluate("salarié . convention collective").nodeValue, "boyauderie");
+    assert.equal(engine.evaluate("paie . convention collective").nodeValue, "boyauderie");
   });
 });

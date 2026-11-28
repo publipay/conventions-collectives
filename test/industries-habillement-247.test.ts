@@ -6,18 +6,18 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0247-industries-habillement";
 const value = "industries habillement";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.2");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function setSituation(situation: Record<string, string>) {
-  engine.setSituation({ "salarié . convention collective": `'${value}'`, ...situation });
+  engine.setSituation({ "paie . convention collective": `'${value}'`, ...situation });
 }
 function amount(rule = "salaire minimum conventionnel") {
   const result = engine.evaluate(`${namespace} . ${rule}`).nodeValue;
@@ -35,7 +35,7 @@ describe("IDCC 247 — industries de l'habillement 2026.1", () => {
   it("calculates the worker monthly minimum and part-time prorating", () => {
     setSituation({ [`${namespace} . annexe`]: "'ouvriers'", [`${namespace} . niveau`]: "'I.1'" });
     assert.equal(amount(), 1833);
-    setSituation({ [`${namespace} . annexe`]: "'ouvriers'", [`${namespace} . niveau`]: "'III.2'", "salarié . contrat . temps de travail . quotité": "50%" });
+    setSituation({ [`${namespace} . annexe`]: "'ouvriers'", [`${namespace} . niveau`]: "'III.2'", "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(amount(), 958.5);
   });
 
@@ -56,7 +56,7 @@ describe("IDCC 247 — industries de l'habillement 2026.1", () => {
     setSituation({ [`${namespace} . annexe`]: "'ouvriers'", [`${namespace} . niveau`]: "'VII.1'" });
     assert.equal(amount(), 0);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, true);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue, null);
   });

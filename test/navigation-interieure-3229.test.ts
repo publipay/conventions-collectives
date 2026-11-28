@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3229-navigation-interieure";
 const value = "navigation intérieure";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const versions = COMPILED_VERSIONS[agreement];
 assert.ok(versions);
 const version = versions.find((entry) => entry.version === "2026.2");
@@ -17,17 +17,17 @@ for (const name of Object.keys(extension)) {
   assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
   assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
 }
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...new Set([...choice["une possibilité"], value])] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...new Set([...choice["une possibilité"], value])] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function evaluate(classification: string, rule = "salaire minimum annuel conventionnel", quota?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . classification`]: `'${classification}'`,
-    "salarié . contrat . statut cadre": "non",
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
+    "paie . contrat . statut cadre": "non",
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
   });
   return engine.evaluate(`${namespace} . ${rule}`).nodeValue;
 }
@@ -449,7 +449,7 @@ describe("IDCC 3229 — 2026.2 complete annex grids", () => {
   it("is inapplicable outside the agreement and keeps the audit marker", () => {
     evaluate("matelot — 0 à 3 ans");
     assert.equal(engine.evaluate(`${namespace} . audit paie`).nodeValue, false);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel`).nodeValue, null);
   });
 });

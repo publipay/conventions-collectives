@@ -26,27 +26,27 @@ sources:
     ». Texte lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000043793148
 ---
-salarié . convention collective . organismes de tourisme:
+paie . convention collective . organismes de tourisme:
   titre: Organismes de tourisme (IDCC 1909)
   valeur: convention collective = 'organismes de tourisme'
 
-salarié . convention collective . organismes de tourisme . niveau:
+paie . convention collective . organismes de tourisme . niveau:
   titre: Niveau de classification
   description: Niveau 1.1/1.2 à 3.3 de la grille de l'accord n° 48 relatif à la valeur du point.
   applicable si: convention collective = 'organismes de tourisme'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . organismes de tourisme . date de calcul:
+paie . convention collective . organismes de tourisme . date de calcul:
   titre: Date de calcul
   description: Date à laquelle le salaire minimum conventionnel est vérifié.
   applicable si: convention collective = 'organismes de tourisme'
   par défaut: 01/01/1900
 
-salarié . convention collective . organismes de tourisme . accord applicable:
+paie . convention collective . organismes de tourisme . accord applicable:
   applicable si: convention collective = 'organismes de tourisme'
   valeur: date de calcul >= 01/01/2026
 
-salarié . convention collective . organismes de tourisme . grille:
+paie . convention collective . organismes de tourisme . grille:
   titre: Salaire minimum mensuel à temps plein
   description: Salaire minimum mensuel correspondant à l'indice plancher du niveau, pour la valeur du point applicable.
   applicable si:
@@ -111,7 +111,7 @@ salarié . convention collective . organismes de tourisme . grille:
           - sinon: 4281.53 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . organismes de tourisme . salaire minimum conventionnel:
+paie . convention collective . organismes de tourisme . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Salaire minimum mensuel du niveau, proratisé selon la quotité de travail.
   applicable si:
@@ -124,13 +124,13 @@ salarié . convention collective . organismes de tourisme . salaire minimum conv
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . organismes de tourisme . niveau hors grille:
+paie . convention collective . organismes de tourisme . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau n'existe pas dans la grille des salaires minima de l'accord n° 48.
   applicable si: convention collective = 'organismes de tourisme'
   valeur: grille = 0 €/mois
 
-salarié . convention collective . organismes de tourisme . prévoyance:
+paie . convention collective . organismes de tourisme . prévoyance:
   titre: Prévoyance conventionnelle
   description: Cotisations du régime de prévoyance conventionnel de base. Pour les non-cadres, le taux employeur est de 0,86 % sur les tranches 1 et 2. Pour les cadres, il est de 1,74 % sur la tranche 1 et 2,87 % sur la tranche 2. La tranche 2, que l'accord ne définit pas, est celle de l'Agirc-Arrco, d'un à huit plafonds de la sécurité sociale. Le régime de base est financé par l'employeur ; les garanties et cotisations complémentaires restent contractuelles.
   applicable si: convention collective = 'organismes de tourisme'
@@ -138,15 +138,15 @@ salarié . convention collective . organismes de tourisme . prévoyance:
     - employeur
     - salarié
 
-salarié . convention collective . organismes de tourisme . prévoyance . employeur:
+paie . convention collective . organismes de tourisme . prévoyance . employeur:
   applicable si: convention collective = 'organismes de tourisme'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
   variations:
     - si: contrat . statut cadre = oui
       alors:
         barème:
-          assiette: salarié . cotisations . assiette . sans prévoyance
-          multiplicateur: salarié . temps de travail . plafond sécurité sociale
+          assiette: paie . assiettes . cotisations . sans prévoyance
+          multiplicateur: paie . assiettes . plafond sécurité sociale
           tranches:
             - taux: 1.74%
               plafond: 1
@@ -154,20 +154,20 @@ salarié . convention collective . organismes de tourisme . prévoyance . employ
               plafond: 8
     - sinon:
         barème:
-          assiette: salarié . cotisations . assiette . sans prévoyance
-          multiplicateur: salarié . temps de travail . plafond sécurité sociale
+          assiette: paie . assiettes . cotisations . sans prévoyance
+          multiplicateur: paie . assiettes . plafond sécurité sociale
           tranches:
             - taux: 0.86%
               plafond: 1
             - taux: 0.86%
               plafond: 8
 
-salarié . convention collective . organismes de tourisme . prévoyance . salarié:
+paie . convention collective . organismes de tourisme . prévoyance . salarié:
   applicable si: convention collective = 'organismes de tourisme'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
   valeur: 0 €/mois
 
-salarié . convention collective . organismes de tourisme . formation professionnelle conventionnelle:
+paie . convention collective . organismes de tourisme . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle de formation professionnelle : 0,45 % de la masse salariale
@@ -176,18 +176,18 @@ salarié . convention collective . organismes de tourisme . formation profession
   applicable si: convention collective = 'organismes de tourisme'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - taux
 
-salarié . convention collective . organismes de tourisme . formation professionnelle conventionnelle . taux:
+paie . convention collective . organismes de tourisme . formation professionnelle conventionnelle . taux:
   variations:
-    - si: entreprise . salariés . effectif >= 11
+    - si: paie . employeur . effectif >= 11
       alors: 0.40%
     - sinon: 0.45%
 
-salarié . convention collective . organismes de tourisme . cotisations employeur avec formation conventionnelle:
+paie . convention collective . organismes de tourisme . cotisations employeur avec formation conventionnelle:
   applicable si: convention collective = 'organismes de tourisme'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - formation professionnelle conventionnelle

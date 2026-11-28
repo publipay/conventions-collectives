@@ -6,22 +6,22 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "3221-agences-presse";
 const value = "agences de presse";
-const ns = `salarié . convention collective . ${value}`;
+const ns = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[id]?.find((entry: { version: string }) => entry.version === "2026.2");
 assert.ok(version, "IDCC 3221 must be exported");
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 const grid = { 1: 1873.86, 2: 1905.5, 3: 1929.1, 4: 1995.02, 5: 2142.63, 6: 2272.02, 7: 2500.03, 8: 2888.55, 9: 3260.89 } as const;
 function set(group: string, date = "11/10/2026", scope = "non", quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${ns} . groupe`]: `'${group}'`,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 const minimum = () => engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue;
@@ -45,7 +45,7 @@ describe("IDCC 3221 — 2026.2 salary minima", () => {
   it("rejects groups outside the sourced grid and unrelated agreements", () => {
     set("10");
     assert.equal(minimum(), null);
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

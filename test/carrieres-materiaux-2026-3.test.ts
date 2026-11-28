@@ -9,7 +9,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 // accord of 11 March 2026). Level 1 has two échelons, levels 2 to 7 have three.
 const model = "3249-carrieres-materiaux";
 const value = "carrières et matériaux de construction";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === "2026.3");
 assert.ok(version);
 const released = version;
@@ -46,8 +46,8 @@ const GRIDS: Record<string, number[]> = {
 async function makeEngine() {
   const extension = await released.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
@@ -57,7 +57,7 @@ async function makeEngine() {
 
 function situation(region: string, classification: string, extra: Record<string, unknown> = {}) {
   return {
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . région`]: `'${region}'`,
     [`${namespace} . niveau et échelon`]: `'${classification}'`,
     ...extra,
@@ -106,7 +106,7 @@ describe("IDCC 3249 revision 2026.3 (twelve regional accords of 2026)", () => {
 
   it("prorates the minimum for part-time work", async () => {
     const engine = await makeEngine();
-    engine.setSituation(situation("Occitanie", "5.2", { "salarié . contrat . temps de travail . quotité": "80%" }));
+    engine.setSituation(situation("Occitanie", "5.2", { "paie . contrat . temps de travail . quotité": "80%" }));
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 1819.2);
   });
 });

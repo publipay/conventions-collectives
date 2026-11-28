@@ -29,7 +29,7 @@ sources:
     des compétences et des qualifications, article 13, texte officiel Légifrance :
     https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000042598259
 ---
-salarié . convention collective . radiodiffusion:
+paie . convention collective . radiodiffusion:
   titre: Radiodiffusion (IDCC 1922)
   valeur: convention collective = 'radiodiffusion'
   description: >-
@@ -37,14 +37,14 @@ salarié . convention collective . radiodiffusion:
     concerne les personnels de radiodiffusion hors journalistes ; les journalistes
     relèvent des barèmes spécifiques prévus par les textes applicables.
 
-salarié . convention collective . radiodiffusion . indice:
+paie . convention collective . radiodiffusion . indice:
   titre: Indice de classification
   question: Quel est l'indice conventionnel de radiodiffusion ?
   unité: indice
   applicable si: convention collective = 'radiodiffusion'
   par défaut: 0
 
-salarié . convention collective . radiodiffusion . salaire minimum conventionnel:
+paie . convention collective . radiodiffusion . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: >-
     Salaire minimum mensuel brut calculé selon SC = (120 × valeur du point A)
@@ -57,90 +57,90 @@ salarié . convention collective . radiodiffusion . salaire minimum conventionne
       - indice >= 120
   valeur: (120 * 15.14 €/indice + (indice - 120) * 10.19 €/indice) * contrat . temps de travail . quotité
 
-salarié . convention collective . radiodiffusion . valeur du point A:
+paie . convention collective . radiodiffusion . valeur du point A:
   titre: Valeur du point A
   unité: €/indice
   applicable si: convention collective = 'radiodiffusion'
   valeur: 15.14 €/indice
 
-salarié . convention collective . radiodiffusion . valeur du point B:
+paie . convention collective . radiodiffusion . valeur du point B:
   titre: Valeur du point B
   unité: €/indice
   applicable si: convention collective = 'radiodiffusion'
   valeur: 10.19 €/indice
 
-salarié . convention collective . radiodiffusion . prévoyance non cadre:
+paie . convention collective . radiodiffusion . prévoyance non cadre:
   titre: Prévoyance non-cadre — taux total
   description: Cotisation conventionnelle de 0,88 % de la tranche A, répartie à parts égales entre employeur et salarié.
   unité: '%'
   applicable si: convention collective = 'radiodiffusion'
   valeur: 0.88 %
 
-salarié . convention collective . radiodiffusion . prévoyance non cadre . part employeur:
+paie . convention collective . radiodiffusion . prévoyance non cadre . part employeur:
   titre: Prévoyance non-cadre — part employeur
   unité: '%'
   applicable si: convention collective = 'radiodiffusion'
   valeur: 0.44 %
 
-salarié . convention collective . radiodiffusion . prévoyance non cadre . part salarié:
+paie . convention collective . radiodiffusion . prévoyance non cadre . part salarié:
   titre: Prévoyance non-cadre — part salarié
   unité: '%'
   applicable si: convention collective = 'radiodiffusion'
   valeur: 0.44 %
 
-salarié . convention collective . radiodiffusion . prévoyance non cadre . tranche A:
+paie . convention collective . radiodiffusion . prévoyance non cadre . tranche A:
   titre: Prévoyance non-cadre — tranche A
   description: Assiette des cotisations, hors prévoyance, limitée au plafond de la sécurité sociale ajusté au temps de travail.
   unité: €/mois
   applicable si: convention collective = 'radiodiffusion'
   valeur:
-    valeur: cotisations . assiette . sans prévoyance
-    plafond: temps de travail . plafond sécurité sociale
+    valeur: assiettes . cotisations . sans prévoyance
+    plafond: assiettes . plafond sécurité sociale
 
-salarié . convention collective . radiodiffusion . prévoyance non cadre . employeur:
+paie . convention collective . radiodiffusion . prévoyance non cadre . employeur:
   titre: Prévoyance non-cadre — cotisation employeur
   unité: €/mois
   applicable si:
     toutes ces conditions:
       - convention collective = 'radiodiffusion'
       - contrat . statut cadre = non
-  remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
   produit:
     - tranche A
     - part employeur
 
-salarié . convention collective . radiodiffusion . prévoyance non cadre . salarié:
+paie . convention collective . radiodiffusion . prévoyance non cadre . salarié:
   titre: Prévoyance non-cadre — cotisation salariale
   unité: €/mois
   applicable si:
     toutes ces conditions:
       - convention collective = 'radiodiffusion'
       - contrat . statut cadre = non
-  remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
   produit:
     - tranche A
     - part salarié
 
-salarié . convention collective . radiodiffusion . prévoyance cadre:
+paie . convention collective . radiodiffusion . prévoyance cadre:
   titre: Prévoyance cadre — taux employeur minimal
   description: La cotisation cadre est à la charge de l'employeur à hauteur de 1,50 % de la tranche A ; le régime conventionnel de 0,88 % s'impute sur cette obligation.
   unité: '%'
   applicable si: convention collective = 'radiodiffusion'
   valeur: 1.50 %
 
-salarié . convention collective . radiodiffusion . santé:
+paie . convention collective . radiodiffusion . santé:
   titre: Frais de santé conventionnels
   applicable si: convention collective = 'radiodiffusion'
   valeur: oui
 
-salarié . convention collective . radiodiffusion . santé . part employeur:
+paie . convention collective . radiodiffusion . santé . part employeur:
   titre: Frais de santé — part employeur minimale
   description: L'employeur finance au moins 50 % de la cotisation du socle obligatoire ; les montants exprimés en pourcentage du PMSS varient selon le régime général ou local et la situation familiale.
   unité: '%'
   applicable si: convention collective = 'radiodiffusion'
   valeur: 50 %
 
-salarié . convention collective . radiodiffusion . audit paie:
+paie . convention collective . radiodiffusion . audit paie:
   titre: Audit des rubriques de paie
   description: >-
     Les accords et avenants dédiés ont été recherchés pour les taux et assiettes
@@ -152,7 +152,7 @@ salarié . convention collective . radiodiffusion . audit paie:
   applicable si: convention collective = 'radiodiffusion'
   valeur: oui
 
-salarié . convention collective . radiodiffusion . indice hors grille:
+paie . convention collective . radiodiffusion . indice hors grille:
   titre: Indice hors grille
   description: Un indice inférieur à 120 ne permet pas de calculer le minimum avec la formule publiée.
   applicable si: convention collective = 'radiodiffusion'

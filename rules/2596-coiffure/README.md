@@ -4,7 +4,7 @@
 >
 > Les versions 2026.2 et 2026.3 ont été supprimées pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2026.1 entre en vigueur le 1er mars 2026. La version 2026.2, également applicable au 1er mars 2026, ajoute la prime d’ancienneté de l’article 3 de l’avenant n° 51. L’avenant n° 51 du 3 décembre 2025 est étendu par arrêté du 17 février 2026. Les références officielles sont citées dans les métadonnées. La valeur Publicodes est `coiffure` ; les règles sont sous `salarié . convention collective . coiffure`.
+Le fichier 2026.1 entre en vigueur le 1er mars 2026. La version 2026.2, également applicable au 1er mars 2026, ajoute la prime d’ancienneté de l’article 3 de l’avenant n° 51. L’avenant n° 51 du 3 décembre 2025 est étendu par arrêté du 17 février 2026. Les références officielles sont citées dans les métadonnées. La valeur Publicodes est `coiffure` ; les règles sont sous `paie . convention collective . coiffure`.
 
 La convention collective nationale de la coiffure et des professions connexes du 10 juillet 2006 (brochure 3159) a quatre filières : technique de la coiffure (niveaux et échelons), esthétique-cosmétique, non technique et administrative (coefficients).
 
@@ -46,7 +46,7 @@ La convention collective nationale de la coiffure et des professions connexes du
 | `A330P` | administrative, coefficient supérieur à 330 | 2 806,00 € |
 
 - `salaire minimum conventionnel . grille` donne le minimum mensuel à temps plein de ces classifications.
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, `T2.1` vaut 1 869,00 €/mois à temps complet et 934,50 €/mois à mi-temps.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, `T2.1` vaut 1 869,00 €/mois à temps complet et 934,50 €/mois à mi-temps.
 - `prime d'ancienneté` expose les montants mensuels de 36 €, 49 €, 64 €, 82 €, 99 € et 117 € après 5, 7, 9, 12, 15 et 20 ans d’ancienneté, puis applique la quotité de travail. `salaire minimum avec prime d'ancienneté` additionne séparément le minimum et cette prime.
 - `niveau hors grille` signale une classification absente de ces codes. La grille retourne alors `0 €/mois` et l’application doit traiter l’anomalie.
 
@@ -64,8 +64,8 @@ L’article 17 de la convention ne règle que les formalités ; l’incapacité 
 
 ## Financement du paritarisme
 
-La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,15 % de la masse salariale (article 2 de l'accord du 17 juin 2009). Le montant mensuel est une provision : 0,15 % du brut du mois (KALITEXT000021213086). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,15 % de la masse salariale (article 2 de l'accord du 17 juin 2009). Le montant mensuel est une provision : 0,15 % du brut du mois (KALITEXT000021213086). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
 
 ## Contribution conventionnelle de formation
 
-La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,4 % des rémunérations sous 11 salariés, 0,30 % de 11 à 19, 0,60 % à partir de 20 (accord du 18 novembre 2022), versée à l'OPCO des entreprises de proximité. Le montant mensuel est une provision sur le brut du mois (KALITEXT000047331854). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,4 % des rémunérations sous 11 salariés, 0,30 % de 11 à 19, 0,60 % à partir de 20 (accord du 18 novembre 2022), versée à l'OPCO des entreprises de proximité. Le montant mensuel est une provision sur le brut du mois (KALITEXT000047331854). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.

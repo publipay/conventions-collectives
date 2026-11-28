@@ -2,7 +2,7 @@
 
 Le fichier [2026.1](0043-import-export.2026.1.publicodes) entre en vigueur le 1er mars 2026. Il est fondé sur l’accord du 10 février 2026 relatif aux salaires minima conventionnels, étendu par arrêté du 4 mai 2026 publié au Journal officiel le 13 mai 2026. Les références officielles figurent dans les métadonnées du fichier source.
 
-La valeur Publicodes est `import-export` ; les règles sont sous `salarié . convention collective . import-export`.
+La valeur Publicodes est `import-export` ; les règles sont sous `paie . convention collective . import-export`.
 
 ## Règles implémentées
 

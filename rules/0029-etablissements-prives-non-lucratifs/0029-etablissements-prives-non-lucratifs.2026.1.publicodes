@@ -18,25 +18,25 @@ sources:
     ministériel, n'a pas pu être lu, la valeur et la date viennent de trois pages de synthèse
     concordantes, et l'arrêté d'agrément n'a pas été vérifié.
 ---
-salarié . convention collective . établissements privés non lucratifs:
+paie . convention collective . établissements privés non lucratifs:
   titre: Établissements privés à but non lucratif (CCN 51, IDCC 29)
   valeur: convention collective = 'établissements privés non lucratifs'
 
-salarié . convention collective . établissements privés non lucratifs . coefficient:
+paie . convention collective . établissements privés non lucratifs . coefficient:
   titre: Coefficient de l'emploi
   description: |
     Coefficient hiérarchique de l'emploi occupé. La liste des coefficients n'est pas contrôlée.
   applicable si: convention collective = 'établissements privés non lucratifs'
   par défaut: 0
 
-salarié . convention collective . établissements privés non lucratifs . valeur du point:
+paie . convention collective . établissements privés non lucratifs . valeur du point:
   titre: Valeur du point
   description: Valeur du point de l'avenant n° 2025-04, applicable au 1er janvier 2026.
   applicable si: convention collective = 'établissements privés non lucratifs'
   unité: €/mois
   valeur: 4.568 €/mois
 
-salarié . convention collective . établissements privés non lucratifs . salaire minimum conventionnel:
+paie . convention collective . établissements privés non lucratifs . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire de base, soit le coefficient multiplié par la valeur du point, proratisé pour un
@@ -48,7 +48,7 @@ salarié . convention collective . établissements privés non lucratifs . salai
     - coefficient * valeur du point
     - contrat . temps de travail . quotité
 
-salarié . convention collective . établissements privés non lucratifs . coefficient hors grille:
+paie . convention collective . établissements privés non lucratifs . coefficient hors grille:
   titre: Coefficient non renseigné
   description: Le coefficient est absent ou nul.
   applicable si: convention collective = 'établissements privés non lucratifs'

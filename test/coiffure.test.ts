@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "2596-coiffure";
 const value = "coiffure";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.4");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -55,9 +55,9 @@ const MONTHLY: Record<string, number> = {
 
 function setSituation(level: string | undefined, quota?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
   });
 }
 
@@ -98,10 +98,10 @@ describe("IDCC 2596 — 2026.4 payroll rules", () => {
   it("calculates the seniority bonus from the convention thresholds and prorates it", () => {
     const bonus = () => engine.evaluate(`${namespace} . prime d'ancienneté`).nodeValue;
     const setSeniority = (seniority: string, quota = "100%") => engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . niveau`]: "'T2.1'",
-      "salarié . ancienneté": seniority,
-      "salarié . contrat . temps de travail . quotité": quota,
+      "paie . contrat . ancienneté": seniority,
+      "paie . contrat . temps de travail . quotité": quota,
     });
     setSeniority("4 an");
     assert.equal(bonus(), 0);
@@ -132,7 +132,7 @@ describe("IDCC 2596 — 2026.4 payroll rules", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("T2.1");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "niveau hors grille"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }

@@ -20,25 +20,25 @@ sources:
     déclarées mensuellement. Texte lu sur Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051947464
 ---
-salarié . convention collective . confiserie chocolaterie détaillants:
+paie . convention collective . confiserie chocolaterie détaillants:
   titre: Confiserie, chocolaterie, biscuiterie, détaillants (IDCC 1286)
   valeur: convention collective = 'confiserie chocolaterie détaillants'
 
-salarié . convention collective . confiserie chocolaterie détaillants . coefficient:
+paie . convention collective . confiserie chocolaterie détaillants . coefficient:
   titre: Coefficient
   description: Coefficient de 120 à 500 de la grille.
   applicable si: convention collective = 'confiserie chocolaterie détaillants'
   unité: unité
   par défaut: 0
 
-salarié . convention collective . confiserie chocolaterie détaillants . salaire minimum conventionnel:
+paie . convention collective . confiserie chocolaterie détaillants . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum brut à temps plein de la grille, proratisé selon la quotité de travail. Il vaut 0 pour les coefficients que la grille donne à titre indicatif.
   applicable si: convention collective = 'confiserie chocolaterie détaillants'
   unité: €/mois
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . confiserie chocolaterie détaillants . salaire minimum conventionnel . grille:
+paie . convention collective . confiserie chocolaterie détaillants . salaire minimum conventionnel . grille:
   titre: Minimum brut à temps plein
   description: Coefficients 120 à 170, les seuls dont le montant n'est pas donné à titre indicatif.
   unité: €/mois
@@ -57,7 +57,7 @@ salarié . convention collective . confiserie chocolaterie détaillants . salair
       alors: 2071.81 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . confiserie chocolaterie détaillants . montant indicatif:
+paie . convention collective . confiserie chocolaterie détaillants . montant indicatif:
   titre: Montant mensuel donné à titre indicatif
   description: Coefficients 190 à 500. Montant brut à temps plein, sans valeur de minimum.
   applicable si: convention collective = 'confiserie chocolaterie détaillants'
@@ -77,14 +77,14 @@ salarié . convention collective . confiserie chocolaterie détaillants . montan
       alors: 4792.77 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . confiserie chocolaterie détaillants . coefficient hors grille:
+paie . convention collective . confiserie chocolaterie détaillants . coefficient hors grille:
   titre: Classification absente de la grille
   applicable si: convention collective = 'confiserie chocolaterie détaillants'
   toutes ces conditions:
     - salaire minimum conventionnel . grille = 0 €/mois
     - montant indicatif = 0 €/mois
 
-salarié . convention collective . confiserie chocolaterie détaillants . financement du paritarisme:
+paie . convention collective . confiserie chocolaterie détaillants . financement du paritarisme:
   titre: Contribution au fonds d'aide au paritarisme
   description: |
     Contribution des entreprises au fonds d'aide au paritarisme, quel que soit leur effectif :
@@ -93,12 +93,12 @@ salarié . convention collective . confiserie chocolaterie détaillants . financ
   applicable si: convention collective = 'confiserie chocolaterie détaillants'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.15%
 
-salarié . convention collective . confiserie chocolaterie détaillants . cotisations employeur avec paritarisme:
+paie . convention collective . confiserie chocolaterie détaillants . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'confiserie chocolaterie détaillants'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

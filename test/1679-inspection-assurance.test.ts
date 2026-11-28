@@ -5,7 +5,7 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const value = "inspection assurance";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function makeEngine() {
   const version = COMPILED_VERSIONS["1679-inspection-assurance"]?.find((v) => v.version === "2026.1");
@@ -16,8 +16,8 @@ async function makeEngine() {
     assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
     assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
   }
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
@@ -31,7 +31,7 @@ describe("IDCC 1679 inspection d'assurance", () => {
   it("rejects an unsupported class without leaking rules into unrelated agreements", async () => {
     const engine = await makeEngine();
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . classe`]: "'4'",
       [`${namespace} . date de calcul`]: "01/01/2007",
     });

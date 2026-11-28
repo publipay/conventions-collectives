@@ -6,21 +6,21 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1543-boyauderie";
 const value = "boyauderie";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.1");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function setSituation(coefficient: number, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . coefficient`]: coefficient,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -52,18 +52,18 @@ describe("IDCC 1543 — 2026.1", () => {
 
   it("audits the convention-specific prévoyance endpoints", () => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . coefficient`]: 200,
-      "salarié . contrat . temps de travail . quotité": "100%",
-      "salarié . contrat . salaire brut": "5000 €/mois",
-      "salarié . contrat . statut cadre": "non",
+      "paie . contrat . temps de travail . quotité": "100%",
+      "paie . contrat . salaire de base": "5000 €/mois",
+      "paie . contrat . statut cadre": "non",
     });
     assert.equal(engine.evaluate(`${namespace} . prévoyance . employeur`).nodeValue, 26);
     assert.equal(engine.evaluate(`${namespace} . prévoyance . salarié`).nodeValue, 26);
   });
 
   it("is isolated from another convention", () => {
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

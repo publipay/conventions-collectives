@@ -30,11 +30,11 @@ sources:
     Accord du 16 janvier 2026 relatif aux salaires minimaux conventionnels, étendu par arrêté du 14 avril 2026 (JORF du 17 avril 2026). Texte officiel lu sur Légifrance le 22 octobre 2026, montants des règles vérifiés sur ce texte :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054092002
 ---
-salarié . convention collective . industries charcutières:
+paie . convention collective . industries charcutières:
   titre: Industries charcutières (IDCC 1586)
   valeur: convention collective = 'industries charcutières'
 
-salarié . convention collective . industries charcutières . coefficient:
+paie . convention collective . industries charcutières . coefficient:
   titre: Coefficient hiérarchique
   description: |
     Coefficient de 125 à 345 par pas de 5 (niveaux I à VII : ouvriers et employés, puis
@@ -43,7 +43,7 @@ salarié . convention collective . industries charcutières . coefficient:
   applicable si: convention collective = 'industries charcutières'
   par défaut: 0
 
-salarié . convention collective . industries charcutières . salaire minimum conventionnel:
+paie . convention collective . industries charcutières . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire mensuel minimum garanti du coefficient pour 35 heures par semaine (151,67 heures
@@ -55,7 +55,7 @@ salarié . convention collective . industries charcutières . salaire minimum co
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . industries charcutières . salaire minimum conventionnel . grille:
+paie . convention collective . industries charcutières . salaire minimum conventionnel . grille:
   titre: Salaire mensuel minimum à temps plein
   description: |
     Article 1 de l'accord du 16 janvier 2026, de 1 835,60 € (coefficient 125) à 5 763,40 €
@@ -162,7 +162,7 @@ salarié . convention collective . industries charcutières . salaire minimum co
       alors: 5763.40 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . industries charcutières . coefficient hors grille:
+paie . convention collective . industries charcutières . coefficient hors grille:
   titre: Coefficient absent de la grille
   description: Le coefficient n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'industries charcutières'
@@ -170,7 +170,7 @@ salarié . convention collective . industries charcutières . coefficient hors g
   # d'évaluation : la grille vaut donc 0 €/mois pour un coefficient inconnu.
   valeur: salaire minimum conventionnel . grille = 0 €/mois
 
-salarié . convention collective . industries charcutières . prévoyance:
+paie . convention collective . industries charcutières . prévoyance:
   titre: Prévoyance conventionnelle
   applicable si: convention collective = 'industries charcutières'
   somme:
@@ -183,36 +183,36 @@ salarié . convention collective . industries charcutières . prévoyance:
     1,50 % de la tranche A est calculé ; les garanties et cotisations complémentaires restent
     contractuelles.
 
-salarié . convention collective . industries charcutières . prévoyance . employeur:
+paie . convention collective . industries charcutières . prévoyance . employeur:
   applicable si: convention collective = 'industries charcutières'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
   variations:
     - si: contrat . statut cadre = oui
       alors:
         barème:
-          assiette: salarié . cotisations . assiette . sans prévoyance
-          multiplicateur: salarié . temps de travail . plafond sécurité sociale
+          assiette: paie . assiettes . cotisations . sans prévoyance
+          multiplicateur: paie . assiettes . plafond sécurité sociale
           tranches:
             - taux: 1.50%
               plafond: 1
     - sinon:
         barème:
-          assiette: salarié . cotisations . assiette . sans prévoyance
-          multiplicateur: salarié . temps de travail . plafond sécurité sociale
+          assiette: paie . assiettes . cotisations . sans prévoyance
+          multiplicateur: paie . assiettes . plafond sécurité sociale
           tranches:
             - taux: 0.52%
               plafond: 4
 
-salarié . convention collective . industries charcutières . prévoyance . salarié:
+paie . convention collective . industries charcutières . prévoyance . salarié:
   applicable si: convention collective = 'industries charcutières'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
   variations:
     - si: contrat . statut cadre = oui
       alors: 0 €/mois
     - sinon:
         barème:
-          assiette: salarié . cotisations . assiette . sans prévoyance
-          multiplicateur: salarié . temps de travail . plafond sécurité sociale
+          assiette: paie . assiettes . cotisations . sans prévoyance
+          multiplicateur: paie . assiettes . plafond sécurité sociale
           tranches:
             - taux: 0.52%
               plafond: 4

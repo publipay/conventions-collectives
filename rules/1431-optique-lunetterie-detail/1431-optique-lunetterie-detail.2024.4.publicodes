@@ -11,11 +11,11 @@ sources:
   - https://www.legifrance.gouv.fr/conv_coll/id/KALIARTI000039748560
   - https://www.legifrance.gouv.fr/conv_coll/id/KALIARTI000039748563
 ---
-salarié . convention collective . optique-lunetterie de détail:
+paie . convention collective . optique-lunetterie de détail:
   titre: Optique-lunetterie de détail (IDCC 1431)
   valeur: convention collective = 'optique-lunetterie de détail'
 
-salarié . convention collective . optique-lunetterie de détail . classification:
+paie . convention collective . optique-lunetterie de détail . classification:
   titre: Classification conventionnelle
   description: |
     Classification réellement attribuée au salarié : ancienne classification par coefficient numérique ou classification de l'avenant n° 8 du 7 avril 2022. Déduite par défaut du coefficient, les codes des deux classifications étant distincts.
@@ -48,13 +48,13 @@ salarié . convention collective . optique-lunetterie de détail . classificatio
         alors: "'ancienne'"
       - sinon: "'nouvelle'"
 
-salarié . convention collective . optique-lunetterie de détail . coefficient:
+paie . convention collective . optique-lunetterie de détail . coefficient:
   titre: Coefficient ou niveau de classification
   description: Coefficient numérique de la classification actuelle, ou, pour la classification de l'avenant n° 8, lettre A à K (professionnels de santé) ou niveau 1.1 à 3.6 (non professionnels de santé).
   applicable si: convention collective = 'optique-lunetterie de détail'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . optique-lunetterie de détail . salaire minimum conventionnel:
+paie . convention collective . optique-lunetterie de détail . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel mensuel
   description: Minimum mensuel brut à temps plein pour 151,67 heures, proratisé selon la quotité de travail. Les primes d'ancienneté, de transport, de treizième mois, d'intéressement et de participation sont exclues de la comparaison conventionnelle.
   applicable si:
@@ -65,7 +65,7 @@ salarié . convention collective . optique-lunetterie de détail . salaire minim
   arrondi: 2 décimales
   valeur: grille mensuelle * contrat . temps de travail . quotité
 
-salarié . convention collective . optique-lunetterie de détail . grille mensuelle:
+paie . convention collective . optique-lunetterie de détail . grille mensuelle:
   titre: Grille mensuelle à temps plein
   applicable si: convention collective = 'optique-lunetterie de détail'
   unité: €/mois
@@ -176,20 +176,20 @@ salarié . convention collective . optique-lunetterie de détail . grille mensue
           - sinon: 0 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . optique-lunetterie de détail . coefficient hors grille:
+paie . convention collective . optique-lunetterie de détail . coefficient hors grille:
   titre: Coefficient absent de la grille
   description: La combinaison de classification et de coefficient n'existe pas dans les deux grilles du présent accord.
   applicable si: convention collective = 'optique-lunetterie de détail'
   valeur: grille mensuelle = 0 €/mois
 
-salarié . convention collective . optique-lunetterie de détail . ancienneté entreprise:
+paie . convention collective . optique-lunetterie de détail . ancienneté entreprise:
   titre: Ancienneté dans l'entreprise
   description: Ancienneté au sens de l'article 29, contrats antérieurs dans l'entreprise ou ses filiales compris.
   applicable si: convention collective = 'optique-lunetterie de détail'
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . optique-lunetterie de détail . taux d'ancienneté:
+paie . convention collective . optique-lunetterie de détail . taux d'ancienneté:
   titre: Taux de la prime d'ancienneté
   applicable si: convention collective = 'optique-lunetterie de détail'
   variations:
@@ -207,7 +207,7 @@ salarié . convention collective . optique-lunetterie de détail . taux d'ancien
       alors: 3%
     - sinon: 0%
 
-salarié . convention collective . optique-lunetterie de détail . prime d'ancienneté:
+paie . convention collective . optique-lunetterie de détail . prime d'ancienneté:
   titre: Prime d'ancienneté
   description: Article 32 - réservée aux salariés non-cadres, calculée sur le minimum de l'annexe II de la classification du salarié, proportionnellement à l'horaire de travail. La majoration de ce minimum pour heures supplémentaires n'est pas modélisée.
   applicable si: convention collective = 'optique-lunetterie de détail'
@@ -218,7 +218,7 @@ salarié . convention collective . optique-lunetterie de détail . prime d'ancie
       alors: 0 €/mois
     - sinon: salaire minimum conventionnel * taux d'ancienneté
 
-salarié . convention collective . optique-lunetterie de détail . prévoyance:
+paie . convention collective . optique-lunetterie de détail . prévoyance:
   titre: Prévoyance conventionnelle des salariés non-cadres
   description: Cotisation contractuelle du régime de prévoyance obligatoire des salariés non-cadres, assise sur le salaire brut soumis à cotisations de sécurité sociale dans la limite des tranches TA et TB, soit quatre plafonds de sécurité sociale. Les « sommes isolées » que l'accord exclut n'en sont pas retirées.
   applicable si:
@@ -229,22 +229,22 @@ salarié . convention collective . optique-lunetterie de détail . prévoyance:
     - employeur
     - salarié
 
-salarié . convention collective . optique-lunetterie de détail . prévoyance . employeur:
+paie . convention collective . optique-lunetterie de détail . prévoyance . employeur:
   applicable si: convention collective = 'optique-lunetterie de détail'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . employeur
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
   barème:
-    assiette: salarié . cotisations . assiette . sans prévoyance
-    multiplicateur: salarié . temps de travail . plafond sécurité sociale
+    assiette: paie . assiettes . cotisations . sans prévoyance
+    multiplicateur: paie . assiettes . plafond sécurité sociale
     tranches:
       - taux: 0.336%
         plafond: 4
 
-salarié . convention collective . optique-lunetterie de détail . prévoyance . salarié:
+paie . convention collective . optique-lunetterie de détail . prévoyance . salarié:
   applicable si: convention collective = 'optique-lunetterie de détail'
-  remplace: salarié . cotisations . prévoyances . conventionnelle . salarié
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
   barème:
-    assiette: salarié . cotisations . assiette . sans prévoyance
-    multiplicateur: salarié . temps de travail . plafond sécurité sociale
+    assiette: paie . assiettes . cotisations . sans prévoyance
+    multiplicateur: paie . assiettes . plafond sécurité sociale
     tranches:
       - taux: 0.224%
         plafond: 4

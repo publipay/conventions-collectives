@@ -4,7 +4,7 @@ import Engine from "publicodes";
 import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
-const namespace = "salarié . convention collective . commerces de gros habillement";
+const namespace = "paie . convention collective . commerces de gros habillement";
 
 async function engineFor(revision: string, classification: string, quotient = "100%") {
   const version = COMPILED_VERSIONS["0500-commerces-gros-habillement"]?.find((v) => v.version === revision);
@@ -12,10 +12,10 @@ async function engineFor(revision: string, classification: string, quotient = "1
   const extension = await version.loadRules();
   const engine = new Engine({ ...modeleSocial, ...extension }, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": "'commerces de gros habillement'",
+    "paie . convention collective": "'commerces de gros habillement'",
     [`${namespace} . classification`]: `'${classification}'`,
-    "salarié . contrat . statut cadre": "non",
-    "salarié . contrat . temps de travail . quotité": quotient,
+    "paie . contrat . statut cadre": "non",
+    "paie . contrat . temps de travail . quotité": quotient,
   } as any);
   return { engine, version };
 }

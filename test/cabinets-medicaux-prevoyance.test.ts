@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1147-cabinets-medicaux";
 const value = "cabinets médicaux";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2024.3");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -38,10 +38,10 @@ const MONTHLY: Record<string, number> = {
 
 function setSituation(level: string | undefined, quota?: string, salary?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
-    ...(salary === undefined ? {} : { "salarié . contrat . salaire brut": salary }),
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
+    ...(salary === undefined ? {} : { "paie . contrat . salaire de base": salary }),
   });
 }
 
@@ -95,7 +95,7 @@ describe("IDCC 1147 — 2024.1 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("8");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "niveau hors grille"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }
@@ -119,10 +119,10 @@ describe("IDCC 1147 — conventionnelle prévoyance", () => {
 
   it("uses the cadre distribution when cadre status is explicit", () => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . niveau`]: "'8'",
-      "salarié . contrat . statut cadre": "oui",
-      "salarié . contrat . salaire brut": "5000 €/mois",
+      "paie . contrat . statut cadre": "oui",
+      "paie . contrat . salaire de base": "5000 €/mois",
     });
     assert.equal(engine.evaluate(`${namespace} . prévoyance . employeur`).nodeValue, 107);
     assert.equal(engine.evaluate(`${namespace} . prévoyance . salarié`).nodeValue, 49.50000000000001);
@@ -131,8 +131,8 @@ describe("IDCC 1147 — conventionnelle prévoyance", () => {
   });
 
   it("is isolated from another convention", () => {
-    engine.setSituation({ "salarié . convention collective": "'droit commun'", "salarié . contrat . salaire brut": "5000 €/mois" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'", "paie . contrat . salaire de base": "5000 €/mois" });
     assert.equal(engine.evaluate(`${namespace} . prévoyance`).nodeValue, null);
-    assert.equal(engine.evaluate("salarié . cotisations . prévoyances . conventionnelle . employeur").nodeValue, null);
+    assert.equal(engine.evaluate("paie . cotisations . santé . prévoyance . conventionnelle . part employeur").nodeValue, null);
   });
 });

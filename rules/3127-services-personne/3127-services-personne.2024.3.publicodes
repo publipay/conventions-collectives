@@ -42,11 +42,11 @@ sources:
     Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000022271536
 ---
-salarié . convention collective . services à la personne:
+paie . convention collective . services à la personne:
   titre: Entreprises de services à la personne (IDCC 3127)
   valeur: convention collective = 'services à la personne'
 
-salarié . convention collective . services à la personne . emploi-repère:
+paie . convention collective . services à la personne . emploi-repère:
   titre: Emploi-repère
   description: >-
     Emploi-repère principal exercé. Lorsque plusieurs emplois-repères sont exercés, l'application
@@ -55,7 +55,7 @@ salarié . convention collective . services à la personne . emploi-repère:
   applicable si: convention collective = 'services à la personne'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . services à la personne . taux horaire de la grille:
+paie . convention collective . services à la personne . taux horaire de la grille:
   applicable si: convention collective = 'services à la personne'
   unité: €/heure
   variations:
@@ -81,13 +81,13 @@ salarié . convention collective . services à la personne . taux horaire de la 
       alors: 12.11 €/heure
     - sinon: 0 €/heure
 
-salarié . convention collective . services à la personne . salaire minimum conventionnel . grille:
+paie . convention collective . services à la personne . salaire minimum conventionnel . grille:
   titre: Salaire minimum conventionnel à temps plein
   applicable si: convention collective = 'services à la personne'
   unité: €/mois
   valeur: taux horaire de la grille * 151.67 heure/mois
 
-salarié . convention collective . services à la personne . salaire minimum conventionnel:
+paie . convention collective . services à la personne . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel
   description: >-
     Minimum horaire conventionnel converti sur 151,67 heures mensuelles et proratisé une seule fois
@@ -98,22 +98,22 @@ salarié . convention collective . services à la personne . salaire minimum con
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . services à la personne . taux horaire minimum conventionnel:
+paie . convention collective . services à la personne . taux horaire minimum conventionnel:
   applicable si: convention collective = 'services à la personne'
   unité: €/heure
   valeur: taux horaire de la grille
 
-salarié . convention collective . services à la personne . emploi-repère hors grille:
+paie . convention collective . services à la personne . emploi-repère hors grille:
   applicable si: convention collective = 'services à la personne'
   valeur: taux horaire de la grille = 0 €/heure
 
-salarié . convention collective . services à la personne . ancienneté:
+paie . convention collective . services à la personne . ancienneté:
   description: Ancienneté continue dans l'entreprise pour la prime conventionnelle.
   applicable si: convention collective = 'services à la personne'
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . services à la personne . taux horaire de la prime d'ancienneté:
+paie . convention collective . services à la personne . taux horaire de la prime d'ancienneté:
   applicable si: convention collective = 'services à la personne'
   unité: €/heure
   variations:
@@ -125,39 +125,39 @@ salarié . convention collective . services à la personne . taux horaire de la 
       alors: 0.05 €/heure
     - sinon: 0 €/heure
 
-salarié . convention collective . services à la personne . heures ouvrant droit à la prime d'ancienneté:
+paie . convention collective . services à la personne . heures ouvrant droit à la prime d'ancienneté:
   description: |
     Heures de travail effectif ou assimilées ouvrant droit à la prime d'ancienneté du mois : par
     défaut, le temps de travail du contrat et les heures supplémentaires ou complémentaires du mois.
   applicable si: convention collective = 'services à la personne'
   unité: heure/mois
-  par défaut: salarié . temps de travail
+  par défaut: paie . temps de travail
 
-salarié . convention collective . services à la personne . prime d'ancienneté:
+paie . convention collective . services à la personne . prime d'ancienneté:
   description: Prime d'ancienneté distincte à faire figurer sur une ligne séparée du bulletin de paie.
   applicable si: convention collective = 'services à la personne'
   unité: €/mois
   arrondi: 2 décimales
   valeur: taux horaire de la prime d'ancienneté * heures ouvrant droit à la prime d'ancienneté
 
-salarié . convention collective . services à la personne . taux horaire contractuel:
+paie . convention collective . services à la personne . taux horaire contractuel:
   description: Taux horaire réellement versé au salarié ; à défaut, taux horaire minimum conventionnel.
   applicable si: convention collective = 'services à la personne'
   unité: €/heure
   par défaut: taux horaire minimum conventionnel
 
-salarié . convention collective . services à la personne . heures de garde de plus de trois enfants:
+paie . convention collective . services à la personne . heures de garde de plus de trois enfants:
   description: Heures de garde au domicile de plus de trois enfants ouvrant droit à la majoration de 10 %.
   applicable si: convention collective = 'services à la personne'
   unité: heure/mois
   par défaut: 0 heure/mois
 
-salarié . convention collective . services à la personne . prime de garde de plus de trois enfants:
+paie . convention collective . services à la personne . prime de garde de plus de trois enfants:
   applicable si: convention collective = 'services à la personne'
   unité: €/mois
   valeur: taux horaire contractuel * heures de garde de plus de trois enfants * 10%
 
-salarié . convention collective . services à la personne . heures de nuit ouvrant droit à majoration:
+paie . convention collective . services à la personne . heures de nuit ouvrant droit à majoration:
   description: >-
     Heures de travail effectif de nuit ouvrant droit à 5 %, en excluant les heures déjà majorées
     au titre du dimanche lorsque cette majoration est plus favorable.
@@ -165,19 +165,19 @@ salarié . convention collective . services à la personne . heures de nuit ouvr
   unité: heure/mois
   par défaut: 0 heure/mois
 
-salarié . convention collective . services à la personne . majoration de nuit:
+paie . convention collective . services à la personne . majoration de nuit:
   applicable si: convention collective = 'services à la personne'
   unité: €/mois
   valeur: taux horaire contractuel * heures de nuit ouvrant droit à majoration * 5%
 
-salarié . convention collective . services à la personne . salarié de nuit:
+paie . convention collective . services à la personne . salarié de nuit:
   description: >-
     Oui si le salarié accomplit au moins trois heures de nuit au moins deux fois par semaine ou
     270 heures de nuit sur douze mois consécutifs.
   applicable si: convention collective = 'services à la personne'
   par défaut: non
 
-salarié . convention collective . services à la personne . repos compensateur de nuit:
+paie . convention collective . services à la personne . repos compensateur de nuit:
   applicable si: convention collective = 'services à la personne'
   unité: heure/mois
   variations:
@@ -185,7 +185,7 @@ salarié . convention collective . services à la personne . repos compensateur 
       alors: heures de nuit ouvrant droit à majoration * 5%
     - sinon: 0 heure/mois
 
-salarié . convention collective . services à la personne . heures dimanche ou férié ordinaire ouvrant droit à majoration:
+paie . convention collective . services à la personne . heures dimanche ou férié ordinaire ouvrant droit à majoration:
   description: >-
     Heures du dimanche ou d'un jour férié ordinaire ouvrant droit à 10 %. Une même heure travaillée
     le dimanche et un jour férié ordinaire ne doit être comptée qu'une seule fois.
@@ -193,33 +193,33 @@ salarié . convention collective . services à la personne . heures dimanche ou 
   unité: heure/mois
   par défaut: 0 heure/mois
 
-salarié . convention collective . services à la personne . majoration dimanche et férié ordinaire:
+paie . convention collective . services à la personne . majoration dimanche et férié ordinaire:
   applicable si: convention collective = 'services à la personne'
   unité: €/mois
   valeur: taux horaire contractuel * heures dimanche ou férié ordinaire ouvrant droit à majoration * 10%
 
-salarié . convention collective . services à la personne . heures du 1er mai ou du 25 décembre:
+paie . convention collective . services à la personne . heures du 1er mai ou du 25 décembre:
   applicable si: convention collective = 'services à la personne'
   unité: heure/mois
   par défaut: 0 heure/mois
 
-salarié . convention collective . services à la personne . majoration du 1er mai et du 25 décembre:
+paie . convention collective . services à la personne . majoration du 1er mai et du 25 décembre:
   applicable si: convention collective = 'services à la personne'
   unité: €/mois
   valeur: taux horaire contractuel * heures du 1er mai ou du 25 décembre
 
-salarié . convention collective . services à la personne . kilomètres professionnels avec véhicule personnel:
+paie . convention collective . services à la personne . kilomètres professionnels avec véhicule personnel:
   description: Kilomètres de déplacements professionnels avec le véhicule personnel ouvrant droit au minimum conventionnel.
   applicable si: convention collective = 'services à la personne'
   unité: km/mois
   par défaut: 0 km/mois
 
-salarié . convention collective . services à la personne . indemnité kilométrique conventionnelle:
+paie . convention collective . services à la personne . indemnité kilométrique conventionnelle:
   applicable si: convention collective = 'services à la personne'
   unité: €/mois
   valeur: kilomètres professionnels avec véhicule personnel * 0.35 €/km
 
-salarié . convention collective . services à la personne . financement du paritarisme:
+paie . convention collective . services à la personne . financement du paritarisme:
   titre: Contribution au financement du paritarisme
   description: |
     Contribution des employeurs au financement du paritarisme : 0,10 % de la masse salariale
@@ -228,12 +228,12 @@ salarié . convention collective . services à la personne . financement du pari
   applicable si: convention collective = 'services à la personne'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.1%
 
-salarié . convention collective . services à la personne . cotisations employeur avec paritarisme:
+paie . convention collective . services à la personne . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'services à la personne'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

@@ -39,24 +39,24 @@ sources:
     indemnité de licenciement après un an de présence, hors faute grave ou lourde, de 2 % du total des salaires des 12 mois précédents par année de présence ; indemnité de fin de carrière de 1 % de ce total par année
     de présence ; pour les cadres, majoration de 50 % de ces indemnités (de l'indemnité de licenciement à partir de 50 ans). Textes lus sur Légifrance le 28 octobre 2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALISCTA000005731895
 ---
-salarié . convention collective . bricolage:
+paie . convention collective . bricolage:
   titre: Bricolage (IDCC 1606)
   valeur: convention collective = 'bricolage'
 
-salarié . convention collective . bricolage . coefficient:
+paie . convention collective . bricolage . coefficient:
   titre: Coefficient de classification
   description: Coefficient de la grille des salaires minima conventionnels du bricolage.
   applicable si: convention collective = 'bricolage'
   par défaut: 0
 
-salarié . convention collective . bricolage . salaire minimum conventionnel:
+paie . convention collective . bricolage . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel brut à temps plein, proratisé selon la quotité de travail.
   applicable si: convention collective = 'bricolage'
   unité: €/mois
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . bricolage . salaire minimum conventionnel . grille:
+paie . convention collective . bricolage . salaire minimum conventionnel . grille:
   titre: Grille mensuelle à temps plein
   unité: €/mois
   variations:
@@ -88,13 +88,13 @@ salarié . convention collective . bricolage . salaire minimum conventionnel . g
       alors: 3560 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bricolage . coefficient hors grille:
+paie . convention collective . bricolage . coefficient hors grille:
   titre: Coefficient absent de la grille
   description: Le coefficient n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'bricolage'
   valeur: salaire minimum conventionnel . grille = 0 €/mois
 
-salarié . convention collective . bricolage . maintien de salaire:
+paie . convention collective . bricolage . maintien de salaire:
   titre: Maintien de salaire conventionnel
   description: |
     Indemnisation complémentaire de l'employeur pendant une absence (articles 7.1 et 7.2, annexes agents de maîtrise et cadres). L'application de paie
@@ -103,37 +103,37 @@ salarié . convention collective . bricolage . maintien de salaire:
     conventionnel.
   applicable si: convention collective = 'bricolage'
 
-salarié . convention collective . bricolage . maintien de salaire . motif:
+paie . convention collective . bricolage . maintien de salaire . motif:
   titre: Motif de l'absence
   description: |
     maladie, accident du travail (y compris la maladie professionnelle), accident de trajet,
     maternité, paternité ou adoption.
   par défaut: "'maladie'"
 
-salarié . convention collective . bricolage . maintien de salaire . ancienneté:
+paie . convention collective . bricolage . maintien de salaire . ancienneté:
   titre: Ancienneté dans l'entreprise
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . bricolage . maintien de salaire . rang de l'arrêt:
+paie . convention collective . bricolage . maintien de salaire . rang de l'arrêt:
   titre: Rang de l'arrêt maladie sur 12 mois
   description: 1 pour le premier arrêt des 12 mois glissants, 2 pour le deuxième, etc.
   par défaut: 1
 
-salarié . convention collective . bricolage . maintien de salaire . première période:
+paie . convention collective . bricolage . maintien de salaire . première période:
   titre: Première période d'indemnisation
 
-salarié . convention collective . bricolage . maintien de salaire . seconde période:
+paie . convention collective . bricolage . maintien de salaire . seconde période:
   titre: Seconde période d'indemnisation
 
-salarié . convention collective . bricolage . maintien de salaire . encadrement:
+paie . convention collective . bricolage . maintien de salaire . encadrement:
   titre: Agents de maîtrise et cadres
   valeur: coefficient >= 220
 
-salarié . convention collective . bricolage . maintien de salaire . accident du travail:
+paie . convention collective . bricolage . maintien de salaire . accident du travail:
   valeur: motif = 'accident du travail'
 
-salarié . convention collective . bricolage . maintien de salaire . éligible:
+paie . convention collective . bricolage . maintien de salaire . éligible:
   titre: Droit au maintien
   variations:
     - si: accident du travail
@@ -145,14 +145,14 @@ salarié . convention collective . bricolage . maintien de salaire . éligible:
       alors: ancienneté >= 24 mois
     - sinon: non
 
-salarié . convention collective . bricolage . maintien de salaire . ancienneté en cours d'absence:
+paie . convention collective . bricolage . maintien de salaire . ancienneté en cours d'absence:
   valeur: non
 
-salarié . convention collective . bricolage . maintien de salaire . accidents du travail à part:
+paie . convention collective . bricolage . maintien de salaire . accidents du travail à part:
   titre: Jours d'accident du travail décomptés à part
   valeur: oui
 
-salarié . convention collective . bricolage . maintien de salaire . carence:
+paie . convention collective . bricolage . maintien de salaire . carence:
   titre: Délai de carence
   description: |
     Employés, selon le rang de l'arrêt sur 12 mois : à partir du 4e jour pour le premier, du 6e
@@ -171,7 +171,7 @@ salarié . convention collective . bricolage . maintien de salaire . carence:
       alors: 5 jour
     - sinon: 3 jour
 
-salarié . convention collective . bricolage . maintien de salaire . première période . durée:
+paie . convention collective . bricolage . maintien de salaire . première période . durée:
   unité: jour
   variations:
     - si: ancienneté > 180 mois
@@ -182,14 +182,14 @@ salarié . convention collective . bricolage . maintien de salaire . première p
       alors: 40 jour
     - sinon: 30 jour
 
-salarié . convention collective . bricolage . maintien de salaire . première période . taux:
+paie . convention collective . bricolage . maintien de salaire . première période . taux:
   unité: '%'
   variations:
     - si: encadrement
       alors: 100%
     - sinon: 90%
 
-salarié . convention collective . bricolage . maintien de salaire . seconde période . durée:
+paie . convention collective . bricolage . maintien de salaire . seconde période . durée:
   unité: jour
   variations:
     - si: encadrement
@@ -204,7 +204,7 @@ salarié . convention collective . bricolage . maintien de salaire . seconde pé
           - sinon: 30 jour
     - sinon: 30 jour
 
-salarié . convention collective . bricolage . maintien de salaire . seconde période . taux:
+paie . convention collective . bricolage . maintien de salaire . seconde période . taux:
   unité: '%'
   variations:
     - si:
@@ -216,47 +216,47 @@ salarié . convention collective . bricolage . maintien de salaire . seconde pé
       alors: 90%
     - sinon: 70%
 
-salarié . convention collective . bricolage . maintien de salaire . fenêtre:
+paie . convention collective . bricolage . maintien de salaire . fenêtre:
   valeur: "'douze mois'"
 
-salarié . convention collective . bricolage . maintien de salaire . base:
+paie . convention collective . bricolage . maintien de salaire . base:
   valeur: "'brut'"
 
-salarié . convention collective . bricolage . maintien de salaire . plafond net:
+paie . convention collective . bricolage . maintien de salaire . plafond net:
   valeur: non
 
-salarié . convention collective . bricolage . indemnité de rupture:
+paie . convention collective . bricolage . indemnité de rupture:
   titre: Indemnités de rupture du contrat de travail
   description: >-
     Indemnité de licenciement (article 9.2.4), indemnité de fin de carrière (article 9.3.4) et majorations de 50 % des cadres (annexe Cadres, articles 10 et 11), en mois du total des salaires bruts des 12 mois précédents (2 % et 1 % de ce total par année de présence, soit 0,24 et 0,12 mois). L'application renseigne l'ancienneté et l'âge à la fin du contrat, lit les mois ci-dessous, les multiplie par le salaire mensuel de référence et retient le plus élevé de ce montant et de l'indemnité légale. La mise à la retraite de l'employeur au-delà des cas cités par l'article 9.3 relève de la loi.
   applicable si: convention collective = 'bricolage'
 
-salarié . convention collective . bricolage . indemnité de rupture . ancienneté:
+paie . convention collective . bricolage . indemnité de rupture . ancienneté:
   titre: Ancienneté à la fin du contrat
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . bricolage . indemnité de rupture . âge:
+paie . convention collective . bricolage . indemnité de rupture . âge:
   titre: Âge à la fin du contrat
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . bricolage . indemnité de rupture . années:
+paie . convention collective . bricolage . indemnité de rupture . années:
   titre: Ancienneté en années
   description: >-
     Les mois complets au-delà des années entières comptent pour 1/12 d'année.
   valeur: ancienneté / 12 mois
 
-salarié . convention collective . bricolage . indemnité de rupture . années complètes:
+paie . convention collective . bricolage . indemnité de rupture . années complètes:
   titre: Années complètes d'ancienneté
   valeur: années - 0.5
   arrondi: oui
 
-salarié . convention collective . bricolage . indemnité de rupture . cadre:
+paie . convention collective . bricolage . indemnité de rupture . cadre:
   titre: Cadres
   valeur: contrat . statut cadre
 
-salarié . convention collective . bricolage . indemnité de rupture . licenciement:
+paie . convention collective . bricolage . indemnité de rupture . licenciement:
   titre: Indemnité de licenciement
   description: >-
     Après un an d'ancienneté, hors faute grave ou lourde : 2 % du total des salaires des 12 mois précédents par année de présence, majoré de 50 % pour les cadres de 50 ans et plus.
@@ -270,19 +270,19 @@ salarié . convention collective . bricolage . indemnité de rupture . licenciem
       alors: années * 0.36
     - sinon: années * 0.24
 
-salarié . convention collective . bricolage . indemnité de rupture . rupture conventionnelle:
+paie . convention collective . bricolage . indemnité de rupture . rupture conventionnelle:
   titre: Indemnité de rupture conventionnelle
   description: >-
     La convention ne fixe pas de montant propre, l'indemnité légale s'applique.
   valeur: 0
 
-salarié . convention collective . bricolage . indemnité de rupture . mise à la retraite:
+paie . convention collective . bricolage . indemnité de rupture . mise à la retraite:
   titre: Indemnité de mise à la retraite
   description: >-
     La convention renvoie à la loi, hors les cas cités à l'article 9.3.4 : l'indemnité légale s'applique.
   valeur: 0
 
-salarié . convention collective . bricolage . indemnité de rupture . départ volontaire:
+paie . convention collective . bricolage . indemnité de rupture . départ volontaire:
   titre: Indemnité de fin de carrière
   description: >-
     1 % du total des salaires des 12 mois précédents par année de présence, soit 0,12 mois, majoré de 50 % pour les cadres (article 9.3.4 et annexe Cadres, article 11).

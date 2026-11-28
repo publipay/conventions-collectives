@@ -18,11 +18,11 @@ sources:
   - Valeur du point de 18,67 € applicable au 1er janvier 2025, retenue faute de texte officiel
     publié établissant une valeur 2026 opposable à l'ensemble du champ.
 ---
-salarié . convention collective . activités du déchet:
+paie . convention collective . activités du déchet:
   titre: Activités du déchet (IDCC 2149)
   valeur: convention collective = 'activités du déchet'
 
-salarié . convention collective . activités du déchet . coefficient:
+paie . convention collective . activités du déchet . coefficient:
   titre: Coefficient hiérarchique
   description: |
     Coefficient de la classification : 100 (niveau I), 104, 107, 110 (niveau II), 114, 118, 125,
@@ -30,7 +30,7 @@ salarié . convention collective . activités du déchet . coefficient:
   applicable si: convention collective = 'activités du déchet'
   par défaut: 0
 
-salarié . convention collective . activités du déchet . coefficient valide:
+paie . convention collective . activités du déchet . coefficient valide:
   titre: Coefficient de la grille
   applicable si: convention collective = 'activités du déchet'
   une de ces conditions:
@@ -46,14 +46,14 @@ salarié . convention collective . activités du déchet . coefficient valide:
     - coefficient = 167
     - coefficient = 170
 
-salarié . convention collective . activités du déchet . valeur du point:
+paie . convention collective . activités du déchet . valeur du point:
   titre: Valeur du point
   description: Valeur du point officiellement publiée au 1er janvier 2025, maintenue en l'absence d'une nouvelle valeur officielle.
   applicable si: convention collective = 'activités du déchet'
   unité: €/mois
   valeur: 18.67 €/mois
 
-salarié . convention collective . activités du déchet . salaire minimum conventionnel:
+paie . convention collective . activités du déchet . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Pour les coefficients 100 à 132, coefficient multiplié par la valeur du point, pour 151,67
@@ -63,7 +63,7 @@ salarié . convention collective . activités du déchet . salaire minimum conve
   unité: €/mois
   valeur: salaire indiciaire * contrat . temps de travail . quotité
 
-salarié . convention collective . activités du déchet . salaire minimum conventionnel . salaire indiciaire:
+paie . convention collective . activités du déchet . salaire minimum conventionnel . salaire indiciaire:
   titre: Salaire indiciaire à temps plein
   unité: €/mois
   variations:
@@ -85,7 +85,7 @@ salarié . convention collective . activités du déchet . salaire minimum conve
       alors: coefficient * valeur du point
     - sinon: 0 €/mois
 
-salarié . convention collective . activités du déchet . salaire minimum annuel conventionnel:
+paie . convention collective . activités du déchet . salaire minimum annuel conventionnel:
   titre: Salaire minimum annuel garanti
   description: |
     Pour les coefficients 150 à 170 (niveaux IV et V), minimum annuel conventionnel calculé
@@ -95,7 +95,7 @@ salarié . convention collective . activités du déchet . salaire minimum annue
   unité: €/an
   valeur: salaire annuel indiciaire * contrat . temps de travail . quotité
 
-salarié . convention collective . activités du déchet . salaire minimum annuel conventionnel . salaire annuel indiciaire:
+paie . convention collective . activités du déchet . salaire minimum annuel conventionnel . salaire annuel indiciaire:
   titre: Salaire annuel indiciaire à temps plein
   unité: €/an
   variations:
@@ -107,7 +107,7 @@ salarié . convention collective . activités du déchet . salaire minimum annue
       alors: coefficient * valeur du point
     - sinon: 0 €/an
 
-salarié . convention collective . activités du déchet . coefficient hors grille:
+paie . convention collective . activités du déchet . coefficient hors grille:
   titre: Coefficient absent de la grille
   description: Le coefficient n'est pas l'un des onze coefficients de la grille.
   applicable si: convention collective = 'activités du déchet'

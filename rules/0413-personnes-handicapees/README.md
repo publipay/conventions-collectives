@@ -2,7 +2,7 @@
 
 > La version 2022.1 a été supprimée pendant la bêta, le 2 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2022.1 entre en vigueur le 1er juillet 2022 ; le fichier [2026.1](0413-personnes-handicapees.2026.1.publicodes) corrige le modèle à cette même date sans modifier la version publiée. Il s’appuie sur l’avenant n° 361 du 9 juin 2021 (point à 3,82 € depuis le 1er février 2021), la recommandation patronale Nexem du 23 novembre 2022 (point à 3,93 €, plancher d’indice 403 ou 413 avec sujétion d’internat) et l’indemnité de sujétion spéciale de 9,21 %. La valeur Publicodes est `personnes handicapées et inadaptées` ; les règles sont sous `salarié . convention collective . personnes handicapées et inadaptées`.
+Le fichier 2022.1 entre en vigueur le 1er juillet 2022 ; le fichier [2026.1](0413-personnes-handicapees.2026.1.publicodes) corrige le modèle à cette même date sans modifier la version publiée. Il s’appuie sur l’avenant n° 361 du 9 juin 2021 (point à 3,82 € depuis le 1er février 2021), la recommandation patronale Nexem du 23 novembre 2022 (point à 3,93 €, plancher d’indice 403 ou 413 avec sujétion d’internat) et l’indemnité de sujétion spéciale de 9,21 %. La valeur Publicodes est `personnes handicapées et inadaptées` ; les règles sont sous `paie . convention collective . personnes handicapées et inadaptées`.
 
 La convention collective nationale du 15 mars 1966 (CCN 66, brochure 3116) ne fixe pas une grille de salaires par niveau : chaque emploi a un coefficient, qui évolue avec l’ancienneté, et le salaire indiciaire est le coefficient multiplié par la valeur du point.
 
@@ -13,7 +13,7 @@ La convention collective nationale du 15 mars 1966 (CCN 66, brochure 3116) ne fi
 - `valeur du point` vaut 3,82 € pour les employeurs non adhérents à Nexem et 3,93 € pour les adhérents.
 - `coefficient minimum garanti` applique, pour les adhérents à Nexem, le plancher 403 ou 413 avec sujétion d'internat.
 - `indemnité de sujétion spéciale` ajoute 9,21 % du salaire indiciaire aux non-cadres ; elle vaut zéro pour les cadres.
-- `salaire minimum conventionnel` additionne le salaire indiciaire et la sujétion spéciale, puis applique `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient 434 vaut 1 810,57 €/mois (1 862,71 € pour un adhérent à Nexem) à temps complet.
+- `salaire minimum conventionnel` additionne le salaire indiciaire et la sujétion spéciale, puis applique `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient 434 vaut 1 810,57 €/mois (1 862,71 € pour un adhérent à Nexem) à temps complet.
 - `coefficient hors grille` signale un coefficient absent ou nul : le minimum vaut alors `0 €/mois`.
 
 Le coefficient 489 est le premier dont le salaire indiciaire dépasse le SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 avec le point à 3,82 € ; en dessous, l’application doit retenir le SMIC.

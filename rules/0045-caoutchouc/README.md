@@ -1,13 +1,13 @@
 # Caoutchouc — IDCC 45
 
-Le fichier [2025.1](0045-caoutchouc.2025.1.publicodes) entre en vigueur le **1er mai 2025**, premier jour du mois suivant la publication de l'arrêté d'extension du 9 avril 2025 au Journal officiel du 26 avril 2025. Il est fondé sur l'accord du 29 janvier 2025 relatif aux salaires minima de la convention collective nationale du caoutchouc du 6 mars 1953 (brochure 3046). La valeur Publicodes est `caoutchouc` ; les règles sont sous `salarié . convention collective . caoutchouc`.
+Le fichier [2025.1](0045-caoutchouc.2025.1.publicodes) entre en vigueur le **1er mai 2025**, premier jour du mois suivant la publication de l'arrêté d'extension du 9 avril 2025 au Journal officiel du 26 avril 2025. Il est fondé sur l'accord du 29 janvier 2025 relatif aux salaires minima de la convention collective nationale du caoutchouc du 6 mars 1953 (brochure 3046). La valeur Publicodes est `caoutchouc` ; les règles sont sous `paie . convention collective . caoutchouc`.
 
 ## Règles implémentées
 
 - `coefficient` reçoit l'un des coefficients couverts par la grille 2025 : 130, 140, 150, 160, 170, 180, 190, 215, 225, 240, 255 ou 270 (défaut : 0).
 - `point mensuel` expose la valeur conventionnelle de 7,45 € par point.
 - `salaire minimum conventionnel . grille` donne les taux effectifs garantis mensuels des coefficients 130 à 255 et le salaire minimum hiérarchique du coefficient 270, pour un temps complet.
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois.
 - `coefficient hors grille` signale un coefficient absent de la grille. La grille retourne alors `0 €/mois` et l'application doit traiter l'anomalie.
 
 ## Audit paie

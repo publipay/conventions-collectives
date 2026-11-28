@@ -5,24 +5,24 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "1555-produits-pharmaceutiques";
-const ns = "salarié . convention collective . produits pharmaceutiques";
+const ns = "paie . convention collective . produits pharmaceutiques";
 
 async function makeEngine() {
   const version = COMPILED_VERSIONS[id]?.find((v) => v.version === "2026.1");
   assert.ok(version, "IDCC 1555 must be exported");
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "produits pharmaceutiques"] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "produits pharmaceutiques"] } as Rule;
   Object.assign(rules, extension);
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
 
 function set(engine: Engine, inputs: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié": "oui",
+    "paie": "oui",
    
-    "salarié . convention collective": "'produits pharmaceutiques'",
+    "paie . convention collective": "'produits pharmaceutiques'",
     [`${ns} . niveau`]: "'I.1'",
     ...Object.fromEntries(Object.entries(inputs).map(([key, value]) => [key.includes(" . ") ? key : `${ns} . ${key}`, value])),
   });
@@ -87,7 +87,7 @@ describe("IDCC 1555 — March 2026 salary grids", () => {
 describe("IDCC 1555 — part time and annual endpoint", () => {
   it("prorates the monthly RMMG once by contract fraction", async () => {
     const engine = await makeEngine();
-    set(engine, { niveau: "'II.1'", "salarié . contrat . temps de travail . quotité": "50%" });
+    set(engine, { niveau: "'II.1'", "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(get(engine, "salaire minimum conventionnel").nodeValue, 1060.885);
   });
 

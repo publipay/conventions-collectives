@@ -10,19 +10,19 @@ describe("bijouterie, joaillerie, orfèvrerie, horlogerie (IDCC 3251)", () => {
     assert.ok(version);
     const extension = await version.loadRules();
     const rules: Record<string, Rule> = { ...modeleSocial, ...extension };
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = {
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...new Set([...choice["une possibilité"], "bijouterie joaillerie orfèvrerie horlogerie"])],
     } as Rule;
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'bijouterie joaillerie orfèvrerie horlogerie'",
-      "salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie . classification": `'${classification}'`,
-      "salarié . contrat . statut cadre": "non",
-      "salarié . contrat . temps de travail . quotité": quotient,
+      "paie . convention collective": "'bijouterie joaillerie orfèvrerie horlogerie'",
+      "paie . convention collective . bijouterie joaillerie orfèvrerie horlogerie . classification": `'${classification}'`,
+      "paie . contrat . statut cadre": "non",
+      "paie . contrat . temps de travail . quotité": quotient,
     });
-    return { engine, namespace: "salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie" };
+    return { engine, namespace: "paie . convention collective . bijouterie joaillerie orfèvrerie horlogerie" };
   }
 
   it("calcule un minimum de la grille 2025.1", async () => {

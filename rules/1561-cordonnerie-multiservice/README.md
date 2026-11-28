@@ -30,4 +30,4 @@ Ces omissions évitent d'inventer des paramètres de paie qui dépendent d'accor
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,15 % de la masse salariale (accord du 22 novembre 2011). Le montant mensuel est une provision : 0,15 % du brut du mois (KALITEXT000026696198). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,15 % de la masse salariale (accord du 22 novembre 2011). Le montant mensuel est une provision : 0,15 % du brut du mois (KALITEXT000026696198). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

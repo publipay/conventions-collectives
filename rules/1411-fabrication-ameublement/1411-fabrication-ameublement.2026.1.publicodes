@@ -23,11 +23,11 @@ sources:
     AP11, AF1 et AE1 y figurent à 1 867,02 €, soit le montant du SMIC en vigueur depuis juin
     2026, sans que l'on sache si le texte de l'accord donne ce montant ou un montant inférieur.
 ---
-salarié . convention collective . fabrication ameublement:
+paie . convention collective . fabrication ameublement:
   titre: Fabrication de l'ameublement (IDCC 1411)
   valeur: convention collective = 'fabrication ameublement'
 
-salarié . convention collective . fabrication ameublement . niveau:
+paie . convention collective . fabrication ameublement . niveau:
   titre: Échelon de classification
   description: |
     Échelon sans espace : AP11, AP21, AP22, AP31, AP32, AP41, AP42, AP43, AP51, AP52 (agents de
@@ -36,7 +36,7 @@ salarié . convention collective . fabrication ameublement . niveau:
   applicable si: convention collective = 'fabrication ameublement'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . fabrication ameublement . salaire minimum conventionnel:
+paie . convention collective . fabrication ameublement . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire mensuel minimum professionnel catégoriel de l'échelon pour 151,67 heures,
@@ -48,7 +48,7 @@ salarié . convention collective . fabrication ameublement . salaire minimum con
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . fabrication ameublement . salaire minimum conventionnel . grille:
+paie . convention collective . fabrication ameublement . salaire minimum conventionnel . grille:
   titre: Salaire mensuel minimum à temps plein
   description: |
     Grille de l'accord du 28 mai 2026, de 1 867,02 € (AP11, AF1, AE1) à 4 956 € (C33).
@@ -128,7 +128,7 @@ salarié . convention collective . fabrication ameublement . salaire minimum con
       alors: 4956.00 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . fabrication ameublement . niveau hors grille:
+paie . convention collective . fabrication ameublement . niveau hors grille:
   titre: Échelon absent de la grille
   description: L'échelon n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'fabrication ameublement'

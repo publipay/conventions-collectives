@@ -2,13 +2,13 @@
 
 La version `2026.1` modélise l'avenant n° 9 du **13 avril 2026** relatif aux salaires minima annuels, avec effet au **1er janvier 2026**. L'avenant a été étendu par arrêté du **17 juillet 2026**, publié au Journal officiel du **23 juillet 2026** ; la version couvre donc le champ général de la convention.
 
-La valeur Publicodes est `personnel sédentaire entreprises navigation` et les règles sont sous `salarié . convention collective . personnel sédentaire entreprises navigation`.
+La valeur Publicodes est `personnel sédentaire entreprises navigation` et les règles sont sous `paie . convention collective . personnel sédentaire entreprises navigation`.
 
 ## Règles implémentées
 
 - `niveau` reçoit l'un des niveaux de classification `I` à `IX`.
 - `grille annuelle` expose les minima bruts annuels de l'avenant, sur la base de 35 heures hebdomadaires.
-- `salaire minimum annuel conventionnel` expose le minimum annuel proratisé par `salarié . contrat . temps de travail . quotité`. La garantie étant annuelle, aucune conversion mensuelle n'est inventée.
+- `salaire minimum annuel conventionnel` expose le minimum annuel proratisé par `paie . contrat . temps de travail . quotité`. La garantie étant annuelle, aucune conversion mensuelle n'est inventée.
 - `niveau hors grille` signale une classification absente ; l'endpoint minimum retourne alors zéro.
 
 ## Grille au 1er janvier 2026

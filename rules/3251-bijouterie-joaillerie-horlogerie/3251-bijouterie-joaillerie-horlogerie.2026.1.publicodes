@@ -17,11 +17,11 @@ sources:
     IDCC 3251 ; conteneur officiel KALICONT000048984729.
     https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000048984729
 ---
-salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie:
+paie . convention collective . bijouterie joaillerie orfèvrerie horlogerie:
   titre: Bijouterie, joaillerie, orfèvrerie, horlogerie (IDCC 3251)
   valeur: convention collective = 'bijouterie joaillerie orfèvrerie horlogerie'
 
-salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie . classification:
+paie . convention collective . bijouterie joaillerie orfèvrerie horlogerie . classification:
   titre: Niveau et échelon de classification
   description: >-
     Classification BJOH sous la forme niveau.échelon : niveaux 1 à 7 et échelons 1 à 4.
@@ -29,7 +29,7 @@ salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie 
   applicable si: convention collective = 'bijouterie joaillerie orfèvrerie horlogerie'
   par défaut: "'1.1'"
 
-salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie . salaire minimum conventionnel:
+paie . convention collective . bijouterie joaillerie orfèvrerie horlogerie . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: >-
     Minimum mensuel brut pour 151,67 heures au 1er juillet 2026, proratisé selon la quotité
@@ -42,7 +42,7 @@ salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie 
     - salaire minimum conventionnel . temps plein
     - contrat . temps de travail . quotité
 
-salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie . salaire minimum conventionnel . temps plein:
+paie . convention collective . bijouterie joaillerie orfèvrerie horlogerie . salaire minimum conventionnel . temps plein:
   titre: Salaire minimum mensuel à temps plein
   unité: €/mois
   variations:
@@ -104,7 +104,7 @@ salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie 
       alors: 6684 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie . classification hors grille:
+paie . convention collective . bijouterie joaillerie orfèvrerie horlogerie . classification hors grille:
   titre: Classification absente de la grille modélisée
   description: La grille BJOH modélisée couvre les niveaux 1 à 7 et les échelons 1 à 4.
   applicable si: convention collective = 'bijouterie joaillerie orfèvrerie horlogerie'
@@ -139,7 +139,7 @@ salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie 
     - classification != '7.4'
 
 
-salarié . convention collective . bijouterie joaillerie orfèvrerie horlogerie . audit paie:
+paie . convention collective . bijouterie joaillerie orfèvrerie horlogerie . audit paie:
   titre: Audit conventionnel des rubriques de paie
   description: >-
     Audit réalisé sur la convention BJOH, son accord salaires du 9 juin 2026 et son

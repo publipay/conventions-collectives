@@ -29,11 +29,11 @@ sources:
     l'entreprise. Texte lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000042463667
 ---
-salarié . convention collective . acteurs du lien social et familial:
+paie . convention collective . acteurs du lien social et familial:
   titre: Acteurs du lien social et familial (centres sociaux, IDCC 1261)
   valeur: convention collective = 'acteurs du lien social et familial'
 
-salarié . convention collective . acteurs du lien social et familial . points de pesée:
+paie . convention collective . acteurs du lien social et familial . points de pesée:
   applicable si: convention collective = 'acteurs du lien social et familial'
   titre: Points de pesée du poste
   description: |
@@ -43,7 +43,7 @@ salarié . convention collective . acteurs du lien social et familial . points d
     l'employeur pour l'emploi repère et les missions effectivement exercées.
   par défaut: 0
 
-salarié . convention collective . acteurs du lien social et familial . points d'expérience professionnelle:
+paie . convention collective . acteurs du lien social et familial . points d'expérience professionnelle:
   applicable si: convention collective = 'acteurs du lien social et familial'
   titre: Points d'ancienneté et de compétences acquis
   description: |
@@ -52,35 +52,35 @@ salarié . convention collective . acteurs du lien social et familial . points d
     anniversaires, reprises et proratisations reste à la charge de l'application.
   par défaut: 0
 
-salarié . convention collective . acteurs du lien social et familial . paramètres invalides:
+paie . convention collective . acteurs du lien social et familial . paramètres invalides:
   applicable si: convention collective = 'acteurs du lien social et familial'
   une de ces conditions:
     - points de pesée < 0
     - points d'expérience professionnelle < 0
 
-salarié . convention collective . acteurs du lien social et familial . salaire socle annuel:
+paie . convention collective . acteurs du lien social et familial . salaire socle annuel:
   applicable si: convention collective = 'acteurs du lien social et familial'
   description: Salaire socle annuel 2026 pour un équivalent temps plein.
   unité: €/an
   valeur: 23000 €/an
 
-salarié . convention collective . acteurs du lien social et familial . valeur du point:
+paie . convention collective . acteurs du lien social et familial . valeur du point:
   applicable si: convention collective = 'acteurs du lien social et familial'
   description: Valeur annuelle 2026 de chaque point de pesée ou d'expérience professionnelle.
   unité: €/an
   valeur: 55 €/an
 
-salarié . convention collective . acteurs du lien social et familial . salaire additionnel annuel:
+paie . convention collective . acteurs du lien social et familial . salaire additionnel annuel:
   applicable si: convention collective = 'acteurs du lien social et familial'
   unité: €/an
   valeur: points de pesée * valeur du point
 
-salarié . convention collective . acteurs du lien social et familial . expérience professionnelle annuelle:
+paie . convention collective . acteurs du lien social et familial . expérience professionnelle annuelle:
   applicable si: convention collective = 'acteurs du lien social et familial'
   unité: €/an
   valeur: points d'expérience professionnelle * valeur du point
 
-salarié . convention collective . acteurs du lien social et familial . salaire minimum hiérarchique annuel:
+paie . convention collective . acteurs du lien social et familial . salaire minimum hiérarchique annuel:
   applicable si: convention collective = 'acteurs du lien social et familial'
   unité: €/an
   variations:
@@ -92,7 +92,7 @@ salarié . convention collective . acteurs du lien social et familial . salaire 
           - salaire additionnel annuel
           - expérience professionnelle annuelle
 
-salarié . convention collective . acteurs du lien social et familial . salaire minimum conventionnel:
+paie . convention collective . acteurs du lien social et familial . salaire minimum conventionnel:
   applicable si: convention collective = 'acteurs du lien social et familial'
   titre: Salaire minimum hiérarchique mensuel
   description: |
@@ -102,7 +102,7 @@ salarié . convention collective . acteurs du lien social et familial . salaire 
   unité: €/mois
   valeur: salaire minimum hiérarchique annuel * contrat . temps de travail . quotité
 
-salarié . convention collective . acteurs du lien social et familial . formation professionnelle conventionnelle:
+paie . convention collective . acteurs du lien social et familial . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle de formation professionnelle : 1,10 % de la masse salariale
@@ -112,18 +112,18 @@ salarié . convention collective . acteurs du lien social et familial . formatio
   applicable si: convention collective = 'acteurs du lien social et familial'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - taux
 
-salarié . convention collective . acteurs du lien social et familial . formation professionnelle conventionnelle . taux:
+paie . convention collective . acteurs du lien social et familial . formation professionnelle conventionnelle . taux:
   variations:
-    - si: entreprise . salariés . effectif >= 11
+    - si: paie . employeur . effectif >= 11
       alors: 1.10%
     - sinon: 1.55%
 
-salarié . convention collective . acteurs du lien social et familial . cotisations employeur avec formation conventionnelle:
+paie . convention collective . acteurs du lien social et familial . cotisations employeur avec formation conventionnelle:
   applicable si: convention collective = 'acteurs du lien social et familial'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - formation professionnelle conventionnelle

@@ -2,7 +2,7 @@
 
 > Les versions 2026.1 et 2026.2 ont été supprimées pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2026.1 entre en vigueur le 1er mars 2026. Il est fondé sur l’accord du 19 février 2026 relatif aux salaires (article 3-1), étendu par arrêté du 23 septembre 2026 (JORF n° 0231 du 3 octobre 2026, texte n° 83, NOR TRST2612629A), cités dans ses métadonnées. La valeur Publicodes est `plasturgie` ; les règles sont sous `salarié . convention collective . plasturgie`.
+Le fichier 2026.1 entre en vigueur le 1er mars 2026. Il est fondé sur l’accord du 19 février 2026 relatif aux salaires (article 3-1), étendu par arrêté du 23 septembre 2026 (JORF n° 0231 du 3 octobre 2026, texte n° 83, NOR TRST2612629A), cités dans ses métadonnées. La valeur Publicodes est `plasturgie` ; les règles sont sous `paie . convention collective . plasturgie`.
 
 La convention collective nationale de la plasturgie du 1er juillet 1960 (brochure 3066) classe les salariés par coefficient, de 700 à 940.
 
@@ -10,7 +10,7 @@ La convention collective nationale de la plasturgie du 1er juillet 1960 (brochur
 
 - `coefficient` reçoit le coefficient hiérarchique : 700, 710, 720, 730, 740, 750, 800, 810, 820, 830, 900, 910, 920, 930 ou 940 (défaut : 0).
 - `salaire minimum conventionnel . grille` donne le salaire mensuel minimum des 15 coefficients, pour 35 heures par semaine (151,67 heures), de 1 835 € (700) à 6 543 € (940).
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient 800 vaut 2 266 €/mois à temps complet et 1 133 €/mois à mi-temps.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient 800 vaut 2 266 €/mois à temps complet et 1 133 €/mois à mi-temps.
 - `coefficient hors grille` signale un coefficient absent des 15 positions. La grille retourne alors `0 €/mois` et l’application doit traiter l’anomalie.
 
 Les coefficients 700 et 710 (1 835 € et 1 848 €) sont inférieurs au SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 : l’arrêté d’extension étend l’article 3-1 sous réserve de l’application des dispositions réglementaires sur le SMIC, et l’application doit retenir le plus élevé des deux montants.
@@ -25,8 +25,8 @@ Les coefficients 700 et 710 (1 835 € et 1 848 €) sont inférieurs au SMIC me
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la contribution annuelle des entreprises de 0,05 % de la masse salariale brute (article 2 de l'accord du 20 juin 2012, KALITEXT000026484169, étendu par arrêté du 19 décembre 2012). Le minimum de 150 € par établissement et les plafonds de 8 000 € par établissement et 15 000 € par société ne sont pas calculés. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la contribution annuelle des entreprises de 0,05 % de la masse salariale brute (article 2 de l'accord du 20 juin 2012, KALITEXT000026484169, étendu par arrêté du 19 décembre 2012). Le minimum de 150 € par établissement et les plafonds de 8 000 € par établissement et 15 000 € par société ne sont pas calculés. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle sur le brut du mois ; la régularisation annuelle n'est pas calculée.
 
 ## Contribution conventionnelle de formation
 
-La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle supplémentaire de formation professionnelle des entreprises de 10 salariés et plus : 0,15 % de la masse salariale brute (article 20.2.2 de l'accord du 25 mars 2015, avenant n° 3 du 29 juin 2023), versée à l'OPCO de la branche. Le montant mensuel est une provision : 0,15 % du brut du mois (KALITEXT000048150449). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle supplémentaire de formation professionnelle des entreprises de 10 salariés et plus : 0,15 % de la masse salariale brute (article 20.2.2 de l'accord du 25 mars 2015, avenant n° 3 du 29 juin 2023), versée à l'OPCO de la branche. Le montant mensuel est une provision : 0,15 % du brut du mois (KALITEXT000048150449). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.

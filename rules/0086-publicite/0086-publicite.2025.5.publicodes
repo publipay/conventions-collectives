@@ -23,23 +23,23 @@ sources:
     Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000038418066
 ---
-salarié . convention collective . publicité:
+paie . convention collective . publicité:
   titre: Entreprises de publicité (IDCC 86)
   valeur: convention collective = 'publicité'
 
-salarié . convention collective . publicité . catégorie:
+paie . convention collective . publicité . catégorie:
   titre: Catégorie professionnelle
   description: Catégorie conventionnelle réellement attribuée selon la classification de l'entreprise. Le modèle ne déduit pas la catégorie de l'intitulé du poste.
   applicable si: convention collective = 'publicité'
   par défaut: "'non renseignée'"
 
-salarié . convention collective . publicité . niveau:
+paie . convention collective . publicité . niveau:
   titre: Niveau de classification
   description: Niveau conventionnel de 1 à 4 au sein de la catégorie retenue.
   applicable si: convention collective = 'publicité'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . publicité . salaire minimum conventionnel:
+paie . convention collective . publicité . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel mensuel
   description: Minimum mensuel brut à temps plein de l'accord salarial étendu du 19 février 2025, applicable à compter du 1er juillet 2025. Le montant est proratisé selon la quotité de travail.
   applicable si:
@@ -50,7 +50,7 @@ salarié . convention collective . publicité . salaire minimum conventionnel:
   arrondi: 2 décimales
   valeur: grille mensuelle * contrat . temps de travail . quotité
 
-salarié . convention collective . publicité . grille mensuelle:
+paie . convention collective . publicité . grille mensuelle:
   applicable si: convention collective = 'publicité'
   unité: €/mois
   variations:
@@ -92,26 +92,26 @@ salarié . convention collective . publicité . grille mensuelle:
           - sinon: 0 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . publicité . niveau hors grille:
+paie . convention collective . publicité . niveau hors grille:
   applicable si: convention collective = 'publicité'
   valeur: grille mensuelle = 0 €/mois
 
-salarié . convention collective . publicité . cotisations:
+paie . convention collective . publicité . cotisations:
   applicable si: convention collective = 'publicité'
   valeur: oui
 
-salarié . convention collective . publicité . cotisations . formation professionnelle:
+paie . convention collective . publicité . cotisations . formation professionnelle:
   applicable si: convention collective = 'publicité'
   somme:
-    - salarié . cotisations . formation professionnelle
+    - paie . cotisations . autres employeur . formation professionnelle
     - contribution conventionnelle
 
-salarié . convention collective . publicité . cotisations . formation professionnelle . contribution conventionnelle:
+paie . convention collective . publicité . cotisations . formation professionnelle . contribution conventionnelle:
   applicable si: convention collective = 'publicité'
   description: Contribution conventionnelle complémentaire de 0,30 % de l'assiette des cotisations, prévue par l'accord de branche de la publicité relatif à la formation professionnelle.
-  valeur: salarié . cotisations . assiette * 0.30%
+  valeur: paie . assiettes . cotisations * 0.30%
 
-salarié . convention collective . publicité . financement du paritarisme:
+paie . convention collective . publicité . financement du paritarisme:
   titre: Contribution au financement du paritarisme
   description: |
     Contribution proportionnelle des entreprises au financement du paritarisme : 0,03 % de la
@@ -121,18 +121,18 @@ salarié . convention collective . publicité . financement du paritarisme:
   applicable si: convention collective = 'publicité'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.03%
 
-salarié . convention collective . publicité . cotisations employeur avec paritarisme:
+paie . convention collective . publicité . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'publicité'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme
     - formation professionnelle conventionnelle
 
-salarié . convention collective . publicité . formation professionnelle conventionnelle:
+paie . convention collective . publicité . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Part conventionnelle de la contribution de formation professionnelle de la branche (0,30 %
@@ -140,4 +140,4 @@ salarié . convention collective . publicité . formation professionnelle conven
     compétences de la branche. Le montant mensuel est une provision.
   applicable si: convention collective = 'publicité'
   unité: €/mois
-  valeur: salarié . convention collective . publicité . cotisations . formation professionnelle - salarié . cotisations . formation professionnelle
+  valeur: paie . convention collective . publicité . cotisations . formation professionnelle - paie . cotisations . autres employeur . formation professionnelle

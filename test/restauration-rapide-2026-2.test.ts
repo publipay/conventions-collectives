@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1501-restauration-rapide";
 const value = "restauration rapide";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.10");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -37,13 +37,13 @@ const FULL_TIME_HOURS = (35 * 52) / 12;
 
 function setSituation(level: string | undefined, weeklyHours?: number) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
     ...(weeklyHours === undefined
       ? {}
       : {
-          "salarié . contrat . temps de travail . temps partiel": "oui",
-          "salarié . contrat . temps de travail . temps partiel . heures par semaine": `${weeklyHours} heure/semaine`,
+          "paie . contrat . temps de travail . temps partiel": "oui",
+          "paie . contrat . temps de travail . temps partiel . heures par semaine": `${weeklyHours} heure/semaine`,
         }),
   });
 }
@@ -85,8 +85,8 @@ describe("IDCC 1501 — 2026.10 minimum salaries", () => {
   it("carries the prévoyance rules from 1 January 2026", () => {
     setSituation("III.B");
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
-      "salarié . contrat . salaire brut": "2000 €/mois",
+      "paie . convention collective": `'${value}'`,
+      "paie . contrat . salaire de base": "2000 €/mois",
     });
     assert.equal(engine.evaluate(`${namespace} . prévoyance . employeur`).nodeValue, 5);
     assert.equal(engine.evaluate(`${namespace} . prévoyance . salarié`).nodeValue, 5);
@@ -141,7 +141,7 @@ describe("IDCC 1501 — 2026.10 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("III.B");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, null);
   });

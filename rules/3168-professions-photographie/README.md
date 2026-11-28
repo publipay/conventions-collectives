@@ -4,12 +4,12 @@
 
 Le fichier 2024.1 entre en vigueur le 1er mars 2024 ; il lie les entreprises non adhérentes aux organisations signataires à partir du 1er juin 2024. Salaires minima mensuels de l'avenant du 15 février 2024 ; les premiers coefficients sont sous le SMIC de 2026.
 
-La valeur Publicodes est `photographie` ; les règles sont sous `salarié . convention collective . photographie`.
+La valeur Publicodes est `photographie` ; les règles sont sous `paie . convention collective . photographie`.
 
 ## Règles implémentées
 
 - `coefficient` : Coefficient de 150 à 450 de la grille.
-- `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `salarié . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
 - `coefficient hors grille` signale une classification absente de la grille (minimum à 0).
 
 ## Limites
@@ -25,4 +25,4 @@ La valeur Publicodes est `photographie` ; les règles sont sous `salarié . conv
 
 ## Financement du paritarisme
 
-La révision 2024.2, à la date d'effet de la version 2024.1, ajoute `financement du paritarisme` : contribution des entreprises au financement de l'amélioration de la négociation et de l'information : 0,05 % de la masse salariale brute (accord du 12 juin 2007). Le minimum annuel n'est pas calculé (KALITEXT000018562985). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2024.2, à la date d'effet de la version 2024.1, ajoute `financement du paritarisme` : contribution des entreprises au financement de l'amélioration de la négociation et de l'information : 0,05 % de la masse salariale brute (accord du 12 juin 2007). Le minimum annuel n'est pas calculé (KALITEXT000018562985). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

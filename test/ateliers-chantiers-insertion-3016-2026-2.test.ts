@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3016-ateliers-chantiers-insertion";
 const value = "ateliers et chantiers d'insertion";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.4");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
@@ -27,9 +27,9 @@ const REJECTED_BY_2026_1_LIST = [260, 280, 300, 330, 350, 370, 390, 410, 450, 47
 
 function run(rule: string, coefficient: number | undefined, quota?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(coefficient === undefined ? {} : { [`${namespace} . coefficient`]: coefficient }),
-    ...(quota ? { "salarié . contrat . temps de travail . quotité": quota } : {}),
+    ...(quota ? { "paie . contrat . temps de travail . quotité": quota } : {}),
   });
   return engine.evaluate(`${namespace} . ${rule}`).nodeValue;
 }

@@ -27,8 +27,8 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const VALUE = "bâtiment et travaux publics";
 function withValue(rules: Record<string, Rule>): Record<string, Rule> {
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  return { ...rules, "salarié . convention collective": { ...choice, "une possibilité": [...choice["une possibilité"], VALUE] } as Rule };
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  return { ...rules, "paie . convention collective": { ...choice, "une possibilité": [...choice["une possibilité"], VALUE] } as Rule };
 }
 
 const AGREEMENTS = [
@@ -38,7 +38,7 @@ const AGREEMENTS = [
   "2420-batiment-cadres",
 ];
 const VERSION = "2026.8";
-const BTP = "salarié . convention collective . bâtiment et travaux publics";
+const BTP = "paie . convention collective . bâtiment et travaux publics";
 const CEILING = 4005;
 
 async function engineOf(versionName: string) {
@@ -53,9 +53,9 @@ type Situation = Record<string, string>;
 
 function evaluate(rule: string, situation: Situation, on = engine): number | boolean | string | null | undefined {
   on.setSituation({
-    date: "01/10/2026",
-    "salarié . convention collective": "'bâtiment et travaux publics'",
-    "salarié . contrat . salaire brut": "2500 €/mois",
+    "paie . date": "01/10/2026",
+    "paie . convention collective": "'bâtiment et travaux publics'",
+    "paie . contrat . salaire de base": "2500 €/mois",
     ...situation,
   });
   return on.evaluate(rule).nodeValue as number | boolean | string | null | undefined;
@@ -85,7 +85,7 @@ describe("building agreements — one shared version", () => {
 
 describe("building agreements — CIBTP paid leave", () => {
   const paidLeave = (fund: string, date: string) =>
-    amount(`${BTP} . cotisation congés payés`, { date, [`${BTP} . cotisation congés payés . caisse de rattachement`]: `'${fund}'` });
+    amount(`${BTP} . cotisation congés payés`, { "paie . date": date, [`${BTP} . cotisation congés payés . caisse de rattachement`]: `'${fund}'` });
 
   it("applies the rate of each fund in October 2026", () => {
     const rates: Record<string, number> = {
@@ -123,7 +123,7 @@ describe("building agreements — bad weather contribution", () => {
     assert.equal(badWeather("second œuvre"), percentOf(2500, 0.13));
     assert.equal(badWeather("non assujettie"), 0);
     assert.equal(
-      badWeather("gros œuvre et travaux publics", { "salarié . contrat . salaire brut": "6000 €/mois" }),
+      badWeather("gros œuvre et travaux publics", { "paie . contrat . salaire de base": "6000 €/mois" }),
       percentOf(CEILING, 0.68),
     );
   });
@@ -134,7 +134,7 @@ describe("building agreements — bad weather contribution", () => {
 
   it("is added to the employer contributions", () => {
     const employer = (category: string) =>
-      amount("salarié . cotisations . employeur", { [`${BTP} . chômage intempéries . catégorie`]: `'${category}'` });
+      amount("paie . cotisations . total employeur", { [`${BTP} . chômage intempéries . catégorie`]: `'${category}'` });
     assert.equal(
       Math.round((employer("gros œuvre et travaux publics") - employer("non assujettie")) * 100) / 100,
       percentOf(2500, 0.68),
@@ -146,10 +146,10 @@ describe("building agreements — executives' prévoyance (RNPC)", () => {
   it("counts 1,50 % of tranche A once, and no tranche C without its option", () => {
     const executive = (gross: number) => ({
       [`${BTP} . catégorie`]: "'cadre'",
-      "salarié . contrat . salaire brut": `${gross} €/mois`,
+      "paie . contrat . salaire de base": `${gross} €/mois`,
     });
-    const employer = "salarié . cotisations . prévoyances . incapacité invalidité décès . employeur";
-    const employee = "salarié . cotisations . prévoyances . incapacité invalidité décès . salarié";
+    const employer = "paie . cotisations . santé . prévoyance . incapacité invalidité décès . part employeur";
+    const employee = "paie . cotisations . santé . prévoyance . incapacité invalidité décès . part salarié";
     assert.equal(amount(employer, executive(6000)), Math.round((CEILING * 1.5 + (6000 - CEILING) * 1.2)) / 100);
     assert.equal(amount(employee, executive(6000)), Math.round((6000 - CEILING) * 1.2) / 100);
     // Above 4 ceilings, nothing more.
@@ -160,10 +160,10 @@ describe("building agreements — executives' prévoyance (RNPC)", () => {
     const executive = (gross: number, option: "oui" | "non" = "oui") => ({
       [`${BTP} . catégorie`]: "'cadre'",
       [`${BTP} . catégorie . cadre . prévoyance RNPC . option tranche C`]: option,
-      "salarié . contrat . salaire brut": `${gross} €/mois`,
+      "paie . contrat . salaire de base": `${gross} €/mois`,
     });
-    const employer = "salarié . cotisations . prévoyances . incapacité invalidité décès . employeur";
-    const employee = "salarié . cotisations . prévoyances . incapacité invalidité décès . salarié";
+    const employer = "paie . cotisations . santé . prévoyance . incapacité invalidité décès . part employeur";
+    const employee = "paie . cotisations . santé . prévoyance . incapacité invalidité décès . part salarié";
     /** What the option adds to the employer's share (whose 1,50 % of the ceiling ends on a half cent). */
     const added = (gross: number) =>
       Math.round(
@@ -244,9 +244,9 @@ function dayBefore(date: string): string {
 
 describe("building agreements — regional grids", () => {
   const situation = (category: string, region: string, headcount: number, classification: string, date: string): Situation => ({
-    date,
+    "paie . date": date,
     [`${BTP} . catégorie`]: `'${category}'`,
-    "entreprise . salariés . effectif": `${headcount} employé`,
+    "paie . employeur . effectif": `${headcount} employé`,
     [`${BTP} . région`]: `'${region}'`,
     [`${BTP} . classification`]: `'${classification}'`,
   });
@@ -301,8 +301,8 @@ describe("building agreements — regional grids", () => {
     assert.equal(
       minimum({
         ...etam("occitanie", "B"),
-        "salarié . contrat . temps de travail . temps partiel": "oui",
-        "salarié . contrat . temps de travail . temps partiel . heures par semaine": "17.5 heure/semaine",
+        "paie . contrat . temps de travail . temps partiel": "oui",
+        "paie . contrat . temps de travail . temps partiel . heures par semaine": "17.5 heure/semaine",
       }),
       Math.round(1936.54 * 50) / 100,
     );

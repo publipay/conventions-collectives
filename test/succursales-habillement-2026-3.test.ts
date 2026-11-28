@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0675-succursales-habillement";
 const value = "succursales habillement";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.3");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 
 // Hard-coded from the accord of 16 April 2026, article 1er (A.1, A.2, B.1, B.2).
@@ -34,11 +34,11 @@ const FORFAIT: Record<string, number> = { C1: 32402.4, C2: 35617.8, C3: 42007.2 
 function engineFor(level: string | undefined, seniority = "0 an", forfait = "non", quota = "100%") {
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    "salarié . ancienneté": seniority,
+    "paie . contrat . ancienneté": seniority,
     [`${namespace} . forfait jours`]: forfait,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
   return engine;
 }
@@ -84,8 +84,8 @@ describe("IDCC 675 — 2026.3 payroll rules", () => {
   });
 
   it("feeds modele-social with the bonus of employés, not of cadres", () => {
-    assert.equal(engineFor("E1", "3 an").evaluate("salarié . rémunération . primes . ancienneté").nodeValue, 30.76);
-    assert.equal(engineFor("C3", "20 an").evaluate("salarié . rémunération . primes . ancienneté").nodeValue, 0);
+    assert.equal(engineFor("E1", "3 an").evaluate("paie . salaire . primes . ancienneté").nodeValue, 30.76);
+    assert.equal(engineFor("C3", "20 an").evaluate("paie . salaire . primes . ancienneté").nodeValue, 0);
   });
 
   it("prorates the minimum and the bonus once for part-time work", () => {
@@ -115,7 +115,7 @@ describe("IDCC 675 — 2026.3 payroll rules", () => {
 
   it("stays inapplicable for another agreement", () => {
     const engine = engineFor("E4", "6 an");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . prime d'ancienneté`).nodeValue, null);
   });
 });

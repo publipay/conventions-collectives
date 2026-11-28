@@ -46,11 +46,11 @@ sources:
     Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000031496491
 ---
-salarié . convention collective . ateliers et chantiers d'insertion:
+paie . convention collective . ateliers et chantiers d'insertion:
   titre: Ateliers et chantiers d'insertion (IDCC 3016)
   valeur: convention collective = 'ateliers et chantiers d'insertion'
 
-salarié . convention collective . ateliers et chantiers d'insertion . coefficient:
+paie . convention collective . ateliers et chantiers d'insertion . coefficient:
   titre: Coefficient de l'emploi-repère
   description: >-
     Coefficient de l'emploi-repère des salariés permanents relevant du titre V de la convention.
@@ -59,21 +59,21 @@ salarié . convention collective . ateliers et chantiers d'insertion . coefficie
   applicable si: convention collective = 'ateliers et chantiers d'insertion'
   par défaut: 240
 
-salarié . convention collective . ateliers et chantiers d'insertion . valeur socle:
+paie . convention collective . ateliers et chantiers d'insertion . valeur socle:
   titre: Valeur socle conventionnelle
   description: Valeur socle de 928 € prévue par l'article 5.2.2 à compter du 1er juin 2026.
   applicable si: convention collective = 'ateliers et chantiers d'insertion'
   unité: €/mois
   valeur: 928 €/mois
 
-salarié . convention collective . ateliers et chantiers d'insertion . valeur du point:
+paie . convention collective . ateliers et chantiers d'insertion . valeur du point:
   titre: Valeur du point conventionnelle
   description: Valeur du point de 4,04 € prévue par l'article 5.2.2 à compter du 1er juin 2026.
   applicable si: convention collective = 'ateliers et chantiers d'insertion'
   unité: €/mois
   valeur: 4.04 €/mois
 
-salarié . convention collective . ateliers et chantiers d'insertion . salaire minimum conventionnel:
+paie . convention collective . ateliers et chantiers d'insertion . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: >-
     Minimum mensuel brut à temps plein calculé par valeur socle + coefficient × valeur du point,
@@ -85,14 +85,14 @@ salarié . convention collective . ateliers et chantiers d'insertion . salaire m
     - salaire minimum conventionnel . temps plein
     - contrat . temps de travail . quotité
 
-salarié . convention collective . ateliers et chantiers d'insertion . salaire minimum conventionnel . temps plein:
+paie . convention collective . ateliers et chantiers d'insertion . salaire minimum conventionnel . temps plein:
   titre: Salaire minimum mensuel à temps plein
   description: Valeur socle + coefficient × valeur du point, article 5.2.2.
   applicable si: convention collective = 'ateliers et chantiers d'insertion'
   unité: €/mois
   valeur: valeur socle + coefficient * valeur du point
 
-salarié . convention collective . ateliers et chantiers d'insertion . coefficient hors grille:
+paie . convention collective . ateliers et chantiers d'insertion . coefficient hors grille:
   titre: Coefficient absent de la grille des emplois-repères
   description: >-
     La grille 2026.2 est limitée aux coefficients des 19 emplois-repères définis par la branche
@@ -120,7 +120,7 @@ salarié . convention collective . ateliers et chantiers d'insertion . coefficie
     - coefficient != 494
     - coefficient != 564
     - coefficient != 670
-salarié . convention collective . ateliers et chantiers d'insertion . audit paie:
+paie . convention collective . ateliers et chantiers d'insertion . audit paie:
   titre: Audit conventionnel des rubriques de paie
   description: >-
     Audit explicite de l'avenant salarial, des accords et avenants dédiés et de leurs extensions.
@@ -144,7 +144,7 @@ salarié . convention collective . ateliers et chantiers d'insertion . audit pai
   applicable si: convention collective = 'ateliers et chantiers d'insertion'
   valeur: oui
 
-salarié . convention collective . ateliers et chantiers d'insertion . financement du paritarisme:
+paie . convention collective . ateliers et chantiers d'insertion . financement du paritarisme:
   titre: Cotisation au fonds du paritarisme
   description: |
     Cotisation des employeurs au fonds pour le fonctionnement et le développement du paritarisme
@@ -153,18 +153,18 @@ salarié . convention collective . ateliers et chantiers d'insertion . financeme
   applicable si: convention collective = 'ateliers et chantiers d'insertion'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.1%
 
-salarié . convention collective . ateliers et chantiers d'insertion . cotisations employeur avec paritarisme:
+paie . convention collective . ateliers et chantiers d'insertion . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'ateliers et chantiers d'insertion'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme
     - formation professionnelle conventionnelle
 
-salarié . convention collective . ateliers et chantiers d'insertion . formation professionnelle conventionnelle:
+paie . convention collective . ateliers et chantiers d'insertion . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle de formation professionnelle : 0,60 % de la masse salariale
@@ -173,5 +173,5 @@ salarié . convention collective . ateliers et chantiers d'insertion . formation
   applicable si: convention collective = 'ateliers et chantiers d'insertion'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.60%

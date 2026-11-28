@@ -5,7 +5,7 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const value = "particuliers employeurs et emploi à domicile";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS["3239-particuliers-employeurs-emploi-domicile"]?.find((entry) => entry.version === "2026.2");
 assert.ok(version);
 const extension = await version.loadRules();
@@ -14,8 +14,8 @@ for (const name of Object.keys(extension)) {
   assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
   assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
 }
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...new Set([...choice["une possibilité"], value])],
 } as Rule;
@@ -24,11 +24,11 @@ const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }
 
 function setSituation(inputs: Record<string, string | number> = {}, context: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
-    "salarié . contrat . statut cadre": "non",
-    "date": "01/10/2026",
+    "paie . convention collective": `'${value}'`,
+    "paie . contrat . statut cadre": "non",
+    "paie . date": "01/10/2026",
     // Keep the expected agreement grid independent of future SMIC changes.
-    "SMIC . horaire": "12.31 €/heure",
+    "paie . paramètres . SMIC . horaire": "12.31 €/heure",
     [`${namespace} . niveau`]: "'I'",
     ...Object.fromEntries(Object.entries(inputs).map(([name, input]) => [`${namespace} . ${name}`, input])),
     ...context,
@@ -83,21 +83,21 @@ describe("IDCC 3239 — November 2026 employee salary grid", () => {
     });
   }
   it("uses 52/12 at part-time and ignores generic modele-social proration", () => {
-    setSituation({ "heures de base par semaine": "20 heure/semaine" }, { "salarié . contrat . temps de travail . quotité": "50%" });
+    setSituation({ "heures de base par semaine": "20 heure/semaine" }, { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(amount("heures rémunérées de base"), 86.67);
     assert.equal(amount("salaire minimum conventionnel"), 1098.93);
   });
   it("applies the employee SMIC floor after certification", () => {
-    setSituation({ "certification professionnelle": "oui" }, { "SMIC . horaire": "14 €/heure" });
+    setSituation({ "certification professionnelle": "oui" }, { "paie . paramètres . SMIC . horaire": "14 €/heure" });
     assert.equal(amount("taux horaire minimum"), 14);
     assert.equal(amount("salaire minimum conventionnel"), 2436);
   });
   it("uses the date-dependent modele-social SMIC without overriding it", () => {
     setSituation();
     const situation = { ...engine.getSituation() };
-    delete situation["SMIC . horaire"];
+    delete situation["paie . paramètres . SMIC . horaire"];
     engine.setSituation(situation);
-    assert.equal(engine.evaluate("SMIC . horaire").nodeValue, 12.31);
+    assert.equal(engine.evaluate("paie . paramètres . SMIC . horaire").nodeValue, 12.31);
     assert.equal(amount("salaire minimum conventionnel"), 2206.32);
   });
   it("converts eligible daytime responsible presence to two-thirds", () => {
@@ -140,7 +140,7 @@ describe("IDCC 3239 — assistant maternel, per child", () => {
     assert.equal(amount("salaire minimum conventionnel"), 84);
   });
   it("uses the statutory 0.281 SMIC floor rather than the full SMIC", () => {
-    setSituation({ "socle": "'assistant maternel'" }, { "SMIC . horaire": "20 €/heure" });
+    setSituation({ "socle": "'assistant maternel'" }, { "paie . paramètres . SMIC . horaire": "20 €/heure" });
     assert.equal(amount("taux horaire minimum"), 5.62);
     assert.equal(amount("salaire minimum conventionnel"), 1095.90);
   });
@@ -149,7 +149,7 @@ describe("IDCC 3239 — assistant maternel, per child", () => {
 describe("IDCC 3239 — additional paid hours", () => {
   it("pays full overtime remuneration at the contractual rate, without including it in the base minimum", () => {
     setSituation({ "taux horaire contractuel": "15 €/heure", "heures supplémentaires à 25 pour cent": "8 heure/mois", "heures supplémentaires à 50 pour cent": "2 heure/mois" },
-      { "salarié . contrat . temps de travail . quotité": "50%" });
+      { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(amount("rémunération des heures additionnelles"), 195);
     assert.equal(amount("salaire minimum conventionnel"), 2206.32);
   });
@@ -196,7 +196,7 @@ describe("IDCC 3239 — invalid situations and agreement isolation", () => {
     });
   }
   it("leaves every extension rule inapplicable when another agreement is selected", () => {
-    setSituation({}, { "salarié . convention collective": "'droit commun'" });
+    setSituation({}, { "paie . convention collective": "'droit commun'" });
     for (const name of Object.keys(extension).filter((name) => name !== namespace)) {
       assert.equal(engine.evaluate(name).nodeValue, null, name);
     }

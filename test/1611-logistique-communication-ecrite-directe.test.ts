@@ -5,25 +5,25 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const name = "1611-logistique-communication-ecrite-directe";
-const namespace = "salarié . convention collective . logistique communication écrite directe";
+const namespace = "paie . convention collective . logistique communication écrite directe";
 
 const engineFor = async (group: string, quotient = "1") => {
   const version = COMPILED_VERSIONS[name]?.find((item: { version: string }) => item.version === "2026.1");
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], "logistique communication écrite directe"],
   } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    "salarié . convention collective": "'logistique communication écrite directe'",
+    "paie . convention collective": "'logistique communication écrite directe'",
     [`${namespace} . groupe`]: `'${group}'`,
-    "salarié . contrat . temps de travail . quotité": quotient,
-    "salarié . contrat . statut cadre": "non",
+    "paie . contrat . temps de travail . quotité": quotient,
+    "paie . contrat . statut cadre": "non",
   });
   return engine;
 };

@@ -65,11 +65,11 @@ sources:
     remplace l'avenant n° 2 du 17 avril 2026 (KALITEXT000054825288). Texte lu sur Légifrance le 8
     novembre 2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055028206
 ---
-salarié . convention collective . restauration rapide:
+paie . convention collective . restauration rapide:
   titre: Restauration rapide (IDCC 1501)
   valeur: convention collective = 'restauration rapide'
 
-salarié . convention collective . restauration rapide . niveau:
+paie . convention collective . restauration rapide . niveau:
   titre: Niveau et échelon de classification
   description: |
     Au format « <niveau>.<échelon> » : I.A et I.B, II.A et II.B, III.A à III.C, IV.A à IV.D,
@@ -78,7 +78,7 @@ salarié . convention collective . restauration rapide . niveau:
   applicable si: convention collective = 'restauration rapide'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . restauration rapide . taux horaire minimum:
+paie . convention collective . restauration rapide . taux horaire minimum:
   titre: Taux horaire minimum brut des niveaux I à IV
   description: |
     Taux horaire minimum garanti de l'échelon. Vaut 0 €/heure pour le niveau V, dont le
@@ -111,7 +111,7 @@ salarié . convention collective . restauration rapide . taux horaire minimum:
       alors: 17.34 €/heure
     - sinon: 0 €/heure
 
-salarié . convention collective . restauration rapide . rémunération minimale annuelle:
+paie . convention collective . restauration rapide . rémunération minimale annuelle:
   titre: Rémunération minimale annuelle brute du niveau V
   description: |
     Rémunération minimale annuelle brute des cadres, tous éléments de salaire confondus, à
@@ -128,7 +128,7 @@ salarié . convention collective . restauration rapide . rémunération minimale
       alors: 72408.11 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . restauration rapide . salaire minimum conventionnel:
+paie . convention collective . restauration rapide . salaire minimum conventionnel:
   titre: Salaire minimum conventionnel mensuel
   description: |
     Pour les niveaux I à IV, le taux horaire minimum appliqué aux heures du contrat hors
@@ -146,7 +146,7 @@ salarié . convention collective . restauration rapide . salaire minimum convent
         - rémunération minimale annuelle
         - contrat . temps de travail . quotité
 
-salarié . convention collective . restauration rapide . niveau hors grille:
+paie . convention collective . restauration rapide . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau ou l'échelon n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'restauration rapide'
@@ -157,7 +157,7 @@ salarié . convention collective . restauration rapide . niveau hors grille:
       - taux horaire minimum = 0 €/heure
       - rémunération minimale annuelle = 0 €/an
 
-salarié . convention collective . restauration rapide . prévoyance:
+paie . convention collective . restauration rapide . prévoyance:
   titre: Prévoyance conventionnelle restauration rapide
   description: |
     Cotisation conventionnelle du régime de prévoyance de la branche (article 54), due pour tous
@@ -177,10 +177,10 @@ salarié . convention collective . restauration rapide . prévoyance:
     - salarié
   avec:
     employeur:
-      remplace: cotisations . prévoyances . conventionnelle . employeur
+      remplace: cotisations . santé . prévoyance . conventionnelle . part employeur
       barème:
-        assiette: salarié . cotisations . assiette . sans prévoyance
-        multiplicateur: salarié . temps de travail . plafond sécurité sociale
+        assiette: paie . assiettes . cotisations . sans prévoyance
+        multiplicateur: paie . assiettes . plafond sécurité sociale
         tranches:
           - taux: taux T1
             plafond: 1
@@ -197,10 +197,10 @@ salarié . convention collective . restauration rapide . prévoyance:
           alors: 0%
         - sinon: 0.25%
     salarié:
-      remplace: cotisations . prévoyances . conventionnelle . salarié
+      remplace: cotisations . santé . prévoyance . conventionnelle . part salarié
       barème:
-        assiette: salarié . cotisations . assiette . sans prévoyance
-        multiplicateur: salarié . temps de travail . plafond sécurité sociale
+        assiette: paie . assiettes . cotisations . sans prévoyance
+        multiplicateur: paie . assiettes . plafond sécurité sociale
         tranches:
           - taux: 0.25%
             plafond: 1
@@ -210,7 +210,7 @@ salarié . convention collective . restauration rapide . prévoyance:
     Avenant n° 10 du 5 décembre 2025, article 54: https://www.legifrance.gouv.fr/conv_coll/id/KALIARTI000054176836
     Arrêté d'extension du 27 mai 2026: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052849346
 
-salarié . convention collective . restauration rapide . maintien de salaire:
+paie . convention collective . restauration rapide . maintien de salaire:
   titre: Maintien de salaire conventionnel
   description: |
     Indemnisation complémentaire de l'employeur pendant une absence (articles 19 B et 20). L'application de paie
@@ -219,25 +219,25 @@ salarié . convention collective . restauration rapide . maintien de salaire:
     conventionnel.
   applicable si: convention collective = 'restauration rapide'
 
-salarié . convention collective . restauration rapide . maintien de salaire . motif:
+paie . convention collective . restauration rapide . maintien de salaire . motif:
   titre: Motif de l'absence
   description: |
     maladie, accident du travail (y compris la maladie professionnelle), accident de trajet,
     maternité, paternité ou adoption.
   par défaut: "'maladie'"
 
-salarié . convention collective . restauration rapide . maintien de salaire . ancienneté:
+paie . convention collective . restauration rapide . maintien de salaire . ancienneté:
   titre: Ancienneté dans l'entreprise
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . restauration rapide . maintien de salaire . première période:
+paie . convention collective . restauration rapide . maintien de salaire . première période:
   titre: Première période d'indemnisation
 
-salarié . convention collective . restauration rapide . maintien de salaire . seconde période:
+paie . convention collective . restauration rapide . maintien de salaire . seconde période:
   titre: Seconde période d'indemnisation
 
-salarié . convention collective . restauration rapide . maintien de salaire . éligible:
+paie . convention collective . restauration rapide . maintien de salaire . éligible:
   titre: Droit au maintien
   description: |
     Maladie après 3 ans d'ancienneté ; accident du travail, au taux légal, après 6 mois ; l'accident
@@ -249,17 +249,17 @@ salarié . convention collective . restauration rapide . maintien de salaire . �
       alors: ancienneté >= 6 mois
     - sinon: non
 
-salarié . convention collective . restauration rapide . maintien de salaire . ancienneté en cours d'absence:
+paie . convention collective . restauration rapide . maintien de salaire . ancienneté en cours d'absence:
   valeur: non
 
-salarié . convention collective . restauration rapide . maintien de salaire . carence:
+paie . convention collective . restauration rapide . maintien de salaire . carence:
   unité: jour
   variations:
     - si: motif = 'accident du travail'
       alors: 0 jour
     - sinon: 10 jour
 
-salarié . convention collective . restauration rapide . maintien de salaire . durée maladie:
+paie . convention collective . restauration rapide . maintien de salaire . durée maladie:
   titre: Durée de chaque période de la maladie
   unité: jour
   variations:
@@ -277,7 +277,7 @@ salarié . convention collective . restauration rapide . maintien de salaire . d
       alors: 40 jour
     - sinon: 30 jour
 
-salarié . convention collective . restauration rapide . maintien de salaire . durée accident du travail:
+paie . convention collective . restauration rapide . maintien de salaire . durée accident du travail:
   titre: Durée de chaque période de l'accident du travail (maintien légal, D1226-2)
   unité: jour
   variations:
@@ -295,41 +295,41 @@ salarié . convention collective . restauration rapide . maintien de salaire . d
       alors: 40 jour
     - sinon: 30 jour
 
-salarié . convention collective . restauration rapide . maintien de salaire . première période . durée:
+paie . convention collective . restauration rapide . maintien de salaire . première période . durée:
   unité: jour
   variations:
     - si: motif = 'accident du travail'
       alors: durée accident du travail
     - sinon: durée maladie
 
-salarié . convention collective . restauration rapide . maintien de salaire . première période . taux:
+paie . convention collective . restauration rapide . maintien de salaire . première période . taux:
   unité: '%'
   valeur: 90%
 
-salarié . convention collective . restauration rapide . maintien de salaire . seconde période . durée:
+paie . convention collective . restauration rapide . maintien de salaire . seconde période . durée:
   unité: jour
   variations:
     - si: motif = 'accident du travail'
       alors: durée accident du travail
     - sinon: durée maladie
 
-salarié . convention collective . restauration rapide . maintien de salaire . seconde période . taux:
+paie . convention collective . restauration rapide . maintien de salaire . seconde période . taux:
   unité: '%'
   variations:
     - si: motif = 'accident du travail'
       alors: 200% / 3
     - sinon: 70%
 
-salarié . convention collective . restauration rapide . maintien de salaire . fenêtre:
+paie . convention collective . restauration rapide . maintien de salaire . fenêtre:
   valeur: "'douze mois'"
 
-salarié . convention collective . restauration rapide . maintien de salaire . base:
+paie . convention collective . restauration rapide . maintien de salaire . base:
   valeur: "'brut'"
 
-salarié . convention collective . restauration rapide . maintien de salaire . plafond net:
+paie . convention collective . restauration rapide . maintien de salaire . plafond net:
   valeur: non
 
-salarié . convention collective . restauration rapide . indemnité de rupture:
+paie . convention collective . restauration rapide . indemnité de rupture:
   titre: Indemnités de rupture du contrat de travail
   description: |
     Indemnité de licenciement (article 13) et de départ volontaire à la retraite (article 28), en
@@ -341,20 +341,20 @@ salarié . convention collective . restauration rapide . indemnité de rupture:
     d'ancienneté n'est pas reprise, ni la condition d'âge de 60 ans du départ en retraite.
   applicable si: convention collective = 'restauration rapide'
 
-salarié . convention collective . restauration rapide . indemnité de rupture . ancienneté:
+paie . convention collective . restauration rapide . indemnité de rupture . ancienneté:
   titre: Ancienneté à la fin du contrat
   unité: mois
   par défaut: 0 mois
 
-salarié . convention collective . restauration rapide . indemnité de rupture . années:
+paie . convention collective . restauration rapide . indemnité de rupture . années:
   titre: Ancienneté en années
   valeur: ancienneté / 12 mois
 
-salarié . convention collective . restauration rapide . indemnité de rupture . cadre:
+paie . convention collective . restauration rapide . indemnité de rupture . cadre:
   titre: Cadres
   valeur: contrat . statut cadre
 
-salarié . convention collective . restauration rapide . indemnité de rupture . barème non cadres:
+paie . convention collective . restauration rapide . indemnité de rupture . barème non cadres:
   titre: Barème des non-cadres
   description: |
     1/10 de mois par année ; plus 1/15 de mois par année de 10 à 15 ans et 2/15 de mois par année
@@ -368,7 +368,7 @@ salarié . convention collective . restauration rapide . indemnité de rupture .
         plafond: 15
       - taux: 23.33333333333333%
 
-salarié . convention collective . restauration rapide . indemnité de rupture . barème cadres:
+paie . convention collective . restauration rapide . indemnité de rupture . barème cadres:
   titre: Barème des cadres
   description: |
     1/10 de mois par année jusqu'à 5 ans ; au-delà, 2/10 de mois par année plus 1/15 de mois par
@@ -390,7 +390,7 @@ salarié . convention collective . restauration rapide . indemnité de rupture .
                   plafond: 15
                 - taux: 20%
 
-salarié . convention collective . restauration rapide . indemnité de rupture . licenciement:
+paie . convention collective . restauration rapide . indemnité de rupture . licenciement:
   titre: Indemnité de licenciement
   description: Après 2 ans d'ancienneté, hors faute grave ou lourde (article 13).
   variations:
@@ -400,19 +400,19 @@ salarié . convention collective . restauration rapide . indemnité de rupture .
       alors: barème cadres
     - sinon: barème non cadres
 
-salarié . convention collective . restauration rapide . indemnité de rupture . rupture conventionnelle:
+paie . convention collective . restauration rapide . indemnité de rupture . rupture conventionnelle:
   titre: Indemnité de rupture conventionnelle
   description: >-
     La convention ne fixe pas de montant propre, l'indemnité légale s'applique.
   valeur: 0
 
-salarié . convention collective . restauration rapide . indemnité de rupture . mise à la retraite:
+paie . convention collective . restauration rapide . indemnité de rupture . mise à la retraite:
   titre: Indemnité de mise à la retraite
   description: >-
     La convention renvoie aux dispositions légales, l'indemnité légale s'applique.
   valeur: 0
 
-salarié . convention collective . restauration rapide . indemnité de rupture . départ volontaire:
+paie . convention collective . restauration rapide . indemnité de rupture . départ volontaire:
   titre: Indemnité de départ volontaire à la retraite
   description: 10 ans d'ancienneté, 1 mois ; 15 ans, 2 mois ; 20 ans, 3 mois ; 30 ans, 4 mois (article 28).
   variations:
@@ -426,7 +426,7 @@ salarié . convention collective . restauration rapide . indemnité de rupture .
       alors: 1
     - sinon: 0
 
-salarié . convention collective . restauration rapide . financement du paritarisme:
+paie . convention collective . restauration rapide . financement du paritarisme:
   titre: Cotisation au financement du paritarisme
   description: |
     Cotisation des employeurs au financement du paritarisme : 0,01 % de la masse salariale brute
@@ -435,12 +435,12 @@ salarié . convention collective . restauration rapide . financement du paritari
   applicable si: convention collective = 'restauration rapide'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.01%
 
-salarié . convention collective . restauration rapide . cotisations employeur avec paritarisme:
+paie . convention collective . restauration rapide . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'restauration rapide'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

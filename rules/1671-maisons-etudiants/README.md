@@ -10,7 +10,7 @@ Les versions, du point de vue d'un employeur non adhérent :
 
 Un employeur adhérent a `2026.3` dès le 1er janvier 2026. Le minimum par classe est le même en `2025.1` et `2026.2`, la grille de l'avenant n° 75 reprenant les coefficients de l'avenant n° 70.
 
-La valeur Publicodes est `maisons d'étudiants` et les règles sont sous `salarié . convention collective . maisons d'étudiants`.
+La valeur Publicodes est `maisons d'étudiants` et les règles sont sous `paie . convention collective . maisons d'étudiants`.
 
 ## Règles implémentées
 

@@ -5,26 +5,26 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "0176-industrie-pharmaceutique";
-const ns = "salarié . convention collective . industrie pharmaceutique";
+const ns = "paie . convention collective . industrie pharmaceutique";
 
 async function makeEngine() {
   const version = COMPILED_VERSIONS[id]?.find((v) => v.version === "2026.2");
   assert.ok(version, "IDCC 176 must be exported");
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "industrie pharmaceutique"] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "industrie pharmaceutique"] } as Rule;
   Object.assign(rules, extension);
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
 
 function set(engine: Engine, groupe: string, quotité = "100%") {
   engine.setSituation({
-    "salarié": "oui",
+    "paie": "oui",
    
-    "salarié . convention collective": "'industrie pharmaceutique'",
+    "paie . convention collective": "'industrie pharmaceutique'",
     [`${ns} . groupe`]: `'${groupe}'`,
-    ["salarié . contrat . temps de travail . quotité"]: quotité,
+    ["paie . contrat . temps de travail . quotité"]: quotité,
   });
 }
 

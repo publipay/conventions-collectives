@@ -15,29 +15,29 @@ sources:
     L'indemnité de panier de 16 € (accord du 14 janvier 2025, article 6, KALITEXT000051580202)
     n'est pas modifiée par l'accord du 29 juin 2026, qui ne la mentionne pas.
 ---
-salarié . convention collective . industries céramiques:
+paie . convention collective . industries céramiques:
   titre: Industries céramiques de France (IDCC 1558)
   valeur: convention collective = 'industries céramiques'
 
-salarié . convention collective . industries céramiques . classification:
+paie . convention collective . industries céramiques . classification:
   titre: Niveau et échelon de classification
   description: Niveau et échelon de la grille de l'accord salarial du 29 juin 2026.
   applicable si: convention collective = 'industries céramiques'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . industries céramiques . forfait annuel en jours:
+paie . convention collective . industries céramiques . forfait annuel en jours:
   titre: Salarié au forfait annuel en jours
   description: Sélectionner oui pour les minima annuels spécifiques au forfait jours des cadres.
   applicable si: convention collective = 'industries céramiques'
   par défaut: non
 
-salarié . convention collective . industries céramiques . salarié éligible à l'indemnité de panier:
+paie . convention collective . industries céramiques . salarié éligible à l'indemnité de panier:
   titre: Salarié éligible à l'indemnité de panier
   description: Éligibilité à déclarer lorsque les conditions conventionnelles de panier sont remplies.
   applicable si: convention collective = 'industries céramiques'
   par défaut: non
 
-salarié . convention collective . industries céramiques . grille mensuelle:
+paie . convention collective . industries céramiques . grille mensuelle:
   titre: Salaire minimum mensuel conventionnel à temps plein
   description: Minima mensuels des niveaux NA à NF pour 151,67 heures.
   applicable si: convention collective = 'industries céramiques'
@@ -85,7 +85,7 @@ salarié . convention collective . industries céramiques . grille mensuelle:
       alors: 2847.5 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . industries céramiques . salaire minimum conventionnel:
+paie . convention collective . industries céramiques . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel des niveaux NA à NF, proratisé selon la quotité de travail. Les niveaux cadres sont annuels.
   applicable si:
@@ -95,7 +95,7 @@ salarié . convention collective . industries céramiques . salaire minimum conv
   unité: €/mois
   valeur: grille mensuelle * contrat . temps de travail . quotité
 
-salarié . convention collective . industries céramiques . grille annuelle:
+paie . convention collective . industries céramiques . grille annuelle:
   titre: Salaire minimum annuel conventionnel à temps plein
   description: Minima annuels 2026 des niveaux NG à J ; la colonne forfait jours est choisie explicitement.
   applicable si: convention collective = 'industries céramiques'
@@ -153,7 +153,7 @@ salarié . convention collective . industries céramiques . grille annuelle:
       alors: 65861.4 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . industries céramiques . salaire minimum annuel conventionnel:
+paie . convention collective . industries céramiques . salaire minimum annuel conventionnel:
   titre: Salaire minimum annuel conventionnel
   description: Minimum annuel brut des cadres, proratisé selon la quotité de travail.
   applicable si:
@@ -163,14 +163,14 @@ salarié . convention collective . industries céramiques . salaire minimum annu
   unité: €/an
   valeur: grille annuelle * contrat . temps de travail . quotité
 
-salarié . convention collective . industries céramiques . indemnité de panier:
+paie . convention collective . industries céramiques . indemnité de panier:
   titre: Indemnité conventionnelle de panier
   description: Montant par journée éligible, lorsque l'éligibilité est déclarée ; l'application doit fournir le nombre de jours.
   applicable si: convention collective = 'industries céramiques'
   unité: €/jour
   valeur: 16 €/jour * salarié éligible à l'indemnité de panier
 
-salarié . convention collective . industries céramiques . niveau hors grille:
+paie . convention collective . industries céramiques . niveau hors grille:
   titre: Niveau ou échelon absent de la grille conventionnelle
   description: >-
     La classification ne figure ni dans la grille mensuelle des niveaux NA à NF ni dans la

@@ -4,7 +4,7 @@
 >
 > La version 2026.3 a été supprimée pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
-Le fichier 2026.1 entre en vigueur le 1er juin 2026. Il est fondé sur l’avenant n° 15 du 6 février 2026 portant revalorisation de la rémunération minimale, applicable le premier jour du mois qui suit la publication de l’arrêté d’extension, soit le 1er juin 2026 : l’arrêté du 4 mai 2026 a été publié au JORF n° 0109 du 10 mai 2026 (texte n° 80, NOR TRST2610662A). Les références figurent dans ses métadonnées. La valeur Publicodes est `commerce de détail non alimentaire` ; les règles sont sous `salarié . convention collective . commerce de détail non alimentaire`.
+Le fichier 2026.1 entre en vigueur le 1er juin 2026. Il est fondé sur l’avenant n° 15 du 6 février 2026 portant revalorisation de la rémunération minimale, applicable le premier jour du mois qui suit la publication de l’arrêté d’extension, soit le 1er juin 2026 : l’arrêté du 4 mai 2026 a été publié au JORF n° 0109 du 10 mai 2026 (texte n° 80, NOR TRST2610662A). Les références figurent dans ses métadonnées. La valeur Publicodes est `commerce de détail non alimentaire` ; les règles sont sous `paie . convention collective . commerce de détail non alimentaire`.
 
 La convention collective nationale des commerces de détail non alimentaires du 14 juin 1988 (brochure 3251) couvre les entreprises relevant de l’IDCC 1517.
 
@@ -12,7 +12,7 @@ La convention collective nationale des commerces de détail non alimentaires du 
 
 - `niveau` reçoit le niveau de la classification du chapitre XII, de `1` à `9` (défaut : `non renseigné`).
 - `salaire minimum conventionnel . grille` donne le salaire minimum mensuel des 9 niveaux, pour 151,67 heures, de 1 829 € (niveau 1) à 4 034 € (niveau 9).
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le niveau 5 vaut 1 967 €/mois à temps complet et 983,50 €/mois à mi-temps.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le niveau 5 vaut 1 967 €/mois à temps complet et 983,50 €/mois à mi-temps.
 - `niveau hors grille` signale un niveau absent des 9 positions. La grille retourne alors `0 €/mois` et l’application doit traiter l’anomalie.
 
 Les niveaux 1 à 3 (de 1 829 € à 1 843 €) et le niveau 4 (1 867 €) sont inférieurs au SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 : l’avenant précise que l’employeur verse un complément pour atteindre le SMIC, et l’application doit retenir le plus élevé des deux montants.
@@ -33,4 +33,4 @@ La révision 2026.3 ajoute les indemnités de licenciement (article 4), de dépa
 
 ## Financement du paritarisme
 
-La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financement du paritarisme` : la part de 0,07 % de la masse salariale brute de la contribution conventionnelle au dialogue social (article 3 de l'accord du 27 juin 2019, KALITEXT000041439724, étendu par arrêté du 6 novembre 2020). Le forfait de 50 € par établissement et les plafonds par établissement ne sont pas calculés. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financement du paritarisme` : la part de 0,07 % de la masse salariale brute de la contribution conventionnelle au dialogue social (article 3 de l'accord du 27 juin 2019, KALITEXT000041439724, étendu par arrêté du 6 novembre 2020). Le forfait de 50 € par établissement et les plafonds par établissement ne sont pas calculés. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle sur le brut du mois ; la régularisation annuelle n'est pas calculée.

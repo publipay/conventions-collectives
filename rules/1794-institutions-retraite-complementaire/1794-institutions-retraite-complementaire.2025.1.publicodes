@@ -10,25 +10,25 @@ sources:
   - >-
     Convention collective nationale de travail du personnel des institutions de retraite complémentaire, conteneur KALICONT000005635698.
 ---
-salarié . convention collective . institutions de retraite complémentaire:
+paie . convention collective . institutions de retraite complémentaire:
   titre: Personnel des institutions de retraite complémentaire (IDCC 1794)
   valeur: convention collective = 'institutions de retraite complémentaire'
 
-salarié . convention collective . institutions de retraite complémentaire . classe:
+paie . convention collective . institutions de retraite complémentaire . classe:
   titre: Classe
   description: >-
     Classe de la grille (1A à 8D ; pas de 7A, et les classes 8A et 8B n'ont pas de minimum publié).
   applicable si: convention collective = 'institutions de retraite complémentaire'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . institutions de retraite complémentaire . salaire minimum conventionnel:
+paie . convention collective . institutions de retraite complémentaire . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum brut à temps plein de la grille, proratisé selon la quotité de travail.
   applicable si: convention collective = 'institutions de retraite complémentaire'
   unité: €/mois
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . institutions de retraite complémentaire . salaire minimum conventionnel . grille:
+paie . convention collective . institutions de retraite complémentaire . salaire minimum conventionnel . grille:
   titre: Minimum brut à temps plein
   unité: €/mois
   variations:
@@ -90,7 +90,7 @@ salarié . convention collective . institutions de retraite complémentaire . sa
       alors: 5551 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . institutions de retraite complémentaire . classe hors grille:
+paie . convention collective . institutions de retraite complémentaire . classe hors grille:
   titre: Classification absente de la grille
   applicable si: convention collective = 'institutions de retraite complémentaire'
   valeur: salaire minimum conventionnel . grille = 0 €/mois

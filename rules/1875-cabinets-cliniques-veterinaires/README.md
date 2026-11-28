@@ -4,7 +4,7 @@
 
 Le fichier 2026.1 est applicable au 1er janvier 2026. Il reprend l'avenant n° 91 du 6 janvier 2026, qui fixe la valeur du point à 17,96 € sur la base de 151,67 heures, ainsi que la classification salariale issue de l'avenant n° 82 du 9 juin 2022. L'avenant n° 91 a été étendu par arrêté du 2 avril 2026 publié au Journal officiel du 17 avril 2026.
 
-La valeur Publicodes est `cabinets et cliniques vétérinaires` ; les règles sont sous `salarié . convention collective . cabinets et cliniques vétérinaires`.
+La valeur Publicodes est `cabinets et cliniques vétérinaires` ; les règles sont sous `paie . convention collective . cabinets et cliniques vétérinaires`.
 
 ## Règles implémentées
 
@@ -27,4 +27,4 @@ Les coefficients non listés ne sont pas extrapolés. Cette version n'essaie pas
 
 ## Contribution conventionnelle de formation
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,45 % de la masse salariale brute sous 11 salariés, 0,60 % à partir de 11 (avenant n° 77 du 5 juin 2019). Le montant mensuel est une provision sur le brut du mois (KALITEXT000039479873). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,45 % de la masse salariale brute sous 11 salariés, 0,60 % à partir de 11 (avenant n° 77 du 5 juin 2019). Le montant mensuel est une provision sur le brut du mois (KALITEXT000039479873). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.

@@ -5,7 +5,7 @@
 - 2025.1 : 1er janvier 2025, autres employeurs à partir du 5 juillet 2025 (accord du 20 février 2025, point à 9,85 €).
 - 2026.1 : 1er janvier 2026, autres employeurs à partir du 31 mai 2026 (accord du 18 février 2026, point à 9,97 €).
 
-La valeur Publicodes est `réseaux de transports urbains` ; les règles sont sous `salarié . convention collective . réseaux de transports urbains`.
+La valeur Publicodes est `réseaux de transports urbains` ; les règles sont sous `paie . convention collective . réseaux de transports urbains`.
 
 ## Règles implémentées
 
@@ -13,7 +13,7 @@ La valeur Publicodes est `réseaux de transports urbains` ; les règles sont sou
 - `coefficient` : coefficient du barème de la catégorie.
 - `ancienneté dans l'entreprise` : en mois complets, paliers à 6 mois, 1, 3, 5, 10, 15, 20, 25 et 30 ans.
 - `minimum à l'embauche`, `majoration d'ancienneté`, `barème` : le montant forfaitaire des coefficients 145 à 190, ou le coefficient multiplié par la valeur du point, majoré selon l'ancienneté et arrondi au centime. Les tests comparent tous les montants de l'annexe.
-- `salaire minimum conventionnel` : le barème multiplié par `salarié . contrat . temps de travail . quotité` de modele-social.
+- `salaire minimum conventionnel` : le barème multiplié par `paie . contrat . temps de travail . quotité` de modele-social.
 - `coefficient hors grille` signale un coefficient absent du barème de la catégorie.
 
 ## Limites
@@ -31,8 +31,8 @@ La valeur Publicodes est `réseaux de transports urbains` ; les règles sont sou
 
 ## Financement du paritarisme
 
-Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution des entreprises au financement du dialogue social de branche : 0,1 % de la masse salariale brute (article 4 de l'accord du 3 décembre 2007). Le montant mensuel est une provision : 0,1 % du brut du mois (KALITEXT000018772924). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution des entreprises au financement du dialogue social de branche : 0,1 % de la masse salariale brute (article 4 de l'accord du 3 décembre 2007). Le montant mensuel est une provision : 0,1 % du brut du mois (KALITEXT000018772924). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
 
 ## Contribution conventionnelle de formation
 
-Les révisions 2025.3 (version 2025.2) et 2026.3 (version 2026.2), à la date d'effet de chaque version, ajoutent `formation professionnelle conventionnelle` : contribution supplémentaire conventionnelle de formation professionnelle : 0,3 % de la masse salariale brute (accord du 6 février 2024), versée à l'opérateur de compétences de la branche. Le montant mensuel est une provision : 0,3 % du brut du mois (KALITEXT000049620584). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+Les révisions 2025.3 (version 2025.2) et 2026.3 (version 2026.2), à la date d'effet de chaque version, ajoutent `formation professionnelle conventionnelle` : contribution supplémentaire conventionnelle de formation professionnelle : 0,3 % de la masse salariale brute (accord du 6 février 2024), versée à l'opérateur de compétences de la branche. Le montant mensuel est une provision : 0,3 % du brut du mois (KALITEXT000049620584). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.

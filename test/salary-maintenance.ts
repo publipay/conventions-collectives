@@ -74,19 +74,19 @@ export async function maintenanceEngine(model: string, revision: string, value: 
   const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === revision);
   assert.ok(version, `${model} ${revision}`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
   Object.assign(rules, await version.loadRules());
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
-  const namespace = `salarié . convention collective . ${value}`;
+  const namespace = `paie . convention collective . ${value}`;
   const setSituation = (context: Record<string, string | number> = {}) =>
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
-      "salarié . contrat . statut cadre": "non",
-      "salarié . contrat . salaire brut": "3000 €/mois",
+      "paie . convention collective": `'${value}'`,
+      "paie . contrat . statut cadre": "non",
+      "paie . contrat . salaire de base": "3000 €/mois",
       ...Object.fromEntries(Object.entries(classification).map(([name, v]) => [`${namespace} . ${name}`, v])),
       ...context,
     });

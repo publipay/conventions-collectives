@@ -14,15 +14,15 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3242-presse-regions";
 const value = "presse en régions";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const WEEKLY = "hebdomadaire régionale";
 
 async function engineOf(versionName: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === versionName);
   assert.ok(version, versionName);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], value],
   } as Rule;
@@ -36,11 +36,11 @@ function evaluate(
   options: { form?: string; seniority?: number; quota?: string } = {},
 ) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
     ...(options.form === undefined ? {} : { [`${namespace} . forme de presse`]: `'${options.form}'` }),
     ...(options.seniority === undefined ? {} : { [`${namespace} . ancienneté dans l'entreprise`]: `${options.seniority} an` }),
-    ...(options.quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": options.quota }),
+    ...(options.quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": options.quota }),
   });
   const amount = engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue;
   assert.equal(typeof amount, "number");

@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const model = "2098-prestataires-tertiaire";
 const value = "prestataires tertiaires";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === "2026.6");
 assert.ok(version, "IDCC 2098 version 2026.6 must be compiled");
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...new Set([...choice["une possibilité"], value])],
 } as Rule;
@@ -29,9 +29,9 @@ const MONTHLY: Record<number, number> = {
 
 function setSituation(coefficient: number | undefined, quota?: string, context: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(coefficient === undefined ? {} : { [`${namespace} . coefficient`]: coefficient }),
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
     ...context,
   });
 }
@@ -79,7 +79,7 @@ describe("IDCC 2098 — 2026.6 prestataires de services tertiaires", () => {
 
   it("exposes 4% compensatory rest for eligible night workers", () => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . coefficient`]: 120,
       [`${namespace} . heures de nuit`]: "10 heure/mois",
       [`${namespace} . travailleur de nuit`]: "oui",
@@ -89,7 +89,7 @@ describe("IDCC 2098 — 2026.6 prestataires de services tertiaires", () => {
   });
 
   it("is inapplicable outside the agreement", () => {
-    setSituation(120, undefined, { "salarié . convention collective": "'droit commun'" });
+    setSituation(120, undefined, { "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "coefficient hors grille", "repos compensateur de nuit"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }

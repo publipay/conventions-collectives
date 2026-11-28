@@ -4,18 +4,18 @@ import Engine, { type Rule } from "publicodes";
 import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
-const namespace = "salarié . convention collective . casinos";
+const namespace = "paie . convention collective . casinos";
 const version = COMPILED_VERSIONS["2257-casinos"]?.find((entry) => entry.version === "2026.2");
 assert.ok(version);
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "casinos"] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "casinos"] } as Rule;
 Object.assign(rules, await version.loadRules());
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function minimum(indice: number, filiere?: string, rule = "grille") {
   engine.setSituation({
-    "salarié . convention collective": "'casinos'",
+    "paie . convention collective": "'casinos'",
     [`${namespace} . indice`]: indice,
     ...(filiere ? { [`${namespace} . filière`]: `'${filiere}'` } : {}),
   });

@@ -4,7 +4,7 @@
 
 La version `2024.1` (12 septembre 2024) modélise l'accord collectif national de branche du **19 juin 2024** relatif aux rémunérations annuelles garanties pour l'année 2024. L'accord prend effet rétroactivement au **1er janvier 2024** et a été étendu par arrêté du **4 septembre 2024**, publié au Journal officiel le **12 septembre 2024**. La version est datée du 12 septembre 2024, date à laquelle le barème est opposable à l'ensemble du champ étendu. La version `2024.2` reprend le même barème au **1er janvier 2024**, date d'effet de l'accord (article 6, KALITEXT000050298689), avec `extension` au 12 septembre 2024 : elle lie les adhérents d'une organisation signataire dès janvier, les autres employeurs à partir de la publication de l'extension.
 
-La valeur Publicodes est `sociétés autoroutes` et les règles sont sous `salarié . convention collective . sociétés autoroutes`.
+La valeur Publicodes est `sociétés autoroutes` et les règles sont sous `paie . convention collective . sociétés autoroutes`.
 
 ## Version 2025.1
 
@@ -18,7 +18,7 @@ Aucun barème 2026 n'est publié à la date de rédaction : la version 2025.1 re
 
 - `classe` reçoit la classe contractuelle `A` à `P`.
 - `rémunération annuelle garantie` expose le barème annuel brut 2024 : exécution A à C (22 280 € à 23 649 €), maîtrise D à H (24 925 € à 33 104 €) et cadres I à P (36 321 € à 74 608 €).
-- `salaire minimum annuel conventionnel` prorata le montant par `salarié . contrat . temps de travail . quotité`. La garantie est annuelle : aucune conversion mensuelle n'est inventée.
+- `salaire minimum annuel conventionnel` prorata le montant par `paie . contrat . temps de travail . quotité`. La garantie est annuelle : aucune conversion mensuelle n'est inventée.
 - `classe hors grille` signale une classe absente et laisse l'endpoint minimum à zéro.
 
 ## Audit paie explicite

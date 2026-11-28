@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { maintenanceEngine } from "./salary-maintenance.ts";
 
-const level = (value: string, name: string, rule = "niveau") => ({ [`salarié . convention collective . ${name} . ${rule}`]: value });
+const level = (value: string, name: string, rule = "niveau") => ({ [`paie . convention collective . ${name} . ${rule}`]: value });
 
 describe("IDCC 16 — 2026.5, annexes I to IV", async () => {
   const name = "transports routiers";

@@ -13,14 +13,14 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const model = "1351-prevention-securite";
 const value = "prévention et sécurité";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf(versionName: string) {
   const version = COMPILED_VERSIONS[model]?.find((entry) => entry.version === versionName);
   assert.ok(version, versionName);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, await version.loadRules());
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
@@ -32,14 +32,14 @@ for (const [versionName, date] of [["2026.7", "01/03/2026"], ["2026.8", "01/10/2
     const engine = await engineOf(versionName);
     const share = (salary: number, name: "employeur" | "salarié") => {
       engine.setSituation({
-        date,
-        "salarié . convention collective": `'${value}'`,
-        "salarié . contrat . statut cadre": "non",
+        "paie . date": date,
+        "paie . convention collective": `'${value}'`,
+        "paie . contrat . statut cadre": "non",
         [`${namespace} . catégorie`]: "'exploitation'",
         [`${namespace} . coefficient`]: 120,
-        "salarié . contrat . salaire brut": `${salary} €/mois`,
+        "paie . contrat . salaire de base": `${salary} €/mois`,
       });
-      return cents(engine.evaluate(`salarié . cotisations . prévoyances . conventionnelle . ${name}`).nodeValue);
+      return cents(engine.evaluate(`paie . cotisations . santé . prévoyance . conventionnelle . part ${name}`).nodeValue);
     };
 
     it("applies 0,53 % + 0,53 % below four ceilings", () => {

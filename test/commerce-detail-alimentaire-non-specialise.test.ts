@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1505-commerce-detail-alimentaire-non-specialise";
 const value = "commerce de détail alimentaire non spécialisé";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.10");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -34,9 +34,9 @@ const FORFAIT_JOURS: Record<string, readonly [number, number]> = {
 
 function setSituation(level: string | undefined, options: { quota?: string; months?: number } = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    ...(options.quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": options.quota }),
+    ...(options.quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": options.quota }),
     ...(options.months === undefined ? {} : { [`${namespace} . mois dans le niveau`]: `${options.months} mois` }),
   });
 }
@@ -112,7 +112,7 @@ describe("IDCC 1505 — 2026.10 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("E5");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "niveau hors grille", "salaire minimum annuel forfait jours"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }

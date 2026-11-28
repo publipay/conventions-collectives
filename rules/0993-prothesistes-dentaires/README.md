@@ -8,7 +8,7 @@ Le fichier 2026.1 entre en vigueur le **1er octobre 2026**, premier jour du mois
 
 Le fichier 2026.2, en vigueur à la même date, corrige `niveau hors grille` : dans la version 2026.1, la règle comparait `grille` à zéro, une référence que publicodes résout vers la règle elle-même, si bien qu’elle ne valait jamais vrai. Elle compare désormais `salaire minimum conventionnel . grille`.
 
-La valeur Publicodes est `prothésistes dentaires` et les règles sont sous `salarié . convention collective . prothésistes dentaires`.
+La valeur Publicodes est `prothésistes dentaires` et les règles sont sous `paie . convention collective . prothésistes dentaires`.
 
 ## Grille salariale implémentée
 
@@ -39,4 +39,4 @@ Ne sont pas calculées ici : les primes de qualification elles-mêmes, l’ancie
 
 ## Financement du paritarisme
 
-La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `financement du paritarisme` : la cotisation annuelle des employeurs au fonds d'aide au paritarisme : 0,15 % de la masse salariale brute servant d'assiette aux cotisations sociales (article 3 de l'accord du 27 juin 2008, rédigé par l'avenant n° 1 du 10 octobre 2014, KALITEXT000029954440, étendu par arrêté du 9 avril 2015). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
+La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `financement du paritarisme` : la cotisation annuelle des employeurs au fonds d'aide au paritarisme : 0,15 % de la masse salariale brute servant d'assiette aux cotisations sociales (article 3 de l'accord du 27 juin 2008, rédigé par l'avenant n° 1 du 10 octobre 2014, KALITEXT000029954440, étendu par arrêté du 9 avril 2015). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.

@@ -12,14 +12,14 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0018-industries-textiles";
 const value = "industries textiles";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function engineOf(versionName: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === versionName);
   assert.ok(version, versionName);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], value],
   } as Rule;
@@ -45,10 +45,10 @@ const ARTIFICIAL_SECTOR = "textiles artificiels et synthétiques";
 
 function evaluate(engine: Engine, level: string | undefined, sector?: string, quota?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
     ...(sector === undefined ? {} : { [`${namespace} . secteur`]: `'${sector}'` }),
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
   });
   const amount = engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue;
   assert.equal(typeof amount, "number");
@@ -122,7 +122,7 @@ describe("IDCC 18 — 2026.3, grid of June 2026", async () => {
   });
 
   it("leaves the rules inapplicable for another agreement", () => {
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "niveau hors grille", "secteur"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }

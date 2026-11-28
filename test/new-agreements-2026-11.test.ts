@@ -73,10 +73,10 @@ for (const testCase of cases) {
   describe(`${testCase.agreement} ${testCase.version}`, async () => {
     const version = COMPILED_VERSIONS[testCase.agreement]?.find((entry) => entry.version === testCase.version);
     assert.ok(version, testCase.agreement);
-    const ns = `salarié . convention collective . ${testCase.value}`;
+    const ns = `paie . convention collective . ${testCase.value}`;
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], testCase.value] } as Rule;
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], testCase.value] } as Rule;
     const extension = await version.loadRules();
     for (const name of Object.keys(extension)) {
       assert.ok(name === ns || name.startsWith(`${ns} . `), name);
@@ -88,9 +88,9 @@ for (const testCase of cases) {
 
     function evaluate(classification: string | number, quota = "100%", seniority?: number) {
       engine.setSituation({
-        "salarié . convention collective": `'${testCase.value}'`,
+        "paie . convention collective": `'${testCase.value}'`,
         [`${ns} . ${testCase.input}`]: typeof classification === "number" ? classification : `'${classification}'`,
-        "salarié . contrat . temps de travail . quotité": quota,
+        "paie . contrat . temps de travail . quotité": quota,
         ...(seniority === undefined ? {} : { [`${ns} . ancienneté`]: seniority }),
       });
       return engine.evaluate(minimumRule).nodeValue as number;

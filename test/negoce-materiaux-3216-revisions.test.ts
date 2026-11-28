@@ -6,14 +6,14 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "3216-negoce-materiaux-construction";
 const value = "négoce des matériaux de construction";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 async function load(revision: string) {
   const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === revision);
   assert.ok(version, revision);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, await version.loadRules());
   return { version, engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }) };
 }
@@ -23,7 +23,7 @@ function suite(revision: string, validFrom: string, monthly: Record<number, numb
   describe(`IDCC 3216 ${revision}`, async () => {
     const { version, engine } = await load(revision);
     const set = (o: Record<string, unknown>, quota = "100%") =>
-      engine.setSituation({ "salarié . convention collective": `'${value}'`, "salarié . contrat . temps de travail . quotité": quota, ...o });
+      engine.setSituation({ "paie . convention collective": `'${value}'`, "paie . contrat . temps de travail . quotité": quota, ...o });
     const monthlyMin = () => round(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue);
     const annualMin = () => round(engine.evaluate(`${namespace} . salaire minimum annuel conventionnel cadre`).nodeValue);
     const outside = () => engine.evaluate(`${namespace} . coefficient hors grille`).nodeValue;

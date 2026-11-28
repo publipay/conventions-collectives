@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1516-organismes-formation";
 const value = "organismes de formation";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 /**
  * Minimum annual gross salaries by level (palier) and coefficient range, base annual full-time
@@ -58,8 +58,8 @@ async function engineOf(versionNumber: string) {
   assert.ok(version, versionNumber);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], value],
   } as Rule;
@@ -69,9 +69,9 @@ async function engineOf(versionNumber: string) {
 
 function setSituation(engine: Engine, coefficient: number, quota = "100%") {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . coefficient`]: coefficient,
-    "salarié . contrat . temps de travail . quotité": quota,
+    "paie . contrat . temps de travail . quotité": quota,
   });
 }
 
@@ -145,7 +145,7 @@ for (const { number, validFrom, column } of VERSIONS) {
 
     it("leaves the extension inapplicable for another agreement", () => {
       setSituation(engine, 240);
-      engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+      engine.setSituation({ "paie . convention collective": "'droit commun'" });
       assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
       assert.equal(engine.evaluate(`${namespace} . coefficient hors grille`).nodeValue, null);
     });

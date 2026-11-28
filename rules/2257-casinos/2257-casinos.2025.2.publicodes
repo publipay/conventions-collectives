@@ -12,7 +12,7 @@ sources:
     Convention collective nationale des casinos du 29 mars 2002, étendue par
     arrêté du 2 avril 2003, conteneur Légifrance KALICONT000005635618.
 ---
-salarié . convention collective . casinos:
+paie . convention collective . casinos:
   titre: Casinos (IDCC 2257)
   valeur: convention collective = 'casinos'
   description: >-
@@ -21,14 +21,14 @@ salarié . convention collective . casinos:
     sous, accueil, gestion, technique, spectacle, restauration-hôtellerie : avenants
     n° 37 et n° 40) ne sont pas couvertes par cette version.
 
-salarié . convention collective . casinos . indice:
+paie . convention collective . casinos . indice:
   titre: Indice de classification des jeux traditionnels
   question: Quel est l'indice conventionnel ?
   unité: unité
   applicable si: convention collective = 'casinos'
   par défaut: 0
 
-salarié . convention collective . casinos . salaire minimum conventionnel:
+paie . convention collective . casinos . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel brut à temps complet, proratisé selon la quotité de travail.
   unité: €/mois
@@ -37,7 +37,7 @@ salarié . convention collective . casinos . salaire minimum conventionnel:
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . casinos . grille:
+paie . convention collective . casinos . grille:
   titre: Salaire minimum mensuel à temps complet
   unité: €/mois
   variations:
@@ -69,7 +69,7 @@ salarié . convention collective . casinos . grille:
       alors: 2892 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . casinos . indice hors grille:
+paie . convention collective . casinos . indice hors grille:
   titre: Indice absent de la grille modélisée
   applicable si: convention collective = 'casinos'
   toutes ces conditions:
@@ -87,7 +87,7 @@ salarié . convention collective . casinos . indice hors grille:
     - indice != 190
     - indice != 200
 
-salarié . convention collective . casinos . audit paie:
+paie . convention collective . casinos . audit paie:
   titre: Audit explicite des rubriques conventionnelles de paie
   description: >-
     Les textes de la convention, l'avenant salarial dédié et son arrêté

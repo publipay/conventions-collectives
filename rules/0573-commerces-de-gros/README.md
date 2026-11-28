@@ -13,7 +13,7 @@ La convention collective nationale des commerces de gros du 23 juin 1970 (brochu
   - `VII.1` à `VII.3`, `VIII.1` à `VIII.3`, `IX.1`, `IX.2`, `X.1` et `X.2` pour les niveaux à minimum annuel.
 - `grille mensuelle` donne le minimum mensuel des 18 positions des niveaux I à VI, pour 151,67 heures, de 1 839,81 € (`I.1`) à 2 371,78 € (`VI.3`). Elle vaut `0 €/mois` pour les niveaux VII à X.
 - `rémunération minimale annuelle` donne le minimum annuel des 10 positions des niveaux VII à X, de 30 338,30 € (`VII.1`) à 78 210,61 € (`X.2`). Elle vaut `0 €/an` pour les niveaux I à VI.
-- `salaire minimum conventionnel` additionne les deux, puis multiplie par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, `IV.2` vaut 1 953,23 €/mois à temps complet et 976,62 €/mois à mi-temps.
+- `salaire minimum conventionnel` additionne les deux, puis multiplie par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, `IV.2` vaut 1 953,23 €/mois à temps complet et 976,62 €/mois à mi-temps.
 - `niveau hors grille` signale un niveau ou un échelon absent des 28 positions. Les deux grilles retournent alors zéro et l’application doit traiter l’anomalie.
 
 Les positions `I.1` (1 839,81 €), `I.2` (1 850,85 €) et `I.3` (1 861,96 €) sont inférieures au SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 : l’application doit retenir le plus élevé des deux montants.

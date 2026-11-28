@@ -5,18 +5,18 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const value = "carrières et matériaux de construction";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS["3249-carrieres-materiaux"]?.find((entry) => entry.version === "2026.4");
 assert.ok(version);
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, await version.loadRules());
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function minimum(region: string, level: string, fib?: boolean) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . région`]: `'${region}'`,
     [`${namespace} . niveau et échelon`]: `'${level}'`,
     ...(fib === undefined ? {} : { [`${namespace} . préfabrication béton`]: fib ? "oui" : "non" }),

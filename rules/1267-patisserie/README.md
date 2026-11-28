@@ -3,7 +3,7 @@
 > La version 2026.1 a été supprimée pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne la choisissait plus. Les passages qui la citent retracent l’historique des règles reprises par les versions suivantes.
 
 Modèle `1267-patisserie`, versions `2025.1` et `2026.1`, espace de noms
-`salarié . convention collective . pâtisserie`.
+`paie . convention collective . pâtisserie`.
 
 ## Périmètre
 
@@ -64,7 +64,7 @@ et donne un minimum nul afin que l'application appelante puisse bloquer le calcu
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : les contributions des employeurs au financement du dialogue social : 0,20 % de la masse salariale brute pour la branche et 0,08 % pour l'association paritaire interprofessionnelle nationale, soit 0,28 % (article 53.2 de la convention, rédigé par l'avenant n° 108 du 10 septembre 2024, KALITEXT000050792316, étendu par arrêté du 11 février 2025), collectées par l'Urssaf depuis le 1er janvier 2026. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : les contributions des employeurs au financement du dialogue social : 0,20 % de la masse salariale brute pour la branche et 0,08 % pour l'association paritaire interprofessionnelle nationale, soit 0,28 % (article 53.2 de la convention, rédigé par l'avenant n° 108 du 10 septembre 2024, KALITEXT000050792316, étendu par arrêté du 11 février 2025), collectées par l'Urssaf depuis le 1er janvier 2026. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
 
 ## Version 2026.3
 

@@ -6,21 +6,21 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 // Avenant n° 76 du 13 mars 2026 (KALITEXT000054871990), grid at 1 April 2026, amounts hard-coded from article 1.
 describe("espaces de loisirs (IDCC 1790), avenant n° 76 at 1 April 2026", () => {
-  const namespace = "salarié . convention collective . espaces loisirs";
+  const namespace = "paie . convention collective . espaces loisirs";
   const engineFor = async (version: string, niveau: string, coefficient: number, quotient = "100%") => {
     const found = COMPILED_VERSIONS["1790-espaces-loisirs"]?.find((v) => v.version === version);
     assert.ok(found, version);
     const extension = await found.loadRules();
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "espaces loisirs"] } as Rule;
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "espaces loisirs"] } as Rule;
     Object.assign(rules, extension);
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'espaces loisirs'",
+      "paie . convention collective": "'espaces loisirs'",
       [`${namespace} . niveau`]: `'${niveau}'`,
       [`${namespace} . coefficient`]: coefficient,
-      "salarié . contrat . temps de travail . quotité": quotient,
+      "paie . contrat . temps de travail . quotité": quotient,
     });
     return engine;
   };

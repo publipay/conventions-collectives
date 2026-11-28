@@ -27,18 +27,18 @@ sources:
     de travail pour les salariés à temps partiel (article 2).
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000053914115
 ---
-salarié . convention collective . commerce de détail habillement:
+paie . convention collective . commerce de détail habillement:
   titre: Commerce de détail de l'habillement et des articles textiles (IDCC 1483)
   valeur: convention collective = 'commerce de détail habillement'
 
-salarié . convention collective . commerce de détail habillement . niveau:
+paie . convention collective . commerce de détail habillement . niveau:
   titre: Catégorie de classification
   description: |
     1 à 8 pour les employés, A1, A2 et B pour les agents de maîtrise, C et D pour les cadres.
   applicable si: convention collective = 'commerce de détail habillement'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . commerce de détail habillement . salaire minimum conventionnel:
+paie . convention collective . commerce de détail habillement . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire minimum hiérarchique de la catégorie pour 151,67 heures par mois, proratisé pour un
@@ -53,7 +53,7 @@ salarié . convention collective . commerce de détail habillement . salaire min
     - temps plein
     - contrat . temps de travail . quotité
 
-salarié . convention collective . commerce de détail habillement . salaire minimum conventionnel . temps plein:
+paie . convention collective . commerce de détail habillement . salaire minimum conventionnel . temps plein:
   titre: Salaire minimum mensuel à temps plein
   description: |
     Le minimum selon l'ancienneté des catégories B, C et D lorsqu'il s'applique, sinon le barème.
@@ -63,7 +63,7 @@ salarié . convention collective . commerce de détail habillement . salaire min
       alors: minimum d'encadrement selon l'ancienneté
     - sinon: barème
 
-salarié . convention collective . commerce de détail habillement . barème:
+paie . convention collective . commerce de détail habillement . barème:
   titre: Barème des rémunérations minima
   description: |
     Article 1 de l'avenant n° 29, pour 151,67 heures par mois. Vaut 0 €/mois pour une catégorie
@@ -99,7 +99,7 @@ salarié . convention collective . commerce de détail habillement . barème:
       alors: 4164.00 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . commerce de détail habillement . prime d'ancienneté:
+paie . convention collective . commerce de détail habillement . prime d'ancienneté:
   titre: Prime d'ancienneté
   description: |
     Article 2 de l'avenant n° 29 : prime mensuelle des employés (catégories 1 à 8) et des agents
@@ -112,7 +112,7 @@ salarié . convention collective . commerce de détail habillement . prime d'anc
     - temps plein
     - contrat . temps de travail . quotité
 
-salarié . convention collective . commerce de détail habillement . prime d'ancienneté . temps plein:
+paie . convention collective . commerce de détail habillement . prime d'ancienneté . temps plein:
   titre: Prime d'ancienneté à temps plein
   description: |
     Par palier de 3 ans d'ancienneté de 3 à 18 ans, pour 151,67 heures par mois. Vaut 0 €/mois
@@ -122,166 +122,166 @@ salarié . convention collective . commerce de détail habillement . prime d'anc
     - si: niveau = '1'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 109.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 94.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 79.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 64.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 49.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 34.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = '2'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 109.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 94.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 79.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 64.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 49.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 34.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = '3'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 110.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 95.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 80.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 65.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 50.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 35.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = '4'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 110.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 95.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 80.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 65.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 50.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 35.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = '5'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 111.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 96.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 81.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 66.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 51.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 36.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = '6'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 111.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 96.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 81.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 66.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 51.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 36.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = '7'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 112.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 97.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 82.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 67.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 52.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 37.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = '8'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 112.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 97.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 82.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 67.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 52.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 37.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = 'A1'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 115.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 100.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 85.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 70.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 55.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 40.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = 'A2'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 115.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 100.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 85.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 70.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 55.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 40.00 €/mois
           - sinon: 0 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . commerce de détail habillement . minimum d'encadrement selon l'ancienneté:
+paie . convention collective . commerce de détail habillement . minimum d'encadrement selon l'ancienneté:
   titre: Minimum des agents de maîtrise B et des cadres selon l'ancienneté
   description: |
     Rémunération minima du personnel d'encadrement des catégories B, C et D à partir de 3 ans
@@ -293,54 +293,54 @@ salarié . convention collective . commerce de détail habillement . minimum d'e
     - si: niveau = 'B'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 2704.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 2689.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 2674.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 2659.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 2644.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 2629.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = 'C'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 4130.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 4115.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 4100.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 4085.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 4070.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 4055.00 €/mois
           - sinon: 0 €/mois
     - si: niveau = 'D'
       alors:
         variations:
-          - si: ancienneté >= 18 an
+          - si: contrat . ancienneté >= 18 an
             alors: 4289.00 €/mois
-          - si: ancienneté >= 15 an
+          - si: contrat . ancienneté >= 15 an
             alors: 4274.00 €/mois
-          - si: ancienneté >= 12 an
+          - si: contrat . ancienneté >= 12 an
             alors: 4259.00 €/mois
-          - si: ancienneté >= 9 an
+          - si: contrat . ancienneté >= 9 an
             alors: 4244.00 €/mois
-          - si: ancienneté >= 6 an
+          - si: contrat . ancienneté >= 6 an
             alors: 4229.00 €/mois
-          - si: ancienneté >= 3 an
+          - si: contrat . ancienneté >= 3 an
             alors: 4214.00 €/mois
           - sinon: 0 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . commerce de détail habillement . niveau hors grille:
+paie . convention collective . commerce de détail habillement . niveau hors grille:
   titre: Catégorie absente de la grille
   description: La catégorie n'existe pas dans le barème des rémunérations minima.
   applicable si: convention collective = 'commerce de détail habillement'

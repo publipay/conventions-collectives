@@ -1,6 +1,6 @@
 # Industries de fabrication mécanique du verre — IDCC 669
 
-Le fichier [2025.1](0669-industries-fabrication-mecanique-verre.2025.1.publicodes) entre en vigueur le 1er avril 2025, conformément à l'accord du 6 mars 2025 relatif aux salaires minima, étendu par arrêté du 1er juillet 2025. La valeur Publicodes est `industries fabrication mecanique verre` ; les règles sont sous `salarié . convention collective . industries fabrication mecanique verre`.
+Le fichier [2025.1](0669-industries-fabrication-mecanique-verre.2025.1.publicodes) entre en vigueur le 1er avril 2025, conformément à l'accord du 6 mars 2025 relatif aux salaires minima, étendu par arrêté du 1er juillet 2025. La valeur Publicodes est `industries fabrication mecanique verre` ; les règles sont sous `paie . convention collective . industries fabrication mecanique verre`.
 
 ## Règles implémentées
 

@@ -5,8 +5,8 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "3090-spectacle-vivant-prive";
-const ns = "salarié . convention collective . spectacle vivant privé";
-const employerProvident = "salarié . cotisations . prévoyances . conventionnelle . employeur";
+const ns = "paie . convention collective . spectacle vivant privé";
+const employerProvident = "paie . cotisations . santé . prévoyance . conventionnelle . part employeur";
 
 async function makeEngine() {
   const version = COMPILED_VERSIONS[id]?.find((candidate) => candidate.version === "2025.4");
@@ -14,19 +14,19 @@ async function makeEngine() {
   assert.equal(version.validFrom, "2025-09-01");
   assert.equal(version.extension, "2026-02-24");
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "spectacle vivant privé"] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "spectacle vivant privé"] } as Rule;
   Object.assign(rules, await version.loadRules());
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
 
 const situation = (extra: Record<string, string> = {}) => ({
-  salarié: "oui",
+  "paie": "oui",
  
-  "salarié . convention collective": "'spectacle vivant privé'",
-  "salarié . contrat . salaire brut": "2200 €/mois",
-  "salarié . contrat . statut cadre": "non",
-  "entreprise . salariés . effectif": "10 employé",
+  "paie . convention collective": "'spectacle vivant privé'",
+  "paie . contrat . salaire de base": "2200 €/mois",
+  "paie . contrat . statut cadre": "non",
+  "paie . employeur . effectif": "10 employé",
   [`${ns} . filière`]: "'technique'",
   [`${ns} . catégorie`]: "'employés qualifiés groupe 1'",
   [`${ns} . ancienneté dans la branche`]: "2 an",
@@ -69,7 +69,7 @@ describe("IDCC 3090 — 2025.4", () => {
       );
       assert.equal(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue, expected, `${category} ${échelon}`);
     }
-    engine.setSituation(situation({ "salarié . contrat . temps de travail . quotité": "50%" }));
+    engine.setSituation(situation({ "paie . contrat . temps de travail . quotité": "50%" }));
     assert.equal(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue, 953.25);
   });
 
@@ -92,9 +92,9 @@ describe("IDCC 3090 — 2025.4", () => {
     const engine = await makeEngine();
     engine.setSituation(situation());
     assert.equal(round(engine.evaluate(`${ns} . FCAP`).nodeValue), 2.2);
-    const total = engine.evaluate("salarié . cotisations . employeur").nodeValue as number;
-    engine.setSituation(situation({ "salarié . convention collective": "'droit commun'" }));
-    const general = engine.evaluate("salarié . cotisations . employeur").nodeValue as number;
+    const total = engine.evaluate("paie . cotisations . total employeur").nodeValue as number;
+    engine.setSituation(situation({ "paie . convention collective": "'droit commun'" }));
+    const general = engine.evaluate("paie . cotisations . total employeur").nodeValue as number;
     // The difference also holds the provident contribution: 1.20 % of 2 200 €.
     assert.equal(round(total - general), round(2.2 + 26.4));
   });
@@ -102,10 +102,10 @@ describe("IDCC 3090 — 2025.4", () => {
   it("spreads the 80 € floor and the 300 € ceiling of the company over its employees and months", async () => {
     const engine = await makeEngine();
     // 0.1 % of 1 000 € is 1 € a month, below 80 € / 12 months / 5 employees.
-    engine.setSituation(situation({ "salarié . contrat . salaire brut": "1000 €/mois", "entreprise . salariés . effectif": "5 employé" }));
+    engine.setSituation(situation({ "paie . contrat . salaire de base": "1000 €/mois", "paie . employeur . effectif": "5 employé" }));
     assert.equal(round(engine.evaluate(`${ns} . FCAP`).nodeValue), round(80 / 12 / 5));
     // 0.1 % of the tranche A (the monthly ceiling) is above 300 € / 12 months / 100 employees.
-    engine.setSituation(situation({ "salarié . contrat . salaire brut": "6000 €/mois", "entreprise . salariés . effectif": "100 employé" }));
+    engine.setSituation(situation({ "paie . contrat . salaire de base": "6000 €/mois", "paie . employeur . effectif": "100 employé" }));
     assert.equal(round(engine.evaluate(`${ns} . FCAP`).nodeValue), round(300 / 12 / 100));
   });
 
@@ -113,8 +113,8 @@ describe("IDCC 3090 — 2025.4", () => {
     const engine = await makeEngine();
     engine.setSituation(situation());
     assert.equal(round(engine.evaluate(employerProvident).nodeValue), 26.4);
-    engine.setSituation(situation({ "salarié . contrat . salaire brut": "6000 €/mois" }));
-    const ceiling = engine.evaluate("salarié . temps de travail . plafond sécurité sociale").nodeValue as number;
+    engine.setSituation(situation({ "paie . contrat . salaire de base": "6000 €/mois" }));
+    const ceiling = engine.evaluate("paie . assiettes . plafond sécurité sociale").nodeValue as number;
     assert.equal(round(engine.evaluate(employerProvident).nodeValue), round(ceiling * 0.012));
   });
 
@@ -122,14 +122,14 @@ describe("IDCC 3090 — 2025.4", () => {
     const engine = await makeEngine();
     engine.setSituation(situation({ [`${ns} . ancienneté dans la branche`]: "11 mois" }));
     assert.equal(engine.evaluate(`${ns} . prévoyance`).nodeValue, null);
-    engine.setSituation(situation({ "salarié . contrat . statut cadre": "oui" }));
+    engine.setSituation(situation({ "paie . contrat . statut cadre": "oui" }));
     assert.equal(engine.evaluate(`${ns} . prévoyance`).nodeValue, null);
     assert.equal(round(engine.evaluate(`${ns} . FCAP`).nodeValue), 2.2);
   });
 
   it("is inactive outside the selected convention", async () => {
     const engine = await makeEngine();
-    engine.setSituation(situation({ "salarié . convention collective": "'droit commun'" }));
+    engine.setSituation(situation({ "paie . convention collective": "'droit commun'" }));
     assert.equal(engine.evaluate(`${ns} . FCAP`).nodeValue, null);
     assert.equal(engine.evaluate(`${ns} . prévoyance`).nodeValue, null);
   });

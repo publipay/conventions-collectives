@@ -34,17 +34,17 @@ sources:
     sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000038330663
 ---
-salarié . convention collective . portage salarial:
+paie . convention collective . portage salarial:
   titre: Salariés en portage salarial (IDCC 3219)
   valeur: convention collective = 'portage salarial'
 
-salarié . convention collective . portage salarial . classification:
+paie . convention collective . portage salarial . classification:
   titre: Classification du salarié porté
   description: Niveau de classification prévu par l'article 37 de la convention collective.
   applicable si: convention collective = 'portage salarial'
   par défaut: "'junior'"
 
-salarié . convention collective . portage salarial . rémunération minimale mensuelle:
+paie . convention collective . portage salarial . rémunération minimale mensuelle:
   titre: Rémunération minimale mensuelle du salarié porté
   description: >-
     Minimum mensuel payable au mois le mois, exprimé en pourcentage du plafond mensuel
@@ -57,14 +57,14 @@ salarié . convention collective . portage salarial . rémunération minimale me
     - plafond sécurité sociale base 2017
     - taux de rémunération minimale
 
-salarié . convention collective . portage salarial . plafond sécurité sociale base 2017:
+paie . convention collective . portage salarial . plafond sécurité sociale base 2017:
   titre: Plafond mensuel de sécurité sociale conventionnel base 2017
   description: Montant de référence fixé par l'avenant n° 12, non actualisé avec le PMSS courant.
   applicable si: convention collective = 'portage salarial'
   unité: €/mois
   valeur: 3269 €/mois
 
-salarié . convention collective . portage salarial . taux de rémunération minimale:
+paie . convention collective . portage salarial . taux de rémunération minimale:
   titre: Taux conventionnel de rémunération minimale
   description: Taux de l'article 21.3 modifié par l'avenant n° 12.
   applicable si: convention collective = 'portage salarial'
@@ -80,7 +80,7 @@ salarié . convention collective . portage salarial . taux de rémunération min
       alors: 85%
     - sinon: 0%
 
-salarié . convention collective . portage salarial . contribution conventionnelle formation professionnelle:
+paie . convention collective . portage salarial . contribution conventionnelle formation professionnelle:
   titre: Contribution conventionnelle employeur à la formation professionnelle
   description: >-
     Contribution annuelle due par l'employeur sur la masse salariale de référence :
@@ -92,21 +92,21 @@ salarié . convention collective . portage salarial . contribution conventionnel
     - masse salariale annuelle de référence formation
     - taux contribution formation
 
-salarié . convention collective . portage salarial . masse salariale annuelle de référence formation:
+paie . convention collective . portage salarial . masse salariale annuelle de référence formation:
   titre: Masse salariale annuelle de référence pour la formation
   description: Assiette annuelle fournie par la paie pour la contribution conventionnelle employeur.
   applicable si: convention collective = 'portage salarial'
   unité: €/an
   par défaut: 0 €/an
 
-salarié . convention collective . portage salarial . effectif entreprise pour formation:
+paie . convention collective . portage salarial . effectif entreprise pour formation:
   titre: Effectif de l'entreprise pour la formation
   description: Effectif de l'entreprise à utiliser pour le seuil conventionnel de 11 salariés.
   applicable si: convention collective = 'portage salarial'
   unité: salarié
   par défaut: 0 salarié
 
-salarié . convention collective . portage salarial . taux contribution formation:
+paie . convention collective . portage salarial . taux contribution formation:
   titre: Taux conventionnel employeur de formation professionnelle
   applicable si: convention collective = 'portage salarial'
   unité: '%'
@@ -115,7 +115,7 @@ salarié . convention collective . portage salarial . taux contribution formatio
       alors: 1.05%
     - sinon: 0.60%
 
-salarié . convention collective . portage salarial . réserve financière:
+paie . convention collective . portage salarial . réserve financière:
   titre: Réserve financière conventionnelle
   description: >-
     Pour un CDI, la convention prévoit une réserve de 10 % du salaire de base de la
@@ -127,26 +127,26 @@ salarié . convention collective . portage salarial . réserve financière:
     - salaire de base de la dernière mission
     - 10%
 
-salarié . convention collective . portage salarial . salaire de base de la dernière mission:
+paie . convention collective . portage salarial . salaire de base de la dernière mission:
   titre: Salaire de base de la dernière mission
   description: Base externe nécessaire au calcul de la réserve financière CDI.
   applicable si: convention collective = 'portage salarial'
   unité: €/mois
   par défaut: 0 €/mois
 
-salarié . convention collective . portage salarial . indemnité de précarité:
+paie . convention collective . portage salarial . indemnité de précarité:
   titre: Indemnité de précarité conventionnelle
   description: Pour un CDD, indemnité de précarité de 10 % versée à l'issue du contrat.
   applicable si: convention collective = 'portage salarial'
   unité: €/mois
   par défaut: 0 €/mois
 
-salarié . convention collective . portage salarial . classification hors grille:
+paie . convention collective . portage salarial . classification hors grille:
   titre: Classification absente de la grille
   applicable si: convention collective = 'portage salarial'
   valeur: taux de rémunération minimale = 0%
 
-salarié . convention collective . portage salarial . financement du paritarisme:
+paie . convention collective . portage salarial . financement du paritarisme:
   titre: Contribution conventionnelle au financement du dialogue social
   description: |
     Contribution conventionnelle des entreprises au financement du dialogue social : 0,01 % de
@@ -155,12 +155,12 @@ salarié . convention collective . portage salarial . financement du paritarisme
   applicable si: convention collective = 'portage salarial'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.01%
 
-salarié . convention collective . portage salarial . cotisations employeur avec paritarisme:
+paie . convention collective . portage salarial . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'portage salarial'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

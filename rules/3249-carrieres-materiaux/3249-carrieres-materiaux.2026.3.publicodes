@@ -72,17 +72,17 @@ sources:
     KALICONT000050551393 ; article 16.1 : base de 35 heures par semaine ou 151,67 heures par mois.
     https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000050551393
 ---
-salarié . convention collective . carrières et matériaux de construction:
+paie . convention collective . carrières et matériaux de construction:
   titre: Industries de carrières et matériaux de construction (IDCC 3249)
   valeur: convention collective = 'carrières et matériaux de construction'
 
-salarié . convention collective . carrières et matériaux de construction . niveau et échelon:
+paie . convention collective . carrières et matériaux de construction . niveau et échelon:
   titre: Niveau et échelon de classification
   description: Niveaux 1 à 7 de la grille ouvriers et ETAM, échelons 1 et 2 pour le niveau 1 et 1 à 3 pour les niveaux 2 à 7 (par exemple 1.2 ou 7.3).
   applicable si: convention collective = 'carrières et matériaux de construction'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . carrières et matériaux de construction . région:
+paie . convention collective . carrières et matériaux de construction . région:
   titre: Région de l'accord de salaires
   description: >-
     Région de l'établissement, au sens de l'article 2 de chaque accord régional (« Sud PACA et
@@ -91,7 +91,7 @@ salarié . convention collective . carrières et matériaux de construction . r�
   applicable si: convention collective = 'carrières et matériaux de construction'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . carrières et matériaux de construction . région couverte:
+paie . convention collective . carrières et matériaux de construction . région couverte:
   titre: Région couverte par un accord de salaires
   applicable si: convention collective = 'carrières et matériaux de construction'
   une de ces conditions:
@@ -108,7 +108,7 @@ salarié . convention collective . carrières et matériaux de construction . r�
     - région = 'Pays de la Loire'
     - région = 'Sud PACA et Corse'
 
-salarié . convention collective . carrières et matériaux de construction . salaire minimum conventionnel:
+paie . convention collective . carrières et matériaux de construction . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel brut à 151,67 heures de la grille régionale, proratisé selon la quotité de travail.
   applicable si:
@@ -120,7 +120,7 @@ salarié . convention collective . carrières et matériaux de construction . sa
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . carrières et matériaux de construction . grille:
+paie . convention collective . carrières et matériaux de construction . grille:
   titre: Grille mensuelle régionale 2026 (article 3 de chaque accord)
   applicable si: convention collective = 'carrières et matériaux de construction'
   unité: €/mois
@@ -655,7 +655,7 @@ salarié . convention collective . carrières et matériaux de construction . gr
           - sinon: 0 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . carrières et matériaux de construction . niveau et échelon hors grille:
+paie . convention collective . carrières et matériaux de construction . niveau et échelon hors grille:
   titre: Niveau et échelon absent de la grille
   description: Le niveau et l'échelon n'existent pas dans la grille de la région, qui est couverte par un accord.
   applicable si:

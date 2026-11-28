@@ -8,17 +8,17 @@ sources:
   - Arrêté du 20 mai 2026 portant extension de l'avenant n° 100, NOR TRST2612672A ; le champ étendu est couvert à compter du premier jour du mois suivant la publication.
   - Textes consultés sur Légifrance, convention collective IDCC 1607.
 ---
-salarié . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme:
+paie . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme:
   titre: Industries de jeux, jouets, articles de fêtes et ornements de Noël, articles de puériculture, voitures d'enfants et modèles réduits (IDCC 1607)
   valeur: convention collective = 'jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme'
 
-salarié . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . coefficient:
+paie . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . coefficient:
   titre: Coefficient de classification
   description: Coefficient figurant dans la grille de l'avenant n° 100.
   applicable si: convention collective = 'jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme'
   par défaut: 0
 
-salarié . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . ancienneté en années:
+paie . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . ancienneté en années:
   titre: Ancienneté retenue
   description: |
     Ancienneté en années, qui détermine la colonne de la grille : 0 à 3 ans (moins de 3 ans),
@@ -28,7 +28,7 @@ salarié . convention collective . jeux jouets articles fêtes ornements noël p
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . salaire minimum conventionnel:
+paie . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel de la colonne d'ancienneté pour 151,67 heures, proratisé selon la quotité de travail.
   applicable si: convention collective = 'jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme'
@@ -37,7 +37,7 @@ salarié . convention collective . jeux jouets articles fêtes ornements noël p
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . salaire minimum conventionnel . grille:
+paie . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . salaire minimum conventionnel . grille:
   titre: Salaire minimum mensuel à temps plein
   description: Grille de l'article 2 de l'avenant n° 100 (coefficient et tranche d'ancienneté), pour 151,67 heures mensuelles.
   unité: €/mois
@@ -352,7 +352,7 @@ salarié . convention collective . jeux jouets articles fêtes ornements noël p
           - sinon: 4441 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . coefficient hors grille:
+paie . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . coefficient hors grille:
   titre: Coefficient absent de la grille
   description: Le coefficient n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme'

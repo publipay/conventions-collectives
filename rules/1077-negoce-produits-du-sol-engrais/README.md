@@ -1,7 +1,7 @@
 # Négoce et industrie des produits du sol, engrais et produits connexes — IDCC 1077
 
 Modèle `1077-negoce-produits-du-sol-engrais`, version `2025.1`, espace de noms
-`salarié . convention collective . négoce et industrie des produits du sol, engrais et produits connexes`.
+`paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes`.
 
 Convention collective nationale des entreprises du négoce et de l'industrie des
 produits du sol, engrais et produits connexes du 2 juillet 1980. (Un ancien

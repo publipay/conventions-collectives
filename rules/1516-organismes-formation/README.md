@@ -2,7 +2,7 @@
 
 > Les versions 2025.1 et 2027.1 ont été supprimées pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
-Les fichiers 2025.1 et 2027.1 entrent en vigueur respectivement les 1er janvier 2025 et 1er janvier 2027. Ils sont fondés sur l’avenant du 18 novembre 2024 (minima de l’année 2025) et sur l’avenant du 17 avril 2026 (minima de l’année 2027), cités dans leurs métadonnées avec leurs arrêtés d’extension. La valeur Publicodes est `organismes de formation` ; les règles sont sous `salarié . convention collective . organismes de formation`.
+Les fichiers 2025.1 et 2027.1 entrent en vigueur respectivement les 1er janvier 2025 et 1er janvier 2027. Ils sont fondés sur l’avenant du 18 novembre 2024 (minima de l’année 2025) et sur l’avenant du 17 avril 2026 (minima de l’année 2027), cités dans leurs métadonnées avec leurs arrêtés d’extension. La valeur Publicodes est `organismes de formation` ; les règles sont sous `paie . convention collective . organismes de formation`.
 
 La convention collective nationale des organismes de formation du 10 juin 1988 (brochure 3249) couvre les organismes de formation privés.
 
@@ -12,7 +12,7 @@ Aucun avenant ne fixe de grille pour l’année 2026 : la grille 2025 est recond
 
 - `coefficient` reçoit le coefficient de l’emploi (défaut : `0`), de 100 à 600 et plus.
 - `salaire minimum conventionnel . grille` donne le salaire minimum annuel brut du palier du coefficient, à temps complet, pour les 31 paliers de l’avenant. Il va de 22 090,38 € (palier 1, coefficients 100 à 109) à 68 604,01 € (palier 31, coefficients 600 et plus) en 2025, et de 22 532,19 € à 69 633,07 € en 2027.
-- `salaire minimum conventionnel` convertit ce minimum annuel en minimum mensuel, un douzième du montant annuel (article 4 de l’avenant du 4 février 2026, dispositions transitoires), puis le multiplie par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient `240` (palier 15) vaut 2 463,73 €/mois à temps complet en 2025 et 2 513,00 €/mois en 2027.
+- `salaire minimum conventionnel` convertit ce minimum annuel en minimum mensuel, un douzième du montant annuel (article 4 de l’avenant du 4 février 2026, dispositions transitoires), puis le multiplie par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois. Par exemple, le coefficient `240` (palier 15) vaut 2 463,73 €/mois à temps complet en 2025 et 2 513,00 €/mois en 2027.
 - `coefficient hors grille` signale un coefficient inférieur à 100. La grille retourne alors `0 €/an` et l’application doit traiter l’anomalie.
 
 Les cinq premiers paliers de la grille 2025 (de 1 841 € à 1 863 € par mois) sont inférieurs au SMIC mensuel de 1 867,02 € en vigueur depuis juin 2026 : l’application doit retenir le plus élevé des deux montants.
@@ -26,4 +26,4 @@ Les cinq premiers paliers de la grille 2025 (de 1 841 € à 1 863 € par mois)
 
 ## Financement du paritarisme
 
-Les révisions 2025.2 et 2027.2, aux dates d'effet des versions 2025.1 et 2027.1, ajoutent `financement du paritarisme` : la cotisation annuelle des employeurs au fonds du paritarisme : 0,05 % de la masse salariale brute, dès le premier centime (article 18.1.2 de la convention, rédigé par l'avenant n° 11 du 11 décembre 2009, KALITEXT000024891249, étendu par arrêté du 30 mai 2012). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+Les révisions 2025.2 et 2027.2, aux dates d'effet des versions 2025.1 et 2027.1, ajoutent `financement du paritarisme` : la cotisation annuelle des employeurs au fonds du paritarisme : 0,05 % de la masse salariale brute, dès le premier centime (article 18.1.2 de la convention, rédigé par l'avenant n° 11 du 11 décembre 2009, KALITEXT000024891249, étendu par arrêté du 30 mai 2012). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

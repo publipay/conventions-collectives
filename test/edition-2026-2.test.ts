@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "2121-edition";
 const value = "édition";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 // Monthly minima of the avenant n° 18 du 26 juin 2026 (KALITEXT000054951908), article 3, hard-coded.
 const GRID: readonly [string, number][] = [
   ["E5", 1868], ["E6", 1883], ["E7", 1898], ["E8", 1913], ["E9", 1928],
@@ -21,15 +21,15 @@ describe("IDCC 2121 — edition 2026.4 (effective 1 June 2026)", async () => {
   assert.ok(version);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
   Object.assign(rules, extension);
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   const set = (niveau: string, quota = "100%") =>
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . niveau`]: `'${niveau}'`,
-      "salarié . contrat . temps de travail . quotité": quota,
+      "paie . contrat . temps de travail . quotité": quota,
     });
   const minimum = () => {
     const result = engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue;

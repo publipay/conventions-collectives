@@ -6,15 +6,15 @@ sources:
   - https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054802118
   - https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000025196564
 ---
-salarié . convention collective . sucreries:
+paie . convention collective . sucreries:
   titre: Sucreries, sucreries-distilleries et raffineries de sucre (IDCC 2728)
   valeur: convention collective = 'sucreries'
-salarié . convention collective . sucreries . classe:
+paie . convention collective . sucreries . classe:
   titre: Classe de classification
   description: Classes et groupes de la grille de l'accord salarial. La classe est fournie par l'application et n'est pas déduite de l'intitulé du poste.
   applicable si: convention collective = 'sucreries'
   par défaut: "'non renseigné'"
-salarié . convention collective . sucreries . grille annuelle:
+paie . convention collective . sucreries . grille annuelle:
   titre: Salaire minimum annuel à temps plein, en euros
   description: Rémunérations minimales annuelles garanties de l'avenant n° 17 du 7 avril 2026, applicables au 1er avril 2026.
   applicable si: convention collective = 'sucreries'
@@ -56,19 +56,19 @@ salarié . convention collective . sucreries . grille annuelle:
       alors: 61807.31 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . sucreries . catégorie spécifique:
+paie . convention collective . sucreries . catégorie spécifique:
   titre: Catégorie de rémunération minimale annuelle garantie spécifique
   description: Catégorie spécifique effectivement applicable au salarié ; la condition d'ancienneté ou de campagnes est fournie séparément.
   applicable si: convention collective = 'sucreries'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . sucreries . condition spécifique remplie:
+paie . convention collective . sucreries . condition spécifique remplie:
   titre: Condition de confirmation de la catégorie spécifique remplie
   description: Plus de 2 campagnes sucrières dans la catégorie au rythme de la campagne, ou plus de 2 ans dans la catégorie dans les autres cas.
   applicable si: convention collective = 'sucreries'
   par défaut: non
 
-salarié . convention collective . sucreries . rémunération spécifique:
+paie . convention collective . sucreries . rémunération spécifique:
   titre: Rémunération minimale annuelle garantie spécifique
   description: Minimum annuel brut spécifique de l'avenant n° 17 du 7 avril 2026, applicable au 1er avril 2026.
   applicable si:
@@ -89,20 +89,20 @@ salarié . convention collective . sucreries . rémunération spécifique:
     - si: catégorie spécifique = 'cadres supérieurs'
       alors: 80043.76 €/an
 
-salarié . convention collective . sucreries . type de poste avec panier:
+paie . convention collective . sucreries . type de poste avec panier:
   titre: Type de poste ouvrant droit à la prime de panier
   description: Poste de nuit ouvrant droit à la prime de panier conventionnelle.
   applicable si: convention collective = 'sucreries'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . sucreries . nombre de postes avec panier:
+paie . convention collective . sucreries . nombre de postes avec panier:
   titre: Nombre de postes avec panier
   description: Nombre de postes éligibles sur la période ; ne renseigner que les postes ouvrant droit à la prime conventionnelle.
   applicable si: convention collective = 'sucreries'
   unité: poste/mois
   par défaut: 0 poste/mois
 
-salarié . convention collective . sucreries . montant de la prime de panier:
+paie . convention collective . sucreries . montant de la prime de panier:
   titre: Montant de la prime de panier par poste
   description: Montant conventionnel du poste de nuit, selon sa durée.
   applicable si: convention collective = 'sucreries'
@@ -114,14 +114,14 @@ salarié . convention collective . sucreries . montant de la prime de panier:
       alors: 7.59 €/poste
     - sinon: 0 €/poste
 
-salarié . convention collective . sucreries . prime de panier:
+paie . convention collective . sucreries . prime de panier:
   titre: Prime de panier
   description: Prime de panier conventionnelle calculée sur le nombre de postes éligibles renseigné.
   applicable si: convention collective = 'sucreries'
   unité: €/mois
   valeur: montant de la prime de panier * nombre de postes avec panier
 
-salarié . convention collective . sucreries . prime de vacances:
+paie . convention collective . sucreries . prime de vacances:
   titre: Prime de vacances conventionnelle
   description: Montant forfaitaire brut de la prime de vacances prévu par l'avenant n° 17 du 7 avril 2026.
   applicable si:
@@ -130,7 +130,7 @@ salarié . convention collective . sucreries . prime de vacances:
   unité: €
   valeur: 520.26 €
 
-salarié . convention collective . sucreries . salaire minimum annuel conventionnel:
+paie . convention collective . sucreries . salaire minimum annuel conventionnel:
   titre: Salaire minimum annuel conventionnel
   description: Minimum annuel brut de la classe, exprimé en euros par an. Le modèle ne convertit pas ce minimum annuel en mensualité.
   applicable si:

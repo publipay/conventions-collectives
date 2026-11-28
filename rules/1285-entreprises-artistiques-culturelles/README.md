@@ -4,12 +4,12 @@
 
 Le fichier 2026.1 entre en vigueur le 1er août 2026 ; il lie les entreprises non adhérentes aux organisations signataires à partir du 19 septembre 2026. Minima mensuels des emplois non artistiques au 1er août 2026 ; les artistes (cachets, services, minima mensuels) ne sont pas modélisés.
 
-La valeur Publicodes est `entreprises artistiques et culturelles` ; les règles sont sous `salarié . convention collective . entreprises artistiques et culturelles`.
+La valeur Publicodes est `entreprises artistiques et culturelles` ; les règles sont sous `paie . convention collective . entreprises artistiques et culturelles`.
 
 ## Règles implémentées
 
 - `groupe et échelon` : Groupe 1 à 9 et échelon 1 à 12 des emplois non artistiques (par exemple 5.3).
-- `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `salarié . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
 - `groupe et échelon hors grille` signale une classification absente de la grille (minimum à 0).
 
 ## Limites
@@ -25,7 +25,7 @@ La valeur Publicodes est `entreprises artistiques et culturelles` ; les règles 
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la contribution des entreprises au fonds commun d'aide au paritarisme (FCAP) : 0,25 % des salaires bruts, collectée mensuellement (article II.2 de la convention, rédigé par l'avenant du 17 novembre 2023, KALITEXT000049150216). Les contributions dues au GUSO à l'issue de chaque contrat ne sont pas distinguées. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la contribution des entreprises au fonds commun d'aide au paritarisme (FCAP) : 0,25 % des salaires bruts, collectée mensuellement (article II.2 de la convention, rédigé par l'avenant du 17 novembre 2023, KALITEXT000049150216). Les contributions dues au GUSO à l'issue de chaque contrat ne sont pas distinguées. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
 
 ## Version 2026.3
 

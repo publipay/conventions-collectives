@@ -8,7 +8,7 @@ La révision [2025.2](1558-industries-ceramiques.2025.2.publicodes), même date 
 
 La version [2026.1](1558-industries-ceramiques.2026.1.publicodes) reprend l'accord du 26 février 2026 (valeur du point 1,26, valeur de base 1 830), applicable au 1er janvier 2026 (article 7) et étendu par arrêté du 19 mai 2026 publié au JORF du 29 mai 2026 : mêmes niveaux, mêmes règles et mêmes clés que 2025.2 (par exemple NA-E1 : 1 831,26 €/mois ; J : 59 382 €/an). Les versions 2025.1 et 2025.2 restent valables pour les périodes antérieures au 1er janvier 2026.
 
-La valeur Publicodes est `industries céramiques` ; les règles sont sous `salarié . convention collective . industries céramiques`.
+La valeur Publicodes est `industries céramiques` ; les règles sont sous `paie . convention collective . industries céramiques`.
 
 ## Règles implémentées
 

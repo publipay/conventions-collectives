@@ -5,7 +5,7 @@ import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "0787-experts-comptables";
-const ns = "salarié . convention collective . experts-comptables";
+const ns = "paie . convention collective . experts-comptables";
 
 const get = (engine: Engine, rule: string) => engine.evaluate(`${ns} . ${rule}`);
 
@@ -13,18 +13,18 @@ async function engineOf(revision: string, situation: Record<string, string | num
   const version = COMPILED_VERSIONS[id]?.find((candidate) => candidate.version === revision);
   assert.ok(version, `IDCC 787 ${revision} must be exported`);
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...choice["une possibilité"], "experts-comptables"],
   } as Rule;
   Object.assign(rules, await version.loadRules());
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
-    salarié: "oui",
+    "paie": "oui",
    
-    "salarié . convention collective": "'experts-comptables'",
-    "salarié . contrat . temps de travail . quotité": "100%",
+    "paie . convention collective": "'experts-comptables'",
+    "paie . contrat . temps de travail . quotité": "100%",
     ...situation,
   });
   return engine;

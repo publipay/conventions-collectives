@@ -4,19 +4,19 @@ import Engine from "publicodes";
 import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
-const namespace = "salarié . convention collective . golf";
+const namespace = "paie . convention collective . golf";
 
 async function engine(situation: Record<string, string> = {}) {
   const version = COMPILED_VERSIONS["2021-golf"]?.find((v: { version: string }) => v.version === "2026.4");
   assert.ok(version);
   const rules = { ...modeleSocial, ...(await version.loadRules()) };
-  const choice = rules["salarié . convention collective"] as { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], "golf"])],
   };
   const instance = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
-  instance.setSituation({ "salarié . convention collective": "'golf'", ...situation });
+  instance.setSituation({ "paie . convention collective": "'golf'", ...situation });
   return instance;
 }
 
@@ -32,7 +32,7 @@ describe("IDCC 2021 golf", () => {
   it("prorates monthly minimums by the contract quotient", async () => {
     const e = await engine({
       [`${namespace} . groupe`]: "'3'",
-      "salarié . contrat . temps de travail . quotité": "50%",
+      "paie . contrat . temps de travail . quotité": "50%",
     });
     assert.equal(e.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 987.53);
   });

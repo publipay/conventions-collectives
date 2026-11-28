@@ -8,13 +8,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 // and the seniority bonus table in euros per month, read on Légifrance.
 const agreement = "1605-desinfection-desinsectisation-deratisation";
 const value = "désinfection désinsectisation dératisation";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry: { version: string }) => entry.version === "2026.2");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
@@ -39,7 +39,7 @@ const YEARS = [2, 4, 7, 10, 13, 17, 25];
 
 function situation(level: number, extra: Record<string, unknown> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . niveau`]: level,
     ...extra,
   } as Record<string, string | number>);
@@ -70,43 +70,43 @@ describe("IDCC 1605 revision 2026.2 (accord of 17 December 2025, levels 1 to 12)
   });
 
   it("prorates the minimum once for part-time work", () => {
-    situation(4, { "salarié . contrat . temps de travail . quotité": "50%" });
+    situation(4, { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(evaluate("salaire minimum conventionnel"), 1001.065);
-    situation(10, { "salarié . contrat . temps de travail . quotité": "80%" });
+    situation(10, { "paie . contrat . temps de travail . quotité": "80%" });
     assert.equal(round2(evaluate("salaire minimum conventionnel")), 2983.94);
   });
 
   for (const [level, amounts] of Object.entries(BONUS)) {
     it(`level ${level} seniority bonus in each band`, () => {
       amounts.forEach((amount, index) => {
-        situation(Number(level), { "salarié . ancienneté": `${YEARS[index]} an` });
+        situation(Number(level), { "paie . contrat . ancienneté": `${YEARS[index]} an` });
         assert.equal(round2(evaluate("prime d'ancienneté")), amount, `${level} / ${YEARS[index]} years`);
       });
     });
   }
 
   it("has no bonus below two years, at level 1 or for the cadres", () => {
-    situation(5, { "salarié . ancienneté": "1 an" });
+    situation(5, { "paie . contrat . ancienneté": "1 an" });
     assert.equal(evaluate("prime d'ancienneté"), 0);
-    situation(1, { "salarié . ancienneté": "10 an" });
+    situation(1, { "paie . contrat . ancienneté": "10 an" });
     assert.equal(evaluate("prime d'ancienneté"), 0);
     for (const level of [9, 10, 11, 12]) {
-      situation(level, { "salarié . ancienneté": "25 an" });
+      situation(level, { "paie . contrat . ancienneté": "25 an" });
       assert.equal(evaluate("prime d'ancienneté"), 0, String(level));
     }
   });
 
   it("applies the band at its lower bound and the top band above 20 years", () => {
-    situation(2, { "salarié . ancienneté": "3 an" });
+    situation(2, { "paie . contrat . ancienneté": "3 an" });
     assert.equal(evaluate("prime d'ancienneté"), 56.76);
-    situation(2, { "salarié . ancienneté": "20 an" });
+    situation(2, { "paie . contrat . ancienneté": "20 an" });
     assert.equal(evaluate("prime d'ancienneté"), 283.82);
-    situation(2, { "salarié . ancienneté": "21 an" });
+    situation(2, { "paie . contrat . ancienneté": "21 an" });
     assert.equal(evaluate("prime d'ancienneté"), 340.58);
   });
 
   it("prorates the bonus for part-time work", () => {
-    situation(6, { "salarié . ancienneté": "10 an", "salarié . contrat . temps de travail . quotité": "50%" });
+    situation(6, { "paie . contrat . ancienneté": "10 an", "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(round2(evaluate("prime d'ancienneté")), 101.49);
   });
 });

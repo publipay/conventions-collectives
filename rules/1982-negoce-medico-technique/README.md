@@ -2,12 +2,12 @@
 
 La version `2026.1` modélise la grille des salaires minima conventionnels mensuels applicable au **1er juin 2026**. Elle reprend l'avenant n° 2 du 20 février 2026, étendu par arrêté du 18 mai 2026 publié au Journal officiel le 28 mai 2026.
 
-La valeur Publicodes est `négoce médico-technique` et les règles sont sous `salarié . convention collective . négoce médico-technique`.
+La valeur Publicodes est `négoce médico-technique` et les règles sont sous `paie . convention collective . négoce médico-technique`.
 
 ## Règles implémentées
 
 - `niveau` reçoit l'un des niveaux de la grille modélisée : `E1` à `E4`, `TAM5` à `TAM8`, `C9` à `C13` ou `D14`.
-- `salaire minimum conventionnel` expose le minimum mensuel à temps plein, proratisé selon `salarié . contrat . temps de travail . quotité`.
+- `salaire minimum conventionnel` expose le minimum mensuel à temps plein, proratisé selon `paie . contrat . temps de travail . quotité`.
 - `niveau hors grille` vaut `vrai` lorsque le niveau est absent de la grille ou manquant.
 
 ## Audit paie et limites

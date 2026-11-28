@@ -17,8 +17,8 @@ async function engineOf(model: string, value: string, revision: string) {
   assert.ok(version, `${model} ${revision}`);
   const extension = await version.loadRules();
   const rules: Record<string, Rule> = { ...modeleSocial };
-  const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-  rules["salarié . convention collective"] = {
+  const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+  rules["paie . convention collective"] = {
     ...choice,
     "une possibilité": [...new Set([...choice["une possibilité"], value])],
   } as Rule;
@@ -27,9 +27,9 @@ async function engineOf(model: string, value: string, revision: string) {
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   const evaluate = (rule: string, context: Record<string, string | number> = {}) => {
     engine.setSituation({
-      "salarié . convention collective": `'${value}'`,
-      "salarié . contrat . salaire brut": "3000 €/mois",
-      "entreprise . salariés . effectif": 20,
+      "paie . convention collective": `'${value}'`,
+      "paie . contrat . salaire de base": "3000 €/mois",
+      "paie . employeur . effectif": 20,
       ...context,
     });
     const result = engine.evaluate(rule).nodeValue;
@@ -62,7 +62,7 @@ const CASES: Case[] = [
     source: "KALITEXT000045111041",
     // 3 000 € × 0.0085 % = 0.255 €; not due by the companies of 1 to 10 employees.
     amount: 0.26,
-    others: [[{ "entreprise . salariés . effectif": 10 }, null]],
+    others: [[{ "paie . employeur . effectif": 10 }, null]],
   },
   {
     model: "0843-boulangerie-patisserie-artisanale",
@@ -80,7 +80,7 @@ const CASES: Case[] = [
     source: "KALITEXT000038014422",
     // 3 000 € × 0.04 %; above the ceiling, 4 005 € × 0.04 % = 1.602 €.
     amount: 1.2,
-    others: [[{ "salarié . contrat . salaire brut": "6000 €/mois" }, 1.6]],
+    others: [[{ "paie . contrat . salaire de base": "6000 €/mois" }, 1.6]],
   },
   {
     model: "0993-prothesistes-dentaires",
@@ -100,8 +100,8 @@ const CASES: Case[] = [
     // 3 000 € × 0.08 %; above four ceilings, 16 020 € × 0.08 % = 12.816 €; apprentices excluded.
     amount: 2.4,
     others: [
-      [{ "salarié . contrat . salaire brut": "20000 €/mois" }, 12.82],
-      [{ "salarié . contrat": "'apprentissage'" }, null],
+      [{ "paie . contrat . salaire de base": "20000 €/mois" }, 12.82],
+      [{ "paie . contrat": "'apprentissage'" }, null],
     ],
   },
   {
@@ -121,7 +121,7 @@ const CASES: Case[] = [
     source: "KALITEXT000051947464",
     // 3 000 € × 0.15 %, whatever the headcount.
     amount: 4.5,
-    others: [[{ "entreprise . salariés . effectif": 1 }, 4.5]],
+    others: [[{ "paie . employeur . effectif": 1 }, 4.5]],
   },
   {
     model: "1316-tourisme-social-familial",
@@ -471,7 +471,7 @@ const CASES: Case[] = [
     source: "KALITEXT000047865919",
     // 3 000 € × 0.06 %; above the ceiling, 4 005 € × 0.06 % = 2.403 €.
     amount: 1.8,
-    others: [[{ "salarié . contrat . salaire brut": "8000 €/mois" }, 2.4]],
+    others: [[{ "paie . contrat . salaire de base": "8000 €/mois" }, 2.4]],
   },
   {
     model: "1043-gardiens-concierges-employes-immeubles",
@@ -553,7 +553,7 @@ const CASES: Case[] = [
     source: "KALITEXT000052119246",
     // 3 000 € × 0.023 % = 0.69 €; the companies of fewer than 11 employees pay a flat amount instead.
     amount: 0.69,
-    others: [[{ "entreprise . salariés . effectif": 10 }, null]],
+    others: [[{ "paie . employeur . effectif": 10 }, null]],
   },
   {
     model: "2596-coiffure",
@@ -626,7 +626,7 @@ const CASES: Case[] = [
     source: "KALITEXT000038545362",
     // half of 0.05 % (employer share), capped at three ceilings: 3 000 € × 0.025 %.
     amount: 0.75,
-    others: [[{ "salarié . contrat . salaire brut": "15000 €/mois" }, 3], [{ "salarié . contrat": "'apprentissage'" }, null], [{ "salarié . contrat": "'professionnalisation'" }, null]],
+    others: [[{ "paie . contrat . salaire de base": "15000 €/mois" }, 3], [{ "paie . contrat": "'apprentissage'" }, null], [{ "paie . contrat": "'professionnalisation'" }, null]],
   },
   {
     model: "0184-imprimeries",
@@ -690,7 +690,7 @@ const CASES: Case[] = [
     source: "KALITEXT000052018210",
     // 3 000 € × 0.0075 % (11 to 49 employees).
     amount: 0.23,
-    others: [[{ "entreprise . salariés . effectif": 5 }, 0.38], [{ "entreprise . salariés . effectif": 60 }, 0.15], [{ "entreprise . salariés . effectif": 300 }, 0.05]],
+    others: [[{ "paie . employeur . effectif": 5 }, 0.38], [{ "paie . employeur . effectif": 60 }, 0.15], [{ "paie . employeur . effectif": 300 }, 0.05]],
   },
   {
     model: "1790-espaces-loisirs",
@@ -718,7 +718,7 @@ const CASES: Case[] = [
     source: "KALITEXT000035532466",
     // 3 000 € × 0.15 %; apprentices excluded.
     amount: 4.5,
-    others: [[{ "salarié . contrat": "'apprentissage'" }, null]],
+    others: [[{ "paie . contrat": "'apprentissage'" }, null]],
   },
   {
     model: "2002-blanchisserie-teinturerie",
@@ -728,7 +728,7 @@ const CASES: Case[] = [
     source: "KALITEXT000035532466",
     // 3 000 € × 0.15 %; apprentices excluded.
     amount: 4.5,
-    others: [[{ "salarié . contrat": "'apprentissage'" }, null]],
+    others: [[{ "paie . contrat": "'apprentissage'" }, null]],
   },
   {
     model: "2219-taxis",
@@ -738,7 +738,7 @@ const CASES: Case[] = [
     source: "KALITEXT000054951926",
     // 3 000 € × 0.15 %; apprentices excluded.
     amount: 4.5,
-    others: [[{ "salarié . contrat": "'apprentissage'" }, null]],
+    others: [[{ "paie . contrat": "'apprentissage'" }, null]],
   },
   {
     model: "2219-taxis",
@@ -748,7 +748,7 @@ const CASES: Case[] = [
     source: "KALITEXT000054951926",
     // 3 000 € × 0.15 %; apprentices excluded.
     amount: 4.5,
-    others: [[{ "salarié . contrat": "'apprentissage'" }, null]],
+    others: [[{ "paie . contrat": "'apprentissage'" }, null]],
   },
   {
     model: "3043-entreprises-proprete",
@@ -833,13 +833,13 @@ const CASES: Case[] = [
   },
 ];
 
-const employer = "salarié . cotisations . employeur";
+const employer = "paie . cotisations . total employeur";
 
 for (const testCase of CASES) {
   describe(`${testCase.model} ${testCase.revision}, joint bodies contribution`, async () => {
     const current = await engineOf(testCase.model, testCase.value, testCase.revision);
     const previous = testCase.previous === undefined ? undefined : await engineOf(testCase.model, testCase.value, testCase.previous);
-    const joint = `salarié . convention collective . ${testCase.value} . financement du paritarisme`;
+    const joint = `paie . convention collective . ${testCase.value} . financement du paritarisme`;
 
     it("has the expected date and cites the text", () => {
       const validFrom = testCase.validFrom ?? previous?.version.validFrom;
@@ -861,7 +861,7 @@ for (const testCase of CASES) {
     }
 
     it("does not apply to another agreement", () => {
-      assert.equal(current.evaluate(joint, { "salarié . convention collective": "'droit commun'" }), null);
+      assert.equal(current.evaluate(joint, { "paie . convention collective": "'droit commun'" }), null);
     });
   });
 }
@@ -871,7 +871,7 @@ for (const testCase of CASES) {
 describe("0016-transports-routiers 2026.7, employee half of the joint bodies contribution", async () => {
   const value = "transports routiers";
   const current = await engineOf("0016-transports-routiers", value, "2026.7");
-  const employeeShare = `salarié . convention collective . ${value} . financement du paritarisme . part salariale`;
+  const employeeShare = `paie . convention collective . ${value} . financement du paritarisme . part salariale`;
   const difference = (rule: string) =>
     Math.round(
       ((current.evaluate(rule) as number) - (current.evaluate(rule, { [employeeShare]: 0 }) as number)) * 100,
@@ -884,24 +884,24 @@ describe("0016-transports-routiers 2026.7, employee half of the joint bodies con
 
   it("withholds 0.75 € for 3 000 € and adds it to the employee contributions", () => {
     assert.equal(current.evaluate(employeeShare), 0.75);
-    assert.equal(difference("salarié . cotisations . salarié"), 0.75);
-    assert.equal(difference("salarié . rémunération . net . à payer avant impôt"), -0.75);
-    assert.equal(difference("salarié . cotisations . employeur"), 0);
+    assert.equal(difference("paie . cotisations . total salarié"), 0.75);
+    assert.equal(difference("paie . net . avant impôt"), -0.75);
+    assert.equal(difference("paie . cotisations . total employeur"), 0);
   });
 
   it("leaves the taxable net and the net social amount unchanged", () => {
-    assert.equal(difference("salarié . rémunération . net . imposable"), 0);
-    assert.equal(difference("salarié . rémunération . montant net social"), 0);
+    assert.equal(difference("paie . net . imposable"), 0);
+    assert.equal(difference("paie . net . social"), 0);
   });
 
   it("is capped at three ceilings and spares apprentices and work-study contracts", () => {
     // 3 × 4 005 € × 0.025 % = 3.00 €.
-    assert.equal(current.evaluate(employeeShare, { "salarié . contrat . salaire brut": "15000 €/mois" }), 3);
-    assert.equal(current.evaluate(employeeShare, { "salarié . contrat": "'apprentissage'" }), null);
-    assert.equal(current.evaluate(employeeShare, { "salarié . contrat": "'professionnalisation'" }), null);
+    assert.equal(current.evaluate(employeeShare, { "paie . contrat . salaire de base": "15000 €/mois" }), 3);
+    assert.equal(current.evaluate(employeeShare, { "paie . contrat": "'apprentissage'" }), null);
+    assert.equal(current.evaluate(employeeShare, { "paie . contrat": "'professionnalisation'" }), null);
   });
 
   it("does not apply to another agreement", () => {
-    assert.equal(current.evaluate(employeeShare, { "salarié . convention collective": "'droit commun'" }), null);
+    assert.equal(current.evaluate(employeeShare, { "paie . convention collective": "'droit commun'" }), null);
   });
 });

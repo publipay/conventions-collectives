@@ -28,11 +28,11 @@ sources:
     prévue à l'article L. 3141-7. » L'article ne précise pas l'unité ; la durée légale de référence
     est en jours ouvrables. https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000041495536
 ---
-salarié . convention collective . commerce alimentaire:
+paie . convention collective . commerce alimentaire:
   titre: Commerce de détail et de gros à prédominance alimentaire (IDCC 2216)
   valeur: convention collective = 'commerce alimentaire'
 
-salarié . convention collective . commerce alimentaire . niveau:
+paie . convention collective . commerce alimentaire . niveau:
   titre: Niveau de classification
   description: |
     Niveaux 1 à 4 : « A » pendant la période d'accueil dans le niveau, « B » ensuite
@@ -41,7 +41,7 @@ salarié . convention collective . commerce alimentaire . niveau:
   applicable si: convention collective = 'commerce alimentaire'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . commerce alimentaire . salaire minimum conventionnel:
+paie . convention collective . commerce alimentaire . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti (SMMG)
   description: |
     SMMG du niveau pour 35 heures de travail effectif par semaine, rémunération des pauses
@@ -53,7 +53,7 @@ salarié . convention collective . commerce alimentaire . salaire minimum conven
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . commerce alimentaire . salaire minimum conventionnel . grille:
+paie . convention collective . commerce alimentaire . salaire minimum conventionnel . grille:
   titre: SMMG à temps plein
   unité: €/mois
   variations:
@@ -83,7 +83,7 @@ salarié . convention collective . commerce alimentaire . salaire minimum conven
       alors: 3953.38 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . commerce alimentaire . niveau hors grille:
+paie . convention collective . commerce alimentaire . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'commerce alimentaire'
@@ -91,11 +91,11 @@ salarié . convention collective . commerce alimentaire . niveau hors grille:
   # d'évaluation : la grille vaut donc 0 €/mois pour un niveau inconnu.
   valeur: salaire minimum conventionnel . grille = 0 €/mois
 
-salarié . convention collective . commerce alimentaire . congés payés:
+paie . convention collective . commerce alimentaire . congés payés:
   titre: Congés payés du commerce alimentaire
   applicable si: convention collective = 'commerce alimentaire'
 
-salarié . convention collective . commerce alimentaire . congés payés . ancienneté:
+paie . convention collective . commerce alimentaire . congés payés . ancienneté:
   titre: Ancienneté dans l'entreprise au 31 mai
   description: |
     Ancienneté dans l'entreprise atteinte à la fin de la période d'acquisition (le 31 mai) :
@@ -103,7 +103,7 @@ salarié . convention collective . commerce alimentaire . congés payés . ancie
   unité: an
   par défaut: 0 an
 
-salarié . convention collective . commerce alimentaire . congés payés . jours supplémentaires:
+paie . convention collective . commerce alimentaire . congés payés . jours supplémentaires:
   titre: Congé supplémentaire d'ancienneté
   description: |
     Article 7.1.2 : 1 jour après 10 ans d'ancienneté dans l'entreprise, 2 jours après 15 ans,

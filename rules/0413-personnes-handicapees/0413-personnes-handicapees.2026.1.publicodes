@@ -24,11 +24,11 @@ sources:
   - "CCN 66 — L'essentiel 2024, Nexem : valeur du point à 3,93 € depuis le 1er juillet 2022,
     minimum au coefficient 403 ou 413 avec sujétion d'internat, plus 9,21 % pour les non-cadres."
 ---
-salarié . convention collective . personnes handicapées et inadaptées:
+paie . convention collective . personnes handicapées et inadaptées:
   titre: Établissements et services pour personnes handicapées et inadaptées (CCN 66, IDCC 413)
   valeur: convention collective = 'personnes handicapées et inadaptées'
 
-salarié . convention collective . personnes handicapées et inadaptées . coefficient:
+paie . convention collective . personnes handicapées et inadaptées . coefficient:
   titre: Coefficient de l'emploi
   description: |
     Coefficient hiérarchique de l'emploi occupé, qui intègre l'ancienneté selon les paliers de
@@ -36,7 +36,7 @@ salarié . convention collective . personnes handicapées et inadaptées . coeff
   applicable si: convention collective = 'personnes handicapées et inadaptées'
   par défaut: 0
 
-salarié . convention collective . personnes handicapées et inadaptées . adhérent à Nexem:
+paie . convention collective . personnes handicapées et inadaptées . adhérent à Nexem:
   titre: Employeur adhérent à Nexem
   description: |
     Les employeurs adhérents à Nexem appliquent la recommandation patronale Nexem : valeur du
@@ -45,13 +45,13 @@ salarié . convention collective . personnes handicapées et inadaptées . adhé
   applicable si: convention collective = 'personnes handicapées et inadaptées'
   par défaut: non
 
-salarié . convention collective . personnes handicapées et inadaptées . sujétion d'internat:
+paie . convention collective . personnes handicapées et inadaptées . sujétion d'internat:
   titre: Emploi avec sujétion d'internat
   description: Le plancher Nexem est l'indice 413 pour un emploi avec sujétion d'internat, au lieu de 403.
   applicable si: convention collective = 'personnes handicapées et inadaptées'
   par défaut: non
 
-salarié . convention collective . personnes handicapées et inadaptées . valeur du point:
+paie . convention collective . personnes handicapées et inadaptées . valeur du point:
   titre: Valeur du point
   applicable si: convention collective = 'personnes handicapées et inadaptées'
   unité: €/mois
@@ -60,7 +60,7 @@ salarié . convention collective . personnes handicapées et inadaptées . valeu
       alors: 3.93 €/mois
     - sinon: 3.82 €/mois
 
-salarié . convention collective . personnes handicapées et inadaptées . coefficient minimum garanti:
+paie . convention collective . personnes handicapées et inadaptées . coefficient minimum garanti:
   titre: Coefficient minimum garanti
   description: |
     Pour un employeur adhérent à Nexem, les coefficients inférieurs à 403, ou à 413 avec
@@ -81,7 +81,7 @@ salarié . convention collective . personnes handicapées et inadaptées . coeff
       alors: 403
     - sinon: coefficient
 
-salarié . convention collective . personnes handicapées et inadaptées . salaire indiciaire:
+paie . convention collective . personnes handicapées et inadaptées . salaire indiciaire:
   titre: Salaire indiciaire minimum mensuel
   description: Coefficient minimum garanti multiplié par la valeur du point, proratisé pour un temps partiel.
   applicable si: convention collective = 'personnes handicapées et inadaptées'
@@ -90,7 +90,7 @@ salarié . convention collective . personnes handicapées et inadaptées . salai
     - coefficient minimum garanti * valeur du point
     - contrat . temps de travail . quotité
 
-salarié . convention collective . personnes handicapées et inadaptées . indemnité de sujétion spéciale:
+paie . convention collective . personnes handicapées et inadaptées . indemnité de sujétion spéciale:
   titre: Indemnité de sujétion spéciale
   description: |
     Indemnité de 9,21 % du salaire indiciaire pour les personnels non cadres bénéficiaires de
@@ -102,7 +102,7 @@ salarié . convention collective . personnes handicapées et inadaptées . indem
       alors: 0 €/mois
     - sinon: salaire indiciaire * 9.21%
 
-salarié . convention collective . personnes handicapées et inadaptées . salaire minimum conventionnel:
+paie . convention collective . personnes handicapées et inadaptées . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire indiciaire, auquel s'ajoute l'indemnité de sujétion spéciale de 9,21 % pour les
@@ -115,7 +115,7 @@ salarié . convention collective . personnes handicapées et inadaptées . salai
     - salaire indiciaire
     - indemnité de sujétion spéciale
 
-salarié . convention collective . personnes handicapées et inadaptées . coefficient hors grille:
+paie . convention collective . personnes handicapées et inadaptées . coefficient hors grille:
   titre: Coefficient non renseigné
   description: Le coefficient est absent ou nul.
   applicable si: convention collective = 'personnes handicapées et inadaptées'

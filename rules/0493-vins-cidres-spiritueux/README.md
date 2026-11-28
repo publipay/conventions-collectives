@@ -8,13 +8,13 @@ La version `2026.2` remplace `2026.1` (même grille) : `2026.1` citait un « acc
 
 **Non modélisé** : l'avenant n° 32 du 3 juillet 2026 relatif aux salaires minima conventionnels, étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026). Il est publié au BOCC n° 2026/32, qui n'était pas en ligne au 18 octobre 2026 : sa grille sera ajoutée dans une nouvelle version dès qu'elle pourra être lue.
 
-La valeur Publicodes est `vins cidres spiritueux` ; les règles sont sous `salarié . convention collective . vins cidres spiritueux`.
+La valeur Publicodes est `vins cidres spiritueux` ; les règles sont sous `paie . convention collective . vins cidres spiritueux`.
 
 ## Règles implémentées
 
 - `position` reçoit l'une des 21 positions de la grille : `1A` à `6B`, `7A`, `8A`, `9A`, `9B` et `10A`.
 - `salaire minimum conventionnel . grille` donne le minimum mensuel à temps complet, de 1 844 € pour la position 1A à 5 023 € pour la position 10A.
-- `salaire minimum conventionnel` multiplie la grille par `salarié . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois.
+- `salaire minimum conventionnel` multiplie la grille par `paie . contrat . temps de travail . quotité` de `modele-social`. Le montant ne doit donc pas être proratisé une seconde fois.
 - `position hors grille` signale une position absente ; la grille retourne alors `0 €/mois`.
 
 ## Limites

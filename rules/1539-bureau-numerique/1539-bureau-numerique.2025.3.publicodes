@@ -32,18 +32,18 @@ sources:
     an ». Le minimum par entreprise n'est pas calculé. Texte lu sur Légifrance le 9 novembre
     2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005644329
 ---
-salarié . convention collective . bureau et numérique:
+paie . convention collective . bureau et numérique:
   titre: Entreprises du bureau et du numérique (IDCC 1539)
   valeur: convention collective = 'bureau et numérique'
 
-salarié . convention collective . bureau et numérique . niveau:
+paie . convention collective . bureau et numérique . niveau:
   titre: Niveau de classification
   description: |
     Niveau de A1 à A5, B1 à B3 ou C1 à C4 (coefficients 140 à 500).
   applicable si: convention collective = 'bureau et numérique'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . bureau et numérique . salaire minimum conventionnel:
+paie . convention collective . bureau et numérique . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Salaire mensuel minimum du niveau pour 151,67 heures, proratisé pour un temps partiel. Un
@@ -56,7 +56,7 @@ salarié . convention collective . bureau et numérique . salaire minimum conven
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . bureau et numérique . salaire minimum conventionnel . grille:
+paie . convention collective . bureau et numérique . salaire minimum conventionnel . grille:
   titre: Salaire mensuel minimum à temps plein
   description: |
     Grille de l'accord du 2 avril 2025, de 1 835 € (A1) à 4 720 € (C4).
@@ -65,7 +65,7 @@ salarié . convention collective . bureau et numérique . salaire minimum conven
     - si: niveau = 'A1'
       alors:
         variations:
-          - si: ancienneté >= 1 an
+          - si: contrat . ancienneté >= 1 an
             alors: 1855 €/mois
           - sinon: 1835 €/mois
     - si: niveau = 'A2'
@@ -92,7 +92,7 @@ salarié . convention collective . bureau et numérique . salaire minimum conven
       alors: 4720 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . bureau et numérique . niveau hors grille:
+paie . convention collective . bureau et numérique . niveau hors grille:
   titre: Niveau absent de la grille
   description: Le niveau n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'bureau et numérique'
@@ -100,7 +100,7 @@ salarié . convention collective . bureau et numérique . niveau hors grille:
   # d'évaluation : la grille vaut donc 0 €/mois pour un niveau inconnu.
   valeur: salaire minimum conventionnel . grille = 0 €/mois
 
-salarié . convention collective . bureau et numérique . financement du paritarisme:
+paie . convention collective . bureau et numérique . financement du paritarisme:
   titre: Contribution au financement de la négociation collective
   description: |
     Contribution des employeurs au financement de la négociation collective et des instances
@@ -110,12 +110,12 @@ salarié . convention collective . bureau et numérique . financement du paritar
   applicable si: convention collective = 'bureau et numérique'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - 0.05%
 
-salarié . convention collective . bureau et numérique . cotisations employeur avec paritarisme:
+paie . convention collective . bureau et numérique . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'bureau et numérique'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - financement du paritarisme

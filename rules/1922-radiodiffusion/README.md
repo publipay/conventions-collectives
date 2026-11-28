@@ -24,7 +24,7 @@ Les textes de la convention, l'accord salarial 2025, l'avenant santé-prévoyanc
 - **AT/MP** : aucun taux conventionnel ; tarification réglementaire liée à l'activité.
 - **Primes, indemnités, avantages, exonérations et frais professionnels** : aucun montant universel calculable dans la version salariale ; dispositions conditionnelles et frais restent hors périmètre.
 
-Aucun taux salarié/employeur, base, plafond ou forfait non sourcé n'est mis à zéro. Toutes les règles sont isolées sous `salarié . convention collective . radiodiffusion`.
+Aucun taux salarié/employeur, base, plafond ou forfait non sourcé n'est mis à zéro. Toutes les règles sont isolées sous `paie . convention collective . radiodiffusion`.
 
 ## Sources officielles
 

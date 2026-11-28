@@ -18,7 +18,7 @@ Le barème fixe des minima horaires et mensuels pour 151,67 heures. Les coeffici
 - technique : 240 à 350 ;
 - cadres : 400, 500, 600 et 800.
 
-Les valeurs mensuelles communes à un même coefficient sont regroupées en une grille unique. Le minimum est proratisé une seule fois par `salarié . contrat . temps de travail . quotité`. Une classification absente renvoie zéro et active `coefficient hors grille`.
+Les valeurs mensuelles communes à un même coefficient sont regroupées en une grille unique. Le minimum est proratisé une seule fois par `paie . contrat . temps de travail . quotité`. Une classification absente renvoie zéro et active `coefficient hors grille`.
 
 L'accord indique qu'au salaire réel s'ajoute une prime d'ancienneté calculée sur le salaire minimum de l'emploi occupé proportionnellement aux heures effectives. La prime n'est pas calculée ici : ses paramètres d'ancienneté et d'heures effectives doivent être fournis séparément.
 
@@ -47,4 +47,4 @@ Le modèle couvre le barème salarial étendu de 2024. Les régimes autonomes de
 
 ## Financement du paritarisme
 
-La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la cotisation des laboratoires à l'association paritaire, quel que soit leur effectif : 0,04 % des salaires bruts dans la limite du plafond de la sécurité sociale (avenant du 14 juin 2018 à l'accord du 3 octobre 2005, KALITEXT000038014422, étendu par arrêté du 17 février 2020). Les périodes qui choisissent la version 2024.1 ne la calculent pas. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
+La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la cotisation des laboratoires à l'association paritaire, quel que soit leur effectif : 0,04 % des salaires bruts dans la limite du plafond de la sécurité sociale (avenant du 14 juin 2018 à l'accord du 3 octobre 2005, KALITEXT000038014422, étendu par arrêté du 17 février 2020). Les périodes qui choisissent la version 2024.1 ne la calculent pas. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.

@@ -10,17 +10,17 @@ sources:
   - "Avenant n° 30 du 9 février 2026 relatif à la rémunération mensuelle minimum (REMM) au 1er février 2026, article 2 et annexe II « Salaires minima », texte KALI KALITEXT000054262186, publié sur Légifrance."
   - "Arrêté du 4 mai 2026 portant extension d'avenants à la convention collective nationale des métiers de la transformation des grains (IDCC 1930), publié au Journal officiel du 10 mai 2026, NOR AGRS2610625A : l'avenant n° 30 est étendu à tous les employeurs et salariés compris dans son champ d'application."
 ---
-salarié . convention collective . métiers de la transformation des grains:
+paie . convention collective . métiers de la transformation des grains:
   titre: Métiers de la transformation des grains (IDCC 1930)
   valeur: convention collective = 'métiers de la transformation des grains'
 
-salarié . convention collective . métiers de la transformation des grains . niveau:
+paie . convention collective . métiers de la transformation des grains . niveau:
   titre: Niveau de classification
   description: Niveau I à V, VI.1, VI.2, VII, VIII ou IX de la grille des rémunérations mensuelles minimum.
   applicable si: convention collective = 'métiers de la transformation des grains'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . métiers de la transformation des grains . salaire minimum conventionnel:
+paie . convention collective . métiers de la transformation des grains . salaire minimum conventionnel:
   titre: Rémunération mensuelle minimum
   description: |
     Rémunération mensuelle minimum garantie pour 35 heures par semaine (151,67 heures par mois),
@@ -32,7 +32,7 @@ salarié . convention collective . métiers de la transformation des grains . sa
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . métiers de la transformation des grains . grille:
+paie . convention collective . métiers de la transformation des grains . grille:
   titre: Rémunération mensuelle minimum à temps plein
   description: Grille de l'avenant n° 30 du 9 février 2026, applicable au 1er février 2026.
   applicable si: convention collective = 'métiers de la transformation des grains'
@@ -60,7 +60,7 @@ salarié . convention collective . métiers de la transformation des grains . gr
       alors: 5055.07 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . métiers de la transformation des grains . niveau hors grille:
+paie . convention collective . métiers de la transformation des grains . niveau hors grille:
   titre: Classification absente de la grille
   description: Le niveau ou l'échelon n'existe pas dans la grille des rémunérations mensuelles minimum.
   applicable si: convention collective = 'métiers de la transformation des grains'

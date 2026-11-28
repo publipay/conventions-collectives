@@ -2,7 +2,7 @@
 
 La version `2026.2` modélise l'avenant n° 17 du **7 avril 2026** relatif aux rémunérations minimales annuelles garanties au **1er avril 2026**. La grille comporte les classes/groupes `1A` à `7B`, puis `8`, `9` et `10`.
 
-La valeur Publicodes est `sucreries` et les règles sont sous `salarié . convention collective . sucreries`.
+La valeur Publicodes est `sucreries` et les règles sont sous `paie . convention collective . sucreries`.
 
 ## Périmètre juridique
 

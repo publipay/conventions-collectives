@@ -13,13 +13,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "2332-entreprises-architecture";
 const value = "entreprises d'architecture";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.3");
 assert.ok(version);
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, await version.loadRules());
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
@@ -27,12 +27,12 @@ type Situation = { department: string; coefficient?: number; date?: string; toul
 
 function evaluate(rule: string, { department, coefficient = 300, date = "15/10/2026", toulouse, quota = "100%" }: Situation) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . département`]: `'${department}'`,
     [`${namespace} . coefficient`]: coefficient,
     ...(toulouse === undefined ? {} : { [`${namespace} . Toulouse Métropole`]: toulouse ? "oui" : "non" }),
-    "salarié . contrat . temps de travail . quotité": quota,
-    date,
+    "paie . contrat . temps de travail . quotité": quota,
+    "paie . date": date,
   });
   return engine.evaluate(`${namespace} . ${rule}`).nodeValue;
 }

@@ -5,7 +5,7 @@
 > Les versions 2025.3 et 2026.1 ont été supprimées pendant la bêta, le 13 novembre 2026 : aucune période à partir du 1er janvier 2026 ne les choisissait plus. Les passages qui les citent retracent l’historique des règles reprises par les versions suivantes.
 
 Modèle `3252-entreprises-creation-evenement`, versions `2025.1`, `2025.2`, `2025.3` et `2026.1`, espace de noms
-`salarié . convention collective . entreprises au service de la création et de l'événement`.
+`paie . convention collective . entreprises au service de la création et de l'événement`.
 
 Convention collective nationale du 27 juin 2024, étendue par arrêté du 13 mars 2025 (JORF du 18 mars 2025),
 conteneur Légifrance `KALICONT000051346072`. Elle remplace les conventions IDCC 2717 (entreprises techniques au
@@ -92,4 +92,4 @@ les œuvres télévisuelles, 121,73 €.
 
 ## Financement du paritarisme
 
-Les révisions 2025.4 (version 2025.3) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution conventionnelle des entreprises au financement du paritarisme : 0,1 % de la masse salariale (article 3.6.1 de la convention), gérée par l'AGP. Le montant mensuel est une provision : 0,1 % du brut du mois (KALITEXT000050299244). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+Les révisions 2025.4 (version 2025.3) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution conventionnelle des entreprises au financement du paritarisme : 0,1 % de la masse salariale (article 3.6.1 de la convention), gérée par l'AGP. Le montant mensuel est une provision : 0,1 % du brut du mois (KALITEXT000050299244). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.

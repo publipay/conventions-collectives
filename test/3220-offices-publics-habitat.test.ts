@@ -10,35 +10,35 @@ describe("IDCC 3220 — offices publics et coopératifs de l'habitat social", ()
     assert.ok(version);
     const extension = await version.loadRules();
     const rules: Record<string, Rule> = { ...modeleSocial };
-    const namespace = "salarié . convention collective . offices publics habitat";
+    const namespace = "paie . convention collective . offices publics habitat";
     for (const name of Object.keys(extension)) {
       assert.ok(name === namespace || name.startsWith(`${namespace} . `), name);
       assert.ok(!(name in rules), `Duplicate modele-social rule: ${name}`);
     }
-    const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-    rules["salarié . convention collective"] = {
+    const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+    rules["paie . convention collective"] = {
       ...choice,
       "une possibilité": [...new Set([...choice["une possibilité"], "offices publics habitat"])],
     } as Rule;
     Object.assign(rules, extension);
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
-      "salarié . convention collective": "'offices publics habitat'",
+      "paie . convention collective": "'offices publics habitat'",
       [`${namespace} . classe`]: 13,
-      "salarié . contrat . statut cadre": "oui",
+      "paie . contrat . statut cadre": "oui",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 5359.23);
     engine.setSituation({
-      "salarié . convention collective": "'offices publics habitat'",
+      "paie . convention collective": "'offices publics habitat'",
       [`${namespace} . classe`]: 1,
-      "salarié . contrat . statut cadre": "non",
-      "salarié . contrat . temps de travail . quotité": "50 %",
+      "paie . contrat . statut cadre": "non",
+      "paie . contrat . temps de travail . quotité": "50 %",
     });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 912.61);
     engine.setSituation({
-      "salarié . convention collective": "'offices publics habitat'",
+      "paie . convention collective": "'offices publics habitat'",
       [`${namespace} . classe`]: 14,
-      "salarié . contrat . statut cadre": "non",
+      "paie . contrat . statut cadre": "non",
     });
     assert.equal(engine.evaluate(`${namespace} . classe hors grille`).nodeValue, true);
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, 0);

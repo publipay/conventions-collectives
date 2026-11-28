@@ -31,17 +31,17 @@ sources:
     versée à l'OPCO compétent. Texte lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000049095645
 ---
-salarié . convention collective . commissaires de justice et sociétés de ventes volontaires:
+paie . convention collective . commissaires de justice et sociétés de ventes volontaires:
   titre: Commissaires de justice et sociétés de ventes volontaires (IDCC 3250)
   valeur: convention collective = 'commissaires de justice et sociétés de ventes volontaires'
 
-salarié . convention collective . commissaires de justice et sociétés de ventes volontaires . classification:
+paie . convention collective . commissaires de justice et sociétés de ventes volontaires . classification:
   titre: Catégorie et coefficient de classification
   description: Catégorie (I, II, IIbis ou III) et coefficient de la grille, séparés par un tiret, par exemple II-296 ou III-470. Un même coefficient publié dans plusieurs catégories se saisit avec la catégorie de l'emploi.
   applicable si: convention collective = 'commissaires de justice et sociétés de ventes volontaires'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . commissaires de justice et sociétés de ventes volontaires . salaire minimum conventionnel:
+paie . convention collective . commissaires de justice et sociétés de ventes volontaires . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: Minimum mensuel pour 151,67 heures, proratisé selon la quotité de travail. Vaut 0 €/mois si la classification est absente de la grille.
   applicable si: convention collective = 'commissaires de justice et sociétés de ventes volontaires'
@@ -50,7 +50,7 @@ salarié . convention collective . commissaires de justice et sociétés de vent
     - grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . commissaires de justice et sociétés de ventes volontaires . grille:
+paie . convention collective . commissaires de justice et sociétés de ventes volontaires . grille:
   titre: Grille mensuelle des minima conventionnels à temps plein
   description: Grille de l'annexe de l'avenant n° 12 du 16 mars 2026, applicable à compter du 1er avril 2026 (214 × 8,87 € + (coefficient − 214) × 8,19 €).
   applicable si: convention collective = 'commissaires de justice et sociétés de ventes volontaires'
@@ -134,7 +134,7 @@ salarié . convention collective . commissaires de justice et sociétés de vent
       alors: 3994.82 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . commissaires de justice et sociétés de ventes volontaires . classification hors grille:
+paie . convention collective . commissaires de justice et sociétés de ventes volontaires . classification hors grille:
   titre: Classification absente de la grille
   description: Vrai lorsque la classification saisie ne correspond à aucune ligne publiée de la grille.
   applicable si: convention collective = 'commissaires de justice et sociétés de ventes volontaires'
@@ -178,13 +178,13 @@ salarié . convention collective . commissaires de justice et sociétés de vent
     - classification != 'III-542'
     - classification != 'III-470'
 
-salarié . convention collective . commissaires de justice et sociétés de ventes volontaires . audit paie:
+paie . convention collective . commissaires de justice et sociétés de ventes volontaires . audit paie:
   titre: Audit des rubriques de paie
   description: Seul le salaire minimum conventionnel de la grille est modélisé ; les autres rubriques de paie de la convention ne sont pas auditées.
   applicable si: convention collective = 'commissaires de justice et sociétés de ventes volontaires'
   valeur: non
 
-salarié . convention collective . commissaires de justice et sociétés de ventes volontaires . formation professionnelle conventionnelle:
+paie . convention collective . commissaires de justice et sociétés de ventes volontaires . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
   description: |
     Contribution conventionnelle de formation professionnelle : 0,12 % de la masse salariale
@@ -194,18 +194,18 @@ salarié . convention collective . commissaires de justice et sociétés de vent
   applicable si: convention collective = 'commissaires de justice et sociétés de ventes volontaires'
   unité: €/mois
   produit:
-    - cotisations . assiette
+    - assiettes . cotisations
     - taux
 
-salarié . convention collective . commissaires de justice et sociétés de ventes volontaires . formation professionnelle conventionnelle . taux:
+paie . convention collective . commissaires de justice et sociétés de ventes volontaires . formation professionnelle conventionnelle . taux:
   variations:
-    - si: entreprise . salariés . effectif >= 11
+    - si: paie . employeur . effectif >= 11
       alors: 0.35%
     - sinon: 0.12%
 
-salarié . convention collective . commissaires de justice et sociétés de ventes volontaires . cotisations employeur avec formation conventionnelle:
+paie . convention collective . commissaires de justice et sociétés de ventes volontaires . cotisations employeur avec formation conventionnelle:
   applicable si: convention collective = 'commissaires de justice et sociétés de ventes volontaires'
-  remplace: salarié . cotisations . employeur
+  remplace: paie . cotisations . total employeur
   somme:
-    - salarié . cotisations . employeur
+    - paie . cotisations . total employeur
     - formation professionnelle conventionnelle

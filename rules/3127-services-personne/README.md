@@ -8,7 +8,7 @@ Ce répertoire contient le modèle Publicodes de la convention collective nation
 
 ## Version `2024.2`
 
-Remplace 2024.1 (même date d'effet) : `heures ouvrant droit à la prime d'ancienneté` vaut par défaut `salarié . temps de travail` (temps de travail du contrat et heures supplémentaires ou complémentaires du mois), au lieu de 0, et la prime est arrondie au centime (avenant du 29 mars 2022, KALITEXT000046100203).
+Remplace 2024.1 (même date d'effet) : `heures ouvrant droit à la prime d'ancienneté` vaut par défaut `paie . temps de travail` (temps de travail du contrat et heures supplémentaires ou complémentaires du mois), au lieu de 0, et la prime est arrondie au centime (avenant du 29 mars 2022, KALITEXT000046100203).
 
 ## Version `2024.1`
 
@@ -54,4 +54,4 @@ L’incapacité de travail relève du régime de prévoyance assuré de la parti
 
 ## Financement du paritarisme
 
-La révision 2024.3, à la date d'effet de la version 2024.2, ajoute `financement du paritarisme` : la contribution des employeurs de 0,10 % de la masse salariale brute (article 2 de l'accord du 18 décembre 2009, KALITEXT000022271536, étendu par arrêté du 20 avril 2010). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, en provision mensuelle sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+La révision 2024.3, à la date d'effet de la version 2024.2, ajoute `financement du paritarisme` : la contribution des employeurs de 0,10 % de la masse salariale brute (article 2 de l'accord du 18 décembre 2009, KALITEXT000022271536, étendu par arrêté du 20 avril 2010). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle sur le brut du mois ; la régularisation annuelle n'est pas calculée.

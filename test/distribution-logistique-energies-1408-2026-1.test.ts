@@ -6,23 +6,23 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1408-distribution-logistique-energies";
 const value = "distribution logistique énergies";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const versions = COMPILED_VERSIONS[agreement];
 assert.ok(versions);
 const version = versions.find((entry) => entry.version === "2026.1");
 assert.ok(version);
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, await version.loadRules());
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
 function setSituation(coefficient: string, seniority?: string, quota?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${namespace} . coefficient`]: coefficient,
     ...(seniority === undefined ? {} : { [`${namespace} . ancienneté`]: seniority }),
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
   });
 }
 const round2 = (n: unknown) => Math.round((n as number) * 100) / 100;
@@ -108,7 +108,7 @@ describe("IDCC 1408 — 2026.1 minimum salaries and seniority premium", () => {
   });
   it("is inapplicable outside the agreement", () => {
     setSituation("320");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . prime d'ancienneté`).nodeValue, null);
   });

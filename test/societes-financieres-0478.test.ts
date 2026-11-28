@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "0478-societes-financieres";
 const value = "sociétés financières";
-const ns = `salarié . convention collective . ${value}`;
+const ns = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[id]?.find((entry: { version: string }) => entry.version === "2026.1");
 assert.ok(version, "IDCC 478 must be exported");
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], value] } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 
@@ -25,7 +25,7 @@ const annual: Record<number, number> = {
 
 function set(coefficient: number, extra: Record<string, string | number> = {}) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     [`${ns} . coefficient`]: coefficient,
     ...extra,
   });
@@ -56,7 +56,7 @@ describe("IDCC 478 — 2026.1 minimum guaranteed remuneration", () => {
     assert.equal(monthlyMinimum(), 5074.23);
   });
   it("prorates the minimum for part-time work", () => {
-    set(400, { "salarié . contrat . temps de travail . quotité": "50%" });
+    set(400, { "paie . contrat . temps de travail . quotité": "50%" });
     assert.equal(monthlyMinimum(), 1392.63);
   });
   it("flags coefficients outside the grid", () => {
@@ -67,7 +67,7 @@ describe("IDCC 478 — 2026.1 minimum guaranteed remuneration", () => {
     }
   });
   it("does not apply to other agreements", () => {
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${ns} . salaire minimum conventionnel`).nodeValue, null);
   });
 });

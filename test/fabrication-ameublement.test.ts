@@ -6,7 +6,7 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "1411-fabrication-ameublement";
 const value = "fabrication ameublement";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.1");
 assert.ok(version);
 const extension = await version.loadRules();
@@ -14,15 +14,15 @@ const version2 = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version ===
 assert.ok(version2);
 const extension2 = await version2.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
 Object.assign(rules, extension);
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 const rules2: Record<string, Rule> = { ...modeleSocial };
-rules2["salarié . convention collective"] = {
+rules2["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -71,9 +71,9 @@ const MONTHLY: Record<string, number> = {
 
 function setSituation(level: string | undefined, quota?: string) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
-    ...(quota === undefined ? {} : { "salarié . contrat . temps de travail . quotité": quota }),
+    ...(quota === undefined ? {} : { "paie . contrat . temps de travail . quotité": quota }),
   });
 }
 
@@ -127,7 +127,7 @@ describe("IDCC 1411 — 2026.1 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("AP52");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     for (const name of ["salaire minimum conventionnel", "niveau hors grille"]) {
       assert.equal(engine.evaluate(`${namespace} . ${name}`).nodeValue, null, name);
     }
@@ -135,10 +135,10 @@ describe("IDCC 1411 — 2026.1 minimum salaries", () => {
 
   it("adds the 0.50% branch training contribution for employers with at least 10 employees", () => {
     engine2.setSituation({
-      "salarié . convention collective": `'${value}'`,
+      "paie . convention collective": `'${value}'`,
       [`${namespace} . niveau`]: "'AP52'",
-      "salarié . cotisations . assiette": "3000 €/mois",
-      "entreprise . salariés . effectif": 10,
+      "paie . assiettes . cotisations": "3000 €/mois",
+      "paie . employeur . effectif": 10,
     });
     assert.equal(version2.validFrom, "2026-07-11");
     assert.equal(
@@ -146,10 +146,10 @@ describe("IDCC 1411 — 2026.1 minimum salaries", () => {
       15,
     );
     // The legal 0.55 % (below 11 employees) stays on its line, the 0.50 % on the agreement's own line.
-    assert.equal(Math.round((engine2.evaluate("salarié . cotisations . formation professionnelle").nodeValue as number) * 100) / 100, 16.5);
+    assert.equal(Math.round((engine2.evaluate("paie . cotisations . autres employeur . formation professionnelle").nodeValue as number) * 100) / 100, 16.5);
     assert.equal(engine2.evaluate(`${namespace} . formation professionnelle conventionnelle`).nodeValue, 15);
 
-    engine2.setSituation({ "entreprise . salariés . effectif": 9 });
+    engine2.setSituation({ "paie . employeur . effectif": 9 });
     assert.equal(
       engine2.evaluate(`${namespace} . cotisations . formation professionnelle . contribution conventionnelle`).nodeValue,
       null,

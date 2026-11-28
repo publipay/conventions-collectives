@@ -15,17 +15,17 @@ sources:
     1992, IDCC 1659, conteneur officiel Légifrance KALICONT000005635927.
     https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635927
 ---
-salarié . convention collective . rouissage teillage lin:
+paie . convention collective . rouissage teillage lin:
   titre: Rouissage-teillage de lin (IDCC 1659)
   valeur: convention collective = 'rouissage teillage lin'
 
-salarié . convention collective . rouissage teillage lin . coefficient:
+paie . convention collective . rouissage teillage lin . coefficient:
   titre: Coefficient de classification
   description: Coefficient de l'annexe salariale 2025.1.
   applicable si: convention collective = 'rouissage teillage lin'
   par défaut: 120
 
-salarié . convention collective . rouissage teillage lin . salaire minimum conventionnel:
+paie . convention collective . rouissage teillage lin . salaire minimum conventionnel:
   titre: Rémunération minimale garantie mensuelle
   description: >-
     Rémunération minimale garantie mensuelle 2025.1 pour 151,67 heures,
@@ -39,7 +39,7 @@ salarié . convention collective . rouissage teillage lin . salaire minimum conv
     - salaire minimum conventionnel . grille
     - contrat . temps de travail . quotité
 
-salarié . convention collective . rouissage teillage lin . salaire minimum conventionnel . grille:
+paie . convention collective . rouissage teillage lin . salaire minimum conventionnel . grille:
   titre: Rémunération minimale garantie mensuelle à temps plein
   unité: €/mois
   variations:
@@ -73,7 +73,7 @@ salarié . convention collective . rouissage teillage lin . salaire minimum conv
       alors: 1876.16 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . rouissage teillage lin . coefficient hors grille:
+paie . convention collective . rouissage teillage lin . coefficient hors grille:
   titre: Coefficient hors grille modélisée
   description: Coefficient absent de l'annexe salariale 2025.1.
   applicable si: convention collective = 'rouissage teillage lin'
@@ -108,7 +108,7 @@ salarié . convention collective . rouissage teillage lin . coefficient hors gri
       alors: non
     - sinon: oui
 
-salarié . convention collective . rouissage teillage lin . audit paie:
+paie . convention collective . rouissage teillage lin . audit paie:
   titre: Audit des rubriques conventionnelles de paie
   description: >-
     Une recherche dédiée a porté sur les taux de cotisations salarié et

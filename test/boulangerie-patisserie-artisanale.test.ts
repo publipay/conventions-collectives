@@ -6,13 +6,13 @@ import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0843-boulangerie-patisserie-artisanale";
 const value = "boulangerie-pâtisserie artisanale";
-const namespace = `salarié . convention collective . ${value}`;
+const namespace = `paie . convention collective . ${value}`;
 const version = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.6");
 assert.ok(version);
 const extension = await version.loadRules();
 const rules: Record<string, Rule> = { ...modeleSocial };
-const choice = rules["salarié . convention collective"] as Rule & { "une possibilité": string[] };
-rules["salarié . convention collective"] = {
+const choice = rules["paie . convention collective"] as Rule & { "une possibilité": string[] };
+rules["paie . convention collective"] = {
   ...choice,
   "une possibilité": [...choice["une possibilité"], value],
 } as Rule;
@@ -46,14 +46,14 @@ const FULL_TIME_HOURS = (35 * 52) / 12;
 
 function setSituation(level: string | undefined, zone?: string, weeklyHours?: number) {
   engine.setSituation({
-    "salarié . convention collective": `'${value}'`,
+    "paie . convention collective": `'${value}'`,
     ...(level === undefined ? {} : { [`${namespace} . niveau`]: `'${level}'` }),
     ...(zone === undefined ? {} : { [`${namespace} . zone`]: `'${zone}'` }),
     ...(weeklyHours === undefined
       ? {}
       : {
-          "salarié . contrat . temps de travail . temps partiel": "oui",
-          "salarié . contrat . temps de travail . temps partiel . heures par semaine": `${weeklyHours} heure/semaine`,
+          "paie . contrat . temps de travail . temps partiel": "oui",
+          "paie . contrat . temps de travail . temps partiel . heures par semaine": `${weeklyHours} heure/semaine`,
         }),
   });
 }
@@ -141,7 +141,7 @@ describe("IDCC 843 — 2026.6 minimum salaries", () => {
 
   it("leaves the extension inapplicable for another agreement", () => {
     setSituation("170");
-    engine.setSituation({ "salarié . convention collective": "'droit commun'" });
+    engine.setSituation({ "paie . convention collective": "'droit commun'" });
     assert.equal(engine.evaluate(`${namespace} . salaire minimum conventionnel`).nodeValue, null);
     assert.equal(engine.evaluate(`${namespace} . niveau hors grille`).nodeValue, null);
   });

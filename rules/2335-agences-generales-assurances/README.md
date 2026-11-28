@@ -8,7 +8,7 @@ La version `2026.1` modélise l'avenant n° 6 du **11 décembre 2025** relatif a
 
 La version `2026.2` modélise l'avenant n° 7 du **27 mai 2026** (`KALITEXT000054982041`) : après la hausse du SMIC du 1er juin 2026, la classe 1 passe de 23 194 € à **23 524 €** (+ 1,4 %) au **1er juin 2026** ; les autres classes sont inchangées. Il est étendu par arrêté du 7 septembre 2026 (JORF n° 0219 du **19 septembre 2026**, `JORFTEXT000054860951`, effet à la date de publication) : `extension: 2026-09-19`.
 
-La valeur Publicodes est `agences générales assurances` et les règles sont sous `salarié . convention collective . agences générales assurances`.
+La valeur Publicodes est `agences générales assurances` et les règles sont sous `paie . convention collective . agences générales assurances`.
 
 ## Périmètre juridique
 
@@ -38,4 +38,4 @@ Le modèle ne compare pas les éléments de rémunération effectivement versés
 
 ## Contribution conventionnelle de formation
 
-Les révisions 2025.2 (version 2025.1) et 2026.3 (version 2026.1) et 2026.4 (version 2026.2), à la date d'effet de chaque version, ajoutent `formation professionnelle conventionnelle` : contribution conventionnelle supplémentaire de formation professionnelle : 0,65 % de la masse salariale brute sous 11 salariés, 0,2 % à partir de 11 (article 16 de l'accord du 26 mai 2021, avenant n° 3 du 15 mai 2025), versée à l'OPCO Atlas. Le montant mensuel est une provision sur le brut du mois (KALITEXT000052283649). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `salarié . cotisations . employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+Les révisions 2025.2 (version 2025.1) et 2026.3 (version 2026.1) et 2026.4 (version 2026.2), à la date d'effet de chaque version, ajoutent `formation professionnelle conventionnelle` : contribution conventionnelle supplémentaire de formation professionnelle : 0,65 % de la masse salariale brute sous 11 salariés, 0,2 % à partir de 11 (article 16 de l'accord du 26 mai 2021, avenant n° 3 du 15 mai 2025), versée à l'OPCO Atlas. Le montant mensuel est une provision sur le brut du mois (KALITEXT000052283649). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.

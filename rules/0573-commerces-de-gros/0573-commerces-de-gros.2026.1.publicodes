@@ -19,11 +19,11 @@ sources:
     dont l'extension prend effet à la date de publication. Texte de l'accord consulté
     directement (exemplaire publié au BOCC par juristique.org).
 ---
-salarié . convention collective . commerces de gros:
+paie . convention collective . commerces de gros:
   titre: Commerces de gros (IDCC 573)
   valeur: convention collective = 'commerces de gros'
 
-salarié . convention collective . commerces de gros . niveau:
+paie . convention collective . commerces de gros . niveau:
   titre: Niveau et échelon de classification
   description: |
     Au format « <niveau>.<échelon> », avec un niveau en chiffres romains : I.1 à VI.3 (minima
@@ -31,7 +31,7 @@ salarié . convention collective . commerces de gros . niveau:
   applicable si: convention collective = 'commerces de gros'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . commerces de gros . salaire minimum conventionnel:
+paie . convention collective . commerces de gros . salaire minimum conventionnel:
   titre: Salaire minimum mensuel garanti
   description: |
     Pour les niveaux I à VI, le minimum mensuel de l'échelon pour 35 heures par semaine
@@ -47,7 +47,7 @@ salarié . convention collective . commerces de gros . salaire minimum conventio
         - rémunération minimale annuelle
     - contrat . temps de travail . quotité
 
-salarié . convention collective . commerces de gros . grille mensuelle:
+paie . convention collective . commerces de gros . grille mensuelle:
   titre: Minimum mensuel des niveaux I à VI
   description: |
     Minima au 1er mars 2026 de l'article 1, à temps plein. Vaut 0 €/mois pour les niveaux VII à
@@ -93,7 +93,7 @@ salarié . convention collective . commerces de gros . grille mensuelle:
       alors: 2371.78 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . commerces de gros . rémunération minimale annuelle:
+paie . convention collective . commerces de gros . rémunération minimale annuelle:
   titre: Minimum annuel des niveaux VII à X
   description: |
     Minima annuels au 1er mars 2026 de l'article 1, à temps plein. Vaut 0 €/an pour les
@@ -123,7 +123,7 @@ salarié . convention collective . commerces de gros . rémunération minimale a
       alors: 78210.61 €/an
     - sinon: 0 €/an
 
-salarié . convention collective . commerces de gros . niveau hors grille:
+paie . convention collective . commerces de gros . niveau hors grille:
   titre: Classification absente de la grille
   description: Le niveau ou l'échelon n'existe pas dans la grille des salaires minima.
   applicable si: convention collective = 'commerces de gros'

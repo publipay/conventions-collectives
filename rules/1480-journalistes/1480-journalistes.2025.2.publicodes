@@ -26,11 +26,11 @@ sources:
     magazine, presse d'information spécialisée, radiodiffusion…) ont leurs propres accords de
     salaires, que cette version ne modélise pas.
 ---
-salarié . convention collective . journalistes:
+paie . convention collective . journalistes:
   titre: Journalistes (IDCC 1480)
   valeur: convention collective = 'journalistes'
 
-salarié . convention collective . journalistes . forme de presse:
+paie . convention collective . journalistes . forme de presse:
   titre: Forme de presse de l'employeur
   description: |
     Les agences de presse relèvent de l'accord du 3 juillet 2019 et de son avenant n° 4 ; les
@@ -41,18 +41,18 @@ salarié . convention collective . journalistes . forme de presse:
     - "'autres formes de presse'"
   par défaut: "'agences de presse'"
 
-salarié . convention collective . journalistes . grille applicable:
+paie . convention collective . journalistes . grille applicable:
   titre: La grille des agences de presse s'applique
   applicable si: convention collective = 'journalistes'
   valeur: forme de presse = 'agences de presse'
 
-salarié . convention collective . journalistes . groupe:
+paie . convention collective . journalistes . groupe:
   titre: Groupe de qualification
   description: Groupe 1 à 8 de la grille des salaires minima conventionnels des journalistes d'agences de presse.
   applicable si: convention collective = 'journalistes'
   par défaut: "'non renseigné'"
 
-salarié . convention collective . journalistes . salaire minimum conventionnel:
+paie . convention collective . journalistes . salaire minimum conventionnel:
   titre: Salaire minimum mensuel conventionnel
   description: |
     Minimum mensuel brut à temps plein des journalistes d'agences de presse, proratisé selon la
@@ -61,7 +61,7 @@ salarié . convention collective . journalistes . salaire minimum conventionnel:
   unité: €/mois
   valeur: grille * contrat . temps de travail . quotité
 
-salarié . convention collective . journalistes . salaire minimum conventionnel . grille:
+paie . convention collective . journalistes . salaire minimum conventionnel . grille:
   titre: Grille mensuelle à temps plein
   unité: €/mois
   variations:
@@ -85,7 +85,7 @@ salarié . convention collective . journalistes . salaire minimum conventionnel 
       alors: 3612.64 €/mois
     - sinon: 0 €/mois
 
-salarié . convention collective . journalistes . groupe hors grille:
+paie . convention collective . journalistes . groupe hors grille:
   titre: Groupe absent de la grille
   description: Le groupe n'existe pas dans la grille des agences de presse ; jamais pour les autres formes de presse.
   applicable si: convention collective = 'journalistes'
