@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 // Amounts read in article 3 of the Île-de-France accord of 19 March 2026

@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 export type TerminationIndemnities = {

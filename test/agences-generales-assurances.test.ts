@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "2335-agences-generales-assurances";
@@ -21,7 +21,7 @@ async function makeEngine(revision = "2026.3") {
 function set(engine: Engine, inputs: Record<string, string | number> = {}) {
   engine.setSituation({
     "salarié": "oui",
-    "dirigeant": "non",
+   
     "salarié . convention collective": "'agences générales assurances'",
     [`${ns} . classe`]: "'1'",
     ...Object.fromEntries(Object.entries(inputs).map(([key, value]) => [key.includes(" . ") ? key : `${ns} . ${key}`, value])),

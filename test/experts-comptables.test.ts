@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "0787-experts-comptables";
@@ -22,7 +22,7 @@ async function engineOf(revision: string, situation: Record<string, string | num
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
     salarié: "oui",
-    dirigeant: "non",
+   
     "salarié . convention collective": "'experts-comptables'",
     "salarié . contrat . temps de travail . quotité": "100%",
     ...situation,

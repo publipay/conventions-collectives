@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "0176-industrie-pharmaceutique";
@@ -21,7 +21,7 @@ async function makeEngine() {
 function set(engine: Engine, groupe: string, quotité = "100%") {
   engine.setSituation({
     "salarié": "oui",
-    "dirigeant": "non",
+   
     "salarié . convention collective": "'industrie pharmaceutique'",
     [`${ns} . groupe`]: `'${groupe}'`,
     ["salarié . contrat . temps de travail . quotité"]: quotité,

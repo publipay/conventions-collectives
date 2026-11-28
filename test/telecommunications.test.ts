@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 const id = "2148-telecommunications";
 const ns = "salarié . convention collective . télécommunications";
@@ -16,7 +16,7 @@ async function makeEngine() {
   return { engine: new Engine(rules, { logger: { log() {}, warn() {}, error() {} } }), version, extension };
 }
 function set(engine: Engine, inputs: Record<string, string | number> = {}) {
-  engine.setSituation({ "salarié": "oui", "dirigeant": "non", "salarié . convention collective": "'télécommunications'", [`${ns} . niveau`]: "'A.1'", [`${ns} . date de calcul`]: "11/10/2026", ...Object.fromEntries(Object.entries(inputs).map(([k,v]) => [k.includes(" . ") || k === "date" ? k : `${ns} . ${k}`,v])) });
+  engine.setSituation({ "salarié": "oui", "salarié . convention collective": "'télécommunications'", [`${ns} . niveau`]: "'A.1'", [`${ns} . date de calcul`]: "11/10/2026", ...Object.fromEntries(Object.entries(inputs).map(([k,v]) => [k.includes(" . ") || k === "date" ? k : `${ns} . ${k}`,v])) });
 }
 const get = (e: Engine, k: string) => e.evaluate(`${ns} . ${k}`);
 // Independent transcription of article 1, KALIARTI000054092244 (not generated from implementation).

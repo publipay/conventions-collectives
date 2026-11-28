@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 describe("IDCC 1431 optique-lunetterie de détail", () => {
@@ -28,7 +28,7 @@ describe("IDCC 1431 optique-lunetterie de détail", () => {
 
     engine.setSituation({
       salarié: "oui",
-      dirigeant: "non",
+     
       "salarié . convention collective": "'optique-lunetterie de détail'",
       [`${namespace} . classification`]: "'ancienne'",
       [`${namespace} . coefficient`]: "'380'",
@@ -38,7 +38,7 @@ describe("IDCC 1431 optique-lunetterie de détail", () => {
 
     engine.setSituation({
       salarié: "oui",
-      dirigeant: "non",
+     
       "salarié . convention collective": "'optique-lunetterie de détail'",
       [`${namespace} . classification`]: "'ancienne'",
       [`${namespace} . coefficient`]: "'inconnu'",
@@ -61,7 +61,7 @@ describe("IDCC 1431 optique-lunetterie de détail", () => {
     const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
     engine.setSituation({
       salarié: "oui",
-      dirigeant: "non",
+     
       "salarié . convention collective": "'optique-lunetterie de détail'",
       [`${namespace} . classification`]: "'nouvelle'",
       [`${namespace} . coefficient`]: "'B'",

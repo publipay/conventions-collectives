@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 type Situation = Record<string, string | number>;
@@ -45,6 +45,9 @@ const SELF_REFERENCING = new Set([
 const KNOWN_ENGINE_CYCLES = [
   "NS . chômage intempéries . taux → NS . chômage intempéries . taux",
   "salarié . rémunération . frais professionnels → NS . petits déplacements . frais professionnels → salarié . rémunération . frais professionnels",
+  // The same values as without it: modele-social's dirigeant rule, which paie-legale leaves out,
+  // made the professional expenses non applicable in its condition and hid this warning.
+  "NS . petits déplacements . frais professionnels → salarié . rémunération . frais professionnels . trajets domicile travail . employeur → NS . petits déplacements . frais professionnels",
 ];
 
 describe("rules of every released version", () => {

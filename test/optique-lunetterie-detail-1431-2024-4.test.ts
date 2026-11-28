@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "1431-optique-lunetterie-detail";
@@ -24,7 +24,7 @@ type Options = { seniority?: number; quotité?: string; cadre?: boolean };
 
 const situation = (coefficient: string, { seniority = 0, quotité = "100%", cadre = false }: Options = {}) => ({
   salarié: "oui",
-  dirigeant: "non",
+ 
   "salarié . convention collective": "'optique-lunetterie de détail'",
   [`${ns} . coefficient`]: `'${coefficient}'`,
   [`${ns} . ancienneté entreprise`]: `${seniority} an`,

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "1431-optique-lunetterie-detail";
@@ -19,7 +19,7 @@ async function makeEngine(revision = "2026.1") {
 
 const situation = (extra: Record<string, string> = {}) => ({
   salarié: "oui",
-  dirigeant: "non",
+ 
   "salarié . convention collective": "'optique-lunetterie de détail'",
   "salarié . contrat . salaire brut": "2500 €/mois",
   [`${ns} . coefficient`]: "'K'",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const agreement = "0016-transports-routiers";
@@ -244,7 +244,7 @@ describe("IDCC 16 — 2026.7 corrected marchandises amounts and compagnon démé
   it("does not override standard payroll rubrics without a sourced generic rule", () => {
     const situation = {
       "salarié": "oui",
-      "dirigeant": "non",
+     
       "salarié . convention collective": `'${value}'`,
       "salarié . convention collective . transports routiers . niveau": "'M-O-128'",
       "salarié . contrat . statut cadre": "non",

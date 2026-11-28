@@ -32,15 +32,15 @@
     "check-new-texts": "node scripts/check-new-texts.ts"
   },
   "peerDependencies": {
-    "publicodes": "^1.10.4",
-    "modele-social": "11.1.0"
+    "paie-legale": "file:../paie-legale",
+    "publicodes": "^1.10.4"
   },
   "devDependencies": {
     "@types/node": "^24",
-    "typescript": "^5",
-    "yaml": "^2.9.1",
+    "paie-legale": "file:../paie-legale",
     "publicodes": "^1.10.4",
-    "modele-social": "11.1.0"
+    "typescript": "^5",
+    "yaml": "^2.9.1"
   },
   "publishConfig": {
     "access": "public",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 const namespace = "salarié . convention collective . restauration collective";
 const version = COMPILED_VERSIONS["1266-restauration-collective"]?.find(v => v.version === "2025.4");
@@ -12,7 +12,7 @@ const choice = rules["salarié . convention collective"] as Rule & { "une possib
 rules["salarié . convention collective"] = { ...choice, "une possibilité": [...choice["une possibilité"], "restauration collective"] } as Rule;
 const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 function situation(level = "III", extra: Record<string, string | number> = {}) {
- engine.setSituation({ "salarié": "oui", "dirigeant": "non", "salarié . convention collective": "'restauration collective'", [`${namespace} . niveau`]: `'${level}'`, "date": "11/10/2026", ...extra });
+ engine.setSituation({ "salarié": "oui", "salarié . convention collective": "'restauration collective'", [`${namespace} . niveau`]: `'${level}'`, "date": "11/10/2026", ...extra });
 }
 function value(rule: string) { return engine.evaluate(rule.startsWith("salarié .") ? rule : `${namespace} . ${rule}`).nodeValue; }
 function amount(rule: string) { const v = value(rule); assert.equal(typeof v, "number", rule); return Math.round((v as number)*100)/100; }
@@ -116,7 +116,7 @@ describe("IDCC 1266", () => {
  });
  it("does not invent branch insurance rates or change actual standard payroll endpoints", () => {
   const baseline = new Engine(modeleSocial,{logger:{log(){},warn(){},error(){}}});
-  const input = {"salarié":"oui","dirigeant":"non","salarié . contrat . statut cadre":"non","salarié . rémunération . brut":"3000 €/mois","salarié . cotisations . assiette":"3000 €/mois","plafond sécurité sociale":"4000 €/mois","salarié . cotisations . prévoyances . santé . montant":"60 €/mois","entreprise . salariés . effectif":20,"établissement . taux ATMP":"2%","date":"11/10/2026"};
+  const input = {"salarié":"oui","salarié . contrat . statut cadre":"non","salarié . rémunération . brut":"3000 €/mois","salarié . cotisations . assiette":"3000 €/mois","plafond sécurité sociale":"4000 €/mois","salarié . cotisations . prévoyances . santé . montant":"60 €/mois","entreprise . salariés . effectif":20,"établissement . taux ATMP":"2%","date":"11/10/2026"};
   baseline.setSituation({...input,"salarié . convention collective":"'autre'"}); situation("III",{...input,[`${namespace} . financement du paritarisme`]:0});
   for (const endpoint of ["salarié . cotisations . ATMP","salarié . cotisations . formation professionnelle","salarié . cotisations . prévoyances . santé . employeur","salarié . cotisations . prévoyances . santé . salarié","salarié . cotisations . prévoyances . conventionnelle . employeur","salarié . cotisations . employeur"]) {
    const expected=baseline.evaluate(endpoint).nodeValue; if (endpoint === "salarié . cotisations . prévoyances . conventionnelle . employeur") assert.equal(expected,null); else assert.equal(typeof expected,"number",endpoint); assert.equal(value(endpoint),expected,endpoint);

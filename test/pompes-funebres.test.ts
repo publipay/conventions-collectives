@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "0759-pompes-funebres";
@@ -56,7 +56,7 @@ async function engineFor(revision: string, niveau: string, position: number, anc
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
     salarié: "oui",
-    dirigeant: "non",
+   
     "salarié . convention collective": "'pompes funèbres'",
     [`${ns} . niveau`]: `'${niveau}'`,
     [`${ns} . position`]: position,

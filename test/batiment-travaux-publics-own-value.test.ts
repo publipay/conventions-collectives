@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const NS = "salarié . convention collective . bâtiment et travaux publics";
@@ -29,7 +29,7 @@ async function engineOf(model: string, version: string, value?: string) {
   return new Engine(rules, quiet);
 }
 
-const base = (gross: number) => ({ salarié: "oui", dirigeant: "non", date: "01/10/2026", "salarié . contrat . salaire brut": `${gross} €/mois` });
+const base = (gross: number) => ({ salarié: "oui", date: "01/10/2026", "salarié . contrat . salaire brut": `${gross} €/mois` });
 const round = (value: unknown) => Math.round(Number(value ?? 0) * 100) / 100;
 
 for (const [model, current] of [

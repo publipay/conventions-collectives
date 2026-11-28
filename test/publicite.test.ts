@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import Engine, { type Rule } from "publicodes";
-import modeleSocial from "modele-social";
+import modeleSocial from "./base-rules.ts";
 import { COMPILED_VERSIONS } from "../src/index.ts";
 
 const id = "0086-publicite";
@@ -22,7 +22,7 @@ async function makeEngine() {
   const engine = new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
   engine.setSituation({
     salarié: "oui",
-    dirigeant: "non",
+   
     "salarié . convention collective": "'publicité'",
     [`${ns} . catégorie`]: "'employés'",
     [`${ns} . niveau`]: "'4'",
@@ -39,7 +39,7 @@ describe("IDCC 86 — entreprises de publicité", () => {
     assert.equal(get(engine, "salaire minimum conventionnel").nodeValue, 1957);
     engine.setSituation({
       salarié: "oui",
-      dirigeant: "non",
+     
       "salarié . convention collective": "'publicité'",
       [`${ns} . catégorie`]: "'employés'",
       [`${ns} . niveau`]: "'4'",
@@ -53,7 +53,7 @@ describe("IDCC 86 — entreprises de publicité", () => {
     for (const [catégorie, niveau, minimum] of [["employés", "1", 1842], ["techniciens", "1", 1999], ["cadres", "4", 4142]] as const) {
       engine.setSituation({
         salarié: "oui",
-        dirigeant: "non",
+       
         "salarié . convention collective": "'publicité'",
         [`${ns} . catégorie`]: `'${catégorie}'`,
         [`${ns} . niveau`]: `'${niveau}'`,
@@ -63,7 +63,7 @@ describe("IDCC 86 — entreprises de publicité", () => {
     }
     engine.setSituation({
       salarié: "oui",
-      dirigeant: "non",
+     
       "salarié . convention collective": "'publicité'",
       [`${ns} . catégorie`]: "'employés'",
       [`${ns} . niveau`]: "'5'",
@@ -82,7 +82,7 @@ describe("IDCC 86 — entreprises de publicité", () => {
     const engine = await makeEngine();
     engine.setSituation({
       salarié: "oui",
-      dirigeant: "non",
+     
       "salarié . convention collective": "'publicité'",
       [`${ns} . catégorie`]: "'employés'",
       [`${ns} . niveau`]: "'4'",
