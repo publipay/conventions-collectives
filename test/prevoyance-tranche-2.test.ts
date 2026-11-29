@@ -4,7 +4,8 @@
  * another limit (read on Légifrance on 13 November 2026).
  *
  * Expected amounts come from the texts, independently of the YAML, with the ceiling of 2026
- * (4 005 € a month, so 32 040 € for 8 ceilings):
+ * (4 005 € a month, so 32 040 € for 8 ceilings) and of 2027 (4 075 €, arrêté du 18 novembre 2026,
+ * so 32 600 €):
  * - 1501, article 54 (avenant n° 10 du 5 décembre 2025, KALIARTI000054176836): 0,25 % for the
  *   employee and 0,25 % for the employer on T1 and on T2, for every employee; for an executive,
  *   the employer's 0,25 % of T1 is read as part of the 1,50 % of T1 of the ANI prévoyance, which
@@ -34,7 +35,7 @@ const cents = (value: unknown) => Math.round((value as number) * 100) / 100;
 describe("IDCC 1501 — prévoyance on tranche 2 up to 8 ceilings", () => {
   const namespace = "paie . convention collective . restauration rapide";
   for (const [versionName, date] of [["2026.10", "01/03/2026"], ["2026.11", "01/10/2026"], ["2027.3", "01/01/2027"]] as const) {
-    it(`applies 0,25 % + 0,25 % up to 32 040 € in ${versionName}`, async () => {
+    it(`applies 0,25 % + 0,25 % up to 8 ceilings in ${versionName}`, async () => {
       const engine = await engineOf("1501-restauration-rapide", versionName, "restauration rapide");
       const share = (salary: number, name: "employeur" | "salarié", executive = false) => {
         engine.setSituation({
@@ -45,6 +46,8 @@ describe("IDCC 1501 — prévoyance on tranche 2 up to 8 ceilings", () => {
         });
         return cents(engine.evaluate(`${namespace} . prévoyance . ${name}`).nodeValue);
       };
+      // The ceiling at the date of the case.
+      engine.setSituation({ "paie . date": date });
       const ceiling = cents(engine.evaluate("paie . paramètres . plafond sécurité sociale").nodeValue);
       // Between 4 and 8 ceilings, the whole salary: 20 000 € at 0,25 %.
       assert.equal(share(20000, "employeur"), 50);
@@ -53,7 +56,7 @@ describe("IDCC 1501 — prévoyance on tranche 2 up to 8 ceilings", () => {
       const capped = Math.round(8 * ceiling * 0.25) / 100;
       assert.equal(share(40000, "employeur"), capped);
       assert.equal(share(40000, "salarié"), capped);
-      if (date.endsWith("2026")) assert.equal(capped, 80.1);
+      assert.equal(capped, date.endsWith("2026") ? 80.1 : 81.5);
     });
 
     it(`applies it to the executives too in ${versionName}, the employer's T1 within the 1,50 %`, async () => {
