@@ -107,6 +107,8 @@ paie . convention collective . agents de direction sécurité sociale . audit pa
 
 paie . convention collective . agents de direction sécurité sociale . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
+  meta:
+    recouvrement Urssaf: "2026-01-01"
   description: |
     Contribution conventionnelle supplémentaire de formation professionnelle : 0,15 % de la masse
     salariale brute de 2026 à 2028 (article 10 du protocole d'accord du 19 décembre 2019, rédigé
@@ -115,8 +117,13 @@ paie . convention collective . agents de direction sécurité sociale . formatio
   applicable si: convention collective = 'agents de direction sécurité sociale'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . agents de direction sécurité sociale . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . agents de direction sécurité sociale . formation professionnelle conventionnelle . taux:
   variations:

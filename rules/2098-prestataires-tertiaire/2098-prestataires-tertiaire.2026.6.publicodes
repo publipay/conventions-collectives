@@ -345,6 +345,8 @@ paie . convention collective . prestataires tertiaires . indemnité de rupture .
 
 paie . convention collective . prestataires tertiaires . financement du paritarisme:
   titre: Contribution au fonds commun d'aide au paritarisme
+  meta:
+    libellé bulletin: "Fonds commun d'aide au paritarisme"
   description: |
     Contribution des entreprises au fonds commun d'aide au paritarisme : 0,03 % de la masse
     salariale brute (article 2 de l'accord du 28 octobre 2003). Le montant mensuel est une
@@ -352,8 +354,13 @@ paie . convention collective . prestataires tertiaires . financement du paritari
   applicable si: convention collective = 'prestataires tertiaires'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.03%
+
+paie . convention collective . prestataires tertiaires . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . prestataires tertiaires . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'prestataires tertiaires'
@@ -373,8 +380,13 @@ paie . convention collective . prestataires tertiaires . formation professionnel
   applicable si: convention collective = 'prestataires tertiaires'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . prestataires tertiaires . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . prestataires tertiaires . formation professionnelle conventionnelle . taux:
   variations:

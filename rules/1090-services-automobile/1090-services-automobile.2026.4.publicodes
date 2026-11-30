@@ -312,6 +312,8 @@ paie . convention collective . services automobile . indemnité de rupture . dé
 
 paie . convention collective . services automobile . financement du paritarisme:
   titre: Contribution au dialogue social de branche
+  meta:
+    libellé bulletin: Contribution au dialogue social de branche
   description: |
     Contribution des entreprises au dialogue social de branche : 0,08 % des salaires mensuels
     bruts, limités à quatre fois le plafond de la sécurité sociale, à l'exclusion des apprentis
@@ -323,9 +325,14 @@ paie . convention collective . services automobile . financement du paritarisme:
       - paie . contrat != 'professionnalisation'
   unité: €/mois
   produit:
-    - valeur: assiettes . cotisations
-      plafond: 4 * assiettes . plafond sécurité sociale
+    - assiette
     - 0.08%
+
+paie . convention collective . services automobile . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+  plafond: 4 * assiettes . plafond sécurité sociale
 
 paie . convention collective . services automobile . cotisations employeur avec paritarisme:
   applicable si:

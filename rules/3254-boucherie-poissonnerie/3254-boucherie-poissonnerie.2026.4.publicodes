@@ -175,6 +175,8 @@ paie . convention collective . boucherie poissonnerie . niveau hors grille:
 
 paie . convention collective . boucherie poissonnerie . financement du paritarisme:
   titre: Contribution au dialogue social
+  meta:
+    libellé bulletin: Contribution au dialogue social
   description: |
     Contribution obligatoire de toutes les entreprises au dialogue social : 0,15 % de la masse
     salariale (article 8 de la convention du 24 septembre 2024). Le montant mensuel est une
@@ -182,8 +184,13 @@ paie . convention collective . boucherie poissonnerie . financement du paritaris
   applicable si: convention collective = 'boucherie poissonnerie'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.15%
+
+paie . convention collective . boucherie poissonnerie . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . boucherie poissonnerie . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'boucherie poissonnerie'

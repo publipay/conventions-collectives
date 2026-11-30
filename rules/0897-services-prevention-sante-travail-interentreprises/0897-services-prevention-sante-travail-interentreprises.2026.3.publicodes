@@ -97,8 +97,13 @@ paie . convention collective . services prévention santé travail interentrepri
   applicable si: convention collective = 'services prévention santé travail interentreprises'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . services prévention santé travail interentreprises . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . services prévention santé travail interentreprises . formation professionnelle conventionnelle . taux:
   variations:

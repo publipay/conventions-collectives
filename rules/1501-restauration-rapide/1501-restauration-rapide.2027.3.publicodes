@@ -64,6 +64,10 @@ sources:
     mensuellement », à compter de la collecte sur la masse salariale du mois de janvier 2027 ; il
     remplace l'avenant n° 2 du 17 avril 2026 (KALITEXT000054825288). Texte lu sur Légifrance le 8
     novembre 2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055028206
+  - >-
+    Recouvrement par l'Urssaf à compter du 1er janvier 2027 (Urssaf, « Guide des contributions
+    conventionnelles de dialogue social et de formation professionnelle », version 0.2 de septembre
+    2026, annexe : IDCC 1501).
 ---
 paie . convention collective . restauration rapide:
   titre: Restauration rapide (IDCC 1501)
@@ -428,6 +432,8 @@ paie . convention collective . restauration rapide . indemnité de rupture . dé
 
 paie . convention collective . restauration rapide . financement du paritarisme:
   titre: Cotisation au financement du paritarisme
+  meta:
+    recouvrement Urssaf: "2027-01-01"
   description: |
     Cotisation des employeurs au financement du paritarisme : 0,01 % de la masse salariale brute
     déclarée mensuellement, à compter de janvier 2027 (article 4.1 de l'accord du 22 juillet 2010,
@@ -435,8 +441,13 @@ paie . convention collective . restauration rapide . financement du paritarisme:
   applicable si: convention collective = 'restauration rapide'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.01%
+
+paie . convention collective . restauration rapide . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . restauration rapide . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'restauration rapide'

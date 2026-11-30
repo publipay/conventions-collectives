@@ -96,6 +96,8 @@ paie . convention collective . structures associatives de pêche de loisir et de
 
 paie . convention collective . structures associatives de pêche de loisir et de protection du milieu aquatique . financement du paritarisme:
   titre: Cotisation au fonds pour le fonctionnement et le développement du paritarisme
+  meta:
+    libellé bulletin: Fonds du paritarisme
   description: |
     Cotisation annuelle des employeurs au fonds du paritarisme, au taux cible de 0,10 % de la
     masse salariale brute à compter du 1er janvier 2026 (article 6.1 de l'avenant n° 197, rédigé
@@ -103,8 +105,13 @@ paie . convention collective . structures associatives de pêche de loisir et de
   applicable si: convention collective = 'structures associatives de pêche de loisir et de protection du milieu aquatique'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.1%
+
+paie . convention collective . structures associatives de pêche de loisir et de protection du milieu aquatique . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . structures associatives de pêche de loisir et de protection du milieu aquatique . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'structures associatives de pêche de loisir et de protection du milieu aquatique'

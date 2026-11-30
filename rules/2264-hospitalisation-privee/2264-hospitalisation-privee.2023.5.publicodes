@@ -369,6 +369,8 @@ paie . convention collective . hospitalisation privée . coefficient hors grille
 
 paie . convention collective . hospitalisation privée . financement du paritarisme:
   titre: Contribution au financement du paritarisme (FONGESMES)
+  meta:
+    libellé bulletin: Financement du paritarisme (FONGESMES)
   description: |
     Contribution des entreprises, quel que soit leur effectif, à l'association paritaire de
     gestion (FONGESMES) : 0,007 % de la masse salariale brute (article 3 de l'accord du 26
@@ -376,8 +378,13 @@ paie . convention collective . hospitalisation privée . financement du paritari
   applicable si: convention collective = 'hospitalisation privée'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.007%
+
+paie . convention collective . hospitalisation privée . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . hospitalisation privée . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'hospitalisation privée'
@@ -396,8 +403,13 @@ paie . convention collective . hospitalisation privée . formation professionnel
   applicable si: convention collective = 'hospitalisation privée'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . hospitalisation privée . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . hospitalisation privée . formation professionnelle conventionnelle . taux:
   variations:

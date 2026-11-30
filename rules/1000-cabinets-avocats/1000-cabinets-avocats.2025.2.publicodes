@@ -110,6 +110,8 @@ paie . convention collective . cabinets d'avocats . coefficient hors grille:
 
 paie . convention collective . cabinets d'avocats . financement du paritarisme:
   titre: Cotisation au financement du paritarisme (ADDSA)
+  meta:
+    libellé bulletin: Financement du paritarisme (ADDSA)
   description: |
     Cotisation des employeurs au financement du paritarisme : 0,06 % de la masse salariale brute
     plafonnée au plafond de la sécurité sociale (articles 3 et 4 de l'accord du 14 avril 2023),
@@ -117,9 +119,14 @@ paie . convention collective . cabinets d'avocats . financement du paritarisme:
   applicable si: convention collective = 'cabinets d'avocats'
   unité: €/mois
   produit:
-    - valeur: assiettes . cotisations
-      plafond: assiettes . plafond sécurité sociale
+    - assiette
     - 0.06%
+
+paie . convention collective . cabinets d'avocats . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+  plafond: assiettes . plafond sécurité sociale
 
 paie . convention collective . cabinets d'avocats . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'cabinets d'avocats'

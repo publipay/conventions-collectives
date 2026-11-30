@@ -126,6 +126,8 @@ paie . convention collective . cabinets d'avocats salariés . coefficient hors g
 
 paie . convention collective . cabinets d'avocats salariés . financement du paritarisme:
   titre: Cotisation au financement du paritarisme (ADDSA)
+  meta:
+    libellé bulletin: Financement du paritarisme (ADDSA)
   description: |
     Cotisation obligatoire des employeurs de 0,06 % de la masse salariale brute plafonnée au
     plafond de la sécurité sociale, pour le personnel non-avocat comme pour les avocats salariés
@@ -135,12 +137,17 @@ paie . convention collective . cabinets d'avocats salariés . financement du par
   applicable si: convention collective = 'cabinets d'avocats salariés'
   unité: €/mois
   produit:
-    - valeur: assiettes . cotisations
-      plafond: assiettes . plafond sécurité sociale
+    - assiette
     - 0.06%
   références:
     Accord du 14 avril 2023 relatif au financement du paritarisme, article 3: https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000047865925
     Article 4 (assiette): https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000047865926
+
+paie . convention collective . cabinets d'avocats salariés . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+  plafond: assiettes . plafond sécurité sociale
 
 paie . convention collective . cabinets d'avocats salariés . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'cabinets d'avocats salariés'
@@ -186,3 +193,9 @@ paie . convention collective . cabinets d'avocats salariés . formation professi
   applicable si: convention collective = 'cabinets d'avocats salariés'
   unité: €/mois
   valeur: paie . convention collective . cabinets d'avocats salariés . cotisations . formation professionnelle - paie . cotisations . autres employeur . formation professionnelle
+
+paie . convention collective . cabinets d'avocats salariés . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  description: L'assiette sur laquelle le taux de la contribution conventionnelle s'applique, pour l'affichage du bulletin.
+  unité: €/mois
+  valeur: assiettes . cotisations

@@ -192,8 +192,13 @@ paie . convention collective . hôtellerie de plein air . financement du paritar
   applicable si: convention collective = 'hôtellerie de plein air'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.03%
+
+paie . convention collective . hôtellerie de plein air . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . hôtellerie de plein air . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'hôtellerie de plein air'
@@ -212,5 +217,10 @@ paie . convention collective . hôtellerie de plein air . formation professionne
   applicable si: convention collective = 'hôtellerie de plein air'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.18%
+
+paie . convention collective . hôtellerie de plein air . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations

@@ -363,8 +363,13 @@ paie . convention collective . presse en régions . financement du paritarisme:
   applicable si: convention collective = 'presse en régions'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.07%
+
+paie . convention collective . presse en régions . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . presse en régions . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'presse en régions'

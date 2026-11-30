@@ -243,6 +243,8 @@ paie . convention collective . télédiffusion . niveau hors grille:
 
 paie . convention collective . télédiffusion . financement du paritarisme:
   titre: Contribution au paritarisme
+  meta:
+    libellé bulletin: Contribution au paritarisme
   description: |
     Contribution des entreprises au paritarisme : 0,03 % de la masse salariale brute déclarée en
     retraite complémentaire (article 11.1 de la convention, rédigé par l'avenant n° 5 du 4
@@ -250,8 +252,13 @@ paie . convention collective . télédiffusion . financement du paritarisme:
   applicable si: convention collective = 'télédiffusion'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.03%
+
+paie . convention collective . télédiffusion . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . télédiffusion . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'télédiffusion'

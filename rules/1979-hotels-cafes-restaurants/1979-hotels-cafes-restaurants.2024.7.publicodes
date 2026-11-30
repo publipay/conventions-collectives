@@ -432,6 +432,8 @@ paie . convention collective . hôtels cafés restaurants . indemnité de ruptur
 
 paie . convention collective . hôtels cafés restaurants . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle de formation professionnelle
+  meta:
+    recouvrement Urssaf: "2026-01-01"
   description: |
     Contribution conventionnelle supplémentaire de formation professionnelle : 0,2 % du revenu
     d'activité en 2026, 0,35 % en 2027, puis 0,5 % à partir de 2028 (accord du 19 juin 2024, en
@@ -440,8 +442,13 @@ paie . convention collective . hôtels cafés restaurants . formation profession
   applicable si: convention collective = 'hôtels cafés restaurants'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . hôtels cafés restaurants . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . hôtels cafés restaurants . formation professionnelle conventionnelle . taux:
   variations:
@@ -455,6 +462,9 @@ paie . convention collective . hôtels cafés restaurants . formation profession
 
 paie . convention collective . hôtels cafés restaurants . financement du paritarisme:
   titre: Contribution de financement du paritarisme
+  meta:
+    libellé bulletin: Contribution de financement du paritarisme
+    recouvrement Urssaf: "2026-01-01"
   description: |
     Contribution des employeurs au financement du paritarisme de la branche : 0,05 % des
     rémunérations brutes entrant dans l'assiette des cotisations de sécurité sociale (article
@@ -464,8 +474,13 @@ paie . convention collective . hôtels cafés restaurants . financement du parit
   applicable si: convention collective = 'hôtels cafés restaurants'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.05%
+
+paie . convention collective . hôtels cafés restaurants . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . hôtels cafés restaurants . cotisations employeur conventionnelles:
   applicable si: convention collective = 'hôtels cafés restaurants'

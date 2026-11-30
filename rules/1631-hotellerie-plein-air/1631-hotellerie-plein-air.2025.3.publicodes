@@ -139,8 +139,13 @@ paie . convention collective . hôtellerie de plein air . formation professionne
   applicable si: convention collective = 'hôtellerie de plein air'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.18%
+
+paie . convention collective . hôtellerie de plein air . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . hôtellerie de plein air . cotisations employeur avec formation conventionnelle:
   applicable si: convention collective = 'hôtellerie de plein air'

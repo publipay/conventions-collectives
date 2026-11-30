@@ -112,8 +112,13 @@ paie . convention collective . acteurs du lien social et familial . formation pr
   applicable si: convention collective = 'acteurs du lien social et familial'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . acteurs du lien social et familial . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . acteurs du lien social et familial . formation professionnelle conventionnelle . taux:
   variations:

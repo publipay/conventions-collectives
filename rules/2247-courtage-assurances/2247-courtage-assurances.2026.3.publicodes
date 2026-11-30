@@ -108,8 +108,13 @@ paie . convention collective . courtage assurances . formation professionnelle c
   applicable si: convention collective = 'courtage assurances'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . courtage assurances . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . courtage assurances . formation professionnelle conventionnelle . taux:
   variations:

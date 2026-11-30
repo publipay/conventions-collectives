@@ -361,6 +361,8 @@ paie . convention collective . restauration collective . prime mensuelle de dét
   valeur: journées de détachement éligibles * prime journalière de détachement entreprise
 paie . convention collective . restauration collective . financement du paritarisme:
   titre: Contribution conventionnelle au paritarisme
+  meta:
+    libellé bulletin: Contribution conventionnelle au paritarisme
   description: |
     Contribution annuelle des employeurs de 0,016 % de la masse salariale de l'exercice N − 1
     (article 5 de l'avenant n° 66 du 15 avril 2024), quel que soit l'effectif, collectée par l'OPCO
@@ -371,10 +373,16 @@ paie . convention collective . restauration collective . financement du paritari
     - version applicable
   unité: €/mois
   produit:
-  - assiettes . cotisations
+  - assiette
   - 0.016%
   références:
     Avenant n° 66 du 15 avril 2024, article 5: https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000050135924
+
+paie . convention collective . restauration collective . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+
 paie . convention collective . restauration collective . cotisations employeur avec paritarisme:
   applicable si:
     toutes ces conditions:

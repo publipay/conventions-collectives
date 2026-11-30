@@ -68,8 +68,13 @@ paie . convention collective . agences générales assurances . formation profes
   applicable si: convention collective = 'agences générales assurances'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . agences générales assurances . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . agences générales assurances . formation professionnelle conventionnelle . taux:
   variations:

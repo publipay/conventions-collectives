@@ -2138,6 +2138,8 @@ paie . convention collective . transports routiers . indemnité de rupture . mis
 
 paie . convention collective . transports routiers . financement du paritarisme:
   titre: Contribution au financement du dialogue social (part employeur)
+  meta:
+    libellé bulletin: Financement du dialogue social (transports routiers)
   description: |
     Part employeur de la contribution au financement du dialogue social : 0,025 % des
     rémunérations brutes limitées à trois plafonds de la sécurité sociale, soit la moitié des
@@ -2150,9 +2152,14 @@ paie . convention collective . transports routiers . financement du paritarisme:
       - paie . contrat != 'professionnalisation'
   unité: €/mois
   produit:
-    - valeur: assiettes . cotisations
-      plafond: 3 * assiettes . plafond sécurité sociale
+    - assiette
     - 0.025%
+
+paie . convention collective . transports routiers . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+  plafond: 3 * assiettes . plafond sécurité sociale
 
 paie . convention collective . transports routiers . cotisations employeur avec paritarisme:
   applicable si:

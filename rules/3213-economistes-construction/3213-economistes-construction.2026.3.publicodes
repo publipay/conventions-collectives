@@ -144,6 +144,8 @@ paie . convention collective . économistes de la construction et métreurs-vér
 
 paie . convention collective . économistes de la construction et métreurs-vérificateurs . financement du paritarisme:
   titre: Cotisation au fonds du paritarisme
+  meta:
+    libellé bulletin: Fonds du paritarisme
   description: |
     Cotisation annuelle des employeurs au fonds du paritarisme : 0,06 % de la masse salariale
     brute (article 2 de l'avenant n° 5 du 22 décembre 1999). Le montant mensuel est une
@@ -151,8 +153,13 @@ paie . convention collective . économistes de la construction et métreurs-vér
   applicable si: convention collective = 'économistes de la construction et métreurs-vérificateurs'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.06%
+
+paie . convention collective . économistes de la construction et métreurs-vérificateurs . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . économistes de la construction et métreurs-vérificateurs . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'économistes de la construction et métreurs-vérificateurs'

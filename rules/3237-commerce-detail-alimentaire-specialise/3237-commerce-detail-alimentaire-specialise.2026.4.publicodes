@@ -86,8 +86,13 @@ paie . convention collective . commerce de détail alimentaire spécialisé . fo
   applicable si: convention collective = 'commerce de détail alimentaire spécialisé'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . commerce de détail alimentaire spécialisé . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . commerce de détail alimentaire spécialisé . formation professionnelle conventionnelle . taux:
   variations:

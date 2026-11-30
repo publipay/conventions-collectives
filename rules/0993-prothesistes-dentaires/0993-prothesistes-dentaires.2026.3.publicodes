@@ -90,6 +90,8 @@ paie . convention collective . prothésistes dentaires . niveau hors grille:
 
 paie . convention collective . prothésistes dentaires . financement du paritarisme:
   titre: Cotisation au fonds d'aide au paritarisme
+  meta:
+    libellé bulletin: "Fonds d'aide au paritarisme"
   description: |
     Cotisation annuelle des employeurs au fonds d'aide au paritarisme : 0,15 % de la masse
     salariale brute servant d'assiette aux cotisations sociales (article 3 de l'accord du 27
@@ -98,8 +100,13 @@ paie . convention collective . prothésistes dentaires . financement du paritari
   applicable si: convention collective = 'prothésistes dentaires'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.15%
+
+paie . convention collective . prothésistes dentaires . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . prothésistes dentaires . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'prothésistes dentaires'

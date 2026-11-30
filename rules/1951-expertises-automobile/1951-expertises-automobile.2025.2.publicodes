@@ -113,6 +113,8 @@ paie . convention collective . expertises automobile . audit paie:
 
 paie . convention collective . expertises automobile . financement du paritarisme:
   titre: Contributions au paritarisme
+  meta:
+    libellé bulletin: Contributions au paritarisme
   description: |
     Contributions annuelles des employeurs au paritarisme : 0,08 ‰ (0,008 %) de la masse
     salariale et, pour chaque salarié, 1 % du plafond mensuel de la sécurité sociale au 1er

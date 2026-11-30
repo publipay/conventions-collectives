@@ -194,8 +194,13 @@ paie . convention collective . commissaires de justice et sociétés de ventes v
   applicable si: convention collective = 'commissaires de justice et sociétés de ventes volontaires'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . commissaires de justice et sociétés de ventes volontaires . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . commissaires de justice et sociétés de ventes volontaires . formation professionnelle conventionnelle . taux:
   variations:

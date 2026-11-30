@@ -71,6 +71,8 @@ paie . convention collective . détaillants chaussures . niveau hors grille:
 
 paie . convention collective . détaillants chaussures . financement du paritarisme:
   titre: Contribution au fonds du paritarisme
+  meta:
+    libellé bulletin: Fonds du paritarisme
   description: |
     Partie proportionnelle de la contribution des entreprises au fonds du paritarisme : 0,1 % de
     la masse salariale brute (article 1er de l'avenant n° 46 du 23 novembre 1995). Le forfait de
@@ -79,8 +81,13 @@ paie . convention collective . détaillants chaussures . financement du paritari
   applicable si: convention collective = 'détaillants chaussures'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.1%
+
+paie . convention collective . détaillants chaussures . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . détaillants chaussures . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'détaillants chaussures'

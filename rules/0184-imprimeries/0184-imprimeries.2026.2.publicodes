@@ -75,6 +75,8 @@ paie . convention collective . imprimeries de labeur et industries graphiques . 
 
 paie . convention collective . imprimeries de labeur et industries graphiques . financement du paritarisme:
   titre: Contribution au dialogue social
+  meta:
+    libellé bulletin: Contribution au dialogue social
   description: |
     Contribution des entreprises au dialogue social : 0,04 % de la masse salariale (article 2 de
     l'accord du 23 novembre 2015). Le plancher de 50 € et le plafond de 1 500 € par entreprise
@@ -82,8 +84,13 @@ paie . convention collective . imprimeries de labeur et industries graphiques . 
   applicable si: convention collective = 'imprimeries de labeur et industries graphiques'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.04%
+
+paie . convention collective . imprimeries de labeur et industries graphiques . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . imprimeries de labeur et industries graphiques . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'imprimeries de labeur et industries graphiques'

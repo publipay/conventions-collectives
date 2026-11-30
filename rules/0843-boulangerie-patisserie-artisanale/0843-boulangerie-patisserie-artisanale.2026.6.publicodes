@@ -70,6 +70,13 @@ sources:
     L'avenant n° 5 du 14 janvier 2026 (KALITEXT000054253998, étendu le 3 juillet 2026) ne change
     que l'affectation des sommes. Textes lus sur Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051664619
+  - >-
+    Recouvrement par l'Urssaf à compter du 1er janvier 2026 (Urssaf, « Guide des contributions
+    conventionnelles de dialogue social et de formation professionnelle », version 0.2 de septembre
+    2026, annexe : IDCC 843). L'avenant n° 4 du 26 février 2025 (KALITEXT000051664619, article 1er)
+    confie la collecte à l'organisme choisi par la CPPNI, en souhaitant qu'elle le soit « dès que
+    possible » aux Urssaf ; l'arrêté d'extension du 15 mai 2025 l'interdit à un organisme de
+    prévoyance. Relu sur Légifrance le 30 novembre 2026.
 ---
 paie . convention collective . boulangerie-pâtisserie artisanale:
   titre: Boulangerie-pâtisserie artisanale (IDCC 843)
@@ -416,6 +423,8 @@ paie . convention collective . boulangerie-pâtisserie artisanale . indemnité d
 
 paie . convention collective . boulangerie-pâtisserie artisanale . financement du paritarisme:
   titre: Cotisation au financement du paritarisme
+  meta:
+    recouvrement Urssaf: "2026-01-01"
   description: |
     Cotisations des employeurs à l'association paritaire de la branche : 0,15 % et, depuis le
     1er janvier 2026, 0,10 % des salaires entrant dans l'assiette des cotisations de sécurité
@@ -424,8 +433,13 @@ paie . convention collective . boulangerie-pâtisserie artisanale . financement 
   applicable si: convention collective = 'boulangerie-pâtisserie artisanale'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.25%
+
+paie . convention collective . boulangerie-pâtisserie artisanale . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . boulangerie-pâtisserie artisanale . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'boulangerie-pâtisserie artisanale'

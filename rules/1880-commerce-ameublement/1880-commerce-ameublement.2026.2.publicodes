@@ -116,8 +116,13 @@ paie . convention collective . commerce de l'ameublement . financement du parita
   applicable si: convention collective = 'commerce de l'ameublement'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.02%
+
+paie . convention collective . commerce de l'ameublement . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . commerce de l'ameublement . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'commerce de l'ameublement'

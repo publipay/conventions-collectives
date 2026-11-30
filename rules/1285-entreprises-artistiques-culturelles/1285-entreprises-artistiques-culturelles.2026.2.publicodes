@@ -266,6 +266,8 @@ paie . convention collective . entreprises artistiques et culturelles . groupe e
 
 paie . convention collective . entreprises artistiques et culturelles . financement du paritarisme:
   titre: Contribution au fonds commun d'aide au paritarisme (FCAP)
+  meta:
+    libellé bulletin: Financement du paritarisme (FCAP)
   description: |
     Contribution des entreprises au fonds commun d'aide au paritarisme (FCAP) : 0,25 % des
     salaires bruts, collectée mensuellement (article II.2 de la convention, rédigé par l'avenant
@@ -273,8 +275,13 @@ paie . convention collective . entreprises artistiques et culturelles . financem
   applicable si: convention collective = 'entreprises artistiques et culturelles'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.25%
+
+paie . convention collective . entreprises artistiques et culturelles . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . entreprises artistiques et culturelles . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'entreprises artistiques et culturelles'

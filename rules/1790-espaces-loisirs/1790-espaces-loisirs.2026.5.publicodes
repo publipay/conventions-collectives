@@ -115,8 +115,13 @@ paie . convention collective . espaces loisirs . financement du paritarisme:
   applicable si: convention collective = 'espaces loisirs'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.05%
+
+paie . convention collective . espaces loisirs . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . espaces loisirs . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'espaces loisirs'

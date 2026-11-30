@@ -855,6 +855,8 @@ paie . convention collective . entreprises d'architecture . zone hors accord:
 
 paie . convention collective . entreprises d'architecture . financement du paritarisme:
   titre: Cotisation au fonds du paritarisme
+  meta:
+    libellé bulletin: Fonds du paritarisme
   description: |
     Cotisation annuelle des employeurs au fonds du paritarisme : 0,11 % de la masse salariale
     brute de l'année précédente (article XV.4.2 de la convention, rédigé par l'avenant du 16
@@ -862,8 +864,13 @@ paie . convention collective . entreprises d'architecture . financement du parit
   applicable si: convention collective = 'entreprises d'architecture'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.11%
+
+paie . convention collective . entreprises d'architecture . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . entreprises d'architecture . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'entreprises d'architecture'

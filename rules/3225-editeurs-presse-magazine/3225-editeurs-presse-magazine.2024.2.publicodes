@@ -158,8 +158,13 @@ paie . convention collective . presse magazine . formation professionnelle conve
   applicable si: convention collective = 'presse magazine'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . presse magazine . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . presse magazine . formation professionnelle conventionnelle . taux:
   variations:

@@ -196,6 +196,8 @@ paie . convention collective . réseaux de transports urbains . salaire minimum 
 
 paie . convention collective . réseaux de transports urbains . financement du paritarisme:
   titre: Contribution au financement du dialogue social de branche
+  meta:
+    libellé bulletin: Financement du dialogue social de branche
   description: |
     Contribution des entreprises au financement du dialogue social de branche : 0,1 % de la
     masse salariale brute (article 4 de l'accord du 3 décembre 2007). Le montant mensuel est une
@@ -203,8 +205,13 @@ paie . convention collective . réseaux de transports urbains . financement du p
   applicable si: convention collective = 'réseaux de transports urbains'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.1%
+
+paie . convention collective . réseaux de transports urbains . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . réseaux de transports urbains . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'réseaux de transports urbains'
@@ -223,5 +230,10 @@ paie . convention collective . réseaux de transports urbains . formation profes
   applicable si: convention collective = 'réseaux de transports urbains'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.3%
+
+paie . convention collective . réseaux de transports urbains . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations

@@ -98,8 +98,13 @@ paie . convention collective . cabinets et cliniques vétérinaires . formation 
   applicable si: convention collective = 'cabinets et cliniques vétérinaires'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . cabinets et cliniques vétérinaires . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . cabinets et cliniques vétérinaires . formation professionnelle conventionnelle . taux:
   variations:

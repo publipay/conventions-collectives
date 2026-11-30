@@ -304,6 +304,8 @@ paie . convention collective . télécommunications . repos de nuit:
 
 paie . convention collective . télécommunications . financement du paritarisme:
   titre: Contribution conventionnelle au dialogue social de branche
+  meta:
+    libellé bulletin: Contribution au dialogue social de branche
   description: |
     Contribution conventionnelle des entreprises d'au moins 11 salariés au dialogue social de
     branche : 0,023 % de la masse salariale (accord du 16 mai 2025). Le forfait annuel de 150 €
@@ -314,8 +316,13 @@ paie . convention collective . télécommunications . financement du paritarisme
       - paie . employeur . effectif >= 11
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.023%
+
+paie . convention collective . télécommunications . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . télécommunications . cotisations employeur avec paritarisme:
   applicable si:
@@ -337,8 +344,13 @@ paie . convention collective . télécommunications . formation professionnelle 
   applicable si: convention collective = 'télécommunications'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . télécommunications . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . télécommunications . formation professionnelle conventionnelle . taux:
   variations:

@@ -101,6 +101,9 @@ paie . convention collective . pâtisserie . audit paie:
 
 paie . convention collective . pâtisserie . financement du paritarisme:
   titre: Contributions au financement du dialogue social
+  meta:
+    libellé bulletin: Financement du dialogue social
+    recouvrement Urssaf: "2026-01-01"
   description: |
     Contributions des employeurs au financement du dialogue social : 0,20 % de la masse
     salariale brute pour la branche et 0,08 % pour l'association paritaire interprofessionnelle
@@ -109,8 +112,13 @@ paie . convention collective . pâtisserie . financement du paritarisme:
   applicable si: convention collective = 'pâtisserie'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.28%
+
+paie . convention collective . pâtisserie . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . pâtisserie . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'pâtisserie'

@@ -192,8 +192,13 @@ paie . convention collective . installation aeraulique thermique frigorifique . 
   applicable si: convention collective = 'installation aeraulique thermique frigorifique'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . installation aeraulique thermique frigorifique . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . installation aeraulique thermique frigorifique . formation professionnelle conventionnelle . taux:
   variations:

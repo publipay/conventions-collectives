@@ -245,6 +245,8 @@ paie . convention collective . branche du sport . masse salariale:
 
 paie . convention collective . branche du sport . financement du paritarisme:
   titre: Contribution au financement du paritarisme (FADP)
+  meta:
+    libellé bulletin: Financement du paritarisme (FADP)
   description: |
     Cotisation annuelle de l'employeur de 0,09 % de la masse salariale brute, avec un versement
     minimum de 3 € par entreprise (article 2.3.2, avenant n° 214 : masse salariale de 2026). Le
@@ -263,6 +265,8 @@ paie . convention collective . branche du sport . financement du paritarisme:
 
 paie . convention collective . branche du sport . formation professionnelle conventionnelle:
   titre: Contribution conventionnelle à la formation professionnelle
+  meta:
+    libellé bulletin: Formation professionnelle conventionnelle
   description: |
     Contribution supplémentaire de l'employeur selon l'effectif (article 8.6.2) : 1,05 % de la
     masse salariale brute sous 10 salariés, avec un versement minimum de 30 € par entreprise

@@ -134,6 +134,8 @@ paie . convention collective . boulangerie industrielle . audit paie:
 
 paie . convention collective . boulangerie industrielle . financement du paritarisme:
   titre: Contribution au fonds de financement du paritarisme
+  meta:
+    libellé bulletin: Fonds de financement du paritarisme
   description: |
     Partie variable de la contribution des entreprises au fonds de financement du paritarisme :
     0,04 % des rémunérations soumises à cotisations (article 3 de l'accord du 5 avril 2022). La
@@ -142,8 +144,13 @@ paie . convention collective . boulangerie industrielle . financement du paritar
   applicable si: convention collective = 'boulangerie industrielle'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.04%
+
+paie . convention collective . boulangerie industrielle . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . boulangerie industrielle . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'boulangerie industrielle'

@@ -167,8 +167,13 @@ paie . convention collective . portage salarial . financement du paritarisme:
   applicable si: convention collective = 'portage salarial'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.01%
+
+paie . convention collective . portage salarial . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . portage salarial . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'portage salarial'
@@ -188,8 +193,13 @@ paie . convention collective . portage salarial . formation professionnelle conv
   applicable si: convention collective = 'portage salarial'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . portage salarial . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . portage salarial . formation professionnelle conventionnelle . taux:
   variations:

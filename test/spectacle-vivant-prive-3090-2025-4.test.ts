@@ -91,7 +91,7 @@ describe("IDCC 3090 — 2025.4", () => {
   it("adds the FCAP-SVP, 0.1 % of tranche A, to the employer contributions (article 5.1)", async () => {
     const engine = await makeEngine();
     engine.setSituation(situation());
-    assert.equal(round(engine.evaluate(`${ns} . FCAP`).nodeValue), 2.2);
+    assert.equal(round(engine.evaluate(`${ns} . financement du paritarisme`).nodeValue), 2.2);
     const total = engine.evaluate("paie . cotisations . total employeur").nodeValue as number;
     engine.setSituation(situation({ "paie . convention collective": "'droit commun'" }));
     const general = engine.evaluate("paie . cotisations . total employeur").nodeValue as number;
@@ -103,10 +103,10 @@ describe("IDCC 3090 — 2025.4", () => {
     const engine = await makeEngine();
     // 0.1 % of 1 000 € is 1 € a month, below 80 € / 12 months / 5 employees.
     engine.setSituation(situation({ "paie . contrat . salaire de base": "1000 €/mois", "paie . employeur . effectif": "5 employé" }));
-    assert.equal(round(engine.evaluate(`${ns} . FCAP`).nodeValue), round(80 / 12 / 5));
+    assert.equal(round(engine.evaluate(`${ns} . financement du paritarisme`).nodeValue), round(80 / 12 / 5));
     // 0.1 % of the tranche A (the monthly ceiling) is above 300 € / 12 months / 100 employees.
     engine.setSituation(situation({ "paie . contrat . salaire de base": "6000 €/mois", "paie . employeur . effectif": "100 employé" }));
-    assert.equal(round(engine.evaluate(`${ns} . FCAP`).nodeValue), round(300 / 12 / 100));
+    assert.equal(round(engine.evaluate(`${ns} . financement du paritarisme`).nodeValue), round(300 / 12 / 100));
   });
 
   it("charges the provident contribution of 1.20 % of tranche A to the employer of a non-cadre (article 12.6)", async () => {
@@ -124,13 +124,13 @@ describe("IDCC 3090 — 2025.4", () => {
     assert.equal(engine.evaluate(`${ns} . prévoyance`).nodeValue, null);
     engine.setSituation(situation({ "paie . contrat . statut cadre": "oui" }));
     assert.equal(engine.evaluate(`${ns} . prévoyance`).nodeValue, null);
-    assert.equal(round(engine.evaluate(`${ns} . FCAP`).nodeValue), 2.2);
+    assert.equal(round(engine.evaluate(`${ns} . financement du paritarisme`).nodeValue), 2.2);
   });
 
   it("is inactive outside the selected convention", async () => {
     const engine = await makeEngine();
     engine.setSituation(situation({ "paie . convention collective": "'droit commun'" }));
-    assert.equal(engine.evaluate(`${ns} . FCAP`).nodeValue, null);
+    assert.equal(engine.evaluate(`${ns} . financement du paritarisme`).nodeValue, null);
     assert.equal(engine.evaluate(`${ns} . prévoyance`).nodeValue, null);
   });
 });

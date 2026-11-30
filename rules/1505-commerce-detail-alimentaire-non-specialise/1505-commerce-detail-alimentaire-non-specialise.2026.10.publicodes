@@ -471,8 +471,13 @@ paie . convention collective . commerce de détail alimentaire non spécialisé 
   applicable si: convention collective = 'commerce de détail alimentaire non spécialisé'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.15%
+
+paie . convention collective . commerce de détail alimentaire non spécialisé . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . commerce de détail alimentaire non spécialisé . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'commerce de détail alimentaire non spécialisé'
@@ -491,8 +496,13 @@ paie . convention collective . commerce de détail alimentaire non spécialisé 
   applicable si: convention collective = 'commerce de détail alimentaire non spécialisé'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . commerce de détail alimentaire non spécialisé . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . commerce de détail alimentaire non spécialisé . formation professionnelle conventionnelle . taux:
   variations:

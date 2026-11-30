@@ -480,6 +480,8 @@ paie . convention collective . aide et soins à domicile . indemnité de rupture
 
 paie . convention collective . aide et soins à domicile . financement du paritarisme:
   titre: Cotisation au fonds du paritarisme
+  meta:
+    libellé bulletin: Fonds du paritarisme
   description: |
     Cotisation conventionnelle des employeurs au fonds du paritarisme : 0,040 %, dès le premier
     euro (article 3 du titre II de la convention, rédigé par l'avenant n° 26-2016), appliquée en
@@ -487,8 +489,13 @@ paie . convention collective . aide et soins à domicile . financement du parita
   applicable si: convention collective = 'aide et soins à domicile'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.04%
+
+paie . convention collective . aide et soins à domicile . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . aide et soins à domicile . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'aide et soins à domicile'

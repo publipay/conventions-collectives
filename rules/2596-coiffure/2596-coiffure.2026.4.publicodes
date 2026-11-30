@@ -172,6 +172,8 @@ paie . convention collective . coiffure . niveau hors grille:
 
 paie . convention collective . coiffure . financement du paritarisme:
   titre: Contribution au financement du dialogue social
+  meta:
+    libellé bulletin: Financement du dialogue social
   description: |
     Contribution des entreprises au financement du dialogue social : 0,15 % de la masse
     salariale (article 2 de l'accord du 17 juin 2009). Le montant mensuel est une provision :
@@ -179,8 +181,13 @@ paie . convention collective . coiffure . financement du paritarisme:
   applicable si: convention collective = 'coiffure'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.15%
+
+paie . convention collective . coiffure . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . coiffure . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'coiffure'
@@ -200,8 +207,13 @@ paie . convention collective . coiffure . formation professionnelle conventionne
   applicable si: convention collective = 'coiffure'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . coiffure . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . coiffure . formation professionnelle conventionnelle . taux:
   variations:

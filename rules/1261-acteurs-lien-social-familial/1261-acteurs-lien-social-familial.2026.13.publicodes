@@ -148,6 +148,8 @@ paie . convention collective . acteurs du lien social et familial . santé:
 
 paie . convention collective . acteurs du lien social et familial . financement du paritarisme:
   titre: Contribution au fonds d'aide au paritarisme
+  meta:
+    libellé bulletin: "Fonds d'aide au paritarisme"
   description: |
     Contribution annuelle des employeurs au fonds d'aide au paritarisme : 0,08 % de la masse
     salariale brute (article 4.1 du protocole n° 11-05). Le montant mensuel est une provision
@@ -155,8 +157,13 @@ paie . convention collective . acteurs du lien social et familial . financement 
   applicable si: convention collective = 'acteurs du lien social et familial'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.08%
+
+paie . convention collective . acteurs du lien social et familial . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . acteurs du lien social et familial . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'acteurs du lien social et familial'
@@ -176,8 +183,13 @@ paie . convention collective . acteurs du lien social et familial . formation pr
   applicable si: convention collective = 'acteurs du lien social et familial'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . acteurs du lien social et familial . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . acteurs du lien social et familial . formation professionnelle conventionnelle . taux:
   variations:

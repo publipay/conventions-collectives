@@ -22,6 +22,10 @@ sources:
     et la MSA pour l'ADPFA ; elle comprend aussi une contribution forfaitaire annuelle de 48 €
     par entreprise ou établissement. Texte lu sur Légifrance le 8 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054426672
+  - >-
+    Recouvrement par l'Urssaf à compter du 1er janvier 2027 (Urssaf, « Guide des contributions
+    conventionnelles de dialogue social et de formation professionnelle », version 0.2 de septembre
+    2026, annexe : IDCC 1978).
 ---
 paie . convention collective . fleuristes animaux:
   titre: Fleuristes, vente et services des animaux familiers (IDCC 1978)
@@ -126,6 +130,9 @@ paie . convention collective . fleuristes animaux . prime d'ancienneté:
 
 paie . convention collective . fleuristes animaux . financement du paritarisme:
   titre: Contribution conventionnelle au paritarisme (ADPFA)
+  meta:
+    libellé bulletin: Financement du paritarisme (ADPFA)
+    recouvrement Urssaf: "2027-01-01"
   description: |
     Contribution conventionnelle des entreprises au paritarisme, versée à l'ADPFA : 48 € par
     entreprise ou établissement et 0,10 % de la masse salariale brute, cette part étant
@@ -135,8 +142,13 @@ paie . convention collective . fleuristes animaux . financement du paritarisme:
   applicable si: convention collective = 'fleuristes animaux'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.1%
+
+paie . convention collective . fleuristes animaux . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . fleuristes animaux . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'fleuristes animaux'

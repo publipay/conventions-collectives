@@ -87,8 +87,13 @@ paie . convention collective . commerce de détail horlogerie bijouterie . finan
   applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.08%
+
+paie . convention collective . commerce de détail horlogerie bijouterie . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . commerce de détail horlogerie bijouterie . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'commerce de détail horlogerie bijouterie'

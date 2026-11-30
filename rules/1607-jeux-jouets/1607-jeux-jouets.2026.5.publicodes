@@ -394,6 +394,12 @@ paie . convention collective . jeux jouets articles fêtes ornements noël puér
   unité: €/mois
   valeur: paie . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . cotisations . formation professionnelle - paie . cotisations . autres employeur . formation professionnelle
 
+paie . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  description: L'assiette sur laquelle le taux de la contribution conventionnelle s'applique, pour l'affichage du bulletin.
+  unité: €/mois
+  valeur: assiettes . cotisations
+
 paie . convention collective . jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme . cotisations employeur avec formation conventionnelle:
   applicable si: convention collective = 'jeux jouets articles fêtes ornements noël puériculture voitures enfants modélisme'
   remplace: paie . cotisations . total employeur

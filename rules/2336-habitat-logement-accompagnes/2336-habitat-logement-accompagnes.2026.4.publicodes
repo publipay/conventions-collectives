@@ -114,6 +114,8 @@ paie . convention collective . habitat logement accompagnés . classification ho
 
 paie . convention collective . habitat logement accompagnés . financement du paritarisme:
   titre: Cotisation au fonds d'aide au paritarisme
+  meta:
+    libellé bulletin: "Fonds d'aide au paritarisme"
   description: |
     Cotisation des employeurs au fonds d'aide au paritarisme : 0,29 % de la masse salariale
     brute (article 3.5.1 de la convention, rédigé par l'avenant n° 45 du 14 décembre 2017). Le
@@ -121,8 +123,13 @@ paie . convention collective . habitat logement accompagnés . financement du pa
   applicable si: convention collective = 'habitat logement accompagnés'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.29%
+
+paie . convention collective . habitat logement accompagnés . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . habitat logement accompagnés . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'habitat logement accompagnés'

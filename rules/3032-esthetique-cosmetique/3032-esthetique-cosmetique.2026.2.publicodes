@@ -229,6 +229,8 @@ paie . convention collective . esthétique cosmétique . classification hors gri
 
 paie . convention collective . esthétique cosmétique . financement du paritarisme:
   titre: Contribution au financement du dialogue social (APANECEP)
+  meta:
+    libellé bulletin: Financement du dialogue social
   description: |
     Contribution des entreprises au financement du dialogue social : 0,06 % de la masse
     salariale brute soumise à cotisations (article 5, point 1.2.1 de la convention), gérée par
@@ -236,8 +238,13 @@ paie . convention collective . esthétique cosmétique . financement du paritari
   applicable si: convention collective = 'esthétique cosmétique'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.06%
+
+paie . convention collective . esthétique cosmétique . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . esthétique cosmétique . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'esthétique cosmétique'

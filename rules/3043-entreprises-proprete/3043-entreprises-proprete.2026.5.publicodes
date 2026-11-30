@@ -566,6 +566,8 @@ paie . convention collective . propreté . indemnité de rupture . départ volon
 
 paie . convention collective . propreté . financement du paritarisme:
   titre: Contribution patronale au développement du dialogue social
+  meta:
+    libellé bulletin: Développement du dialogue social
   description: |
     Contribution patronale au développement du dialogue social de branche : 0,01 % de la masse
     salariale brute soumise à cotisations (article 3.2 de l'annexe V, accord du 19 septembre
@@ -573,8 +575,13 @@ paie . convention collective . propreté . financement du paritarisme:
   applicable si: convention collective = 'propreté'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.01%
+
+paie . convention collective . propreté . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . propreté . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'propreté'
@@ -594,8 +601,13 @@ paie . convention collective . propreté . formation professionnelle conventionn
   applicable si: convention collective = 'propreté'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . propreté . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . propreté . formation professionnelle conventionnelle . taux:
   variations:

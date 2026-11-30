@@ -119,6 +119,8 @@ paie . convention collective . éclat . cotisations . formation dirigeants bén�
 
 paie . convention collective . éclat . financement du paritarisme:
   titre: Cotisation au fonds pour le fonctionnement et le développement du paritarisme
+  meta:
+    libellé bulletin: Fonds du paritarisme
   description: |
     Cotisation annuelle des employeurs au fonds pour le fonctionnement et le développement du
     paritarisme : 0,1 % du revenu d'activité retenu pour les cotisations sociales, dès le
@@ -127,8 +129,13 @@ paie . convention collective . éclat . financement du paritarisme:
   applicable si: convention collective = 'éclat'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.1%
+
+paie . convention collective . éclat . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . éclat . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'éclat'
@@ -148,3 +155,9 @@ paie . convention collective . éclat . formation professionnelle conventionnell
   applicable si: convention collective = 'éclat'
   unité: €/mois
   valeur: paie . convention collective . éclat . cotisations . formation professionnelle - paie . cotisations . autres employeur . formation professionnelle
+
+paie . convention collective . éclat . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  description: L'assiette sur laquelle le taux de la contribution conventionnelle s'applique, pour l'affichage du bulletin.
+  unité: €/mois
+  valeur: assiettes . cotisations

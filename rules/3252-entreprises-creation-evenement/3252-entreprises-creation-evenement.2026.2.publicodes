@@ -411,6 +411,8 @@ paie . convention collective . entreprises au service de la création et de l'é
 
 paie . convention collective . entreprises au service de la création et de l'événement . financement du paritarisme:
   titre: Contribution conventionnelle au financement du paritarisme (AGP)
+  meta:
+    libellé bulletin: Financement du paritarisme (AGP)
   description: |
     Contribution conventionnelle des entreprises au financement du paritarisme : 0,1 % de la
     masse salariale (article 3.6.1 de la convention), gérée par l'AGP. Le montant mensuel est
@@ -418,8 +420,13 @@ paie . convention collective . entreprises au service de la création et de l'é
   applicable si: convention collective = 'entreprises au service de la création et de l'événement'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.1%
+
+paie . convention collective . entreprises au service de la création et de l'événement . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . entreprises au service de la création et de l'événement . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'entreprises au service de la création et de l'événement'

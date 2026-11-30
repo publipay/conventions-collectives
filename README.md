@@ -47,6 +47,25 @@ Chaque fichier `.publicodes` contient deux documents YAML séparés par `---` :
 
 Les règles restent en français et sont regroupées sous l’espace de noms `paie . convention collective . <valeur>`. Elles s’appuient sur les règles de `paie-francaise`, par exemple pour le statut cadre ou le temps de travail du contrat.
 
+Les contributions que plusieurs conventions connaissent portent le même nom sous leur espace de noms, pour qu’une application les lise sans les connaître une à une : `financement du paritarisme` (part employeur, avec une éventuelle `part salariale`) et `formation professionnelle conventionnelle`. Quand la contribution a un taux sur une assiette, son assiette est la sous-règle `assiette` (le brut soumis à cotisations, plafonné le cas échéant), que la formule utilise : l’application l’affiche comme base de la ligne. Les métadonnées de la règle donnent le libellé à imprimer sur le bulletin, quand il diffère du libellé usuel de la contribution, et la date à partir de laquelle l’Urssaf recouvre la contribution, quand l’accord étendu lui en confie la collecte (elle est alors déclarée dans la DSN) :
+
+```yaml
+paie . convention collective . optique-lunetterie de détail . financement du paritarisme:
+  titre: Contribution au financement du paritarisme
+  meta:
+    libellé bulletin: Financement du paritarisme (ADPOLD)
+    recouvrement Urssaf: "2026-01-01"
+  produit:
+    - assiette
+    - 0.08%
+
+paie . convention collective . optique-lunetterie de détail . financement du paritarisme . assiette:
+  unité: €/mois
+  valeur: assiettes . cotisations
+```
+
+`meta` est l’emplacement des métadonnées libres de publicodes ; il fait partie de l’empreinte de la version.
+
 ### Compilation et chargement
 
 La commande `npm run compile-rules` :

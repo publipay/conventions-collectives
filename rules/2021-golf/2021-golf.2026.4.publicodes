@@ -93,6 +93,8 @@ paie . convention collective . golf . groupe hors grille:
 
 paie . convention collective . golf . financement du paritarisme:
   titre: Cotisation au fonds d'aide au développement du paritarisme
+  meta:
+    libellé bulletin: "Fonds d'aide au développement du paritarisme"
   description: |
     Cotisation annuelle des entreprises au fonds d'aide au développement du paritarisme : 0,05 %
     de la masse salariale brute, dès le premier euro (article 2.3.3.1 de la convention, rédigé
@@ -100,8 +102,13 @@ paie . convention collective . golf . financement du paritarisme:
   applicable si: convention collective = 'golf'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.05%
+
+paie . convention collective . golf . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . golf . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'golf'
@@ -120,5 +127,10 @@ paie . convention collective . golf . formation professionnelle conventionnelle:
   applicable si: convention collective = 'golf'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.25%
+
+paie . convention collective . golf . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations

@@ -102,6 +102,8 @@ paie . convention collective . bureau et numérique . niveau hors grille:
 
 paie . convention collective . bureau et numérique . financement du paritarisme:
   titre: Contribution au financement de la négociation collective
+  meta:
+    libellé bulletin: Financement de la négociation collective
   description: |
     Contribution des employeurs au financement de la négociation collective et des instances
     paritaires : 0,05 % de la masse salariale brute (article 2 de l'avenant du 22 février 2006,
@@ -110,8 +112,13 @@ paie . convention collective . bureau et numérique . financement du paritarisme
   applicable si: convention collective = 'bureau et numérique'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.05%
+
+paie . convention collective . bureau et numérique . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . bureau et numérique . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'bureau et numérique'

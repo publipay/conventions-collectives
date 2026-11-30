@@ -176,8 +176,13 @@ paie . convention collective . organismes de tourisme . formation professionnell
   applicable si: convention collective = 'organismes de tourisme'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . organismes de tourisme . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . organismes de tourisme . formation professionnelle conventionnelle . taux:
   variations:

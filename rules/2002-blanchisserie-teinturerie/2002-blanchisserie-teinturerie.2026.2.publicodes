@@ -115,6 +115,8 @@ paie . convention collective . blanchisserie teinturerie . audit paie:
 
 paie . convention collective . blanchisserie teinturerie . financement du paritarisme:
   titre: Contribution au financement du dialogue social
+  meta:
+    libellé bulletin: Financement du dialogue social
   description: |
     Contribution des entreprises au financement du dialogue social : 0,15 % de la masse
     salariale hors apprentis (avenant n° 1 du 23 janvier 2017). La contribution minimale de 25 €
@@ -126,8 +128,13 @@ paie . convention collective . blanchisserie teinturerie . financement du parita
       - paie . contrat != 'apprentissage'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.15%
+
+paie . convention collective . blanchisserie teinturerie . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . blanchisserie teinturerie . cotisations employeur avec paritarisme:
   applicable si:

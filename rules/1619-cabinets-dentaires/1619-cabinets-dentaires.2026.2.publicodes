@@ -93,6 +93,8 @@ paie . convention collective . cabinets dentaires . niveau hors grille:
 
 paie . convention collective . cabinets dentaires . financement du paritarisme:
   titre: Cotisation au fonds pour le paritarisme
+  meta:
+    libellé bulletin: Fonds pour le paritarisme
   description: |
     Cotisation annuelle des employeurs au fonds pour le paritarisme : 0,05 % de la masse
     salariale brute (accord du 16 mars 2007). Le montant mensuel est une provision : 0,05 % du
@@ -100,8 +102,13 @@ paie . convention collective . cabinets dentaires . financement du paritarisme:
   applicable si: convention collective = 'cabinets dentaires'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.05%
+
+paie . convention collective . cabinets dentaires . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . cabinets dentaires . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'cabinets dentaires'

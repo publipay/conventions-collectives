@@ -120,9 +120,14 @@ paie . convention collective . laboratoires biologie médicale . financement du 
   applicable si: convention collective = 'laboratoires biologie médicale'
   unité: €/mois
   produit:
-    - valeur: assiettes . cotisations
-      plafond: assiettes . plafond sécurité sociale
+    - assiette
     - 0.04%
+
+paie . convention collective . laboratoires biologie médicale . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+  plafond: assiettes . plafond sécurité sociale
 
 paie . convention collective . laboratoires biologie médicale . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'laboratoires biologie médicale'

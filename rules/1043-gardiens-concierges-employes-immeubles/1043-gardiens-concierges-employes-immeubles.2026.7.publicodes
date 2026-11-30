@@ -289,6 +289,8 @@ paie . convention collective . gardiens concierges et employés d'immeubles . tr
 
 paie . convention collective . gardiens concierges et employés d'immeubles . financement du paritarisme:
   titre: Contribution conventionnelle au paritarisme
+  meta:
+    libellé bulletin: Contribution au paritarisme
   description: |
     Contribution conventionnelle des employeurs au paritarisme : 0,02 % des salaires bruts
     soumis à cotisations (article 7 de la convention). Le montant mensuel est une provision :
@@ -296,8 +298,13 @@ paie . convention collective . gardiens concierges et employés d'immeubles . fi
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.02%
+
+paie . convention collective . gardiens concierges et employés d'immeubles . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . gardiens concierges et employés d'immeubles . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'gardiens concierges et employés d'immeubles'

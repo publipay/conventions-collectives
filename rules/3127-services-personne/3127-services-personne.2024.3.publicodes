@@ -228,8 +228,13 @@ paie . convention collective . services à la personne . financement du paritari
   applicable si: convention collective = 'services à la personne'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.1%
+
+paie . convention collective . services à la personne . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . services à la personne . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'services à la personne'

@@ -121,8 +121,13 @@ paie . convention collective . publicité . financement du paritarisme:
   applicable si: convention collective = 'publicité'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.03%
+
+paie . convention collective . publicité . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . publicité . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'publicité'
@@ -141,3 +146,9 @@ paie . convention collective . publicité . formation professionnelle convention
   applicable si: convention collective = 'publicité'
   unité: €/mois
   valeur: paie . convention collective . publicité . cotisations . formation professionnelle - paie . cotisations . autres employeur . formation professionnelle
+
+paie . convention collective . publicité . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  description: L'assiette sur laquelle le taux de la contribution conventionnelle s'applique, pour l'affichage du bulletin.
+  unité: €/mois
+  valeur: assiettes . cotisations

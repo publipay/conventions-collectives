@@ -221,6 +221,8 @@ paie . convention collective . manutention ferroviaire . classification hors gri
 
 paie . convention collective . manutention ferroviaire . financement du paritarisme:
   titre: Contribution mutualisée aux frais du paritarisme (AGFP-MF)
+  meta:
+    libellé bulletin: Contribution aux frais du paritarisme (AGFP-MF)
   description: |
     Contribution mutualisée aux frais du paritarisme versée à l'AGFP-MF : 0,0085 % de la masse
     salariale brute (article 3.7-d de l'accord du 12 février 2019, rédigé par l'accord du 27
@@ -232,8 +234,13 @@ paie . convention collective . manutention ferroviaire . financement du paritari
       - paie . employeur . effectif >= 11
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.0085%
+
+paie . convention collective . manutention ferroviaire . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . manutention ferroviaire . cotisations employeur avec paritarisme:
   applicable si:

@@ -145,6 +145,8 @@ paie . convention collective . taxis . audit paie:
 
 paie . convention collective . taxis . financement du paritarisme:
   titre: Contribution au financement du dialogue social
+  meta:
+    libellé bulletin: Financement du dialogue social
   description: |
     Contribution des entreprises au financement du dialogue social : 0,15 % de la masse
     salariale hors apprentis (accord du 11 décembre 2019, puis accord du 28 avril 2026). Le
@@ -155,8 +157,13 @@ paie . convention collective . taxis . financement du paritarisme:
       - paie . contrat != 'apprentissage'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.15%
+
+paie . convention collective . taxis . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . taxis . cotisations employeur avec paritarisme:
   applicable si:

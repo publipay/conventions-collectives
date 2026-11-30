@@ -157,6 +157,8 @@ paie . convention collective . commerce succursaliste de la chaussure . audit pa
 
 paie . convention collective . commerce succursaliste de la chaussure . financement du paritarisme:
   titre: Contribution au financement du dialogue social
+  meta:
+    libellé bulletin: Financement du dialogue social
   description: |
     Contribution des employeurs au financement du dialogue social : 0,11 % de la masse salariale
     (accord du 21 octobre 2019, avenant du 13 avril 2026). Le plafond annuel par entreprise (27
@@ -165,8 +167,13 @@ paie . convention collective . commerce succursaliste de la chaussure . financem
   applicable si: convention collective = 'commerce succursaliste de la chaussure'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.11%
+
+paie . convention collective . commerce succursaliste de la chaussure . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . commerce succursaliste de la chaussure . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'commerce succursaliste de la chaussure'

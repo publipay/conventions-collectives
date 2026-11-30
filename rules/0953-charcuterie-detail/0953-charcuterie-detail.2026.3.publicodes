@@ -76,6 +76,9 @@ paie . convention collective . charcuterie de détail . coefficient hors grille:
 
 paie . convention collective . charcuterie de détail . financement du paritarisme:
   titre: Contribution au financement du paritarisme et du dialogue social
+  meta:
+    libellé bulletin: Financement du paritarisme et du dialogue social
+    recouvrement Urssaf: "2026-01-01"
   description: |
     Contribution des employeurs au financement du paritarisme et du dialogue social : 0,45 % des
     revenus d'activité soumis à cotisations, collectée par l'Urssaf (article 38.4 de la
@@ -83,8 +86,13 @@ paie . convention collective . charcuterie de détail . financement du paritaris
   applicable si: convention collective = 'charcuterie de détail'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.45%
+
+paie . convention collective . charcuterie de détail . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . charcuterie de détail . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'charcuterie de détail'

@@ -273,6 +273,8 @@ paie . convention collective . commerce de détail non alimentaire . indemnité 
 
 paie . convention collective . commerce de détail non alimentaire . financement du paritarisme:
   titre: Contribution au développement du dialogue social
+  meta:
+    libellé bulletin: Contribution au dialogue social
   description: |
     Contribution conventionnelle des employeurs au dialogue social : 50 € par établissement et
     0,07 % de la masse salariale brute, plafonnée par établissement selon l'effectif (article 3
@@ -281,8 +283,13 @@ paie . convention collective . commerce de détail non alimentaire . financement
   applicable si: convention collective = 'commerce de détail non alimentaire'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.07%
+
+paie . convention collective . commerce de détail non alimentaire . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . commerce de détail non alimentaire . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'commerce de détail non alimentaire'

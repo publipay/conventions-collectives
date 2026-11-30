@@ -183,8 +183,13 @@ paie . convention collective . expédition exportation fruits légumes . finance
   applicable si: convention collective = 'expédition exportation fruits légumes'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.1%
+
+paie . convention collective . expédition exportation fruits légumes . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . expédition exportation fruits légumes . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'expédition exportation fruits légumes'

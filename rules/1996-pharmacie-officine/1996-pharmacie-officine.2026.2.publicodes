@@ -122,6 +122,8 @@ paie . convention collective . pharmacie . coefficient hors grille:
 
 paie . convention collective . pharmacie . financement du paritarisme:
   titre: Cotisation au financement de la négociation collective
+  meta:
+    libellé bulletin: Financement de la négociation collective
   description: |
     Cotisation des entreprises au fonds de développement du paritarisme et de financement de la
     négociation collective : 0,03 % de la masse salariale brute annuelle (article 3 de l'accord
@@ -129,8 +131,13 @@ paie . convention collective . pharmacie . financement du paritarisme:
   applicable si: convention collective = 'pharmacie'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.03%
+
+paie . convention collective . pharmacie . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . pharmacie . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'pharmacie'

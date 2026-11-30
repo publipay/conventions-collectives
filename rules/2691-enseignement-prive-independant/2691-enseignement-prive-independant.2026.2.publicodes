@@ -163,6 +163,8 @@ paie . convention collective . enseignement privé indépendant . catégorie et 
 
 paie . convention collective . enseignement privé indépendant . financement du paritarisme:
   titre: Contribution au financement du paritarisme (APEPI)
+  meta:
+    libellé bulletin: Financement du paritarisme (APEPI)
   description: |
     Contribution des entreprises au financement du paritarisme : 0,07 % de la masse salariale
     (article 2.3 de la convention, rédigé par l'avenant n° 67 du 8 juillet 2025), gérée par
@@ -170,8 +172,13 @@ paie . convention collective . enseignement privé indépendant . financement du
   applicable si: convention collective = 'enseignement privé indépendant'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.07%
+
+paie . convention collective . enseignement privé indépendant . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . enseignement privé indépendant . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'enseignement privé indépendant'

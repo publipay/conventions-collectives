@@ -102,8 +102,13 @@ paie . convention collective . édition . financement du paritarisme:
   applicable si: convention collective = 'édition'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.07%
+
+paie . convention collective . édition . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . édition . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'édition'

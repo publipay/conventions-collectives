@@ -139,6 +139,8 @@ paie . convention collective . industrie et commerces en gros des viandes . nive
 
 paie . convention collective . industrie et commerces en gros des viandes . financement du paritarisme:
   titre: Contribution au financement du paritarisme et de la politique emploi-formation
+  meta:
+    libellé bulletin: "Financement du paritarisme et de l'emploi-formation"
   description: |
     Contributions annuelles des employeurs : 0,1 % des rémunérations soumises à cotisations pour
     le financement du paritarisme et 0,01 % pour la politique emploi-formation de la CPNEFP,
@@ -146,8 +148,13 @@ paie . convention collective . industrie et commerces en gros des viandes . fina
   applicable si: convention collective = 'industrie et commerces en gros des viandes'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.11%
+
+paie . convention collective . industrie et commerces en gros des viandes . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . industrie et commerces en gros des viandes . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'industrie et commerces en gros des viandes'

@@ -164,8 +164,10 @@ paie . convention collective . spectacle vivant privé . classification hors gri
   applicable si: convention collective = 'spectacle vivant privé'
   valeur: grille mensuelle = 0 €/mois
 
-paie . convention collective . spectacle vivant privé . FCAP:
+paie . convention collective . spectacle vivant privé . financement du paritarisme:
   titre: Contribution au financement du paritarisme (FCAP-SVP)
+  meta:
+    libellé bulletin: Financement du paritarisme (FCAP-SVP)
   description: |
     Contribution de l'employeur de 0,1 % de la tranche A (article 5.1), avec un plancher de 80 € et
     un plafond de 300 € par an et par entreprise, collectée chaque année par le FCAP-SVP. Le
@@ -189,7 +191,7 @@ paie . convention collective . spectacle vivant privé . cotisations employeur a
   remplace: paie . cotisations . total employeur
   somme:
     - paie . cotisations . total employeur
-    - FCAP
+    - financement du paritarisme
 
 paie . convention collective . spectacle vivant privé . ancienneté dans la branche:
   titre: Ancienneté dans la branche

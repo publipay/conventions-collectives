@@ -91,6 +91,8 @@ paie . convention collective . cordonnerie multiservice . audit paie:
 
 paie . convention collective . cordonnerie multiservice . financement du paritarisme:
   titre: Contribution au financement du dialogue social
+  meta:
+    libellé bulletin: Financement du dialogue social
   description: |
     Contribution des entreprises au financement du dialogue social : 0,15 % de la masse
     salariale (accord du 22 novembre 2011). Le montant mensuel est une provision : 0,15 % du
@@ -98,8 +100,13 @@ paie . convention collective . cordonnerie multiservice . financement du paritar
   applicable si: convention collective = 'cordonnerie multiservice'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.15%
+
+paie . convention collective . cordonnerie multiservice . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . cordonnerie multiservice . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'cordonnerie multiservice'

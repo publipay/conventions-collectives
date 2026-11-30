@@ -88,6 +88,8 @@ paie . convention collective . production cinématographique . audit paie:
 
 paie . convention collective . production cinématographique . financement du paritarisme:
   titre: Contribution au fonds d'aide au paritarisme
+  meta:
+    libellé bulletin: "Fonds d'aide au paritarisme"
   description: |
     Contribution des entreprises au fonds d'aide au paritarisme : 0,045 % de la masse salariale
     brute des intermittents et des permanents (article 2.1 de l'accord du 3 novembre 2015). Le
@@ -95,8 +97,13 @@ paie . convention collective . production cinématographique . financement du pa
   applicable si: convention collective = 'production cinématographique'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.045%
+
+paie . convention collective . production cinématographique . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . production cinématographique . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'production cinématographique'

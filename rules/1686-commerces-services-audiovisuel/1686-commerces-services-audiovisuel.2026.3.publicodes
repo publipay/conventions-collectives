@@ -154,8 +154,13 @@ paie . convention collective . audiovisuel électronique équipement ménager . 
   applicable si: convention collective = 'audiovisuel électronique équipement ménager'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.02%
+
+paie . convention collective . audiovisuel électronique équipement ménager . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . audiovisuel électronique équipement ménager . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'audiovisuel électronique équipement ménager'

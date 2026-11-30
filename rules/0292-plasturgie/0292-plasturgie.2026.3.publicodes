@@ -127,8 +127,13 @@ paie . convention collective . plasturgie . financement du paritarisme:
   applicable si: convention collective = 'plasturgie'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.05%
+
+paie . convention collective . plasturgie . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . plasturgie . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'plasturgie'
@@ -148,8 +153,13 @@ paie . convention collective . plasturgie . formation professionnelle convention
   applicable si: convention collective = 'plasturgie'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . plasturgie . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . plasturgie . formation professionnelle conventionnelle . taux:
   variations:

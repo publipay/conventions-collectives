@@ -129,6 +129,8 @@ paie . convention collective . tourisme social et familial . période hors couve
 
 paie . convention collective . tourisme social et familial . financement du paritarisme:
   titre: Contribution au paritarisme et à l'exercice du syndicalisme
+  meta:
+    libellé bulletin: Contribution au paritarisme et au syndicalisme
   description: |
     Contribution financière des entreprises de 0,05 % de la masse salariale brute, dont 0,02 %
     pour le fonctionnement du paritarisme et 0,03 % pour l'exercice du syndicalisme (article 3
@@ -136,8 +138,13 @@ paie . convention collective . tourisme social et familial . financement du pari
   applicable si: convention collective = 'tourisme social et familial'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.05%
+
+paie . convention collective . tourisme social et familial . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . tourisme social et familial . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'tourisme social et familial'
@@ -157,8 +164,13 @@ paie . convention collective . tourisme social et familial . formation professio
   applicable si: convention collective = 'tourisme social et familial'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - taux
+
+paie . convention collective . tourisme social et familial . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . tourisme social et familial . formation professionnelle conventionnelle . taux:
   variations:

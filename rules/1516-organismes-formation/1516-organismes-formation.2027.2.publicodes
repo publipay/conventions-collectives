@@ -172,6 +172,8 @@ paie . convention collective . organismes de formation . coefficient hors grille
 
 paie . convention collective . organismes de formation . financement du paritarisme:
   titre: Cotisation au fonds du paritarisme
+  meta:
+    libellé bulletin: Fonds du paritarisme
   description: |
     Cotisation annuelle des employeurs au fonds du paritarisme : 0,05 % de la masse salariale
     brute, dès le premier centime (article 18.1.2 de la convention, rédigé par l'avenant n° 11
@@ -179,8 +181,13 @@ paie . convention collective . organismes de formation . financement du paritari
   applicable si: convention collective = 'organismes de formation'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.05%
+
+paie . convention collective . organismes de formation . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . organismes de formation . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'organismes de formation'

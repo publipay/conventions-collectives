@@ -86,6 +86,8 @@ paie . convention collective . photographie . coefficient hors grille:
 
 paie . convention collective . photographie . financement du paritarisme:
   titre: Contribution au financement de la négociation et de l'information
+  meta:
+    libellé bulletin: "Financement de la négociation et de l'information"
   description: |
     Contribution des entreprises au financement de l'amélioration de la négociation et de
     l'information : 0,05 % de la masse salariale brute (accord du 12 juin 2007). Le minimum
@@ -93,8 +95,13 @@ paie . convention collective . photographie . financement du paritarisme:
   applicable si: convention collective = 'photographie'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.05%
+
+paie . convention collective . photographie . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . photographie . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'photographie'

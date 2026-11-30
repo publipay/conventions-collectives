@@ -25,6 +25,13 @@ sources:
     périodes de 2025 couvertes par cette version ne sont pas calculées par l'application. Texte
     lu sur Légifrance le 9 novembre 2026 :
     https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051843319
+  - >-
+    Avenant n° 167 du 11 mars 2025 relatif au financement du dialogue social (KALITEXT000051843319),
+    article 3.3 : en application de la loi n° 2023-1250 du 26 décembre 2023, les partenaires sociaux
+    « décident de confier la collecte de la contribution conventionnelle aux services de l'Urssaf
+    caisse nationale » ; recouvrement à compter du 1er janvier 2026, date à laquelle la contribution
+    est due. Texte lu sur Légifrance le 30 novembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051843319
 ---
 paie . convention collective . industries du cartonnage:
   titre: Industries du cartonnage (IDCC 489)
@@ -126,6 +133,9 @@ paie . convention collective . industries du cartonnage . audit paie:
 
 paie . convention collective . industries du cartonnage . financement du paritarisme:
   titre: Contribution au financement du dialogue social
+  meta:
+    libellé bulletin: Financement du dialogue social
+    recouvrement Urssaf: "2026-01-01"
   description: |
     Contribution des entreprises au financement du dialogue social : 0,02 % de la masse
     salariale (article 3.2 de l'avenant n° 167 du 11 mars 2025, en vigueur le 1er janvier 2026).
@@ -133,8 +143,13 @@ paie . convention collective . industries du cartonnage . financement du paritar
   applicable si: convention collective = 'industries du cartonnage'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.02%
+
+paie . convention collective . industries du cartonnage . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . industries du cartonnage . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'industries du cartonnage'

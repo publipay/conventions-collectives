@@ -92,6 +92,8 @@ paie . convention collective . récupération . niveau hors grille:
 
 paie . convention collective . récupération . financement du paritarisme:
   titre: Contribution au financement du dialogue social
+  meta:
+    libellé bulletin: Financement du dialogue social
   description: |
     Contribution des employeurs au financement du dialogue social : 0,06 % de la masse salariale
     brute (paragraphe 1.1 de l'accord du 6 décembre 2017, modifié par l'avenant du 3 octobre
@@ -99,8 +101,13 @@ paie . convention collective . récupération . financement du paritarisme:
   applicable si: convention collective = 'récupération'
   unité: €/mois
   produit:
-    - assiettes . cotisations
+    - assiette
     - 0.06%
+
+paie . convention collective . récupération . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
 
 paie . convention collective . récupération . cotisations employeur avec paritarisme:
   applicable si: convention collective = 'récupération'
