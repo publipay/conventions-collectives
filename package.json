@@ -1,7 +1,15 @@
 {
   "name": "conventions-collectives",
   "version": "1.0.0",
-  "description": "Beta: versioned French collective agreement publicodes rules for modele-social; published versions may still be rewritten",
+  "description": "Bêta : les conventions collectives françaises en règles publicodes versionnées, pour le package paie-francaise. Une version publiée peut encore être réécrite.",
+  "keywords": [
+    "paie",
+    "convention collective",
+    "conventions collectives",
+    "idcc",
+    "publicodes",
+    "france"
+  ],
   "license": "MIT",
   "author": "Publipay",
   "type": "module",
