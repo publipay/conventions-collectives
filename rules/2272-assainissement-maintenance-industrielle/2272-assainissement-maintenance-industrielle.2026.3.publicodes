@@ -1,0 +1,91 @@
+# Convention collective nationale de l'assainissement et de la maintenance industrielle du 21 mai 2002
+# (IDCC 2272, brochure 3309).
+#
+# Version 2026.3 : grille de l'avenant n° 46 au 1er octobre 2026 pour les adhérents des
+# organisations signataires, de la publication de son arrêté d'extension (JORF du 21 novembre 2026)
+# pour les autres. Reprend la version 2026.2 pour le reste.
+validFrom: 2026-10-01
+extension: 2026-11-21
+sources:
+  - >-
+    Avenant n° 46 du 15 septembre 2026 relatif à la réévaluation des salaires minima
+    conventionnels au 1er octobre 2026, KALITEXT000055165968, étendu par arrêté du 20 novembre
+    2026 (JORF du 21 novembre 2026). Article 1er : partie fixe de 1 065,114 €, valeur du point de
+    4,632 € (inchangée), coefficient 170 = 1 885,36 € ; 185 = 1 936,59 € ; 200 = 1 991,51 € ;
+    215 = 2 060,99 € ; 230 = 2 130,47 € ; 245 = 2 199,95 € ; 260 = 2 269,43 € ;
+    280 = 2 362,07 € ; 320 = 2 547,35 € ; 430 = 3 056,87 € ; 500 = 3 381,11 € ;
+    580 = 3 751,67 € par mois ; cadres 760 = 55 025,21 € ; 1 120 = 75 035,45 € ;
+    1 470 = 94 489,85 € par an. Lu sur Légifrance le 6 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055165968
+---
+paie . convention collective . assainissement et maintenance industrielle:
+  titre: Assainissement et maintenance industrielle (IDCC 2272)
+  valeur: convention collective = 'assainissement et maintenance industrielle'
+
+paie . convention collective . assainissement et maintenance industrielle . coefficient:
+  titre: Coefficient de classification
+  description: |
+    Coefficient de la classification des ouvriers, employés, techniciens, agents de maîtrise
+    et cadres. Les coefficients 260, 280, 430, 500 et 580 peuvent correspondre à plusieurs
+    catégories, mais leur minimum est identique dans la grille.
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  par défaut: 0
+
+paie . convention collective . assainissement et maintenance industrielle . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel garanti
+  description: |
+    Salaire brut mensuel minimum pour 151,67 heures, repris du tableau de l'avenant n° 46,
+    puis proratisé selon la quotité de travail. Les deux premiers coefficients bénéficient de
+    montants propres fixés par l'avenant n° 46.
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  unité: €/mois
+  arrondi: 2 décimales
+  valeur: grille mensuelle * contrat . temps de travail . quotité
+
+paie . convention collective . assainissement et maintenance industrielle . grille mensuelle:
+  titre: Salaire mensuel minimum à temps plein
+  description: |
+    Grille applicable au 1er octobre 2026 pour 151,67 heures, reprise du tableau publié à
+    l'article 1er de l'avenant n° 46 (partie fixe de 1 065,114 €, valeur du point de 4,632 €
+    inchangée). Les coefficients 170 et 185 ont les montants propres que l'avenant leur fixe. Pour les coefficients
+    760, 1 120 et 1 470 (cadres), le texte donne un montant annuel, divisé ici par 12.
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  unité: €/mois
+  variations:
+    - si: coefficient = 170
+      alors: 1885.36 €/mois
+    - si: coefficient = 185
+      alors: 1936.59 €/mois
+    - si: coefficient = 200
+      alors: 1991.51 €/mois
+    - si: coefficient = 215
+      alors: 2060.99 €/mois
+    - si: coefficient = 230
+      alors: 2130.47 €/mois
+    - si: coefficient = 245
+      alors: 2199.95 €/mois
+    - si: coefficient = 260
+      alors: 2269.43 €/mois
+    - si: coefficient = 280
+      alors: 2362.07 €/mois
+    - si: coefficient = 320
+      alors: 2547.35 €/mois
+    - si: coefficient = 430
+      alors: 3056.87 €/mois
+    - si: coefficient = 500
+      alors: 3381.11 €/mois
+    - si: coefficient = 580
+      alors: 3751.67 €/mois
+    - si: coefficient = 760
+      alors: 55025.21 €/mois / 12
+    - si: coefficient = 1120
+      alors: 75035.45 €/mois / 12
+    - si: coefficient = 1470
+      alors: 94489.85 €/mois / 12
+    - sinon: 0 €/mois
+
+paie . convention collective . assainissement et maintenance industrielle . coefficient hors grille:
+  titre: Coefficient absent de la grille
+  description: Le coefficient n'existe pas dans la grille des salaires minima modélisée.
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  valeur: grille mensuelle = 0 €/mois

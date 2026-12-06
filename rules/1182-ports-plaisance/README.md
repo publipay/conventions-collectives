@@ -35,3 +35,10 @@ Les textes salariaux, de classification, de santé-prévoyance et de prime de tr
 - Accord du 22 mai 2025 relatif à la prime de transport, étendu le 9 octobre 2025.
 
 Les taux légaux, le taux total des contrats santé/prévoyance, les AT/MP, la formation légale et les rubriques conditionnelles restent fournis par les entrées appropriées de paie plutôt que par défaut dans ce modèle.
+
+## Versions 2026.1 et 2026.2
+
+- `2026.1`, applicable au **1er avril 2026** : valeur du point de **11,94 €** (accord du 2 avril 2026 relatif aux mesures salariales, [KALITEXT000055165897](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055165897)).
+- `2026.2`, applicable au **1er septembre 2026** : valeur du point de **12,14 €** (accord du 15 septembre 2026, [KALITEXT000055165915](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055165915)).
+
+Les deux accords sont étendus par arrêtés du 13 novembre 2026 (JORF du 18 novembre 2026) : les deux versions lient les employeurs hors organisation signataire à partir du **18 novembre 2026** (`extension`). L'accord du 15 septembre 2026 relatif à l'intégration de la prime de 5 points d'indice supplémentaires ([KALITEXT000055165906](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055165906)) intègre ces points au coefficient de base au plus tard le 30 novembre 2026 : le coefficient est une saisie, qui les comprend une fois intégrés. Textes lus par l'API Légifrance le 6 décembre 2026.

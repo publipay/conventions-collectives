@@ -1,0 +1,122 @@
+# Détaillants et détaillants-fabricants de la confiserie, chocolaterie, biscuiterie (IDCC 1286).
+# Version 2026.3 : grille mensuelle de l'avenant n° 44 pour 35 heures (+1,5 %), applicable le mois
+# de la publication de son arrêté d'extension (JORF du 3 novembre 2026), pour tous les employeurs à
+# la même date : pas de champ extension. Reprend la version 2026.2 pour le reste.
+validFrom: 2026-11-01
+sources:
+  - >-
+    Avenant n° 44 du 5 juin 2026 relatif aux salaires (annexe III de la convention collective),
+    KALITEXT000055142229, étendu par arrêté du 29 octobre 2026 (JORF du 3 novembre 2026).
+    Article 1er : grille pour 35 heures « applicable le mois de la publication au Journal officiel
+    de l'arrêté d'extension », soit le 1er novembre 2026 ; par mois, coefficients 120 = 1 870,09 € ;
+    130 = 1 883,74 € ; 140 = 1 938,34 € ; 150 = 1 999,01 € ; 160 = 2 070,30 € ; 170 = 2 102,15 € ;
+    190 à 500 « à titre indicatif » : 2 193,15 € ; 2 399,42 € ; 2 625,41 € ; 3 916,12 € ;
+    4 284,68 € ; 4 864,06 €. Lu sur Légifrance le 6 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055142229
+  - >-
+    Convention collective nationale des détaillants et détaillants-fabricants de la confiserie, chocolaterie, biscuiterie du 1er janvier 1984, conteneur KALICONT000005635899.
+  - >-
+    Avenant n° 1 du 10 avril 2025 à l'avenant n° 9 du 8 juin 2004 relatif à la constitution d'un
+    fonds d'aide au paritarisme (KALITEXT000051947464), étendu par arrêté du 27 juin 2025 (JORF
+    du 4 juillet 2025) : « Quel que soit l'effectif de l'entreprise, cette contribution est
+    égale à 0,15 % du montant des rémunérations comprises dans l'assiette des contributions de
+    sécurité sociale », due pour les périodes au titre desquelles les rémunérations sont
+    déclarées mensuellement. Texte lu sur Légifrance le 8 novembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051947464
+  - >-
+    Avenant n° 1 du 10 avril 2025 (KALITEXT000051947464), article 3 (KALIARTI000051947471), nouvel
+    article 3 de l'avenant n° 9 : « À compter du 1er janvier 2026, la contribution prévue à
+    l'article 2 est collectée par l'organisme mentionné à l'article L. 225-1-1 du code de la
+    sécurité sociale » (l'Urssaf caisse nationale). Texte lu sur Légifrance le 30 novembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000051947471
+---
+paie . convention collective . confiserie chocolaterie détaillants:
+  titre: Confiserie, chocolaterie, biscuiterie, détaillants (IDCC 1286)
+  valeur: convention collective = 'confiserie chocolaterie détaillants'
+
+paie . convention collective . confiserie chocolaterie détaillants . coefficient:
+  titre: Coefficient
+  description: Coefficient de 120 à 500 de la grille.
+  applicable si: convention collective = 'confiserie chocolaterie détaillants'
+  unité: unité
+  par défaut: 0
+
+paie . convention collective . confiserie chocolaterie détaillants . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Minimum brut à temps plein de la grille, proratisé selon la quotité de travail. Il vaut 0 pour les coefficients que la grille donne à titre indicatif.
+  applicable si: convention collective = 'confiserie chocolaterie détaillants'
+  unité: €/mois
+  valeur: grille * contrat . temps de travail . quotité
+
+paie . convention collective . confiserie chocolaterie détaillants . salaire minimum conventionnel . grille:
+  titre: Minimum brut à temps plein
+  description: Coefficients 120 à 170, les seuls dont le montant n'est pas donné à titre indicatif.
+  unité: €/mois
+  variations:
+    - si: coefficient = 120
+      alors: 1870.09 €/mois
+    - si: coefficient = 130
+      alors: 1883.74 €/mois
+    - si: coefficient = 140
+      alors: 1938.34 €/mois
+    - si: coefficient = 150
+      alors: 1999.01 €/mois
+    - si: coefficient = 160
+      alors: 2070.30 €/mois
+    - si: coefficient = 170
+      alors: 2102.15 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . confiserie chocolaterie détaillants . montant indicatif:
+  titre: Montant mensuel donné à titre indicatif
+  description: Coefficients 190 à 500. Montant brut à temps plein, sans valeur de minimum.
+  applicable si: convention collective = 'confiserie chocolaterie détaillants'
+  unité: €/mois
+  variations:
+    - si: coefficient = 190
+      alors: 2193.15 €/mois
+    - si: coefficient = 210
+      alors: 2399.42 €/mois
+    - si: coefficient = 250
+      alors: 2625.41 €/mois
+    - si: coefficient = 350
+      alors: 3916.12 €/mois
+    - si: coefficient = 400
+      alors: 4284.68 €/mois
+    - si: coefficient = 500
+      alors: 4864.06 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . confiserie chocolaterie détaillants . coefficient hors grille:
+  titre: Classification absente de la grille
+  applicable si: convention collective = 'confiserie chocolaterie détaillants'
+  toutes ces conditions:
+    - salaire minimum conventionnel . grille = 0 €/mois
+    - montant indicatif = 0 €/mois
+
+paie . convention collective . confiserie chocolaterie détaillants . financement du paritarisme:
+  titre: Contribution au fonds d'aide au paritarisme
+  meta:
+    libellé bulletin: "Fonds d'aide au paritarisme"
+    recouvrement Urssaf: "2026-01-01"
+  description: |
+    Contribution des entreprises au fonds d'aide au paritarisme, quel que soit leur effectif :
+    0,15 % des rémunérations comprises dans l'assiette des contributions de sécurité sociale
+    (avenant n° 9 du 8 juin 2004, rédigé par l'avenant n° 1 du 10 avril 2025).
+  applicable si: convention collective = 'confiserie chocolaterie détaillants'
+  unité: €/mois
+  produit:
+    - assiette
+    - 0.15%
+
+paie . convention collective . confiserie chocolaterie détaillants . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+
+paie . convention collective . confiserie chocolaterie détaillants . cotisations employeur avec paritarisme:
+  applicable si: convention collective = 'confiserie chocolaterie détaillants'
+  remplace: paie . cotisations . total employeur
+  somme:
+    - paie . cotisations . total employeur
+    - financement du paritarisme

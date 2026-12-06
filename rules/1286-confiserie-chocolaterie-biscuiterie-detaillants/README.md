@@ -32,3 +32,7 @@ La valeur Publicodes est `confiserie chocolaterie détaillants` ; les règles so
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la contribution des entreprises au fonds d'aide au paritarisme, quel que soit leur effectif : 0,15 % des rémunérations comprises dans l'assiette des contributions de sécurité sociale (avenant n° 9 du 8 juin 2004, rédigé par l'avenant n° 1 du 10 avril 2025, KALITEXT000051947464, étendu par arrêté du 27 juin 2025). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
+
+## Version 2026.3
+
+`2026.3`, applicable au **1er novembre 2026**, reprend la grille de l'avenant n° 44 du 5 juin 2026 ([KALITEXT000055142229](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055142229)), revalorisée de 1,5 % : coefficients 120 = 1 870,09 € ; 130 = 1 883,74 € ; 140 = 1 938,34 € ; 150 = 1 999,01 € ; 160 = 2 070,30 € ; 170 = 2 102,15 € par mois pour 35 heures ; les coefficients 190 à 500 restent « à titre indicatif » (2 193,15 € à 4 864,06 €). La grille s'applique le mois de la publication de son arrêté d'extension du 29 octobre 2026 (JORF du 3 novembre 2026), pour tous les employeurs à la même date : pas d'`extension`. Elle garde la contribution au fonds d'aide au paritarisme de la révision 2026.2. Texte lu par l'API Légifrance le 6 décembre 2026.

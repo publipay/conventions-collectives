@@ -70,3 +70,13 @@ Les accords inspectés portent sur les salaires minima. Ils ne modifient pas de 
 
 - Les douze accords régionaux ci-dessus, sur Légifrance (container KALICONT000050551393).
 - Convention collective nationale des industries de carrières et matériaux de construction du 6 juillet 2022, étendue par arrêté du 24 septembre 2024 (JORF du 17 novembre 2024).
+
+## Versions 2026.5 à 2026.7
+
+Trois accords régionaux de l'été 2026, étendus par arrêtés du 20 novembre 2026 (JORF du 21 novembre 2026) : chaque version lie les employeurs hors organisation signataire à partir du **21 novembre 2026** (`extension`) ; avant, ils restent sur 2026.3 puis 2026.4.
+
+- `2026.5`, au **1er juin 2026** : reprend 2026.3 avec la grille de l'accord Bourgogne-Franche-Comté du 1er septembre 2026 ([KALITEXT000055166059](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055166059)), en vigueur le 1er juin 2026 : 1.1 = 1 880 € ; 1.2 = 1 898 € ; 2.1 = 1 916 € ; 2.2 = 1 945 € ; les autres échelons inchangés.
+- `2026.6`, au **1er juillet 2026** : reprend 2026.4 (grille de la préfabrication béton) avec la même grille Bourgogne-Franche-Comté.
+- `2026.7`, au **1er septembre 2026** : y ajoute les accords Pays de la Loire du 25 août 2026 ([KALITEXT000055166020](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055166020) : 1.1 = 1 896 € ; 1.2 = 1 900 € ; 2.1 = 1 906 € ; 2.2 = 1 927 €) et Centre-Val de Loire du 27 août 2026 ([KALITEXT000055166040](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055166040) : 1.1 = 1 869 € ; 1.2 = 1 873 € ; 2.1 = 1 884 € ; 2.2 = 1 900 €), en vigueur le 1er septembre 2026.
+
+La grille de la préfabrication béton reste celle de l'avenant n° 2 du 30 avril 2026 : l'article 3 de l'accord d'harmonisation du 11 avril 2024 ajoute les évolutions en pourcentage des négociations régionales de 2025 à 2027 aux grilles harmonisées ; ce report n'est pas calculé. Textes lus par l'API Légifrance le 6 décembre 2026.

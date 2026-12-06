@@ -42,3 +42,15 @@ La révision 2025.4, à la date d'effet de la version 2025.3, ajoute `financemen
 ## Contribution conventionnelle de formation
 
 La révision 2025.5, à la date d'effet de la version 2025.4, sort la part conventionnelle de la contribution de formation professionnelle (0,30 % de l'assiette des cotisations) de la contribution légale : `formation professionnelle conventionnelle` s'ajoute à `paie . cotisations . total employeur`, et `paie . cotisations . autres employeur . formation professionnelle` redevient la seule contribution légale. Le montant total est inchangé.
+
+## Version 2026.1
+
+`2026.1`, applicable au **1er juin 2026** pour les entreprises adhérentes aux organisations signataires et au **8 novembre 2026** pour les autres (`extension`, publication au Journal officiel de l'arrêté d'extension du 6 novembre 2026), reprend la grille de l'avenant du 7 septembre 2026 relatif aux salaires minima ([KALITEXT000055143432](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055143432), articles 1er et 3) :
+
+| Catégorie | Niveau 1 | Niveau 2 | Niveau 3 | Niveau 4 |
+|---|---:|---:|---:|---:|
+| Employés | 1 870 € | 1 886 € | 1 904 € | 1 986 € |
+| Techniciens / agents de maîtrise | 2 023 € | 2 083 € | 2 149 € | 2 279 € |
+| Cadres | 2 475 € | 2 714 € | 3 199 € | 4 188 € |
+
+Elle garde le financement du paritarisme et la contribution conventionnelle de formation de la révision 2025.5. La garantie annuelle (somme des minima mensuels des douze derniers mois) n'est pas calculée. L'avenant précise qu'il ne constitue pas l'accord de salaires de la nouvelle classification du 25 mars 2026 (« Accord Amélie Cayzac »), non modélisée. Texte lu par l'API Légifrance le 6 décembre 2026.
