@@ -37,7 +37,8 @@
     "test": "npm run compile-rules && node --test \"test/**/*.test.ts\"",
     "prepare": "npm run build",
     "prepack": "npm run build",
-    "check-new-texts": "node scripts/check-new-texts.ts"
+    "check-new-texts": "node scripts/check-new-texts.ts",
+    "build-site": "node scripts/build-site.ts"
   },
   "peerDependencies": {
     "paie-francaise": "2026.12.2-beta",

@@ -8,6 +8,8 @@ Le dépôt contient les modèles de conventions collectives, leurs références 
 
 **Deux cent sept conventions** sont actuellement représentées, avec **trois cent quatre versions de modèles**. Leur couverture porte sur les salaires minima, la classification nécessaire à leur calcul et certains compléments de rémunération ; la présence d’une convention ne signifie pas que toutes ses dispositions sont déjà modélisées. Elles sont regroupées par thème, puis classées par numéro IDCC.
 
+**[Parcourir les conventions](https://publipay.github.io/conventions-collectives/)** : les conventions par thème, avec pour chacune ses versions et, dans sa dernière version, ses règles (documentation, définition, règles utilisées et utilisatrices, historique), reliées aux [règles de paie-francaise](https://publipay.github.io/paie-francaise/).
+
 **Les contributions sont les bienvenues !** Vous pouvez proposer une nouvelle convention, enrichir une convention existante, ajouter des tests, améliorer les références aux textes ou la documentation.
 
 ## Conventions déjà présentes
@@ -35,6 +37,8 @@ Les références des accords et de leurs arrêtés d’extension figurent dans l
 Les répertoires suivent le format `<idcc>-<nom-français-de-la-convention>` et les fichiers le format `<idcc>-<nom>.année.révision.publicodes`. Les noms de chemins utilisent des minuscules et des tirets, sans accents.
 
 Une version commune à plusieurs conventions vit dans `rules/commun/<nom>/<nom>.année.révision.publicodes` : ses métadonnées listent les conventions qui la publient (`agreements`), et la compilation la publie sous chacune, comme si chaque répertoire avait le fichier. Une convention ne peut pas avoir à la fois son propre fichier et un fichier commun pour la même version. Exemple : le bâtiment (`rules/commun/batiment/`).
+
+La page qui permet de [parcourir les conventions](https://publipay.github.io/conventions-collectives/) est générée dans `site/` par `npm run build-site` (`scripts/build-site.ts` et le gabarit `scripts/site/index.html`). Elle s’ouvre aussi en local, et le workflow `pages.yml`, lancé à la main, la publie sur GitHub Pages.
 
 ## Fonctionnement
 
