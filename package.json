@@ -41,12 +41,12 @@
     "build-site": "node scripts/build-site.ts"
   },
   "peerDependencies": {
-    "paie-francaise": "2026.12.2-beta",
+    "paie-francaise": "2026.12.3-beta",
     "publicodes": "^1.10.4"
   },
   "devDependencies": {
     "@types/node": "^24",
-    "paie-francaise": "2026.12.2-beta",
+    "paie-francaise": "2026.12.3-beta",
     "publicodes": "^1.10.4",
     "typescript": "^5",
     "yaml": "^2.9.1"
