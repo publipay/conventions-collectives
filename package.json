@@ -1,7 +1,7 @@
 {
   "name": "conventions-collectives",
   "version": "1.0.0",
-  "description": "Les conventions collectives françaises en règles publicodes versionnées, pour le package paie-francaise. Une version publiée peut encore être réécrite.",
+  "description": "Les conventions collectives françaises en règles publicodes versionnées, pour le package paie-francaise.",
   "keywords": [
     "paie",
     "convention collective",
