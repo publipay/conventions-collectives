@@ -151,9 +151,9 @@ const GRIDS: Grid[] = [
     outOfGrid: "VIII.1",
   },
   {
-    // Avenant n° 5 du 6 juillet 2026, annexe 1 (journalists of press agencies).
+    // Avenant n° 5 du 6 juillet 2026, annexe 1 (journalists of press agencies); 2026.1 was deleted.
     agreement: "1480-journalistes",
-    version: "2026.1",
+    version: "2026.2",
     value: "journalistes",
     validFrom: "2026-09-01",
     extension: "2026-09-30",

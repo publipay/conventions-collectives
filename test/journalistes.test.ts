@@ -124,3 +124,61 @@ describe("IDCC 1480 — 2025.2, form of press", async () => {
     assert.equal(evaluate("autres formes de presse", "4", "grille applicable"), false);
   });
 });
+
+describe("IDCC 1480 — 2026.2, minimums of piges", async () => {
+  const revision = COMPILED_VERSIONS[agreement]?.find((entry) => entry.version === "2026.2");
+  assert.ok(revision);
+  const revisionRules: Record<string, Rule> = { ...rules };
+  Object.assign(revisionRules, await revision.loadRules());
+  const revisionEngine = new Engine(revisionRules, { logger: { log() {}, warn() {}, error() {} } });
+  const evaluate = (name: string, situation: Record<string, string> = {}) => {
+    revisionEngine.setSituation({ "paie . convention collective": `'${value}'`, ...situation });
+    return revisionEngine.evaluate(`${namespace} . ${name}`).nodeValue;
+  };
+  const agency = { [`${namespace} . forme de presse`]: "'agences de presse'" };
+  const otherPress = { [`${namespace} . forme de presse`]: "'autres formes de presse'" };
+
+  // Avenant n° 5 du 6 juillet 2026, annexe 2 (new annexe 5 of the accord of 3 July 2019).
+  const AGENCY_PIGES: Record<string, number> = {
+    "photographique demi-journée": 74.1,
+    "photographique journée": 147.46,
+    "écrite feuillet": 60.6,
+    "radio son": 47.47,
+    "radio papier": 52.52,
+    "radio journée": 104.86,
+    "radio journée longue": 120.59,
+    "audiovisuelle correspondance journée": 104.86,
+    "audiovisuelle correspondance journée avec commentaire": 120.59,
+    "audiovisuelle journée": 136.32,
+  };
+
+  it("keeps the date, the extension and the grid of 2026.1, and cites the texts", () => {
+    assert.equal(revision.validFrom, "2026-09-01");
+    assert.equal(revision.extension, "2026-09-30");
+    assert.ok(revision.sources.some((source) => source.includes("KALITEXT000055051246")));
+    assert.ok(revision.sources.some((source) => source.includes("JORFTEXT000055202117")));
+    assert.equal(evaluate("salaire minimum conventionnel", { ...agency, [`${namespace} . groupe`]: "'8'" }), 3648.77);
+  });
+
+  for (const [name, amount] of Object.entries(AGENCY_PIGES)) {
+    it(`press agencies, ${name}: ${amount} €`, () => {
+      assert.equal(evaluate(`piges . agences de presse . ${name}`, agency), amount);
+    });
+  }
+
+  it("has no agency scale for the other forms of press", () => {
+    assert.equal(evaluate("piges . agences de presse . écrite feuillet", otherPress), null);
+  });
+
+  it("applies the legal minimum of a pige of still images to every form of press, 75,66 € then 76,91 € in 2027", () => {
+    for (const situation of [agency, otherPress]) {
+      assert.equal(evaluate("piges . image fixe minimum légal", { ...situation, "paie . date": "15/12/2026" }), 75.66);
+      assert.equal(evaluate("piges . image fixe minimum légal", { ...situation, "paie . date": "01/01/2027" }), 76.91);
+    }
+  });
+
+  it("leaves the piges inapplicable for another agreement", () => {
+    revisionEngine.setSituation({ "paie . convention collective": "'droit commun'" });
+    assert.equal(revisionEngine.evaluate(`${namespace} . piges . image fixe minimum légal`).nodeValue, null);
+  });
+});
