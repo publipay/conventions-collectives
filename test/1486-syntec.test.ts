@@ -161,3 +161,35 @@ describe("IDCC 1486 — 2026.7, salary maintenance", async () => {
     assert.equal(paternity.netCap, true);
   });
 });
+
+// Article 7.1: « Le salaire est basé sur la durée légale ou conventionnelle du travail » (avenant
+// n° 2 du 13 décembre 2022, KALIARTI000049764147); annexe III: ETAM 355 at 2 045 €, cadres 130 at
+// 2 850 €. A part-time employee has the proportional minimum (C. trav. L3123-5).
+describe("IDCC 1486 — 2026.8, minimum prorated for part time", async () => {
+  const { version, engine, setSituation } = await engineOf("2026.8");
+  const minimum = `${namespace} . salaire minimum conventionnel`;
+
+  it("keeps the dates of 2026.7 and cites article 7.1", () => {
+    assert.equal(version.validFrom, "2026-01-01");
+    assert.ok(version.sources.some((source) => source.includes("KALIARTI000049764147")));
+  });
+
+  it("gives the full-time amounts of annexe III for 35 hours", () => {
+    setSituation();
+    assert.equal(engine.evaluate(minimum).nodeValue, 2045);
+    setSituation({ "paie . contrat . statut cadre": "oui", [`${namespace} . coefficient`]: 130 });
+    assert.equal(engine.evaluate(minimum).nodeValue, 2850);
+  });
+
+  it("prorates the minimum by the working time", () => {
+    const partTime = { "paie . contrat . temps de travail . quotité": "80%" };
+    // 28 hours of 35: 80 % of 2 045 €.
+    setSituation(partTime);
+    assert.equal(engine.evaluate(minimum).nodeValue, 1636);
+    // Out of the grid whatever the working time.
+    setSituation({ ...partTime, [`${namespace} . coefficient`]: 95 });
+    assert.equal(engine.evaluate(`${namespace} . coefficient hors grille`).nodeValue, true);
+    setSituation(partTime);
+    assert.equal(engine.evaluate(`${namespace} . coefficient hors grille`).nodeValue, false);
+  });
+});
