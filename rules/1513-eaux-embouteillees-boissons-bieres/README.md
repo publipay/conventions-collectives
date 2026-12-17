@@ -65,3 +65,7 @@ entreprises non adhérentes un jour franc après la publication de l'arrêté d'
 la date d'effet du 1er février 2026. Les primes, la prévoyance et les autres dispositions de la convention
 ne sont pas modélisées, et le choix de la version applicable à la période de paie reste à la charge de
 l'application consommatrice.
+
+## Version 2026.2
+
+`2026.2`, applicable au **1er septembre 2026**, reprend la grille de l'avenant n° 47 du 17 septembre 2026 ([KALITEXT000055221577](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221577)) : de 1 872,92 € (1-1) à 5 247,65 € (8-3). Étendu par arrêté du 24 novembre 2026 (JORF du 25 novembre 2026), il lie les employeurs non adhérents un jour franc après cette publication (article 8), soit le **27 novembre 2026** (`extension`). Texte lu par l'API Légifrance le 17 décembre 2026.

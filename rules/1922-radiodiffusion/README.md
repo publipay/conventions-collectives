@@ -35,3 +35,9 @@ Aucun taux salarié/employeur, base, plafond ou forfait non sourcé n'est mis à
 - Accord du 28 janvier 2020 relatif à la formation professionnelle, Légifrance, KALIARTI000042598259.
 
 La révision 2025.2, à la date d'effet de la version 2025.1, ajoute aux cotisations du bulletin la prévoyance des non-cadres : 0,88 % de la tranche A, à parts égales entre l'employeur et le salarié (`prévoyance non cadre . employeur` et `. salarié`, qui remplacent la cotisation conventionnelle de modele-social). Pour les cadres, la cotisation de 0,88 % est à la charge de l'employeur et s'impute sur les 1,50 % de la tranche A que modele-social calcule déjà : rien ne s'y ajoute. Article 10 de l'accord du 17 décembre 2015 ([KALIARTI000032241955](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000032241955)), relu sur Légifrance le 13 novembre 2026 ; les avenants de 2016, 2019, 2023 et 2025 ne modifient que le régime de frais de santé.
+
+## Version 2026.1
+
+`2026.1`, applicable au **1er décembre 2026** (premier jour du mois suivant la publication de l'extension, JORF du 24 novembre 2026), porte le point A à **15,41 €** et le point B à **10,22 €** (accord du 17 juillet 2026, [KALITEXT000055221611](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221611)).
+
+L'article 4 de l'accord reclasse les emplois de l'indice 121 à l'indice 122, et ceux de l'indice 124 à l'indice 125 : `indice` est une entrée, à mettre à jour pour les salariés concernés. L'annexe 1 du même accord laisse pourtant des emplois à l'indice 124 (aide comptable, employé de bureau…) : le modèle calcule l'indice saisi, sans trancher. Texte lu par l'API Légifrance le 17 décembre 2026.

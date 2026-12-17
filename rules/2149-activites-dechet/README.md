@@ -33,6 +33,13 @@ Les minima mensuels de la grille sont comparés au SMIC par `modele-social`; les
 
 ## Limites
 
-- La valeur de 18,67 € est celle du dernier texte officiel retrouvé, applicable au 1er janvier 2025 ; aucune valeur 2026 opposable à l'ensemble du champ n'a été retenue.
+- Dans `2026.2`, la valeur de 18,67 € est celle du 1er janvier 2025 ; les valeurs de 2026 sont dans `2026.3` et `2026.4`.
 - Les indemnités (salissure, repas) et les primes de la convention ne sont pas modélisées.
 - Les coefficients absents du tableau, notamment ceux des cadres, ne sont pas repris.
+
+## Versions 2026.3 et 2026.4
+
+- `2026.3`, applicable au **1er janvier 2026** : valeur du point de **18,90 €** (avenant n° 82 du 15 décembre 2025, [KALITEXT000055221665](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221665)), soit 1 890 €/mois au coefficient 100.
+- `2026.4`, applicable au **1er juillet 2026** : valeur du point de **19,13 €** (avenant n° 85 du 11 juin 2026, [KALITEXT000055221720](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221720)), soit 1 913 €/mois au coefficient 100.
+
+Les deux avenants sont étendus par arrêté du 23 novembre 2026 (JORF du 24 novembre 2026) : les employeurs hors organisation signataire restent sur `2026.2` (18,67 €) jusqu'au **24 novembre 2026** (`extension`). L'avenant n° 84 du 20 mai 2026 ([KALITEXT000055221703](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221703)), qui rend mensuel le minimum des coefficients 150 à 167 au 1er janvier 2027, n'est pas étendu et n'est pas modélisé. Textes lus par l'API Légifrance le 17 décembre 2026.

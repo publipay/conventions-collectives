@@ -1,0 +1,159 @@
+# Convention collective nationale de la radiodiffusion du 11 avril 1996
+# (IDCC 1922, brochure 3285).
+# Version 2026.1 : reprend 2025.2 avec les valeurs de point de l'accord du 17 juillet 2026, applicable
+# le 1er décembre 2026. Son article 4 reclasse les emplois de l'indice 121 à l'indice 122 et ceux de
+# l'indice 124 à l'indice 125 : l'indice se saisit, il est à mettre à jour pour ces emplois.
+validFrom: 2026-12-01
+sources:
+  - >-
+    Accord du 17 juillet 2026 relatif aux salaires minimums conventionnels, IDCC 1922, articles 2 (point A de
+    15,41 €, point B de 10,22 €), 3 (formule), 4 (indices 121 et 124 portés à 122 et 125) et 7, étendu par arrêté
+    du 23 novembre 2026 (JORF du 24 novembre 2026), applicable le premier jour du mois suivant cette publication,
+    soit le 1er décembre 2026. L'annexe 1 garde des emplois à l'indice 124, en contradiction avec l'article 4.
+    Lu sur Légifrance le 17 décembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221611
+  - >-
+    Avenant du 17 janvier 2025 à l'accord du 17 décembre 2015 relatif à la création
+    d'un régime de santé et de prévoyance, texte officiel Légifrance :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000051834668
+  - >-
+    Accord du 17 décembre 2015 relatif à la création d'un régime de santé et de prévoyance,
+    article 10, relu sur Légifrance le 13 novembre 2026 : cotisation de 0,88 % de la tranche A,
+    à 50 % pour l'employeur et 50 % pour le salarié non cadre, à 100 % pour l'employeur pour les
+    cadres, qui s'impute sur leur cotisation de 1,50 % de la tranche A ; les avenants du 15 mai
+    2016, du 27 novembre 2019, du 14 février 2023 et du 17 janvier 2025 ne modifient que le régime
+    de frais de santé. Texte officiel Légifrance :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000032241955
+  - >-
+    Accord du 28 janvier 2020 relatif à la formation professionnelle et au développement
+    des compétences et des qualifications, article 13, texte officiel Légifrance :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000042598259
+---
+paie . convention collective . radiodiffusion:
+  titre: Radiodiffusion (IDCC 1922)
+  valeur: convention collective = 'radiodiffusion'
+  description: >-
+    Version 2026.1 applicable à compter du 1er décembre 2026. La grille calculée
+    concerne les personnels de radiodiffusion hors journalistes ; les journalistes
+    relèvent des barèmes spécifiques prévus par les textes applicables.
+
+paie . convention collective . radiodiffusion . indice:
+  titre: Indice de classification
+  question: Quel est l'indice conventionnel de radiodiffusion ?
+  unité: indice
+  applicable si: convention collective = 'radiodiffusion'
+  par défaut: 0
+
+paie . convention collective . radiodiffusion . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: >-
+    Salaire minimum mensuel brut calculé selon SC = (120 × valeur du point A)
+    + (Z × valeur du point B), avec Z = indice - 120 lorsque l'indice est au moins 121.
+    Le résultat est proratisé selon la quotité de travail.
+  unité: €/mois
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'radiodiffusion'
+      - indice >= 120
+  valeur: (120 * 15.41 €/indice + (indice - 120) * 10.22 €/indice) * contrat . temps de travail . quotité
+
+paie . convention collective . radiodiffusion . valeur du point A:
+  titre: Valeur du point A
+  unité: €/indice
+  applicable si: convention collective = 'radiodiffusion'
+  valeur: 15.41 €/indice
+
+paie . convention collective . radiodiffusion . valeur du point B:
+  titre: Valeur du point B
+  unité: €/indice
+  applicable si: convention collective = 'radiodiffusion'
+  valeur: 10.22 €/indice
+
+paie . convention collective . radiodiffusion . prévoyance non cadre:
+  titre: Prévoyance non-cadre — taux total
+  description: Cotisation conventionnelle de 0,88 % de la tranche A, répartie à parts égales entre employeur et salarié.
+  unité: '%'
+  applicable si: convention collective = 'radiodiffusion'
+  valeur: 0.88 %
+
+paie . convention collective . radiodiffusion . prévoyance non cadre . part employeur:
+  titre: Prévoyance non-cadre — part employeur
+  unité: '%'
+  applicable si: convention collective = 'radiodiffusion'
+  valeur: 0.44 %
+
+paie . convention collective . radiodiffusion . prévoyance non cadre . part salarié:
+  titre: Prévoyance non-cadre — part salarié
+  unité: '%'
+  applicable si: convention collective = 'radiodiffusion'
+  valeur: 0.44 %
+
+paie . convention collective . radiodiffusion . prévoyance non cadre . tranche A:
+  titre: Prévoyance non-cadre — tranche A
+  description: Assiette des cotisations, hors prévoyance, limitée au plafond de la sécurité sociale ajusté au temps de travail.
+  unité: €/mois
+  applicable si: convention collective = 'radiodiffusion'
+  valeur:
+    valeur: assiettes . cotisations . sans prévoyance
+    plafond: assiettes . plafond sécurité sociale
+
+paie . convention collective . radiodiffusion . prévoyance non cadre . employeur:
+  titre: Prévoyance non-cadre — cotisation employeur
+  unité: €/mois
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'radiodiffusion'
+      - contrat . statut cadre = non
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
+  produit:
+    - tranche A
+    - part employeur
+
+paie . convention collective . radiodiffusion . prévoyance non cadre . salarié:
+  titre: Prévoyance non-cadre — cotisation salariale
+  unité: €/mois
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'radiodiffusion'
+      - contrat . statut cadre = non
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part salarié
+  produit:
+    - tranche A
+    - part salarié
+
+paie . convention collective . radiodiffusion . prévoyance cadre:
+  titre: Prévoyance cadre — taux employeur minimal
+  description: La cotisation cadre est à la charge de l'employeur à hauteur de 1,50 % de la tranche A ; le régime conventionnel de 0,88 % s'impute sur cette obligation.
+  unité: '%'
+  applicable si: convention collective = 'radiodiffusion'
+  valeur: 1.50 %
+
+paie . convention collective . radiodiffusion . santé:
+  titre: Frais de santé conventionnels
+  applicable si: convention collective = 'radiodiffusion'
+  valeur: oui
+
+paie . convention collective . radiodiffusion . santé . part employeur:
+  titre: Frais de santé — part employeur minimale
+  description: L'employeur finance au moins 50 % de la cotisation du socle obligatoire ; les montants exprimés en pourcentage du PMSS varient selon le régime général ou local et la situation familiale.
+  unité: '%'
+  applicable si: convention collective = 'radiodiffusion'
+  valeur: 50 %
+
+paie . convention collective . radiodiffusion . audit paie:
+  titre: Audit des rubriques de paie
+  description: >-
+    Les accords et avenants dédiés ont été recherchés pour les taux et assiettes
+    salarié/employeur, plafonds et tranches, forfaits, santé, prévoyance, retraite,
+    formation, AT/MP, primes, indemnités, avantages, exonérations et frais professionnels.
+    Les taux de prévoyance conventionnels calculables et la prise en charge minimale
+    santé sont exposés ; les autres rubriques restent soumises aux règles légales,
+    aux catégories et aux contrats et ne sont pas inventées.
+  applicable si: convention collective = 'radiodiffusion'
+  valeur: oui
+
+paie . convention collective . radiodiffusion . indice hors grille:
+  titre: Indice hors grille
+  description: Un indice inférieur à 120 ne permet pas de calculer le minimum avec la formule publiée.
+  applicable si: convention collective = 'radiodiffusion'
+  valeur: indice < 120

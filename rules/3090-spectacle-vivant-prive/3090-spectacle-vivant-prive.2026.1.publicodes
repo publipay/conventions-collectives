@@ -1,0 +1,223 @@
+# Version 2026.1 : reprend 2025.4 avec les grilles de l'avenant du 23 juillet 2026, en vigueur le
+# 1er septembre 2026 et étendu (JORF du 24 novembre 2026) : les employeurs hors organisation signataire
+# restent sur 2025.4 jusqu'à cette publication.
+validFrom: 2026-09-01
+extension: 2026-11-24
+sources:
+  - >-
+    Avenant du 23 juillet 2026 relatif aux salaires minimaux applicables au 1er septembre 2026 (IDCC 3090), clauses
+    communes, grilles des emplois techniques et des emplois administratifs et commerciaux ; entrée en vigueur le
+    1er septembre 2026 par dérogation à l'article 16.2. Étendu par arrêté du 23 novembre 2026 (JORF du 24 novembre
+    2026). Lu sur Légifrance le 17 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221771
+  - "Convention collective nationale du 3 février 2012, étendue par arrêté du 29 mai 2013 (JORF du 7 juin 2013), titre V, article 5.1 : contribution au financement du paritarisme de 0,1 % de la tranche A, plancher de 80 € et plafond de 300 € par an et par entreprise: https://www.legifrance.gouv.fr/conv_coll/id/KALISCTA000028157274"
+  - "Titre XII, prévoyance des salariés permanents : article 12.3, adhésion des non-cadres à compter d'un an d'ancienneté dans une entreprise de la branche ; article 12.6, cotisation de 1,20 % de la tranche A, totalement à la charge de l'employeur, imputée pour les cadres sur leur obligation de 1,50 % de la tranche A: https://www.legifrance.gouv.fr/conv_coll/id/KALISCTA000028157281"
+  - https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000028157262
+---
+paie . convention collective . spectacle vivant privé:
+  titre: Entreprises privées du spectacle vivant (IDCC 3090)
+  valeur: convention collective = 'spectacle vivant privé'
+
+paie . convention collective . spectacle vivant privé . filière:
+  titre: Filière
+  description: Grille des emplois administratifs et commerciaux, ou des emplois techniques, de l'avenant salarial.
+  applicable si: convention collective = 'spectacle vivant privé'
+  par défaut: "'non renseignée'"
+
+paie . convention collective . spectacle vivant privé . catégorie:
+  titre: Catégorie
+  description: Catégorie conventionnelle effectivement attribuée au salarié permanent dans sa filière (cadres groupe 1 à 3, agents de maîtrise, employés qualifiés groupe 1 ou 2, employés). Le modèle ne la déduit pas de l'intitulé du poste ; il ne couvre pas les artistes, les salariés intermittents ni les annexes spécifiques.
+  applicable si: convention collective = 'spectacle vivant privé'
+  par défaut: "'non renseignée'"
+
+paie . convention collective . spectacle vivant privé . échelon:
+  titre: Échelon
+  description: Échelon de la grille administrative et commerciale, de 1 à 5 selon la présence dans l'entreprise et dans la fonction (moins de 5 ans, puis plus de 5, 10, 15 et 20 ans), sauf pour les cadres groupe 1, qui ont un minimum unique. La grille technique n'a pas d'échelon.
+  applicable si: convention collective = 'spectacle vivant privé'
+  par défaut: 0
+
+paie . convention collective . spectacle vivant privé . salaire minimum conventionnel:
+  titre: Salaire minimum conventionnel mensuel
+  description: Minimum mensuel brut à temps plein pour les salariés permanents administratifs, commerciaux et techniques du périmètre couvert, proratisé selon la quotité de travail. Les primes, majorations, indemnités, treizième mois, santé et rémunérations des artistes ou intermittents ne sont pas calculés.
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'spectacle vivant privé'
+      - grille mensuelle > 0 €/mois
+  unité: €/mois
+  arrondi: 2 décimales
+  valeur: grille mensuelle * contrat . temps de travail . quotité
+
+paie . convention collective . spectacle vivant privé . grille mensuelle:
+  titre: Grille mensuelle couverte
+  applicable si: convention collective = 'spectacle vivant privé'
+  unité: €/mois
+  variations:
+    - si: filière = 'administrative et commerciale'
+      alors:
+        variations:
+          # Cadres groupe 1: a single minimum, without échelon.
+          - si: catégorie = 'cadres groupe 1'
+            alors: 3631.85 €/mois
+          - si: catégorie = 'cadres groupe 2'
+            alors:
+              variations:
+                - si: échelon = 1
+                  alors: 2875.78 €/mois
+                - si: échelon = 2
+                  alors: 2994.39 €/mois
+                - si: échelon = 3
+                  alors: 3113.05 €/mois
+                - si: échelon = 4
+                  alors: 3231.68 €/mois
+                - si: échelon = 5
+                  alors: 3350.32 €/mois
+                - sinon: 0 €/mois
+          - si: catégorie = 'cadres groupe 3'
+            alors:
+              variations:
+                - si: échelon = 1
+                  alors: 2522.52 €/mois
+                - si: échelon = 2
+                  alors: 2641.18 €/mois
+                - si: échelon = 3
+                  alors: 2759.81 €/mois
+                - si: échelon = 4
+                  alors: 2878.44 €/mois
+                - si: échelon = 5
+                  alors: 2997.06 €/mois
+                - sinon: 0 €/mois
+          - si: catégorie = 'agents de maîtrise'
+            alors:
+              variations:
+                - si: échelon = 1
+                  alors: 2130.59 €/mois
+                - si: échelon = 2
+                  alors: 2207.70 €/mois
+                - si: échelon = 3
+                  alors: 2290.74 €/mois
+                - si: échelon = 4
+                  alors: 2358.38 €/mois
+                - si: échelon = 5
+                  alors: 2427.19 €/mois
+                - sinon: 0 €/mois
+          - si: catégorie = 'employés qualifiés groupe 1'
+            alors:
+              variations:
+                - si: échelon = 1
+                  alors: 1935.42 €/mois
+                - si: échelon = 2
+                  alors: 1983.39 €/mois
+                - si: échelon = 3
+                  alors: 2040.61 €/mois
+                - si: échelon = 4
+                  alors: 2090.01 €/mois
+                - si: échelon = 5
+                  alors: 2151.70 €/mois
+                - sinon: 0 €/mois
+          - si: catégorie = 'employés qualifiés groupe 2'
+            alors:
+              variations:
+                - si: échelon = 1
+                  alors: 1872.02 €/mois
+                - si: échelon = 2
+                  alors: 1887.02 €/mois
+                - si: échelon = 3
+                  alors: 1924.35 €/mois
+                - si: échelon = 4
+                  alors: 1926.63 €/mois
+                - si: échelon = 5
+                  alors: 1960.45 €/mois
+                - sinon: 0 €/mois
+          - si: catégorie = 'employés'
+            alors:
+              variations:
+                - si: échelon = 1
+                  alors: 1867.02 €/mois
+                - si: échelon = 2
+                  alors: 1872.02 €/mois
+                - si: échelon = 3
+                  alors: 1877.02 €/mois
+                - si: échelon = 4
+                  alors: 1882.02 €/mois
+                - si: échelon = 5
+                  alors: 1887.02 €/mois
+                - sinon: 0 €/mois
+          - sinon: 0 €/mois
+    - si: filière = 'technique'
+      alors:
+        variations:
+          - si: catégorie = 'cadres groupe 2'
+            alors: 2698.21 €/mois
+          - si: catégorie = 'cadres groupe 3'
+            alors: 2396.39 €/mois
+          - si: catégorie = 'agents de maîtrise'
+            alors: 2147.65 €/mois
+          - si: catégorie = 'employés qualifiés groupe 1'
+            alors: 1944.41 €/mois
+          - si: catégorie = 'employés qualifiés groupe 2'
+            alors: 1872.02 €/mois
+          - si: catégorie = 'employés'
+            alors: 1867.02 €/mois
+          - sinon: 0 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . spectacle vivant privé . classification hors grille:
+  titre: Classification hors grille
+  description: La filière, la catégorie ou l'échelon (filière administrative et commerciale) n'est pas dans la grille de cette version.
+  applicable si: convention collective = 'spectacle vivant privé'
+  valeur: grille mensuelle = 0 €/mois
+
+paie . convention collective . spectacle vivant privé . financement du paritarisme:
+  titre: Contribution au financement du paritarisme (FCAP-SVP)
+  meta:
+    libellé bulletin: Financement du paritarisme (FCAP-SVP)
+  description: |
+    Contribution de l'employeur de 0,1 % de la tranche A (article 5.1), avec un plancher de 80 € et
+    un plafond de 300 € par an et par entreprise, collectée chaque année par le FCAP-SVP. Le
+    plancher et le plafond de l'entreprise sont répartis également entre ses salariés et sur les
+    mois de l'année : le montant mensuel est une provision, qui suppose des salaires comparables.
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'spectacle vivant privé'
+      - paie . employeur . effectif > 0
+  unité: €/mois
+  valeur:
+    produit:
+      - valeur: assiettes . cotisations
+        plafond: assiettes . plafond sécurité sociale
+      - 0.1%
+    plancher: 80 €.employé/an / paie . employeur . effectif
+    plafond: 300 €.employé/an / paie . employeur . effectif
+
+paie . convention collective . spectacle vivant privé . cotisations employeur avec FCAP:
+  applicable si: convention collective = 'spectacle vivant privé'
+  remplace: paie . cotisations . total employeur
+  somme:
+    - paie . cotisations . total employeur
+    - financement du paritarisme
+
+paie . convention collective . spectacle vivant privé . ancienneté dans la branche:
+  titre: Ancienneté dans la branche
+  description: Ancienneté du salarié dans une entreprise de la branche, contrats antérieurs compris, qui ouvre l'adhésion des non-cadres au régime de prévoyance après un an (article 12.3).
+  applicable si: convention collective = 'spectacle vivant privé'
+  unité: an
+  par défaut: 0 an
+
+paie . convention collective . spectacle vivant privé . prévoyance:
+  titre: Prévoyance conventionnelle des salariés permanents non-cadres
+  description: |
+    Cotisation de 1,20 % de la tranche A, totalement à la charge de l'employeur (articles 12.6.2 et
+    12.6.3), pour les non-cadres comptant un an d'ancienneté dans la branche (article 12.3). Pour
+    les cadres, elle s'impute sur l'obligation de cotiser à 1,50 % de la tranche A, déjà calculée
+    par modele-social.
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'spectacle vivant privé'
+      - contrat . statut cadre = non
+      - ancienneté dans la branche >= 1 an
+  remplace: paie . cotisations . santé . prévoyance . conventionnelle . part employeur
+  unité: €/mois
+  produit:
+    - valeur: assiettes . cotisations . sans prévoyance
+      plafond: assiettes . plafond sécurité sociale
+    - 1.20%

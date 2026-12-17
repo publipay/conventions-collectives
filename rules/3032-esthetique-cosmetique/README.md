@@ -34,3 +34,15 @@ Les autres dispositions conventionnelles (majorations de dimanche et de jours f�
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,06 % de la masse salariale brute soumise à cotisations (article 5, point 1.2.1 de la convention), gérée par l'APANECEP (KALITEXT000027036235). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Version 2026.3
+
+`2026.3`, applicable au **1er décembre 2026** (premier jour du mois suivant l'extension : arrêté du 23 novembre 2026, JORF du 24 novembre 2026), reprend les grilles de l'avenant n° 44 du 3 septembre 2026 ([KALITEXT000055221750](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221750)). La prime d'ancienneté garde ses montants.
+
+| Coefficient | 135 | 150 | 160 | 175 | 180 | 200 | 230 | 240 | 245 | 250 | 270 | 300 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Instituts de beauté et services généraux | 1 885 € | 1 898 € | 1 915 € | 1 933 € | 1 955 € | 2 035 € | 2 113 € | — | — | 2 346 € | 2 891 € | 3 953 € |
+| Enseignement, échelon A | 1 885 € | 1 898 € | — | — | — | 2 035 € | 2 113 € | 2 164 € | 2 202 € | 2 346 € | 2 891 € | 3 953 € |
+| Enseignement, échelon B | 1 923 € | 1 937 € | — | — | — | 2 076 € | 2 156 € | 2 208 € | 2 247 € | 2 393 € | 2 949 € | 4 032 € |
+
+Texte lu par l'API Légifrance le 17 décembre 2026.

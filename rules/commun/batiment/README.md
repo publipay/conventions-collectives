@@ -38,7 +38,7 @@ Non repris : le taux AT/MP des fonctions support propre au BTP (un taux de tarif
 |---|---|---|
 | Auvergne-Rhône-Alpes | accord du 14 janvier 2026, à partir du 17 avril 2026 : 1 824 € à 2 597,13 € | accord du 14 janvier 2026, à partir du 17 avril 2026 : 1 834 € à 3 341,81 € |
 | Bourgogne-Franche-Comté | accord du 30 avril 2026, à partir du 4 septembre 2026 : 1 850 € à 2 518 €, puis au 1er janvier 2027 : 1 859 € à 2 531 € | accord paritaire du 30 avril 2026, à partir du 4 septembre 2026 : 1 850 € à 3 227 €, puis au 1er janvier 2027 : 1 859 € à 3 243 € |
-| Bretagne | accord du 27 novembre 2025, à partir du 5 février 2026 : 1 863,43 € à 2 574,41 € | accord du 27 novembre 2025, à partir du 5 février 2026 : 1 857 € à 3 354 € |
+| Bretagne | accord du 27 novembre 2025, à partir du 5 février 2026 : 1 863,43 € à 2 574,41 €, puis accord du 23 septembre 2026, à partir du 24 novembre 2026 : 1 867,02 € à 2 574,41 € | accord du 27 novembre 2025, à partir du 5 février 2026 : 1 857 € à 3 354 €, puis accord du 23 septembre 2026, à partir du 24 novembre 2026 : 1 868 € à 3 354 € |
 | Centre-Val de Loire | jusqu'à 10 salariés : avenant du 10 avril 2026 (1596), à partir du 4 août 2026 : 1 823 € à 2 412 € ; plus de 10 : avenant du 10 avril 2026 (1597), à partir du 10 juillet 2026 : 1 823 € à 2 400 € | accord du 3 février 2025, à partir du 26 avril 2025 : 1 808 € à 3 311 € (l'accord paritaire du 10 avril 2026 n'est pas étendu) |
 | Corse | accord du 15 décembre 2025, à partir du 6 juin 2026 : 1 827,10 € à 2 622,44 € | accord du 15 décembre 2025, à partir du 6 juin 2026 : 1 827,10 € à 3 231,05 € |
 | Grand Est | accord du 16 janvier 2025, à partir du 3 mai 2025 : 1 802,80 € à 2 578,38 € | accord du 16 janvier 2025, à partir du 3 mai 2025 : 1 870,77 € à 3 346,39 € |
@@ -120,3 +120,7 @@ Limites : la majoration de 25 % des indemnités de transport et de trajet pour l
 - Les grilles s'appliquent aux entreprises adhérentes d'une organisation signataire dès la date d'effet de l'accord ; la version ne les contrôle qu'à partir de l'extension.
 - L'arrêté fixant les taux de la cotisation chômage intempéries de la campagne 2026-2027 n'a pas été trouvé sur Légifrance : les taux sont ceux que toutes les caisses CIBTP appellent.
 - Les travaux publics (1702, 2614, 3212) ne sont pas concernés : modele-social n'a pas de convention des travaux publics.
+
+## Version 2026.9
+
+`2026.9`, de même date d'effet que `2026.8`, l'emporte sur elle et y ajoute les grilles de Bretagne des accords du 23 septembre 2026 : ouvriers ([KALITEXT000055221601](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221601)) et ETAM ([KALITEXT000055221739](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221739)), applicables au 1er octobre 2026 et étendus par arrêtés du 23 novembre 2026. Comme les autres grilles, elles s'appliquent à toutes les entreprises à partir de la publication de l'extension, le **24 novembre 2026** ; les adhérents d'une organisation signataire y sont tenus dès le 1er octobre, ce que le modèle ne distingue pas. Seuls le coefficient 150 (1 867,02 €) et le niveau A (1 868 €) changent. Textes lus par l'API Légifrance le 17 décembre 2026.

@@ -54,3 +54,19 @@ Ces deux cotisations remplacent celles de la convention `SVP` de modele-social, 
 - Article KALI relatif à l'entrée en vigueur et à l'extension : [KALISCTA000053721742](https://www.legifrance.gouv.fr/conv_coll/id/KALISCTA000053721742).
 - Convention collective nationale du 3 février 2012 ([KALICONT000028157262](https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000028157262)) : titre V ([KALISCTA000028157274](https://www.legifrance.gouv.fr/conv_coll/id/KALISCTA000028157274)) et titre XII ([KALISCTA000028157281](https://www.legifrance.gouv.fr/conv_coll/id/KALISCTA000028157281)).
 - Stock officiel DILA KALI, dernier snapshot inspecté : [OPENDATA/KALI](https://echanges.dila.gouv.fr/OPENDATA/KALI/), archive `KALI_20261009-214339.tar.gz`.
+
+## Version 2026.1
+
+`2026.1`, applicable au **1er septembre 2026** et au **24 novembre 2026** pour les employeurs hors organisation signataire (`extension`, arrêté du 23 novembre 2026), reprend les grilles de l'avenant du 23 juillet 2026 ([KALITEXT000055221771](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221771)) ; les cotisations de `2025.4` sont inchangées.
+
+| Administratifs et commerciaux | Échelon 1 | Échelon 2 | Échelon 3 | Échelon 4 | Échelon 5 |
+|---|---:|---:|---:|---:|---:|
+| Cadres groupe 1 | 3 631,85 € | — | — | — | — |
+| Cadres groupe 2 | 2 875,78 € | 2 994,39 € | 3 113,05 € | 3 231,68 € | 3 350,32 € |
+| Cadres groupe 3 | 2 522,52 € | 2 641,18 € | 2 759,81 € | 2 878,44 € | 2 997,06 € |
+| Agents de maîtrise | 2 130,59 € | 2 207,70 € | 2 290,74 € | 2 358,38 € | 2 427,19 € |
+| Employés qualifiés groupe 1 | 1 935,42 € | 1 983,39 € | 2 040,61 € | 2 090,01 € | 2 151,70 € |
+| Employés qualifiés groupe 2 | 1 872,02 € | 1 887,02 € | 1 924,35 € | 1 926,63 € | 1 960,45 € |
+| Employés | 1 867,02 € | 1 872,02 € | 1 877,02 € | 1 882,02 € | 1 887,02 € |
+
+Techniques : cadres groupe 2, 2 698,21 € ; cadres groupe 3, 2 396,39 € ; agents de maîtrise, 2 147,65 € ; employés qualifiés groupe 1, 1 944,41 € ; groupe 2, 1 872,02 € ; employés, 1 867,02 €. Texte lu par l'API Légifrance le 17 décembre 2026.

@@ -80,3 +80,17 @@ Trois accords régionaux de l'été 2026, étendus par arrêtés du 20 novembre 
 - `2026.7`, au **1er septembre 2026** : y ajoute les accords Pays de la Loire du 25 août 2026 ([KALITEXT000055166020](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055166020) : 1.1 = 1 896 € ; 1.2 = 1 900 € ; 2.1 = 1 906 € ; 2.2 = 1 927 €) et Centre-Val de Loire du 27 août 2026 ([KALITEXT000055166040](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055166040) : 1.1 = 1 869 € ; 1.2 = 1 873 € ; 2.1 = 1 884 € ; 2.2 = 1 900 €), en vigueur le 1er septembre 2026.
 
 La grille de la préfabrication béton reste celle de l'avenant n° 2 du 30 avril 2026 : l'article 3 de l'accord d'harmonisation du 11 avril 2024 ajoute les évolutions en pourcentage des négociations régionales de 2025 à 2027 aux grilles harmonisées ; ce report n'est pas calculé. Textes lus par l'API Légifrance le 6 décembre 2026.
+
+## Versions 2026.8 à 2026.10
+
+Cinq accords régionaux de septembre 2026, étendus par arrêtés du 27 novembre 2026 (JORF du 28 novembre 2026) : chaque version lie les employeurs hors organisation signataire à partir du **28 novembre 2026** (`extension`).
+
+| Région | Accord | Effet | 1.1 | 1.2 | 2.1 | 2.2 | 2.3 |
+|---|---|---|---:|---:|---:|---:|---:|
+| Île-de-France | 3 septembre 2026, [KALITEXT000055221793](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221793) | 1er juin 2026 | 1 885 | 1 889 | 1 897 | 1 923 | 1 957 |
+| Hauts-de-France | 8 septembre 2026, [KALITEXT000055221812](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221812) | 1er juin 2026 | 1 886 | 1 891 | 1 899 | 1 929 | 1 951 |
+| Normandie | 11 septembre 2026, [KALITEXT000055221831](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221831) | 1er juin 2026 | 1 874 | 1 880 | 1 890 | 1 898 | 1 924 |
+| Nouvelle-Aquitaine | 15 septembre 2026, [KALITEXT000055257783](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055257783) | 1er juin 2026 | 1 868 | 1 878 | 1 892 | 1 905 | 1 936 |
+| Grand Est | 17 septembre 2026, [KALITEXT000055257801](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055257801) | 1er septembre 2026 | 1 876 | 1 896 | 1 903 | 1 932 | 1 955 |
+
+Les échelons suivants sont inchangés. `2026.8` (**1er juin 2026**) reprend 2026.5 avec les quatre premières régions, `2026.9` (**1er juillet 2026**) reprend 2026.6 avec les mêmes, `2026.10` (**1er septembre 2026**) reprend 2026.7 avec les cinq. La grille de la préfabrication béton est inchangée, avec la même limite que ci-dessus. Textes lus par l'API Légifrance le 17 décembre 2026.

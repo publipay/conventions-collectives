@@ -45,10 +45,10 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   // The shared building version: each regional grid applies from the publication of its own
   // extension order (in its rules), and it has no grid of the cadres, whose accord of 2026 is not
   // extended.
-  "1596-batiment-ouvriers-petites-entreprises": { "2026.8": "2020-01-01" },
-  "1597-batiment-ouvriers-plus-de-10": { "2026.8": "2020-01-01" },
-  "2420-batiment-cadres": { "2026.8": "2020-01-01" },
-  "2609-batiment-etam": { "2026.8": "2020-01-01" },
+  "1596-batiment-ouvriers-petites-entreprises": { "2026.8": "2020-01-01", "2026.9": "2020-01-01" },
+  "1597-batiment-ouvriers-plus-de-10": { "2026.8": "2020-01-01", "2026.9": "2020-01-01" },
+  "2420-batiment-cadres": { "2026.8": "2020-01-01", "2026.9": "2020-01-01" },
+  "2609-batiment-etam": { "2026.8": "2020-01-01", "2026.9": "2020-01-01" },
   // 2332: every territorial accord applies from the month after the publication of its own
   // extension order, in its rules.
   "2332-entreprises-architecture": { "2026.3": "2026-01-01" },

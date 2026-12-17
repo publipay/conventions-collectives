@@ -1,5 +1,5 @@
 /**
- * Building agreements (IDCC 1596, 1597, 2609 and 2420), shared version 2026.8
+ * Building agreements (IDCC 1596, 1597, 2609 and 2420), shared version 2026.9
  * (rules/commun/batiment), under its own rule value `bâtiment et travaux publics`: the BTP schemes
  * and the regional grids of every region.
  *
@@ -37,7 +37,7 @@ const AGREEMENTS = [
   "2609-batiment-etam",
   "2420-batiment-cadres",
 ];
-const VERSION = "2026.8";
+const VERSION = "2026.9";
 const BTP = "paie . convention collective . bâtiment et travaux publics";
 const CEILING = 4005;
 
@@ -70,9 +70,9 @@ const amount = (rule: string, situation: Situation = {}) => {
 const percentOf = (base: number, rate: number) => Math.round(base * rate) / 100;
 
 describe("building agreements — one shared version", () => {
-  it("publishes 2026.8 identically for the four agreements, the only version (2026.7 deleted)", () => {
+  it("publishes 2026.9 identically for the four agreements, after 2026.8 (same effective date)", () => {
     const published = AGREEMENTS.map((name) => {
-      assert.deepEqual(COMPILED_VERSIONS[name]!.map((v) => v.version).sort(), ["2026.8"], name);
+      assert.deepEqual(COMPILED_VERSIONS[name]!.map((v) => v.version).sort(), ["2026.8", "2026.9"], name);
       return COMPILED_VERSIONS[name]!.find((v) => v.version === VERSION)!;
     });
     for (const found of published) {
@@ -202,7 +202,8 @@ const REGIONAL_GRIDS: Grid[] = [
   { category: "ouvrier", region: "auvergne rhône alpes", from: "17/04/2026", amounts: [1824, 1864, 1909, 2099.14, 2277.47, 2449.27, 2597.13], text: "KALITEXT000054066628" },
   { category: "ouvrier", region: "bourgogne franche comté", from: "04/09/2026", until: "01/01/2027", amounts: [1850, 1868, 1898, 2080, 2226, 2372, 2518], text: "KALITEXT000054887678" },
   { category: "ouvrier", region: "bourgogne franche comté", from: "01/01/2027", amounts: [1859, 1877, 1907, 2091, 2237, 2384, 2531], text: "KALITEXT000054887678" },
-  { category: "ouvrier", region: "bretagne", from: "05/02/2026", amounts: [1863.43, 1868.17, 1917.7, 2064.78, 2234.67, 2404.54, 2574.41], text: "KALITEXT000053715857" },
+  { category: "ouvrier", region: "bretagne", from: "05/02/2026", until: "24/11/2026", amounts: [1863.43, 1868.17, 1917.7, 2064.78, 2234.67, 2404.54, 2574.41], text: "KALITEXT000053715857" },
+  { category: "ouvrier", region: "bretagne", from: "24/11/2026", amounts: [1867.02, 1868.17, 1917.7, 2064.78, 2234.67, 2404.54, 2574.41], text: "KALITEXT000055221601" },
   { category: "ouvrier", region: "centre val de loire", small: true, from: "04/08/2026", amounts: [1823, 1863, 1907, 2056, 2175, 2293, 2412], text: "KALITEXT000054936694" },
   { category: "ouvrier", region: "centre val de loire", small: false, from: "10/07/2026", amounts: [1823, 1853, 1898, 2045, 2165, 2283, 2400], text: "KALITEXT000054434535" },
   { category: "ouvrier", region: "corse", from: "06/06/2026", amounts: [1827.1, 1870.6, 1932.59, 2100.92, 2274.76, 2448.6, 2622.44], text: "KALITEXT000054092025" },
@@ -220,7 +221,8 @@ const REGIONAL_GRIDS: Grid[] = [
   { category: "etam", region: "auvergne rhône alpes", from: "17/04/2026", amounts: [1834, 1884, 1994.18, 2130.73, 2377.33, 2723.69, 2993.52, 3341.81], text: "KALITEXT000054066750" },
   { category: "etam", region: "bourgogne franche comté", from: "04/09/2026", until: "01/01/2027", amounts: [1850, 1885, 1986, 2170, 2428, 2704, 3035, 3227], text: "KALITEXT000054887775" },
   { category: "etam", region: "bourgogne franche comté", from: "01/01/2027", amounts: [1859, 1894, 1996, 2181, 2440, 2717, 3050, 3243], text: "KALITEXT000054887775" },
-  { category: "etam", region: "bretagne", from: "05/02/2026", amounts: [1857, 1943, 2055, 2191, 2368, 2699, 3010, 3354], text: "KALITEXT000053715945" },
+  { category: "etam", region: "bretagne", from: "05/02/2026", until: "24/11/2026", amounts: [1857, 1943, 2055, 2191, 2368, 2699, 3010, 3354], text: "KALITEXT000053715945" },
+  { category: "etam", region: "bretagne", from: "24/11/2026", amounts: [1868, 1943, 2055, 2191, 2368, 2699, 3010, 3354], text: "KALITEXT000055221739" },
   // The accord of 10 April 2026 is not extended.
   { category: "etam", region: "centre val de loire", from: "26/04/2025", amounts: [1808, 1907, 2049, 2185, 2419, 2777, 3042, 3311], text: "KALITEXT000051493772" },
   { category: "etam", region: "corse", from: "06/06/2026", amounts: [1827.1, 1870.6, 1957.61, 2117.12, 2328.77, 2655.83, 2959.16, 3231.05], text: "KALITEXT000054092314" },
