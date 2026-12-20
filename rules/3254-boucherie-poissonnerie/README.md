@@ -52,3 +52,11 @@ Test : `test/boucherie-poissonnerie-2026-2.test.ts`.
 ## Contribution au dialogue social
 
 Les révisions 2026.3 et 2026.4, aux dates d'effet des versions 2026.1 et 2026.2, ajoutent `financement du paritarisme` : la contribution obligatoire de toutes les entreprises au dialogue social, de 0,15 % de la masse salariale (article 8 de la convention du 24 septembre 2024, KALITEXT000050700202, étendue par arrêté du 29 septembre 2025), collectée chaque année par l'ACOTA et reversée à l'association de la boucherie ou de la poissonnerie selon le secteur ; l'article 90 maintient pour la poissonnerie la répartition des avenants n° 30 et n° 32. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+
+## Prime de fin d'année (13e mois)
+
+Les révisions 2026.5 et 2026.6 (versions 2026.3 et 2026.4), à dates d'effet identiques, ajoutent la prime de fin d'année de l'article 72 ([KALIARTI000050700436](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000050700436), lu sur Légifrance le 20 décembre 2026), pour le secteur de la boucherie : 2 % de la rémunération brute du 1er décembre de l'année précédente au 30 novembre. Les règles `treizième mois` la décrivent.
+
+- Elle est due à tous, sans condition d'ancienneté, et à tout départ. Un salarié de la poissonnerie, classé par son coefficient, n'en a pas.
+- Elle est versée en décembre ; le versement facultatif de la moitié en juin n'est pas décrit.
+- Elle ne s'ajoute pas aux autres primes de l'entreprise dont le total l'atteint ; l'application ne compare que le 13e mois saisi.

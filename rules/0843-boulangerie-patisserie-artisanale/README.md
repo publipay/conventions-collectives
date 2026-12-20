@@ -36,7 +36,7 @@ Tous les taux horaires sont supérieurs au SMIC horaire de 12,31 € en vigueur 
 - Les Bouches-du-Rhône n’ont pas de montant propre pour les cadres : ceux de l’avenant national sont utilisés.
 - Le minimum des cadres est annuel (forfait de 218 jours) et s’apprécie sur l’ensemble de la rémunération. Le modèle n’en donne que l’équivalent mensuel, un douzième, qui est une approximation.
 - Les autres accords départementaux ou régionaux de salaires ne sont pas modélisés : la grille nationale s’applique partout ailleurs.
-- Les primes, majorations, la prévoyance et les autres éléments de la convention ne sont pas modélisés.
+- Les primes autres que celle de fin d'année (version 2026.7), les majorations, la prévoyance et les autres éléments de la convention ne sont pas modélisés.
 - Les grilles antérieures au 1er février 2026 ne sont pas modélisées : la première version couvre les périodes à partir de cette date.
 
 ## Maintien de salaire
@@ -50,3 +50,11 @@ La révision 2026.4 ajoute l'indemnité de départ ou de mise à la retraite (ar
 La révision 2026.5, à la date d'effet de la version 2026.4, ajoute `financement du paritarisme` : la cotisation des employeurs à l'association paritaire de la branche : 0,15 % des salaires entrant dans l'assiette des cotisations de sécurité sociale, plus 0,10 % depuis le 1er janvier 2026, soit 0,25 % (article 2 de l'accord du 13 juillet 2000, rédigé par l'avenant n° 4 du 26 février 2025, KALITEXT000051664619, étendu par arrêté du 15 mai 2025). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
 
 La révision 2026.6 corrige la 2026.5, à date d'effet identique : la rente éducation des non-cadres (0,065 % du salaire plafonné à la tranche A) est appelée à 0,043 % pour l'employeur et 0,022 % pour le salarié, selon l'article 1er de l'avenant n° 130 du 15 novembre 2022 ([KALITEXT000047211990](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000047211990)), relu sur Légifrance le 13 novembre 2026 ; celle des cadres reste à la charge de l'employeur (article 2). La source citée jusque-là (« avenant n° 130 du 13 juin 2024 ») est corrigée. La composante n'est toujours pas ajoutée aux cotisations du bulletin : le modèle ne couvre pas les autres garanties du régime.
+
+## Prime de fin d'année (13e mois)
+
+La révision 2026.7 (version 2026.6), à date d'effet identique, ajoute la prime de fin d'année de l'article 42 ([KALIARTI000049356038](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000049356038), avenant n° 133 du 14 décembre 2023, lu sur Légifrance le 20 décembre 2026) : 4,75 % du salaire brut payé du 1er janvier au 31 décembre 2026, 5 % à partir de 2027, après un an de présence. Les règles `treizième mois` la décrivent ; l'application de paie donne le brut de l'année.
+
+- Elle est due au salarié occupé le 31 décembre et, au départ, pour la retraite et le licenciement économique seulement.
+- Ne sont pas décrits : le départ au service militaire et le prorata du salarié embauché à la suite d'un licenciement économique.
+- Dans les Bouches-du-Rhône, l'avenant n° 18 du 2 mai 2024 fixe 4,5 % : le taux national, plus élevé depuis 2026, est retenu. Son acompte de 50 % entre le 15 novembre et le 15 décembre n'est pas décrit.

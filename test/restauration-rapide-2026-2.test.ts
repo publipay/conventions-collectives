@@ -62,24 +62,25 @@ describe("IDCC 1501 — 2026.10 minimum salaries", () => {
     assert.ok(version.sources.some((source) => source.includes("Avenant n° 10 du 5 décembre 2025")));
   });
 
-  it("is in force until 3 June 2026, then 2026.11 and 2027.3 take over; 2025.1 covers June to December 2025", () => {
+  it("is in force until 3 June 2026, then 2026.13 and 2027.4 take over; 2025.2 covers June to December 2025", () => {
     const list = COMPILED_VERSIONS[agreement]!;
     const inForce = (date: string) => {
       const eligible = list.filter((entry) => entry.validFrom <= date);
       const latest = eligible.map((entry) => entry.validFrom).sort().at(-1);
       return eligible.filter((entry) => entry.validFrom === latest).map((entry) => entry.version).sort().at(-1);
     };
-    assert.equal(inForce("2025-06-01"), "2025.1");
-    assert.equal(inForce("2025-12-31"), "2025.1");
+    assert.equal(inForce("2025-06-01"), "2025.2");
+    assert.equal(inForce("2025-12-31"), "2025.2");
     // 2026.10, 2026.11 and 2027.3 are the corrections kept of the revisions of 2026 and 2027 (salary
     // maintenance, termination indemnities, joint bodies, provident tranche 2 up to 8 ceilings and
-    // the executives); the revisions they correct were deleted during the beta.
-    assert.deepEqual(list.map((entry) => entry.version).sort(), ["2025.1", "2026.10", "2026.11", "2027.3"]);
-    assert.equal(inForce("2026-01-01"), "2026.10");
-    assert.equal(inForce("2026-06-03"), "2026.10");
-    assert.equal(inForce("2026-06-04"), "2026.11");
-    assert.equal(inForce("2026-12-31"), "2026.11");
-    assert.equal(inForce("2027-01-01"), "2027.3");
+    // the executives); the revisions they correct were deleted during the beta. 2025.2,
+    // 2026.12, 2026.13 and 2027.4 add the annual bonus of article 44.1 to them.
+    assert.deepEqual(list.map((entry) => entry.version).sort(), ["2025.1", "2025.2", "2026.10", "2026.11", "2026.12", "2026.13", "2027.3", "2027.4"]);
+    assert.equal(inForce("2026-01-01"), "2026.12");
+    assert.equal(inForce("2026-06-03"), "2026.12");
+    assert.equal(inForce("2026-06-04"), "2026.13");
+    assert.equal(inForce("2026-12-31"), "2026.13");
+    assert.equal(inForce("2027-01-01"), "2027.4");
   });
 
   it("carries the prévoyance rules from 1 January 2026", () => {

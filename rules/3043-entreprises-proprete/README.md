@@ -62,3 +62,12 @@ La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financemen
 ## Contribution conventionnelle de formation
 
 La révision 2026.5, à la date d'effet de la version 2026.4, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de branche pour le développement de la formation des entreprises de 11 salariés et plus : 0,5 % de la masse salariale brute (article 5.1.3 de l'accord formation, avenant n° 22 du 13 mars 2025). Le montant mensuel est une provision : 0,5 % du brut du mois (KALITEXT000051695012). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+
+## Prime annuelle (13e mois)
+
+La révision 2026.6 (version 2026.5), à date d'effet identique, ajoute la prime annuelle de l'accord du 3 mars 2015 ([KALITEXT000031099921](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000031099921), article 3 rédigé par l'avenant n° 8 du 5 mars 2025, [KALIARTI000051711590](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000051711590), lu sur Légifrance le 20 décembre 2026) : 18,6405 % de la rémunération minimale mensuelle de l'échelon ASP A après un an d'expérience, 27,8398 % à partir de vingt ans, au prorata du temps de travail. Les règles `treizième mois` la décrivent.
+
+- Elle est versée en novembre, pour les douze mois du 1er décembre au 30 novembre, et au prorata à tout départ.
+- L'expérience dans la branche chez un autre employeur est à saisir comme ancienneté reprise.
+- Les absences qui ne sont pas assimilées à du travail effectif pour les congés payés la réduisent toutes quand elles dépassent 36 jours calendaires, 10 % de l'année. La maladie leur est assimilée depuis 2024 (C. trav. L3141-5).
+- Ne sont pas décrits : l'exclusion de la désinfection et du ramonage, le congé de l'article 4.10.2 et le versement en deux fois.

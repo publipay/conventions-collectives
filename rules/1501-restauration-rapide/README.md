@@ -30,7 +30,7 @@ Les échelons `I.A`, `I.B` et `II.A` (de 11,88 € à 12,22 € de l’heure) so
 
 - Le minimum du niveau V est annuel et s’apprécie sur tous les éléments de salaire (primes, treizième mois, parts variables). Le modèle n’en donne que l’équivalent mensuel, un douzième : l’avenant ne définit pas de conversion mensuelle, c’est donc une approximation.
 - Le régime de prévoyance calcule 0,50 % du salaire brut sur T1 et T2, jusqu'à 8 PMSS, réparti à parts égales entre employeur et salarié, pour tous les salariés ; pour un cadre, la part employeur de T1 est comprise dans le 1,50 % de l'ANI prévoyance, porté par le modèle social standard.
-- Les primes, majorations, la santé, la formation et les autres éléments de la convention ne sont pas modélisés.
+- Les primes autres que la prime annuelle conventionnelle, les majorations, la santé, la formation et les autres éléments de la convention ne sont pas modélisés.
 - Les grilles antérieures à l’avenant n° 72, notamment celle de l’avenant n° 67 du 30 avril 2024, ne sont pas modélisées : la première version couvre les périodes à partir du 1er juin 2025.
 - L’avenant s’applique de plein droit aux adhérents des organisations patronales signataires, et à tous les employeurs du champ depuis son extension (publication de l’arrêté du 7 août 2025).
 
@@ -47,3 +47,12 @@ La révision 2026.7, à la date d'effet de la version 2026.6, ajoute `financemen
 Les révisions 2026.8, 2026.9 et 2027.2 corrigent, à dates d'effet identiques, les versions 2026.5, 2026.7 et 2027.1 : la cotisation de prévoyance de l'article 54 (0,25 % pour l'employeur et 0,25 % pour le salarié sur T1 et T2) porte sur la tranche 2 entière, d'un à huit plafonds de la sécurité sociale, et non plus jusqu'à quatre. L'article, relu sur Légifrance le 13 novembre 2026 ([KALIARTI000054176836](https://www.legifrance.gouv.fr/conv_coll/id/KALIARTI000054176836)), fixe ces taux « sur les salaires bruts » sans définir T1 et T2 ni fixer d'autre limite : la tranche 2 est lue au sens de l'Agirc-Arrco.
 
 Les révisions 2026.10, 2026.11 et 2027.3 corrigent, à dates d'effet identiques, les versions 2026.8, 2026.9 et 2027.2 : la cotisation de l'article 54 est due aussi pour les cadres. L'article n'a qu'un tableau de taux, pour tous les salariés, et rappelle pour les cadres l'ANI prévoyance du 17 novembre 2017 (« 1,50 du T1 affecté en priorité au risque décès »). La part employeur de la branche sur T1 (0,25 %) est lue comme comprise dans ce 1,50 %, que le modèle standard calcule déjà : pour un cadre, l'employeur ne cotise ici que sur T2 ; le salarié cotise sur T1 et T2. Relu sur Légifrance le 13 novembre 2026 ([KALIARTI000054176836](https://www.legifrance.gouv.fr/conv_coll/id/KALIARTI000054176836)).
+
+## Prime annuelle conventionnelle (13e mois)
+
+Les révisions 2025.2, 2026.12, 2026.13 et 2027.4 (versions 2025.1, 2026.10, 2026.11 et 2027.3), à dates d'effet identiques, ajoutent la prime annuelle conventionnelle de l'article 44.1 ([KALIARTI000050088756](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000050088756), lu sur Légifrance le 20 décembre 2026), aux montants de l'avenant n° 68 du 30 avril 2024 ([KALIARTI000050051920](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000050051920), étendu par arrêté du 23 juillet 2024) : 215 € de 1 à 3 ans d'ancienneté, 285 € jusqu'à 5 ans, 365 € jusqu'à 10 ans, 475 € jusqu'à 15 ans, 525 € au-delà, pour un temps plein. Les règles `treizième mois` la décrivent.
+
+- L'article 44.1 consolidé par Légifrance affiche encore le barème de l'avenant n° 65 (275, 355, 465 et 515 €) : celui de l'avenant n° 68, postérieur et étendu, est retenu.
+- Elle est due au salarié inscrit à l'effectif le jour du versement, au plus tard le mois de la clôture de l'exercice ; le versement décrit est en décembre.
+- L'absence injustifiée la réduit à partir du 4e jour, la maladie et le congé sans solde à partir du 11e, les autres congés non rémunérés dès le premier. La grève, la mise à pied et l'accident de trajet, que le texte ne nomme pas, ne la réduisent pas.
+- Elle complète les primes de 13e mois et d'ancienneté d'un montant inférieur ; l'application ne compare que le 13e mois saisi.

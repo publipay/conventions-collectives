@@ -19,7 +19,7 @@ La valeur Publicodes est `commerce de détail horlogerie bijouterie` et les règ
 
 ## Limites
 
-Le modèle ne déduit pas le niveau du poste et ne modélise pas les primes, majorations, ancienneté ou autres dispositions de la convention.
+Le modèle ne déduit pas le niveau du poste et ne modélise pas les primes autres que celle de fin d'année (version 2026.3), majorations, ancienneté ou autres dispositions de la convention.
 
 ## Tests
 
@@ -28,3 +28,11 @@ Le modèle ne déduit pas le niveau du poste et ne modélise pas les primes, maj
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du paritarisme : 0,08 % de la masse salariale brute (article 1er de l'accord du 10 octobre 2018). Le plancher de 60 € et les plafonds par entreprise au-delà de 200 salariés ne sont pas calculés (KALITEXT000038616327). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Prime de fin d'année (13e mois)
+
+La révision 2026.3 (version 2026.2), à dates d'effet identiques, ajoute la prime de fin d'année de l'article 38 ([KALIARTI000019299201](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000019299201), lu sur Légifrance le 20 décembre 2026) : 1/24 des salaires bruts du 1er décembre de l'année précédente au 30 novembre, ou de l'embauche au 31 décembre pour un salarié embauché dans l'année. Les règles `treizième mois` la décrivent.
+
+- Elle suppose huit mois d'activité (121 jours calendaires d'absence au plus, maternité et adoption non comptées) et aucun jour ouvrable d'absence la semaine avant la Saint-Valentin, les deux semaines avant la fête des mères, ces deux jours compris, et en décembre ; pour une embauche dans l'année, en décembre seulement.
+- Y font perdre la prime : la maladie, l'accident du travail ou de trajet, l'absence injustifiée et la mise à pied. Les congés accordés par l'employeur ou ouverts par la loi sont lus comme des absences autorisées.
+- La grève ne la fait pas perdre : l'arrêté d'extension réserve l'article L. 2511-1 du code du travail, et le texte, qui excepte les absences autorisées, ne traite pas toutes les absences de la même façon.

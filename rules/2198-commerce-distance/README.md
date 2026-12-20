@@ -30,3 +30,10 @@ L'accord salarial ne permet pas de calculer automatiquement les primes, majorati
 ## Financement du paritarisme
 
 L'accord du 30 mars 2022 relatif au financement du dialogue social (KALITEXT000046106757), article 2, institue une contribution forfaitaire annuelle entièrement à la charge de l'employeur selon l'effectif : 100 € jusqu'à 10 salariés, 150 € de 11 à 49, 200 € de 50 à 249, 300 € de 250 à 499, 400 € de 500 à 1 000 et 500 € au-delà de 1 000 salariés. Ce montant est dû par l'entreprise, non par salarié et par mois : il n'est pas calculé sur le bulletin et aucune version ne l'ajoute. Lu sur Légifrance le 9 novembre 2026.
+
+## Prime annuelle (13e mois)
+
+La révision 2026.2 (version 2026.1), à dates d'effet identiques, ajoute la prime annuelle de l'article 30 ([KALIARTI000044109591](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000044109591), lu sur Légifrance le 20 décembre 2026) : au moins les deux tiers d'un douzième des salaires bruts des douze derniers mois, l'accident du travail et la maladie professionnelle étant assimilés à du travail effectif. Les règles `treizième mois` la décrivent.
+
+- Les conditions d'attribution et de versement sont fixées dans chaque entreprise : sont décrits le versement en décembre et le salarié présent, sans condition d'ancienneté.
+- Un accord d'entreprise peut prévaloir, même moins favorable (réserve de l'arrêté d'extension du 1er avril 2022).

@@ -1,0 +1,278 @@
+# Convention collective nationale de la restauration rapide du 18 mars 1988 (IDCC 1501,
+# brochure 3245), étendue à la restauration livrée par l'avenant n° 29.
+#
+# Version 2025.1, fusionnée avec modele-social.
+# Une version publiée ne se modifie plus (voir versions.lock.json) : toute évolution ou
+# correction passe par une nouvelle version.
+#
+# Premier document : métadonnées de la version. Second document : règles publicodes, en
+# français comme dans modele-social.
+
+# Date d'entrée en vigueur de cette version.
+# Révision 2025.2 : ajoute à la version 2025.1, à dates d'effet identiques, le 13e mois
+# (Article 44.1 de la convention), décrit par les règles `treizième mois`.
+validFrom: 2025-06-01
+extension: 2025-08-07
+sources:
+  - Avenant n° 72 du 5 juin 2025 relatif aux minima conventionnels (article 2, nouvel article 44
+    « Salaires minima par niveau », avec les taux horaires minima bruts des niveaux I à IV et la
+    rémunération minimale annuelle brute du niveau V), applicable le 1er juin 2025, premier jour
+    du mois de la signature faite avant le 15 (article 5), pour les adhérents des organisations
+    patronales signataires, étendu par arrêté du 31 juillet 2025 (JORF n° 0182 du 7 août 2025,
+    texte n° 162, NOR TSST2520699A). Texte de l'avenant consulté directement (exemplaire publié
+    par le SNARR sur snarr.fr).
+  - Aucun avenant plus récent ne révise ces minima, renégociés chaque année selon l'article 44,
+    d'après Légifrance (liste des textes), Légisocial et les éditions Tissot. Cette version reste
+    donc en vigueur en 2026 (à confirmer sur Légifrance).
+  - >-
+    Article 44.1 de la convention (KALIARTI000050088756) et avenant n° 68 du 30 avril 2024
+    (KALITEXT000050051914, article 2, KALIARTI000050051920, étendu par arrêté du 23 juillet 2024,
+    JORF du 9 août 2024), lu sur Légifrance le 20 décembre 2026 : prime annuelle conventionnelle des
+    salariés ayant un an d'ancienneté continue et inscrits à l'effectif le jour du versement, pour
+    un temps plein : 215 € de 1 à moins de 3 ans, 285 € de 3 à moins de 5 ans, 365 € de 5 à moins de
+    10 ans, 475 € de 10 à moins de 15 ans, 525 € à partir de 15 ans (le barème affiché dans
+    l'article 44.1 consolidé est celui de l'avenant n° 65, antérieur) ; au prorata du temps de
+    travail contractuel ; absences des 12 mois précédents : absence injustifiée au prorata à partir
+    du 4e jour, maladie et congé sans solde à partir du 11e, autres congés non rémunérés, congé
+    parental, création d'entreprise et congé sabbatique dès le premier ; congés légaux et
+    conventionnels, maternité, paternité, adoption, présence parentale, accident du travail dans la
+    limite d'un an ininterrompu et formation sans effet ; hors de l'assiette des congés payés ; elle
+    complète les primes de 13e mois et d'ancienneté d'un montant inférieur. Elle est versée au plus
+    tard le mois de la clôture de l'exercice : le versement décrit est en décembre. L'application ne
+    compare que le 13e mois saisi :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000050051920
+---
+paie . convention collective . restauration rapide:
+  titre: Restauration rapide (IDCC 1501)
+  valeur: convention collective = 'restauration rapide'
+
+paie . convention collective . restauration rapide . niveau:
+  titre: Niveau et échelon de classification
+  description: |
+    Au format « <niveau>.<échelon> » : I.A et I.B, II.A et II.B, III.A à III.C, IV.A à IV.D,
+    puis V.A à V.C. Les niveaux I à III concernent les employés, le niveau IV les agents de
+    maîtrise et le niveau V les cadres.
+  applicable si: convention collective = 'restauration rapide'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . restauration rapide . taux horaire minimum:
+  titre: Taux horaire minimum brut des niveaux I à IV
+  description: |
+    Taux horaire minimum garanti de l'échelon. Vaut 0 €/heure pour le niveau V, dont le
+    minimum est annuel (voir « rémunération minimale annuelle »), et pour un niveau absent
+    de la grille (voir « niveau hors grille »).
+  applicable si: convention collective = 'restauration rapide'
+  unité: €/heure
+  variations:
+    - si: niveau = 'I.A'
+      alors: 11.88 €/heure
+    - si: niveau = 'I.B'
+      alors: 11.90 €/heure
+    - si: niveau = 'II.A'
+      alors: 12.22 €/heure
+    - si: niveau = 'II.B'
+      alors: 12.45 €/heure
+    - si: niveau = 'III.A'
+      alors: 12.82 €/heure
+    - si: niveau = 'III.B'
+      alors: 12.93 €/heure
+    - si: niveau = 'III.C'
+      alors: 13.98 €/heure
+    - si: niveau = 'IV.A'
+      alors: 15.01 €/heure
+    - si: niveau = 'IV.B'
+      alors: 15.43 €/heure
+    - si: niveau = 'IV.C'
+      alors: 16.05 €/heure
+    - si: niveau = 'IV.D'
+      alors: 17.34 €/heure
+    - sinon: 0 €/heure
+
+paie . convention collective . restauration rapide . rémunération minimale annuelle:
+  titre: Rémunération minimale annuelle brute du niveau V
+  description: |
+    Rémunération minimale annuelle brute des cadres, tous éléments de salaire confondus, à
+    temps complet. Vaut 0 €/an pour les niveaux I à IV, dont le minimum est horaire, et pour
+    un niveau absent de la grille (voir « niveau hors grille »).
+  applicable si: convention collective = 'restauration rapide'
+  unité: €/an
+  variations:
+    - si: niveau = 'V.A'
+      alors: 44645.78 €/an
+    - si: niveau = 'V.B'
+      alors: 46032.71 €/an
+    - si: niveau = 'V.C'
+      alors: 72408.11 €/an
+    - sinon: 0 €/an
+
+paie . convention collective . restauration rapide . salaire minimum conventionnel:
+  titre: Salaire minimum conventionnel mensuel
+  description: |
+    Pour les niveaux I à IV, le taux horaire minimum appliqué aux heures du contrat hors
+    heures supplémentaires (151,67 heures pour un temps plein), comme le SMIC. Pour le
+    niveau V, un douzième de la rémunération minimale annuelle, proratisé pour un temps
+    partiel. Le minimum annuel s'apprécie sur l'ensemble des éléments de salaire : la règle
+    n'en donne que l'équivalent mensuel. Vaut 0 €/mois pour un niveau absent de la grille.
+  applicable si: convention collective = 'restauration rapide'
+  unité: €/mois
+  somme:
+    - produit:
+        - taux horaire minimum
+        - contrat . temps de travail
+    - produit:
+        - rémunération minimale annuelle
+        - contrat . temps de travail . quotité
+
+paie . convention collective . restauration rapide . niveau hors grille:
+  titre: Niveau absent de la grille
+  description: Le niveau ou l'échelon n'existe pas dans la grille des salaires minima.
+  applicable si: convention collective = 'restauration rapide'
+  # « est non applicable » ne teste pas l'absence de valeur et dépend de l'ordre
+  # d'évaluation : les deux grilles valent 0 pour un niveau inconnu.
+  valeur:
+    toutes ces conditions:
+      - taux horaire minimum = 0 €/heure
+      - rémunération minimale annuelle = 0 €/an
+
+paie . convention collective . restauration rapide . treizième mois:
+  titre: Prime annuelle conventionnelle
+  description: |
+    Article 44.1 : un montant selon l'ancienneté, au prorata du temps de travail contractuel, pour un
+    salarié ayant un an d'ancienneté et présent le jour du versement ; certaines absences le réduisent.
+    L'application de paie renseigne l'ancienneté, le motif du départ et chaque jour d'absence de
+    l'année, et calcule le montant.
+  applicable si: convention collective = 'restauration rapide'
+  valeur: oui
+
+paie . convention collective . restauration rapide . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . restauration rapide . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . restauration rapide . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . restauration rapide . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . restauration rapide . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . restauration rapide . treizième mois . éligible:
+  titre: Droit au 13e mois
+  toutes ces conditions:
+    - ancienneté >= 12 mois
+    - motif de départ = 'aucun'
+
+paie . convention collective . restauration rapide . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« barème de la convention » : le montant selon l'ancienneté, au temps de travail de chaque jour de l'année."
+  valeur: "'barème de la convention'"
+
+paie . convention collective . restauration rapide . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: non
+
+paie . convention collective . restauration rapide . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: non
+
+paie . convention collective . restauration rapide . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  description: Absence injustifiée à partir du 4e jour, maladie et congé sans solde à partir du 11e, continus ou non.
+  variations:
+    - si: motif d'absence = 'absence injustifiée'
+      alors:
+        variations:
+          - si: rang du jour d'absence <= 3 jours
+            alors: 100%
+          - sinon: 0%
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'maladie'
+          - motif d'absence = 'congé sans solde'
+      alors:
+        variations:
+          - si: rang du jour d'absence <= 10 jours
+            alors: 100%
+          - sinon: 0%
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'congé parental'
+          - motif d'absence = 'création d’entreprise'
+          - motif d'absence = 'congé sabbatique'
+          - motif d'absence = 'proche aidant'
+          - motif d'absence = 'solidarité familiale'
+          - motif d'absence = 'enfant malade'
+      alors: 0%
+    - si:
+        toutes ces conditions:
+          - motif d'absence = 'accident du travail'
+          - rang du jour dans l'absence > 365 jours
+      alors: 0%
+    - sinon: 100%
+
+paie . convention collective . restauration rapide . treizième mois . montant à temps plein:
+  titre: Montant de la prime pour un temps plein
+  unité: €/mois
+  variations:
+    - si: ancienneté >= 180 mois
+      alors: 525 €/mois
+    - si: ancienneté >= 120 mois
+      alors: 475 €/mois
+    - si: ancienneté >= 60 mois
+      alors: 365 €/mois
+    - si: ancienneté >= 36 mois
+      alors: 285 €/mois
+    - sinon: 215 €/mois
+
+paie . convention collective . restauration rapide . treizième mois . rang du jour d'absence:
+  titre: Rang du jour parmi les absences de même motif de la période de référence
+  description: Jours calendaires, celui-ci compris.
+  unité: jours
+  par défaut: 1 jour
+
+paie . convention collective . restauration rapide . treizième mois . rang du jour dans l'absence:
+  titre: Rang du jour dans son absence
+  description: Jours calendaires, celui-ci compris, pour un délai de carence.
+  unité: jours
+  par défaut: 1 jour

@@ -28,3 +28,10 @@ Le modèle ne déduit pas le niveau à partir de l'emploi. Les niveaux absents d
 La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,45 % de la masse salariale sous 11 salariés, 0,40 % à partir de 11 (avenant n° 31 du 17 décembre 2020). Le montant mensuel est une provision sur le brut du mois (KALITEXT000043793148). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
 
 La révision 2026.5 corrige la 2026.4, à dates d'effet identiques : la cotisation de prévoyance porte sur la tranche 2 entière, d'un à huit plafonds de la sécurité sociale, et non plus jusqu'à quatre. L'accord n° 41 du 30 août 2023, relu sur Légifrance le 13 novembre 2026 ([KALITEXT000048558715](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000048558715)), donne les taux par « Tranche 1 » et « Tranche 2 » et limite le salaire de référence « à la tranche 2 », sans définir ces tranches : la tranche 2 est lue au sens de l'Agirc-Arrco.
+
+## Gratification de fin d'année (13e mois)
+
+La révision 2026.6 (version 2026.5), à dates d'effet identiques, ajoute la gratification de l'article 21 ([KALIARTI000038395090](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000038395090), lu sur Légifrance le 20 décembre 2026) : 17,5 % de la rémunération de base brute mensuelle, en moyenne sur l'année, après six mois d'ancienneté. Les règles `treizième mois` la décrivent.
+
+- Elle est au prorata du temps de présence effective, au sens de l'article 16.1 : la maladie y compte trois mois après un an de présence, l'accident du travail un an.
+- Le texte ne prévoit rien au départ : elle n'est due qu'au salarié présent au versement, décrit en décembre.

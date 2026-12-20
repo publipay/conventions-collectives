@@ -57,6 +57,17 @@ async function thirteenthMonth(agreement: string, version: string, value: string
 }
 
 const AGREEMENTS = [
+  ["0843-boulangerie-patisserie-artisanale", "2026.7", "boulangerie-pâtisserie artisanale", "2026-02-01", undefined, ["brut", true, true]],
+  ["1487-commerce-detail-horlogerie-bijouterie", "2026.3", "commerce de détail horlogerie bijouterie", "2026-01-01", "2026-02-24", ["brut", true, true]],
+  ["1501-restauration-rapide", "2025.2", "restauration rapide", "2025-06-01", "2025-08-07", ["barème de la convention", false, false]],
+  ["1501-restauration-rapide", "2026.12", "restauration rapide", "2026-01-01", "2026-06-03", ["barème de la convention", false, false]],
+  ["1501-restauration-rapide", "2026.13", "restauration rapide", "2026-06-04", undefined, ["barème de la convention", false, false]],
+  ["1501-restauration-rapide", "2027.4", "restauration rapide", "2027-01-01", undefined, ["barème de la convention", false, false]],
+  ["1909-organismes-tourisme", "2026.6", "organismes de tourisme", "2026-01-01", "2026-04-17", ["année", false, false]],
+  ["2198-commerce-distance", "2026.2", "commerce à distance", "2026-04-01", "2026-05-10", ["brut", true, true]],
+  ["3043-entreprises-proprete", "2026.6", "propreté", "2026-04-01", undefined, ["minimum de la convention", false, false]],
+  ["3254-boucherie-poissonnerie", "2026.5", "boucherie poissonnerie", "2026-06-01", undefined, ["brut", true, true]],
+  ["3254-boucherie-poissonnerie", "2026.6", "boucherie poissonnerie", "2026-10-01", undefined, ["brut", true, true]],
   ["0112-industrie-laitiere", "2026.3", "industrie laitière", "2026-02-01", "2026-05-10", ["minimum de la convention", false, false]],
   ["0493-vins-cidres-spiritueux", "2026.3", "vins cidres spiritueux", "2026-02-01", "2026-06-01", ["minimum de la convention", false, false]],
   ["0493-vins-cidres-spiritueux", "2026.4", "vins cidres spiritueux", "2026-07-01", "2026-10-01", ["minimum de la convention", false, false]],
@@ -703,5 +714,126 @@ describe("1534: article 43", async () => {
     const off = (reason: string, days: number, year = days) =>
       rules.counted(reason, 0, true, { "jours d'absence décomptés": `${days} jours`, "jours d'absence de l'année": `${year} jours` });
     assert.deepEqual([off("maladie", 61), off("maladie", 62), off("maternité", 0, 112), off("accident du travail", 0, 364), off("accident du travail", 0, 365)], [100, 0, 100, 100, 0]);
+  });
+});
+
+describe("843: article 42", async () => {
+  const rules = await thirteenthMonth("0843-boulangerie-patisserie-artisanale", "2026.7", "boulangerie-pâtisserie artisanale");
+  it("is 4.75 % of the gross in 2026, 5 % from 2027", () => {
+    assert.deepEqual([rules.read("taux", { date: "01/12/2026" }), rules.read("taux", { date: "01/12/2027" })], [4.75, 5]);
+  });
+  it("needs a year, and is for a retirement or an economic dismissal at a departure", () => {
+    assert.ok(!rules.eligible({ months: 11 }));
+    const leaving = ["aucun", "licenciement économique", "départ volontaire à la retraite", "mise à la retraite", "licenciement", "démission", "rupture conventionnelle"];
+    assert.deepEqual(leaving.map((reason) => rules.eligible({ months: 12, leaving: reason })), [true, true, true, true, false, false, false]);
+  });
+});
+
+describe("1487: article 38", async () => {
+  const value = "commerce de détail horlogerie bijouterie";
+  const rules = await thirteenthMonth("1487-commerce-detail-horlogerie-bijouterie", "2026.3", value);
+  const inputs = (values: Record<string, string>) => ({
+    extra: Object.fromEntries(Object.entries(values).map(([name, input]) => [`paie . convention collective . ${value} . treizième mois . ${name}`, input])),
+  });
+  it("is 1/24 of the gross from December to November, or of the year of the hire", () => {
+    assert.equal(Number((rules.read("taux") as number).toFixed(4)), 4.1667);
+    assert.equal(rules.read("période de référence"), "décembre à novembre");
+    assert.equal(rules.read("période de référence", inputs({ "embauche en cours d'année": "oui" })), "année");
+  });
+  it("needs eight months of activity, or December for a hire in the year", () => {
+    const absent = (days: number) => inputs({ "jours d'absence décomptés": `${days} jours` });
+    assert.deepEqual([rules.eligible(absent(121)), rules.eligible(absent(122))], [true, false]);
+    const hired = { "embauche en cours d'année": "oui", "jours d'absence décomptés": "200 jours" };
+    assert.deepEqual([rules.eligible({ months: 1, ...inputs(hired) }), rules.eligible({ months: 0, ...inputs(hired) })], [true, false]);
+    assert.ok(!rules.eligible({ leaving: "démission" }));
+    assert.ok(!rules.eligible(inputs({ "jours d'absence excluant la prime": "1 jour" })));
+  });
+  it("is lost for a day of absence that is not authorised in the busy periods", () => {
+    const loses = (reason: string, values: Record<string, string>) => rules.read("absence excluant la prime", inputs({ "motif d'absence": `'${reason}'`, ...values }));
+    const valentine = (days: number) => loses("maladie", { "jours jusqu'à la Saint-Valentin": `${days} jours` });
+    assert.deepEqual([valentine(8), valentine(7), valentine(0), valentine(-1)], [false, true, true, false]);
+    const mothers = (days: number) => loses("maladie", { "jours jusqu'à la fête des mères": `${days} jours` });
+    assert.deepEqual([mothers(15), mothers(14), mothers(0), mothers(-1)], [false, true, true, false]);
+    const december = { "mois du jour d'absence": "12" };
+    for (const reason of ["maladie", "accident du travail", "absence injustifiée", "mise à pied"]) assert.equal(loses(reason, december), true, reason);
+    for (const reason of ["maternité", "adoption", "paternité", "deuil", "congé sans solde", "grève"]) assert.equal(loses(reason, december), false, reason);
+    assert.equal(loses("maladie", { "embauche en cours d'année": "oui", "jours jusqu'à la Saint-Valentin": "0 jours" }), false);
+  });
+});
+
+describe("1501: article 44.1 and avenant n° 68", async () => {
+  for (const version of ["2025.2", "2026.12", "2026.13", "2027.4"]) {
+    const rules = await thirteenthMonth("1501-restauration-rapide", version, "restauration rapide");
+    it(`${version} has the amounts of the avenant n° 68 by seniority`, () => {
+      const amount = (months: number) => rules.read("montant à temps plein", { months });
+      assert.deepEqual([12, 35, 36, 59, 60, 119, 120, 179, 180].map(amount), [215, 215, 285, 285, 365, 365, 475, 475, 525]);
+      assert.deepEqual([rules.eligible({ months: 11 }), rules.eligible({ months: 12 }), rules.eligible({ leaving: "démission" })], [false, true, false]);
+    });
+  }
+  const rules = await thirteenthMonth("1501-restauration-rapide", "2026.13", "restauration rapide");
+  it("leaves out the absences the text lists, beyond their first days", () => {
+    const off = (reason: string, rank: number) => rules.counted(reason, 0, true, { "rang du jour d'absence": `${rank} jours` });
+    assert.deepEqual([off("absence injustifiée", 3), off("absence injustifiée", 4)], [100, 0]);
+    assert.deepEqual([off("maladie", 10), off("maladie", 11), off("congé sans solde", 10), off("congé sans solde", 11)], [100, 0, 100, 0]);
+    for (const reason of ["congé parental", "création d’entreprise", "congé sabbatique", "enfant malade"]) assert.equal(off(reason, 1), 0, reason);
+    for (const reason of ["maternité", "paternité", "adoption", "présence parentale", "grève"]) assert.equal(off(reason, 100), 100, reason);
+    const accident = (rank: number) => rules.counted("accident du travail", 0, true, { "rang du jour dans l'absence": `${rank} jours` });
+    assert.deepEqual([accident(365), accident(366)], [100, 0]);
+  });
+});
+
+describe("1909: articles 21 and 16.1", async () => {
+  const rules = await thirteenthMonth("1909-organismes-tourisme", "2026.6", "organismes de tourisme");
+  it("is 17.5 % of the average salary after six months, for an employee present", () => {
+    assert.equal(rules.read("taux"), 17.5);
+    assert.deepEqual([rules.eligible({ months: 5 }), rules.eligible({ months: 6 }), rules.eligible({ leaving: "démission" })], [false, true, false]);
+  });
+  it("counts three months of sick leave after a year of presence", () => {
+    const sick = (months: number, rank: number) => rules.counted("maladie", 0, true, dayOf(months, rank));
+    assert.deepEqual([sick(11, 1), sick(12, 91), sick(12, 92)], [0, 100, 0]);
+    assert.deepEqual([rules.counted("maternité", 0, true), rules.counted("congé sans solde"), rules.counted("accident du travail", 0, true, dayOf(0, 1, 366))], [100, 0, 0]);
+  });
+});
+
+describe("2198: article 30", async () => {
+  const rules = await thirteenthMonth("2198-commerce-distance", "2026.2", "commerce à distance");
+  it("is two thirds of a twelfth, for an employee present", () => {
+    assert.equal(Number((rules.read("taux") as number).toFixed(4)), 5.5556);
+    assert.deepEqual([rules.eligible({ months: 0 }), rules.eligible({ leaving: "licenciement" })], [true, false]);
+  });
+  it("counts a work accident as work, another absence for what is paid", () => {
+    assert.deepEqual([rules.counted("accident du travail", 66.67, true), rules.counted("maladie", 66.67, true), rules.counted("congé sans solde")], [100, 66.67, 0]);
+  });
+});
+
+describe("3043: accord du 3 mars 2015", async () => {
+  const value = "propreté";
+  const rules = await thirteenthMonth("3043-entreprises-proprete", "2026.6", value);
+  it("is a percentage of the minimum of ASP A for every classification, paid in November", () => {
+    for (const niveau of ["ASP-B", "AQS1-A", "CA3"]) assert.equal(Number((rules.read(FULL_TIME, classified(value, { niveau })) as number).toFixed(2)), 1898.91);
+    assert.deepEqual([239, 240].map((months) => Number((rules.read("taux", { months }) as number).toFixed(4))), [18.6405, 27.8398]);
+    assert.deepEqual([rules.read("mois de versement"), rules.read("période de référence")], ["novembre", "décembre à novembre"]);
+    assert.deepEqual([rules.eligible({ months: 11 }), rules.eligible({ months: 12, leaving: "démission" })], [false, true]);
+  });
+  it("is whole up to 10 % of the twelve months, and for effective work", () => {
+    const off = (assimilated: boolean, days: number) => rules.counted("congé sans solde", 0, assimilated, { "jours d'absence décomptés": `${days} jours` });
+    assert.deepEqual([off(false, 36), off(false, 37), off(true, 200)], [100, 0, 100]);
+  });
+});
+
+describe("3254: article 72", async () => {
+  const value = "boucherie poissonnerie";
+  for (const version of ["2026.5", "2026.6"]) {
+    const rules = await thirteenthMonth("3254-boucherie-poissonnerie", version, value);
+    it(`${version} is 2 % of the gross for the butchers, at any departure`, () => {
+      const butcher = classified(value, { niveau: "I-A" });
+      assert.equal(rules.read("taux", butcher), 2);
+      assert.ok(rules.eligible({ months: 0, leaving: "démission", ...butcher }));
+      assert.deepEqual([rules.read("période de référence", butcher), rules.read("période de référence", { leaving: "démission", ...butcher })], ["décembre à novembre", "décembre au départ"]);
+    });
+  }
+  it("is not for the fishmongers, classified by a coefficient", async () => {
+    const rules = await thirteenthMonth("3254-boucherie-poissonnerie", "2026.6", value);
+    assert.ok(!rules.eligible({ extra: { [`paie . convention collective . ${value} . coefficient`]: "130" } }));
   });
 });
