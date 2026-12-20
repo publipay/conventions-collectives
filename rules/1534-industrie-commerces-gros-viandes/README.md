@@ -29,3 +29,10 @@ Les positions `I.1` à `I.3` (de 1 835 € à 1 859 €) sont inférieures au SM
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : les contributions annuelles des employeurs de 0,1 % des rémunérations soumises à cotisations pour le financement du paritarisme et 0,01 % pour la politique emploi-formation de la CPNEFP, soit 0,11 % (article 4 de l'accord du 10 février 2021, KALITEXT000043925608, étendu par arrêté du 17 septembre 2021). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Prime de fin d'année (13e mois)
+
+La révision 2026.3 (version 2026.2), à dates d'effet identiques, ajoute la prime de fin d'année de l'article 43 ([KALIARTI000044406143](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000044406143), lu sur Légifrance le 20 décembre 2026) : le salaire de base mensuel minimum du niveau et de l'échelon après un an d'ancienneté, au prorata à temps partiel et à tout départ. Les règles `treizième mois` décrivent le droit, la base et les absences ; l'application de paie calcule le montant.
+
+- Jusqu'à deux mois d'absence dans l'année civile, soit 61 jours calendaires, elle est entière ; au-delà, elle est calculée au prorata de toutes ces absences. L'accident du travail, la maladie professionnelle, la maternité et la paternité ne sont pas décomptés ; l'adoption et l'accident de trajet, que le texte ne nomme pas, le sont.
+- Elle n'est pas due quand le contrat est suspendu toute l'année civile.

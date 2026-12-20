@@ -6,7 +6,7 @@ Les fichiers 2026.1 et [2026.2](0493-vins-cidres-spiritueux.2026.2.publicodes) e
 
 La version `2026.2` remplace `2026.1` (même grille) : `2026.1` citait un « accord du 10 décembre 2025 » (KALITEXT000053863733, sans contenu sur Légifrance) et un arrêté d'extension d'une autre convention ; `2026.2` cite les bons textes et déclare l'extension (`extension: 2026-06-01`).
 
-**Non modélisé** : l'avenant n° 32 du 3 juillet 2026 relatif aux salaires minima conventionnels, étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026). Il est publié au BOCC n° 2026/32, qui n'était pas en ligne au 18 octobre 2026 : sa grille sera ajoutée dans une nouvelle version dès qu'elle pourra être lue.
+La version [2026.4](0493-vins-cidres-spiritueux.2026.4.publicodes) reprend la grille de l'**avenant n° 32 du 3 juillet 2026** ([KALITEXT000055051016](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051016), lu sur Légifrance le 20 décembre 2026), de 1 888 € (1A) à 5 067 € (10A), soit 44 € de plus à chaque position. Elle lie les membres des organisations signataires dès le 1er juillet 2026 et les autres entreprises à partir du 1er octobre 2026 (arrêté du 22 septembre 2026, JORF du 30 septembre 2026 ; article 3).
 
 La valeur Publicodes est `vins cidres spiritueux` ; les règles sont sous `paie . convention collective . vins cidres spiritueux`.
 
@@ -19,6 +19,13 @@ La valeur Publicodes est `vins cidres spiritueux` ; les règles sont sous `paie 
 
 ## Limites
 
-- Seuls les salaires minima mensuels de l'accord 2026 sont modélisés. Les primes, indemnités, classifications détaillées, frais et autres dispositions de la convention ne le sont pas.
+- Seuls les salaires minima mensuels de l'accord 2026 sont modélisés. Hors gratification annuelle (versions 2026.3 et 2026.4), les primes, indemnités, classifications détaillées, frais et autres dispositions de la convention ne le sont pas.
 - La grille est applicable à compter du 1er février 2026 aux membres des organisations signataires, et du 1er juin 2026 aux autres entreprises. Les situations antérieures ne sont pas couvertes.
 - Les montants sont ceux du barème officiel, en euros mensuels pour un temps complet.
+
+## Gratification (13e mois)
+
+La révision 2026.3 (version 2026.2), à dates d'effet identiques, et la version 2026.4 ajoutent la gratification de l'article III.3 ([KALIARTI000047585982](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000047585982), lu sur Légifrance le 20 décembre 2026) : le salaire minimum conventionnel de la position en vigueur au versement, au moins celui de la position 1B, après un an de présence continue ; au prorata du temps de travail effectif de l'année, les périodes assimilées pour les congés payés comprises, et à tout départ. Les règles `treizième mois` décrivent le droit, la base et les absences ; l'application de paie calcule le montant.
+
+- Elle n'est pas due dans une entreprise dont les avantages similaires (prime de vacances, de fin d'année, 13e mois) sont supérieurs dans leur ensemble, et les complète sinon : l'application ne compare que le 13e mois saisi.
+- Le versement est décrit en décembre, le texte ne fixant pas de date.

@@ -15,7 +15,7 @@ La valeur Publicodes est `manutention ferroviaire` ; les règles sont sous `paie
 
 ## Limites
 
-- Seuls les minima de salaire sont modélisés : primes, majorations, maintien de salaire, indemnités de rupture, santé et prévoyance ne le sont pas.
+- Seuls les minima de salaire et la prime de fin d'année (versions 2026.4 et 2026.5) sont modélisés : autres primes, majorations, maintien de salaire, indemnités de rupture, santé et prévoyance ne le sont pas.
 - Le SMIC reste un plancher à appliquer par le moteur de paie lorsque le minimum conventionnel lui est inférieur.
 
 ## Sources
@@ -31,3 +31,11 @@ La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financemen
 ## Version 2026.3
 
 `2026.3`, applicable au **1er novembre 2026**, reprend les grilles de l'accord du 29 juillet 2026 ([KALITEXT000055057226](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055057226)), revalorisées de 1,40 % : taux horaires des ouvriers de 12,31 € (coefficient 156) à 13,53 € (196), convertis en minima mensuels pour 151,67 heures ; employés de chantiers de 1 866,39 € à 2 087,01 € ; agents de maîtrise et cadres par ancienneté, avec la même lecture des tranches que la version 2026.1. L'accord s'applique au premier jour du mois suivant la publication de son arrêté d'extension, du 8 octobre 2026 (JORF du 15 octobre 2026) : la version lie tous les employeurs dès le 1er novembre 2026, sans `extension`. Les primes et indemnités de son article 2 ne sont pas modélisées. Elle garde la contribution mutualisée aux frais du paritarisme de la révision 2026.2. Texte lu par l'API Légifrance le 26 novembre 2026.
+
+## Prime de fin d'année (13e mois)
+
+Les révisions 2026.4 (version 2026.2) et 2026.5 (version 2026.3), à dates d'effet identiques, ajoutent la prime de fin d'année de l'article 46 ([KALIARTI000045807500](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000045807500), lu sur Légifrance le 20 décembre 2026) : le salaire mensuel de base de la grille en vigueur au 1er décembre, pour un salarié présent le 31 décembre ayant un an d'ancienneté. Les règles `treizième mois` décrivent le droit, la base et les absences ; l'application de paie calcule le montant.
+
+- Au départ, elle est due au prorata pour un licenciement, une démission ou une retraite, que l'article nomme ; une rupture conventionnelle ou un autre départ n'y ouvre pas droit.
+- Jusqu'à 30 jours calendaires d'absence dans l'année, elle est entière ; au-delà, toutes les absences la réduisent, hors accident du travail ou de trajet et maladie professionnelle. La maternité n'est pas exceptée par le texte.
+- Ne sont pas décrits : l'ancienneté sur le chantier (article 12), à saisir comme ancienneté reprise, et la prime de vacances (article 47).

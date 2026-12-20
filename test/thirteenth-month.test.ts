@@ -37,6 +37,10 @@ async function thirteenthMonth(agreement: string, version: string, value: string
   return {
     version: found,
     read,
+    minimum: (query: Query = {}) => {
+      set(query);
+      return engine.evaluate(`paie . convention collective . ${value} . salaire minimum conventionnel`).nodeValue;
+    },
     eligible: (query: Query = {}) => read("éligible", query) === true,
     /** The share of a day of absence counted, in percent, for a reason and the share of the salary kept. */
     counted: (reason: string, kept = 0, assimilated = false, day: Record<string, string> = {}) =>
@@ -53,6 +57,14 @@ async function thirteenthMonth(agreement: string, version: string, value: string
 }
 
 const AGREEMENTS = [
+  ["0112-industrie-laitiere", "2026.3", "industrie laitière", "2026-02-01", "2026-05-10", ["minimum de la convention", false, false]],
+  ["0493-vins-cidres-spiritueux", "2026.3", "vins cidres spiritueux", "2026-02-01", "2026-06-01", ["minimum de la convention", false, false]],
+  ["0493-vins-cidres-spiritueux", "2026.4", "vins cidres spiritueux", "2026-07-01", "2026-10-01", ["minimum de la convention", false, false]],
+  ["0538-manutention-ferroviaire", "2026.4", "manutention ferroviaire", "2026-03-01", undefined, ["minimum de la convention", false, false]],
+  ["0538-manutention-ferroviaire", "2026.5", "manutention ferroviaire", "2026-11-01", undefined, ["minimum de la convention", false, false]],
+  ["1405-expedition-exportation-fruits-legumes", "2026.4", "expédition exportation fruits légumes", "2026-04-01", "2026-05-29", ["minimum de la convention", false, false]],
+  ["1405-expedition-exportation-fruits-legumes", "2026.5", "expédition exportation fruits légumes", "2026-10-01", "2026-12-19", ["minimum de la convention", false, false]],
+  ["1534-industrie-commerces-gros-viandes", "2026.3", "industrie et commerces en gros des viandes", "2026-02-01", "2026-06-06", ["minimum de la convention", false, false]],
   ["0915-societes-expertises-evaluations", "2026.3", "sociétés d'expertises et d'évaluations", "2026-05-29", undefined, ["année", false, true]],
   ["0275-transport-aerien-personnel-sol", "2025.5", "transport aérien personnel au sol", "2025-11-01", "2025-06-29", ["dernier mois", false, true]],
   ["1316-tourisme-social-familial", "2026.4", "tourisme social et familial", "2026-01-01", "2026-02-24", ["dernier mois", false, true]],
@@ -574,5 +586,122 @@ describe("3242: article 5.7", async () => {
     assert.ok(extended);
     assert.equal(extended.extension, "2025-11-01");
     assert.ok(!COMPILED_VERSIONS["3242-presse-regions"]!.some(({ version }) => version === "2023.6"));
+  });
+});
+
+/** The classification of an agreement whose 13th month is its minimum salary. */
+const classified = (value: string, levels: Record<string, string>) => ({
+  extra: Object.fromEntries(Object.entries(levels).map(([rule, level]) => [`paie . convention collective . ${value} . ${rule}`, `'${level}'`])),
+});
+const FULL_TIME = "salaire minimum à temps plein";
+
+describe("112: article 6.7", async () => {
+  const value = "industrie laitière";
+  const rules = await thirteenthMonth("0112-industrie-laitiere", "2026.3", value);
+  it("is the minimum of the level and step after a year, at any departure", () => {
+    assert.ok(!rules.eligible({ months: 11 }));
+    assert.ok(rules.eligible({ months: 12, leaving: "démission" }));
+    assert.equal(rules.read(FULL_TIME, classified(value, { niveau: "7.2" })), 2235.92);
+  });
+  it("counts the absences assimilated for the paid leave", () => {
+    assert.deepEqual([rules.counted("maladie", 0, true), rules.counted("congé sans solde", 0, false)], [100, 0]);
+  });
+});
+
+describe("493: article III.3", async () => {
+  const value = "vins cidres spiritueux";
+  const july = await thirteenthMonth("0493-vins-cidres-spiritueux", "2026.4", value);
+  const february = await thirteenthMonth("0493-vins-cidres-spiritueux", "2026.3", value);
+  it("is the minimum of the position, at least the one of 1B", () => {
+    const minimum = (rules: typeof july, position: string) => rules.read(FULL_TIME, classified(value, { position }));
+    assert.deepEqual(["1A", "1B", "1C", "10A"].map((position) => minimum(july, position)), [1923, 1923, 1957, 5067]);
+    assert.deepEqual(["1A", "1B", "1C", "10A"].map((position) => minimum(february, position)), [1879, 1879, 1913, 5023]);
+  });
+  it("has the grid of the avenant n° 32, 44 € above the avenant n° 31 at every position", () => {
+    const grid = { "1A": 1888, "1B": 1923, "1C": 1957, "2A": 1967, "2B": 1998, "2C": 2030, "3A": 2040, "3B": 2070, "3C": 2101, "4A": 2143, "4B": 2195, "5A": 2277, "5B": 2359, "5C": 2442, "6A": 2577, "6B": 2732, "7A": 2711, "8A": 2918, "9A": 3331, "9B": 4189, "10A": 5067 };
+    const monthly = (rules: typeof july, position: string) => rules.minimum(classified(value, { position }));
+    for (const [position, expected] of Object.entries(grid)) {
+      assert.equal(monthly(july, position), expected, position);
+      assert.equal(monthly(february, position), expected - 44, position);
+    }
+  });
+  it("needs a year of presence, at any departure", () => {
+    assert.ok(!july.eligible({ months: 11 }));
+    assert.ok(july.eligible({ months: 12, leaving: "rupture conventionnelle" }));
+  });
+});
+
+describe("538: article 46", async () => {
+  const value = "manutention ferroviaire";
+  const rules = await thirteenthMonth("0538-manutention-ferroviaire", "2026.5", value);
+  it("is the base salary of the grid in force on 1 December", async () => {
+    const spring = await thirteenthMonth("0538-manutention-ferroviaire", "2026.4", value);
+    const level = classified(value, { classification: "ouvrier 156" });
+    // 12.31 € an hour from 1 November 2026, 12.14 € before, for 151.67 hours.
+    assert.deepEqual([rules.read(FULL_TIME, level), spring.read(FULL_TIME, level)], [1867.06, 1841.27]);
+  });
+  it("is for a dismissal, a resignation or a retirement, after a year", () => {
+    assert.ok(!rules.eligible({ months: 11 }));
+    for (const leaving of ["aucun", "licenciement", "démission", "départ volontaire à la retraite"]) assert.ok(rules.eligible({ months: 12, leaving }), leaving);
+    for (const leaving of ["rupture conventionnelle", "autre"]) assert.ok(!rules.eligible({ leaving }), leaving);
+  });
+  it("is whole up to 30 days of absence, but for the work accidents", () => {
+    const off = (reason: string, days: number) => rules.counted(reason, 0, true, { "jours d'absence décomptés": `${days} jours` });
+    assert.deepEqual([off("maladie", 30), off("maladie", 31), off("maternité", 31), off("accident du travail", 200)], [100, 0, 0, 100]);
+    const listed = (reason: string) => rules.read("absence décomptée", { extra: { [`paie . convention collective . ${value} . treizième mois . motif d'absence`]: `'${reason}'` } });
+    assert.deepEqual([listed("maladie"), listed("congé sans solde"), listed("accident du travail"), listed("accident de trajet")], [true, true, false, false]);
+  });
+});
+
+describe("1405: accord du 14 septembre 2023", async () => {
+  const value = "expédition exportation fruits légumes";
+  const rules = await thirteenthMonth("1405-expedition-exportation-fruits-legumes", "2026.5", value);
+  const main = { secteur: "fruits et légumes", niveau: "ouvrier/employé III" };
+  it("needs three years, and leaves out the annex of the ready-to-eat vegetables", () => {
+    assert.ok(!rules.eligible({ months: 35, ...classified(value, main) }));
+    assert.ok(rules.eligible({ months: 36, leaving: "démission", ...classified(value, main) }));
+    assert.ok(!rules.eligible(classified(value, { secteur: "légumes frais prêt à l’emploi", niveau: "III.1" })));
+  });
+  it("is phased in over four years, its least amount too", () => {
+    for (const [year, rate, least] of [[2025, 25, 62.5], [2026, 50, 125], [2027, 75, 187.5], [2028, 100, 250]] as const) {
+      const query = { date: `01/12/${year}`, ...classified(value, main) };
+      assert.equal(rules.read("taux", query), rate);
+      assert.equal(rules.read("montant minimal", query), least);
+    }
+  });
+  it("takes the grids of 1 October 2026", () => {
+    assert.equal(rules.read(FULL_TIME, classified(value, main)), 1920.23);
+    const annex = (niveau: string) => rules.read(FULL_TIME, classified(value, { secteur: "légumes frais prêt à l’emploi", niveau }));
+    assert.deepEqual([annex("I.1"), annex("VII.3"), annex("XI.2")], [1872.33, 2372.8, 3180.25]);
+    for (const [niveau, expected] of [
+      ["ouvrier/employé I", 1867.02],
+      ["ouvrier/employé I bis", 1891.54],
+      ["ouvrier/employé II", 1906.81],
+      ["ouvrier/employé IV", 1972.47],
+      ["ouvrier/employé V", 1990.5],
+      ["technicien/AM I", 2244.4],
+      ["technicien/AM II", 2418.26],
+      ["cadre I", 3483.72],
+      ["cadre de direction II", 4117.3],
+    ] as const) assert.equal(rules.minimum(classified(value, { secteur: "fruits et légumes", niveau })), expected, niveau);
+  });
+  it("leaves out the sick leaves, not the accidents nor the leaves for a child", () => {
+    const off = (reason: string, assimilated: boolean) => rules.counted(reason, 90, assimilated);
+    assert.deepEqual([off("maladie", true), off("accident du travail", true), off("congé de naissance", false), off("congé sans solde", false)], [0, 100, 100, 0]);
+  });
+});
+
+describe("1534: article 43", async () => {
+  const value = "industrie et commerces en gros des viandes";
+  const rules = await thirteenthMonth("1534-industrie-commerces-gros-viandes", "2026.3", value);
+  it("is the minimum of the level and step after a year, at any departure", () => {
+    assert.ok(!rules.eligible({ months: 11 }));
+    assert.ok(rules.eligible({ months: 12, leaving: "autre" }));
+    assert.equal(rules.read(FULL_TIME, classified(value, { niveau: "IV.2" })), 2050);
+  });
+  it("is whole up to two months of suspension, and lost for a whole year", () => {
+    const off = (reason: string, days: number, year = days) =>
+      rules.counted(reason, 0, true, { "jours d'absence décomptés": `${days} jours`, "jours d'absence de l'année": `${year} jours` });
+    assert.deepEqual([off("maladie", 61), off("maladie", 62), off("maternité", 0, 112), off("accident du travail", 0, 364), off("accident du travail", 0, 365)], [100, 0, 100, 100, 0]);
   });
 });

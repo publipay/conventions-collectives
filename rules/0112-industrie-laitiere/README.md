@@ -17,6 +17,13 @@ Les niveaux les plus bas sont inférieurs au SMIC mensuel applicable : l'applica
 
 ## Limites
 
-La version 2026.2 couvre les salaires minima mensuels, les rémunérations annuelles minimales et les minima annuels spécifiques de l'encadrement au forfait annuel. Le forfait est une entrée explicite et n'est pas déduit du seul statut cadre. Les primes d'ancienneté, primes et autres dispositions de la convention ne sont pas encore calculées.
+La version 2026.2 couvre les salaires minima mensuels, les rémunérations annuelles minimales et les minima annuels spécifiques de l'encadrement au forfait annuel. Le forfait est une entrée explicite et n'est pas déduit du seul statut cadre. Les primes d'ancienneté et les autres dispositions de la convention, hors prime annuelle (version 2026.3), ne sont pas encore calculées.
 
 Le régime de prévoyance étendu au 1er juillet 2025 et l'accord de formation étendu en 2026 ont été vérifiés. Ils nécessitent des données de catégorie, de contrat, d'assiette ou de contribution qui ne peuvent pas être appliquées génériquement par ce modèle ; aucun taux, plafond, exonération, AT/MP ou forfait de cotisation n'est donc redéfini.
+
+## Prime annuelle (13e mois)
+
+La révision 2026.3 (version 2026.2), à dates d'effet identiques, ajoute la prime annuelle de l'article 6.7 ([KALIARTI000033115687](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000033115687), lu sur Légifrance le 20 décembre 2026) : le salaire minimum mensuel de la classification, et non le salaire payé, après un an d'ancienneté, au prorata du temps de travail effectif de l'année, les périodes assimilées pour les congés payés comprises ; la fraction acquise est due à tout départ. Les règles `treizième mois` décrivent le droit, la base et les absences ; l'application de paie calcule le montant.
+
+- La période de référence et la date de versement sont fixées par l'établissement : l'année civile et décembre sont décrits.
+- La prime s'impute sur les primes annuelles non aléatoires de l'entreprise : l'application ne compare que le 13e mois saisi.
