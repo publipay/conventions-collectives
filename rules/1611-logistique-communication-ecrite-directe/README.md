@@ -15,3 +15,12 @@
 - [Arrêté du 2 avril 2026 portant extension — Journal officiel](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053907604)
 
 Le modèle ne déduit pas le groupe à partir de l'emploi. Les groupes absents de la grille restent inapplicables ; le groupe III-H doit être évalué par le mécanisme légal du SMIC. Les autres dispositions de la convention collective ne sont pas modélisées.
+
+## Treizième mois
+
+La révision 2026.2 (version 2026.1), à dates d'effet identiques, ajoute le treizième mois de l'article 51 ([KALIARTI000005792745](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005792745), lu sur Légifrance le 20 décembre 2026) : le salaire de base réel mensuel au 31 décembre ou au départ, après 6 mois de présence, au prorata des mois entiers de présence. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- Une absence que l'article 33.2 ([KALIARTI000005792702](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005792702)) ne reconnaît pas pour les congés payés retire 1/260 par jour ouvré. Il ne cite pas la maladie non professionnelle, qui réduit donc le treizième mois.
+- L'article 51, de 2006, l'emporte sur l'annexe du 16 juin 1993 (1/312 par jour ouvrable).
+- Le prorata des mois entiers s'applique aussi à l'année de l'embauche, que le texte ne règle pas.
+- Non décrits : le paiement en deux fois, facultatif, et la limite d'un an d'un accident du travail.

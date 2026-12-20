@@ -41,3 +41,11 @@ Un groupe hors de cette grille est signalé par `groupe hors grille` et donne un
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au dialogue social : 0,04 % de la masse salariale (article 2 de l'accord du 23 novembre 2015). Le plancher de 50 € et le plafond de 1 500 € par entreprise ne sont pas calculés ; le montant mensuel est une provision : 0,04 % du brut du mois (KALITEXT000032080921). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Prime annuelle (13e mois)
+
+La révision 2026.3 (version 2026.2), à dates d'effet identiques, ajoute la prime annuelle de l'annexe IV bis ([KALIARTI000005806963](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005806963), lu sur Légifrance le 20 décembre 2026) : un mois de rémunération au moment de la liquidation, au moins 152,25 fois le taux horaire de base, au prorata des mois entiers de présence, avec une avance de 50 % en juin. Les règles `treizième mois` la décrivent ; l'application de paie calcule le montant.
+
+- Une absence que la convention ne reconnaît pas pour les congés payés retire 1/312 par jour ouvrable. La maladie est reconnue dans la limite de 3 mois (78 jours ouvrables), articles 320 et 410.
+- Au départ à la retraite, le semestre compte en entier dès 2 mois de présence dans ce semestre.
+- Non décrits : le douzième des majorations de nuit, primes régulières et commissions (`éléments variables de l'année` le signale), le licenciement pour faute lourde (exclu de l'extension), la durée minimale d'une semaine par arrêt des employés et la limite d'un an d'un accident du travail.

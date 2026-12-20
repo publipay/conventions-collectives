@@ -52,6 +52,9 @@ async function thirteenthMonth(agreement: string, version: string, value: string
 }
 
 const AGREEMENTS = [
+  ["0184-imprimeries", "2026.3", "imprimeries de labeur et industries graphiques", "2026-04-01", undefined, ["dernier mois", true, true]],
+  ["0614-serigraphie", "2023.2", "sérigraphie", "2023-09-01", "2023-09-22", ["dernier mois", true, true]],
+  ["1611-logistique-communication-ecrite-directe", "2026.2", "logistique communication écrite directe", "2026-05-01", undefined, ["dernier mois", false, false]],
   ["1043-gardiens-concierges-employes-immeubles", "2026.9", "gardiens concierges et employés d'immeubles", "2026-01-01", undefined, ["dernier mois", true, true]],
   ["1043-gardiens-concierges-employes-immeubles", "2026.10", "gardiens concierges et employés d'immeubles", "2026-05-01", undefined, ["dernier mois", true, true]],
   ["1266-restauration-collective", "2025.5", "restauration collective", "2025-07-01", undefined, ["année", false, true]],
@@ -187,5 +190,75 @@ describe("3255: article 23", async () => {
     assert.equal(rules.counted("accident du travail", 0, true), 100);
     assert.equal(rules.counted("maternité", 0, true), 100);
     assert.equal(rules.counted("deuil", 0, true), 100);
+  });
+});
+
+/** The whole months of presence in the year, and in the half-year of the departure. */
+const presence = (value: string, year: number, halfYear?: number) => ({
+  [`paie . convention collective . ${value} . treizième mois . mois entiers de présence`]: `${year} mois`,
+  ...(halfYear !== undefined && {
+    [`paie . convention collective . ${value} . treizième mois . mois entiers du semestre du départ`]: `${halfYear} mois`,
+  }),
+});
+const DUE = "part de l'année due";
+
+describe("184: annex IV bis", async () => {
+  const value = "imprimeries de labeur et industries graphiques";
+  const rules = await thirteenthMonth("0184-imprimeries", "2026.3", value);
+  it("needs a month of service at a departure", () => {
+    assert.ok(rules.eligible({ months: 0 }));
+    assert.ok(!rules.eligible({ months: 0, leaving: "démission" }));
+    assert.ok(rules.eligible({ months: 1, leaving: "démission" }));
+  });
+  it("is prorated by whole months, the half-year being whole for a retirement after 2 months", () => {
+    assert.equal(rules.read(DUE, { leaving: "démission", extra: presence(value, 9, 3) }), 75);
+    assert.equal(rules.read(DUE, { leaving: "départ volontaire à la retraite", extra: presence(value, 9, 3) }), 100);
+    assert.equal(rules.read(DUE, { leaving: "mise à la retraite", extra: presence(value, 3, 3) }), 50);
+    assert.equal(rules.read(DUE, { leaving: "départ volontaire à la retraite", extra: presence(value, 1, 1) })?.toString().slice(0, 5), "8.333");
+  });
+  it("is reduced by 1/312 a working day, 3 months of sick leave counting", () => {
+    assert.deepEqual([rules.read("jours de l'année"), rules.read("décompte des absences")], [312, "jours ouvrables"]);
+    assert.equal(rules.read("maladie comptée au plus"), 78);
+    assert.equal(rules.counted("maladie", 0, true), 100);
+    assert.equal(rules.counted("accident de trajet", 0, true), 100);
+    assert.equal(rules.counted("congé sans solde"), 0);
+    assert.equal(rules.counted("grève"), 0);
+  });
+  it("is worth at least 152.25 hours, half of it advanced in June", () => {
+    assert.equal(rules.read("horaire du salaire plancher"), 152.25);
+    assert.equal(rules.read("versement de juin"), "acompte");
+  });
+});
+
+describe("614: article 119", async () => {
+  const value = "sérigraphie";
+  const rules = await thirteenthMonth("0614-serigraphie", "2023.2", value);
+  it("is due to everyone, a twelfth a month, in two halves", () => {
+    assert.ok(rules.eligible({ months: 0, leaving: "démission" }));
+    const due = (months: number) =>
+      rules.read(DUE, { extra: { [`paie . convention collective . ${value} . treizième mois . mois de présence`]: `${months} mois` } });
+    assert.deepEqual([due(12), due(6), due(4.5)], [100, 50, 37.5]);
+    assert.equal(rules.read("versement de juin"), "moitié");
+  });
+  it("counts the absences assimilated for the paid leave", () => {
+    assert.equal(rules.counted("maladie", 0, true), 100);
+    assert.equal(rules.counted("congé sans solde"), 0);
+  });
+});
+
+describe("1611: article 51", async () => {
+  const value = "logistique communication écrite directe";
+  const rules = await thirteenthMonth("1611-logistique-communication-ecrite-directe", "2026.2", value);
+  it("needs 6 months, and is prorated by whole months", () => {
+    assert.ok(!rules.eligible({ months: 5 }));
+    assert.ok(rules.eligible({ months: 6, leaving: "démission" }));
+    assert.equal(rules.read(DUE, { extra: presence(value, 9) }), 75);
+  });
+  it("is reduced by 1/260 a business day, the sick leaves included", () => {
+    assert.deepEqual([rules.read("jours de l'année"), rules.read("décompte des absences")], [260, "jours ouvrés"]);
+    assert.equal(rules.counted("maladie", 100, true), 0);
+    assert.equal(rules.counted("accident du travail", 0, true), 100);
+    assert.equal(rules.counted("maternité", 0, true), 100);
+    assert.equal(rules.counted("absence injustifiée"), 0);
   });
 });

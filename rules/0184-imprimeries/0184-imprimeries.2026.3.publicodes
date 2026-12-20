@@ -1,0 +1,267 @@
+# Convention collective nationale de travail du personnel des imprimeries de labeur et des industries graphiques du 1er juin 1956 — IDCC 184
+# Brochure 3138. Version 2026.1.
+#
+# Premier document : métadonnées. Second document : règles Publicodes.
+# Révision 2026.2 : ajoute à la version 2026.1, à dates d'effet identiques, la contribution au
+# dialogue social (0,04 % de la masse salariale).
+# Révision 2026.3 : ajoute à la version 2026.2, à dates d'effet identiques, le 13e mois
+# (Annexe IV bis « Prime annuelle »), décrit par les règles `treizième mois`.
+validFrom: 2026-04-01
+sources:
+  - Accord du 6 janvier 2026 relatif aux salaires au 1er avril 2026, publié dans les textes salaires de la convention collective sur Légifrance (KALITEXT000054040197), grille des salaires minima mensuels.
+  - Arrêté du 12 mars 2026 portant extension de l'accord du 6 janvier 2026, publié au JORF du 19 mars 2026.
+  - "Les montants reproduits sont les minima mensuels pour 152,25 heures : IB 4 515 €, IA 4 401 €, II 3 613 €, IIIB 3 010 €, IIIA 2 369 €, IVB 2 232 €, IVA 2 120 €, VC 1 949 €, VB 1 887 €, VA 1 873 €, VIB 1 859 €, VIA 1 843 €."
+  - >-
+    Accord du 23 novembre 2015 relatif au dialogue social et à la revitalisation
+    (KALITEXT000032080921), étendu par arrêté du 7 avril 2016 (JORF du 20 avril 2016) : article
+    2, « Il est donc institué une contribution de 0,04 % de la masse salariale arrêtée au 31
+    décembre de l'année précédant l'année de collecte (N – 1) avec un plancher de 50 € et un
+    plafond de 1 500 € ». Le plancher et le plafond par entreprise ne sont pas calculés. Texte
+    lu sur Légifrance le 9 novembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000032080921
+  - >-
+    Annexe IV bis « Prime annuelle » (KALITEXT000005661923, article KALIARTI000005806963, en vigueur
+    étendu depuis le 29 novembre 2000), lu sur Légifrance le 20 décembre 2026 : prime annuelle d'un
+    mois de rémunération sur la base du salaire au moment de la liquidation, éléments constants
+    compris, heures supplémentaires exclues au-delà de l'horaire collectif ; payée au plus tard le
+    31 décembre, avec une avance de 50 % de son montant estimé au plus tard le 30 juin ; réduite de
+    1/312 par jour d'absence, sauf les périodes que la convention reconnaît pour les congés payés ;
+    due au prorata des mois entiers de présence au départ, après un mois de présence ; calculée sur
+    la totalité du semestre au départ à la retraite après 2 mois de présence dans ce semestre ; au
+    moins 152,25 fois le taux horaire. La maladie est reconnue pour les congés payés dans la limite
+    de 3 mois (articles 320 et 410). Les majorations de nuit, primes régulières et commissions, dont
+    un douzième entre dans la prime, ne sont pas décrites :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005806963
+---
+paie . convention collective . imprimeries de labeur et industries graphiques:
+  titre: Imprimeries de labeur et industries graphiques (IDCC 184)
+  valeur: convention collective = 'imprimeries de labeur et industries graphiques'
+
+paie . convention collective . imprimeries de labeur et industries graphiques . groupe et échelon:
+  titre: Groupe et échelon de classification
+  description: Groupe et échelon de la grille des salaires minima mensuels.
+  applicable si: convention collective = 'imprimeries de labeur et industries graphiques'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . imprimeries de labeur et industries graphiques . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Minimum mensuel pour 152,25 heures, proratisé selon la quotité de travail. Vaut 0 €/mois hors grille.
+  applicable si: convention collective = 'imprimeries de labeur et industries graphiques'
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . imprimeries de labeur et industries graphiques . salaire minimum conventionnel . grille:
+  titre: Minimum mensuel à temps complet
+  unité: €/mois
+  variations:
+    - si: groupe et échelon = 'IB'
+      alors: 4515 €/mois
+    - si: groupe et échelon = 'IA'
+      alors: 4401 €/mois
+    - si: groupe et échelon = 'II'
+      alors: 3613 €/mois
+    - si: groupe et échelon = 'IIIB'
+      alors: 3010 €/mois
+    - si: groupe et échelon = 'IIIA'
+      alors: 2369 €/mois
+    - si: groupe et échelon = 'IVB'
+      alors: 2232 €/mois
+    - si: groupe et échelon = 'IVA'
+      alors: 2120 €/mois
+    - si: groupe et échelon = 'VC'
+      alors: 1949 €/mois
+    - si: groupe et échelon = 'VB'
+      alors: 1887 €/mois
+    - si: groupe et échelon = 'VA'
+      alors: 1873 €/mois
+    - si: groupe et échelon = 'VIB'
+      alors: 1859 €/mois
+    - si: groupe et échelon = 'VIA'
+      alors: 1843 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . imprimeries de labeur et industries graphiques . groupe hors grille:
+  titre: Groupe absent de la grille
+  description: Le groupe et échelon n'est pas l'une des douze positions de la grille.
+  applicable si: convention collective = 'imprimeries de labeur et industries graphiques'
+  valeur: salaire minimum conventionnel . grille = 0 €/mois
+
+paie . convention collective . imprimeries de labeur et industries graphiques . financement du paritarisme:
+  titre: Contribution au dialogue social
+  meta:
+    libellé bulletin: Contribution au dialogue social
+  description: |
+    Contribution des entreprises au dialogue social : 0,04 % de la masse salariale (article 2 de
+    l'accord du 23 novembre 2015). Le plancher de 50 € et le plafond de 1 500 € par entreprise
+    ne sont pas calculés ; le montant mensuel est une provision : 0,04 % du brut du mois.
+  applicable si: convention collective = 'imprimeries de labeur et industries graphiques'
+  unité: €/mois
+  produit:
+    - assiette
+    - 0.04%
+
+paie . convention collective . imprimeries de labeur et industries graphiques . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+
+paie . convention collective . imprimeries de labeur et industries graphiques . cotisations employeur avec paritarisme:
+  applicable si: convention collective = 'imprimeries de labeur et industries graphiques'
+  remplace: paie . cotisations . total employeur
+  somme:
+    - paie . cotisations . total employeur
+    - financement du paritarisme
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois:
+  titre: Prime annuelle conventionnelle
+  description: |
+    Annexe IV bis : un mois de rémunération au moment de la liquidation, au moins 152,25 fois le taux
+    horaire, par mois entier de présence, avec une avance de 50 % au 30 juin. Les absences que la
+    convention ne reconnaît pas pour les congés payés la réduisent de 1/312 par jour ouvrable. Au départ
+    à la retraite, le semestre compte en entier après 2 mois de présence. L'application de paie
+    renseigne l'ancienneté, le motif du départ et chaque jour d'absence de l'année, et calcule le
+    montant.
+  applicable si: convention collective = 'imprimeries de labeur et industries graphiques'
+  valeur: oui
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . éligible:
+  titre: Droit au 13e mois
+  une de ces conditions:
+    - motif de départ = 'aucun'
+    - ancienneté >= 1 mois
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année."
+  valeur: "'dernier mois'"
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . éléments variables de l'année:
+  titre: Assiette comprenant des éléments variables payés dans l'année
+  valeur: oui
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  description: Les périodes que les articles 320 et 410 reconnaissent pour les congés payés (maladie dans la limite de 3 mois, maternité, accident du travail et de trajet), la paternité et l'adoption comme la maternité.
+  variations:
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'maladie'
+          - motif d'absence = 'accident du travail'
+          - motif d'absence = 'accident de trajet'
+          - motif d'absence = 'maternité'
+          - motif d'absence = 'paternité'
+          - motif d'absence = 'adoption'
+          - motif d'absence = 'deuil'
+      alors: 100%
+    - sinon: 0%
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . mois entiers de présence:
+  titre: Mois entiers de présence dans l'année civile
+  unité: mois
+  par défaut: 12 mois
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . mois entiers du semestre du départ:
+  titre: Mois entiers de présence dans le semestre civil du départ
+  unité: mois
+  par défaut: 6 mois
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . part de l'année due:
+  titre: Part de la prime due pour la présence dans l'année
+  unité: '%'
+  variations:
+    - si:
+        toutes ces conditions:
+          - une de ces conditions:
+              - motif de départ = 'départ volontaire à la retraite'
+              - motif de départ = 'mise à la retraite'
+          - mois entiers du semestre du départ >= 2 mois
+      alors: (mois entiers de présence - mois entiers du semestre du départ + 6 mois) / 12 mois * 100%
+    - sinon: mois entiers de présence / 12 mois * 100%
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . jours de l'année:
+  titre: Nombre de jours de l'année dont chaque absence retire un jour
+  unité: jours
+  valeur: 312 jours
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . décompte des absences:
+  titre: Jours d'absence comptés
+  valeur: "'jours ouvrables'"
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . maladie comptée au plus:
+  titre: Jours ouvrables de maladie comptés comme présence, au plus
+  description: 3 mois, à raison de 26 jours ouvrables par mois (312 jours par an).
+  unité: jours
+  valeur: 78 jours
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . horaire du salaire plancher:
+  titre: Heures par mois que la prime vaut au moins, au taux horaire de base
+  unité: heures/mois
+  valeur: 152.25 heures/mois
+
+paie . convention collective . imprimeries de labeur et industries graphiques . treizième mois . versement de juin:
+  titre: Versement de juin
+  description: Une avance de 50 % du montant estimé, réglée au plus tard le 30 juin.
+  valeur: "'acompte'"
