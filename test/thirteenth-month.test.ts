@@ -39,12 +39,13 @@ async function thirteenthMonth(agreement: string, version: string, value: string
     read,
     eligible: (query: Query = {}) => read("éligible", query) === true,
     /** The share of a day of absence counted, in percent, for a reason and the share of the salary kept. */
-    counted: (reason: string, kept = 0, assimilated = false) =>
+    counted: (reason: string, kept = 0, assimilated = false, day: Record<string, string> = {}) =>
       read("jour d'absence compté", {
         extra: {
           [`${namespace} . motif d'absence`]: `'${reason}'`,
           [`${namespace} . taux de maintien de l'absence`]: `${kept}%`,
           [`${namespace} . absence assimilée à du travail effectif`]: assimilated ? "oui" : "non",
+          ...Object.fromEntries(Object.entries(day).map(([name, value]) => [`${namespace} . ${name}`, value])),
         },
       }) as number,
     base: () => [read("salaire de référence"), read("prime d'ancienneté comprise"), read("heures supplémentaires contractuelles comprises")],
@@ -52,6 +53,17 @@ async function thirteenthMonth(agreement: string, version: string, value: string
 }
 
 const AGREEMENTS = [
+  ["0915-societes-expertises-evaluations", "2026.2", "sociétés d'expertises et d'évaluations", "2026-05-29", undefined, ["année", false, true]],
+  ["1307-exploitation-cinematographique", "2025.3", "exploitation cinématographique", "2025-02-01", "2025-06-07", ["dernier mois", true, true]],
+  ["1307-exploitation-cinematographique", "2026.2", "exploitation cinématographique", "2026-06-01", "2026-09-19", ["dernier mois", true, true]],
+  ["1536-distributeurs-conseils-hors-domicile", "2026.3", "distributeurs conseils hors domicile", "2026-03-01", "2026-05-29", ["année", true, true]],
+  ["1536-distributeurs-conseils-hors-domicile", "2026.4", "distributeurs conseils hors domicile", "2026-06-01", "2026-10-22", ["année", true, true]],
+  ["2216-commerce-detail-gros-predominance-alimentaire", "2025.3", "commerce alimentaire", "2025-08-01", undefined, ["novembre", false, true]],
+  ["2216-commerce-detail-gros-predominance-alimentaire", "2026.7", "commerce alimentaire", "2026-08-01", undefined, ["novembre", false, true]],
+  ["3205-cooperatives-consommateurs", "2026.4", "coopératives de consommateurs", "2026-02-01", "2026-05-10", ["dernier mois", false, true]],
+  ["3205-cooperatives-consommateurs", "2026.5", "coopératives de consommateurs", "2026-05-01", "2026-07-10", ["dernier mois", false, true]],
+  ["3205-cooperatives-consommateurs", "2026.6", "coopératives de consommateurs", "2026-07-01", "2026-09-19", ["dernier mois", false, true]],
+  ["3221-agences-presse", "2026.3", "agences de presse", "2026-07-01", "2026-09-04", ["dernier mois", true, true]],
   ["0184-imprimeries", "2026.3", "imprimeries de labeur et industries graphiques", "2026-04-01", undefined, ["dernier mois", true, true]],
   ["0614-serigraphie", "2023.2", "sérigraphie", "2023-09-01", "2023-09-22", ["dernier mois", true, true]],
   ["1611-logistique-communication-ecrite-directe", "2026.2", "logistique communication écrite directe", "2026-05-01", undefined, ["dernier mois", false, false]],
@@ -260,5 +272,128 @@ describe("1611: article 51", async () => {
     assert.equal(rules.counted("accident du travail", 0, true), 100);
     assert.equal(rules.counted("maternité", 0, true), 100);
     assert.equal(rules.counted("absence injustifiée"), 0);
+  });
+});
+
+const RANK = "rang du jour d'absence";
+const START = "ancienneté au début de l'absence";
+
+describe("915: article 15", async () => {
+  const value = "sociétés d'expertises et d'évaluations";
+  const rules = await thirteenthMonth("0915-societes-expertises-evaluations", "2026.2", value);
+  const level = (name: string) => ({ extra: { [`paie . convention collective . ${value} . niveau`]: `'${name}'` } });
+  it("is for the levels 1 to 5, without any seniority, at any departure", () => {
+    for (const name of ["N 1", "N 5"]) assert.ok(rules.eligible({ months: 0, leaving: "démission", ...level(name) }));
+    for (const name of ["N 6", "N 10"]) assert.ok(!rules.eligible(level(name)));
+  });
+  it("is a twelfth of each month, the absences assimilated for the paid leave counting", () => {
+    assert.equal(rules.read("calcul par douzièmes"), true);
+    assert.equal(rules.counted("maladie", 0, true), 100);
+    assert.equal(rules.counted("congé sans solde"), 0);
+  });
+});
+
+describe("1307: article 40", async () => {
+  const value = "exploitation cinématographique";
+  const rules = await thirteenthMonth("1307-exploitation-cinematographique", "2026.2", value);
+  const sick = (months: number, rank: number, kept = 0) =>
+    rules.counted("maladie", kept, true, { [START]: `${months} mois`, [RANK]: `${rank} jours` });
+  it("needs a year, and is prorated by the months of 16 days", () => {
+    assert.ok(!rules.eligible({ months: 11 }));
+    assert.ok(rules.eligible({ months: 12, leaving: "démission" }));
+    const due = { extra: { [`paie . convention collective . ${value} . treizième mois . mois de plus de 15 jours de présence`]: "9 mois" } };
+    assert.equal(rules.read(DUE, due), 75);
+    assert.equal(rules.read("décompte des absences"), "mois civils");
+  });
+  it("counts the sick leave for the periods of article 54, or while the salary is kept", () => {
+    assert.deepEqual([sick(23, 1), sick(23, 1, 90)], [0, 100]);
+    assert.deepEqual([sick(24, 180), sick(24, 181)], [100, 0]);
+    assert.deepEqual([sick(120, 270), sick(120, 271)], [100, 0]);
+  });
+  it("counts the maternity and the accidents, not the parental leave", () => {
+    for (const reason of ["maternité", "adoption", "accident du travail", "accident de trajet", "deuil"]) assert.equal(rules.counted(reason), 100);
+    assert.equal(rules.counted("congé parental"), 0);
+  });
+});
+
+describe("1536: article 4.5", async () => {
+  const value = "distributeurs conseils hors domicile";
+  const rules = await thirteenthMonth("1536-distributeurs-conseils-hors-domicile", "2026.4", value);
+  it("is for the employees present at the payment", () => {
+    assert.ok(rules.eligible({ months: 0 }));
+    assert.ok(!rules.eligible({ leaving: "départ volontaire à la retraite" }));
+  });
+  it("is a twelfth of eleven months, at least the minimum of the classification", () => {
+    assert.deepEqual([rules.read("calcul par douzièmes"), rules.read("période de référence")], [true, "janvier à novembre"]);
+    assert.equal(
+      rules.read("salaire mensuel plancher", { extra: { [`paie . convention collective . ${value} . classification`]: "'III.1'" } }),
+      2037,
+    );
+  });
+  it("leaves out the daily allowances", () => {
+    assert.equal(rules.counted("maladie", 90, true), 40);
+    assert.equal(rules.counted("accident du travail", 90, true), 30);
+    assert.equal(rules.counted("maternité", 100, true), 0);
+  });
+});
+
+describe("2216: article 3.6", async () => {
+  const rules = await thirteenthMonth("2216-commerce-detail-gros-predominance-alimentaire", "2026.7", "commerce alimentaire");
+  it("needs a year and a contract in force, except for a retirement or an economic dismissal", () => {
+    assert.ok(!rules.eligible({ months: 11 }));
+    assert.ok(rules.eligible({ months: 12 }));
+    for (const leaving of ["mise à la retraite", "départ volontaire à la retraite", "licenciement économique"]) assert.ok(rules.eligible({ leaving }));
+    for (const leaving of ["démission", "licenciement", "rupture conventionnelle"]) assert.ok(!rules.eligible({ leaving }));
+  });
+  it("is November's salary, at the average hours of a part-time employee", () => {
+    assert.equal(rules.read("période de référence"), "décembre à novembre");
+    assert.equal(rules.read("salaire de référence", { leaving: "licenciement économique" }), "année");
+    assert.equal(rules.read("horaire moyen retenu"), false);
+    assert.equal(rules.read("horaire moyen retenu", { extra: { "paie . contrat . temps de travail . temps partiel": "oui" } }), true);
+  });
+  it("counts the absences of article 3.6.3", () => {
+    assert.deepEqual([rules.counted("maladie", 0, true), rules.counted("maladie", 90, true)], [0, 100]);
+    for (const reason of ["maternité", "paternité", "adoption", "deuil", "enfant malade"]) assert.equal(rules.counted(reason), 100);
+    const unpaid = (days: number) => rules.counted("congé sans solde", 0, false, { "jours ouvrés d'absence du motif": `${days} jours` });
+    assert.deepEqual([unpaid(10), unpaid(11)], [100, 0]);
+    assert.equal(rules.counted("grève"), 0);
+  });
+});
+
+describe("3205: article 18", async () => {
+  const rules = await thirteenthMonth("3205-cooperatives-consommateurs", "2026.6", "coopératives de consommateurs");
+  it("needs 3 months and a contract in force, except for a retirement or an economic dismissal", () => {
+    assert.ok(!rules.eligible({ months: 2 }));
+    assert.ok(rules.eligible({ months: 3 }));
+    assert.ok(rules.eligible({ leaving: "licenciement économique" }));
+    assert.ok(!rules.eligible({ leaving: "démission" }));
+  });
+  it("counts 3 months of sick leave, none when it lasted the whole year", () => {
+    const sick = (rank: number, total: number) =>
+      rules.counted("maladie", 0, true, { [RANK]: `${rank} jours`, "jours d'absence du motif": `${total} jours` });
+    assert.deepEqual([sick(91, 200), sick(92, 200), sick(1, 365)], [100, 0, 0]);
+    assert.equal(rules.counted("accident du travail"), 100);
+    assert.equal(rules.counted("absence injustifiée"), 0);
+  });
+});
+
+describe("3221: article 6.5", async () => {
+  const rules = await thirteenthMonth("3221-agences-presse", "2026.3", "agences de presse");
+  it("is due to everyone, by twelfths", () => {
+    assert.ok(rules.eligible({ months: 0, leaving: "démission" }));
+    const due = { extra: { "paie . convention collective . agences de presse . treizième mois . mois de plus de 15 jours de présence": "3 mois" } };
+    assert.equal(rules.read(DUE, due), 25);
+  });
+  it("counts the sick leave and the work accident as their salary maintenance", () => {
+    const off = (reason: string, months: number, rank: number) =>
+      rules.counted(reason, 0, true, { [START]: `${months} mois`, [RANK]: `${rank} jours` });
+    for (const reason of ["maladie", "accident du travail"]) {
+      assert.deepEqual([off(reason, 5, 1), off(reason, 6, 91), off(reason, 6, 92), off(reason, 6, 182), off(reason, 6, 183)], [0, 100, 75, 75, 0]);
+    }
+  });
+  it("counts the other absences as for the paid leave", () => {
+    assert.equal(rules.counted("maternité", 0, true), 100);
+    assert.equal(rules.counted("enfant malade"), 100);
+    assert.equal(rules.counted("congé sans solde"), 0);
   });
 });

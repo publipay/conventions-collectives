@@ -13,4 +13,12 @@
 
 - [Avenant n° 10 du 1er juin 2026 — Bulletin officiel des conventions collectives, DILA](https://www.legifrance.gouv.fr/download/pdf/bocc?id=boc_20260026_0000_0009.pdf&isForGlobalBocc=false)
 - [Arrêté du 29 août 2026 portant extension — JORFTEXT000054794445](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054794445)
-Le modèle ne déduit pas le groupe à partir de l'emploi. Les catégories absentes de la grille restent inapplicables. Les primes d'ancienneté et le 13e mois ne sont pas calculés : leur assiette et leurs modalités nécessitent des données de paie non disponibles dans ce modèle.
+Le modèle ne déduit pas le groupe à partir de l'emploi. Les catégories absentes de la grille restent inapplicables. La prime d'ancienneté n'est pas calculée.
+
+## 13e mois
+
+La révision 2026.3 (version 2026.2), à dates d'effet identiques, ajoute le 13e mois de l'article 6.5 ([KALIARTI000041926487](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000041926487), lu sur Légifrance le 20 décembre 2026) : le salaire de décembre avec la prime d'ancienneté, par douzièmes à l'embauche et au départ, un mois civil comptant à partir de 16 jours. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- La maladie et l'accident du travail comptent comme le maintien de salaire des articles 9.1 et 9.2 : après 6 mois de présence, en entier pendant 91 jours, puis pour 75 % jusqu'au 182e jour. Ces jours sont comptés dans l'année civile, et non sur douze mois glissants.
+- Le texte ne règle le prorata que pour le licenciement, la démission et l'embauche : il est appliqué aux autres départs.
+- Non décrits : le douzième des heures majorées et des majorations de nuit (`éléments variables de l'année` le signale), le calcul des commerciaux à la commission et la période d'essai non concluante, qui ne donne aucun prorata.

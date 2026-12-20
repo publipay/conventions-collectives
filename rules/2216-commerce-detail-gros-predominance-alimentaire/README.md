@@ -24,3 +24,13 @@ Les révisions [2025.2](2216-commerce-detail-gros-predominance-alimentaire.2025.
 La révision 2026.5 ajoute le maintien de salaire conventionnel (articles 7.4 et 7.6.6, annexes I à III) sous `maintien de salaire`, lu sur Légifrance le 24 octobre 2026 : les durées, taux, carences et modalités sont dans les sources de la version et dans `test/salary-maintenance.test.ts`. L’interface est décrite dans le README du package. La levée de la carence en cas d’hospitalisation ou d’arrêt de plus de 2 mois et les 2 semaines de plus pour des naissances multiples ne sont pas reprises ; l’ancienneté de la maternité est appréciée au début du congé plutôt qu’à la déclaration de grossesse.
 
 La révision 2026.6 ajoute les indemnités de licenciement, de départ volontaire à la retraite et de mise à la retraite des annexes I, II et III (articles 7 et 8) et de rupture conventionnelle (article 3.12), sous `indemnité de rupture`, lus sur Légifrance le 28 octobre 2026 : les barèmes, seuils d'ancienneté et plafonds sont dans les sources de la version et dans `test/termination-indemnity.test.ts`, en mois de salaire de référence. La majoration de 20 % du licenciement économique après 50 ans, soumise à des exceptions de fait, n'est pas reprise.
+
+## Prime annuelle (13e mois)
+
+Les révisions 2025.3 (version 2025.2) et 2026.7 (version 2026.6), à dates d'effet identiques, ajoutent la prime annuelle de l'article 3.6 ([KALIARTI000039111919](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000039111919), lu sur Légifrance le 20 décembre 2026) : le salaire mensuel de base de novembre, pour un an d'ancienneté et un contrat en vigueur au versement, décrit en décembre. Les règles `treizième mois` la décrivent ; l'application de paie calcule le montant.
+
+- Après une absence que l'article 3.6.3 ne cite pas, la prime est le douzième des salaires de base payés des douze mois de décembre à novembre.
+- La maladie et l'accident comptent quand l'entreprise complète le salaire ; une absence autorisée compte jusqu'à 10 jours par an, pris ici en jours ouvrés.
+- À la retraite et au licenciement économique, elle est due au prorata ; un autre départ la fait perdre.
+- À temps partiel, le salaire de novembre est pris sur l'horaire moyen des douze mois (article 6.4.3).
+- Non décrits : l'ouverture d'un établissement dans l'année (6 mois d'ancienneté), le décès et le versement en plusieurs fois.

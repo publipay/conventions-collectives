@@ -51,9 +51,13 @@ function minimum(engine: Engine) {
 }
 
 describe("IDCC 3205 coopératives de consommateurs", () => {
-  it("has one version per salary step, with its own effective date", () => {
+  it("has one version per salary step, and one with the 13th month at the same date", () => {
     const versions = COMPILED_VERSIONS[agreement];
-    assert.deepEqual(versions?.map((v) => [v.version, v.validFrom]), [["2026.1", "2026-02-01"], ["2026.2", "2026-05-01"], ["2026.3", "2026-07-01"]]);
+    assert.deepEqual(versions?.map((v) => [v.version, v.validFrom]), [
+      ["2026.1", "2026-02-01"], ["2026.4", "2026-02-01"],
+      ["2026.2", "2026-05-01"], ["2026.5", "2026-05-01"],
+      ["2026.3", "2026-07-01"], ["2026.6", "2026-07-01"],
+    ]);
   });
 
   for (const [revision, { validFrom, grid }] of Object.entries(GRIDS)) {

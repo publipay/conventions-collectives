@@ -47,7 +47,15 @@ que l'application appelante puisse bloquer le calcul.
 
 ## Limites
 
-Seuls les minima mensuels sont modélisés ; les primes, indemnités et autres dispositions de la
-convention ne le sont pas. Les contrôles SMIC (l'avenant n° 933 est étendu sous réserve) et le
+Seuls les minima mensuels et le treizième mois sont modélisés ; les autres primes, indemnités et
+dispositions de la convention ne le sont pas. Les contrôles SMIC (l'avenant n° 933 est étendu sous réserve) et le
 choix de la version applicable à la période de paie restent à la charge de l'application
 consommatrice.
+
+## Treizième mois
+
+Les révisions 2026.4, 2026.5 et 2026.6 (versions 2026.1, 2026.2 et 2026.3), à dates d'effet identiques, ajoutent le treizième mois de l'article 18, versé à titre de primes de vacances et de fin d'année ([KALIARTI000038524083](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000038524083), lu sur Légifrance le 20 décembre 2026) : un mois de salaire sur l'horaire contractuel, primes et indemnités exclues, proportionnel au temps de présence, après 3 mois d'ancienneté et pour un contrat en cours. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- À la retraite et au licenciement économique, il est dû au prorata ; un autre départ le fait perdre.
+- La maladie compte comme présence dans la limite de 3 mois (91 jours), sauf si elle a duré toute l'année.
+- Non décrit : un versement d'une partie aux vacances, selon l'usage de la société ; tout est versé en décembre.

@@ -13,4 +13,13 @@ Le modèle reprend l'avenant n° 75 du 23 février 2026 relatif aux salaires min
 - [Avenant n° 75 du 23 février 2026 — Légifrance](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054370576)
 - [Arrêté du 18 mai 2026 portant extension — Journal officiel](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054149349)
 
-Les autres dispositions de la convention collective ne sont pas modélisées. Le modèle ne déduit pas le niveau à partir de l'emploi et ne calcule pas les compléments, primes ou comparaisons de rémunération.
+Les autres dispositions de la convention collective ne sont pas modélisées. Le modèle ne déduit pas le niveau à partir de l'emploi et ne calcule pas les compléments, les autres primes ou les comparaisons de rémunération.
+
+## Gratification annuelle (13e mois)
+
+La révision 2026.2 (version 2026.1), à dates d'effet identiques, ajoute la gratification annuelle des non-cadres (niveaux 1 à 5) de l'article 15 ([KALIARTI000051361135](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000051361135), lu sur Légifrance le 20 décembre 2026) : un douzième du salaire de base mensuel de l'horaire contractuel, hors primes, par mois de travail effectif. Les règles `treizième mois` la décrivent ; l'application de paie calcule le montant.
+
+- Les absences assimilées à du travail effectif pour les congés payés ne la réduisent pas ; pour une autre absence, le mois compte pour le salaire payé.
+- La périodicité est fixée par l'entreprise : le versement est décrit en décembre.
+- Elle compte dans le minimum annuel (article 14), ce que `salaire minimum annuel conventionnel` ne reprend pas.
+- Non décrite : la rémunération variable dont le contrat prévoit qu'elle la comprend.
