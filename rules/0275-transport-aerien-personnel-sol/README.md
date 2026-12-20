@@ -30,3 +30,12 @@ La version `2025.1` (même date d'effet que `2025.2`) était erronée : elle app
 
 - Avenant n° 100 du 2 avril 2025, KALITEXT000051909575 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051909575
 - Convention collective nationale, conteneur KALICONT000005635872 : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635872
+
+## Gratification annuelle (13e mois)
+
+La révision 2025.5 (version 2025.4), à dates d'effet identiques, ajoute la gratification annuelle de l'article 36 ([KALIARTI000005872054](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005872054), lu sur Légifrance le 20 décembre 2026) : au moins 100 % du salaire mensuel, dont les modalités sont fixées par chaque entreprise. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- Le texte ne prévoit aucun prorata au départ : la gratification n'est décrite que pour un salarié présent le 31 décembre. Une embauche en cours d'année la réduit au prorata des jours.
+- La maladie et l'accident comptent pendant les périodes payées par l'employeur (article 26), à plein et à demi-traitement, au total par année civile : 4, 5, 6 ou 8 mois selon l'ancienneté (1, 5, 10, 15 ans), et 6, 8, 10 ou 12 mois pour un cadre. Les durées des agents d'encadrement et techniciens (5, 6, 8 et 10 mois) ne sont pas distinguées de celles des employés.
+- Les heures complémentaires d'un temps partiel entrent dans le calcul : `éléments variables de l'année` le signale, sans les compter.
+- Le versement est décrit en décembre.

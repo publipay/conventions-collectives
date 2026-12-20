@@ -53,6 +53,22 @@ async function thirteenthMonth(agreement: string, version: string, value: string
 }
 
 const AGREEMENTS = [
+  ["0915-societes-expertises-evaluations", "2026.3", "sociétés d'expertises et d'évaluations", "2026-05-29", undefined, ["année", false, true]],
+  ["0275-transport-aerien-personnel-sol", "2025.5", "transport aérien personnel au sol", "2025-11-01", "2025-06-29", ["dernier mois", false, true]],
+  ["1316-tourisme-social-familial", "2026.4", "tourisme social et familial", "2026-01-01", "2026-02-24", ["dernier mois", false, true]],
+  ["1480-journalistes", "2025.3", "journalistes", "2025-09-01", "2025-09-19", ["dernier mois", true, true]],
+  ["1480-journalistes", "2026.3", "journalistes", "2026-09-01", "2026-09-30", ["dernier mois", true, true]],
+  ["1938-industries-transformation-volailles", "2025.2", "industries de la transformation des volailles", "2025-02-01", "2025-04-26", ["dernier mois", false, false]],
+  ["1938-industries-transformation-volailles", "2026.2", "industries de la transformation des volailles", "2026-02-01", "2026-04-17", ["dernier mois", false, false]],
+  ["2336-habitat-logement-accompagnes", "2026.6", "habitat logement accompagnés", "2025-12-21", "2025-12-20", ["année", true, true]],
+  ["2336-habitat-logement-accompagnes", "2026.7", "habitat logement accompagnés", "2026-01-01", "2026-07-10", ["année", true, true]],
+  ["2336-habitat-logement-accompagnes", "2026.8", "habitat logement accompagnés", "2026-08-01", "2026-09-30", ["année", true, true]],
+  ["3225-editeurs-presse-magazine", "2024.3", "presse magazine", "2024-07-01", "2024-09-12", ["année", true, true]],
+  ["3230-presse-information-specialisee", "2024.2", "presse information spécialisée", "2024-01-01", "2024-01-24", ["année", true, true]],
+  ["3230-presse-information-specialisee", "2025.2", "presse information spécialisée", "2025-12-01", "2026-01-17", ["année", true, true]],
+  ["3233-industrie-fabrication-ciments", "2026.3", "industrie de la fabrication des ciments", "2026-07-09", undefined, ["dernier mois", false, false]],
+  ["3233-industrie-fabrication-ciments", "2026.4", "industrie de la fabrication des ciments", "2026-01-01", "2026-07-09", ["dernier mois", false, false]],
+  ["3242-presse-regions", "2024.5", "presse en régions", "2024-12-01", undefined, ["année", true, true]],
   ["0915-societes-expertises-evaluations", "2026.2", "sociétés d'expertises et d'évaluations", "2026-05-29", undefined, ["année", false, true]],
   ["1307-exploitation-cinematographique", "2025.3", "exploitation cinématographique", "2025-02-01", "2025-06-07", ["dernier mois", true, true]],
   ["1307-exploitation-cinematographique", "2026.2", "exploitation cinématographique", "2026-06-01", "2026-09-19", ["dernier mois", true, true]],
@@ -395,5 +411,168 @@ describe("3221: article 6.5", async () => {
     assert.equal(rules.counted("maternité", 0, true), 100);
     assert.equal(rules.counted("enfant malade"), 100);
     assert.equal(rules.counted("congé sans solde"), 0);
+  });
+});
+
+/** A day of absence: the seniority when it began, its rank in the year, and in the absence for a waiting period. */
+const dayOf = (months: number, rank: number, inStop?: number): Record<string, string> => ({
+  [START]: `${months} mois`,
+  [RANK]: `${rank} jours`,
+  ...(inStop !== undefined && { "rang du jour dans l'absence": `${inStop} jours` }),
+});
+
+describe("915: article 14, the monthly minimum", async () => {
+  const value = "sociétés d'expertises et d'évaluations";
+  const found = COMPILED_VERSIONS["0915-societes-expertises-evaluations"]!.find(({ version }) => version === "2026.3")!;
+  const engine = new Engine({ ...modeleSocial, ...(await found.loadRules()) } as Record<string, Rule>, { logger: { log() {}, warn() {}, error() {} } });
+  const minimum = (level: string) => {
+    engine.setSituation({ "paie . convention collective": `'${value}'`, [`paie . convention collective . ${value} . niveau`]: `'${level}'` });
+    return Math.round((engine.evaluate(`paie . convention collective . ${value} . salaire minimum mensuel conventionnel`).nodeValue as number) * 100) / 100;
+  };
+  it("is a thirteenth of the annual one for the levels 1 to 5, a twelfth above", () => {
+    assert.deepEqual([minimum("N 1"), minimum("N 5"), minimum("N 6"), minimum("N 10")], [1833.15, 2079.92, 2415.83, 4411.92]);
+  });
+});
+
+describe("275: article 36", async () => {
+  const rules = await thirteenthMonth("0275-transport-aerien-personnel-sol", "2025.5", "transport aérien personnel au sol");
+  it("is for the employees present at the end of the year", () => {
+    assert.ok(rules.eligible({ months: 0 }));
+    assert.ok(!rules.eligible({ leaving: "démission" }));
+  });
+  it("counts the sick leave the employer pays: 4, 5, 6 or 8 months in a year", () => {
+    const sick = (months: number, rank: number) => rules.counted("maladie", 0, true, dayOf(months, rank));
+    assert.deepEqual([sick(11, 1), sick(12, 122), sick(12, 123)], [0, 100, 0]);
+    assert.deepEqual([sick(60, 152), sick(60, 153), sick(120, 182), sick(120, 183), sick(180, 243), sick(180, 244)], [100, 0, 100, 0, 100, 0]);
+    assert.equal(rules.counted("accident du travail", 66.67, true, dayOf(0, 1)), 100);
+  });
+  it("counts the maternity, not the unpaid leave", () => {
+    assert.equal(rules.counted("maternité", 0, true), 100);
+    assert.equal(rules.counted("congé sans solde"), 0);
+  });
+  it("leaves out the additional hours of a part-time employee", () => {
+    assert.equal(rules.read("éléments variables de l'année"), false);
+    assert.equal(rules.read("éléments variables de l'année", { extra: { "paie . contrat . temps de travail . temps partiel": "oui" } }), true);
+  });
+});
+
+describe("1316: article 30", async () => {
+  const rules = await thirteenthMonth("1316-tourisme-social-familial", "2026.4", "tourisme social et familial");
+  it("needs a year, the presence counting from there, at any departure", () => {
+    assert.ok(!rules.eligible({ months: 11 }));
+    assert.ok(rules.eligible({ months: 12, leaving: "démission" }));
+    assert.equal(rules.read("ancienneté du premier jour compté"), 12);
+  });
+});
+
+describe("1480: article 25", async () => {
+  const rules = await thirteenthMonth("1480-journalistes", "2026.3", "journalistes");
+  it("needs 3 months, and is a twelfth for a month of at least 15 days", () => {
+    assert.ok(!rules.eligible({ months: 2 }));
+    assert.ok(rules.eligible({ months: 3, leaving: "licenciement" }));
+    assert.equal(rules.read(DUE, { extra: { "paie . convention collective . journalistes . treizième mois . mois d'au moins 15 jours de présence": "9 mois" } }), 75);
+  });
+});
+
+describe("1938: article 74 bis", async () => {
+  const rules = await thirteenthMonth("1938-industries-transformation-volailles", "2026.2", "industries de la transformation des volailles");
+  it("needs a year, at any departure, for the effective work", () => {
+    assert.ok(!rules.eligible({ months: 11 }));
+    assert.ok(rules.eligible({ months: 12, leaving: "licenciement pour faute grave" }));
+    assert.equal(rules.counted("maladie", 0, true), 100);
+    assert.equal(rules.counted("congé parental"), 0);
+  });
+});
+
+describe("2336: article 16.6", async () => {
+  const value = "habitat logement accompagnés";
+  const rules = await thirteenthMonth("2336-habitat-logement-accompagnes", "2026.8", value);
+  it("is for everyone under the HLA system", () => {
+    assert.ok(rules.eligible({ months: 0, leaving: "démission" }));
+    assert.ok(!rules.eligible({ extra: { [`paie . convention collective . ${value} . système de rémunération`]: "'FSJT'" } }));
+  });
+  it("counts the employer's share of the sick leaves and accidents", () => {
+    const off = (reason: string, months: number, rank: number) => rules.counted(reason, 100, true, dayOf(months, rank));
+    assert.deepEqual([off("maladie", 11, 30), off("maladie", 11, 31), off("maladie", 12, 60), off("maladie", 12, 61)], [50, 0, 50, 0]);
+    assert.deepEqual([off("accident du travail", 0, 28), off("accident du travail", 0, 29), off("accident du travail", 0, 61)], [40, 20, 0]);
+  });
+  it("counts the daily allowances of the maternity and the paternity", () => {
+    for (const reason of ["maternité", "paternité", "adoption"]) {
+      assert.deepEqual([rules.counted(reason, 0, true, dayOf(11, 1)), rules.counted(reason, 0, true, dayOf(12, 1))], [79, 100]);
+    }
+    assert.deepEqual([rules.counted("enfant malade", 0, false, dayOf(0, 4)), rules.counted("enfant malade", 0, false, dayOf(0, 5))], [100, 0]);
+    assert.equal(rules.counted("deuil"), 100);
+    assert.equal(rules.counted("congé parental"), 0);
+  });
+});
+
+describe("3225: article 11", async () => {
+  const value = "presse magazine";
+  const rules = await thirteenthMonth("3225-editeurs-presse-magazine", "2024.3", value);
+  it("is due to everyone, at least the minimum of the qualification and seniority", () => {
+    assert.ok(rules.eligible({ months: 0, leaving: "démission" }));
+    const extra = { [`paie . convention collective . ${value} . groupe`]: "1", [`paie . convention collective . ${value} . ancienneté dans l'entreprise`]: "10 an" };
+    assert.equal(rules.read("salaire mensuel plancher", { extra }), 1990.91);
+    assert.equal(rules.read("plancher des jours comptés"), true);
+  });
+  it("counts the sick leave and the work accident as their salary maintenance", () => {
+    for (const reason of ["maladie", "accident du travail"]) {
+      const off = (months: number, rank: number) => rules.counted(reason, 0, true, dayOf(months, rank));
+      assert.deepEqual([off(5, 1), off(6, 91), off(6, 92), off(6, 182), off(6, 183)], [0, 100, 75, 75, 0]);
+    }
+    const child = (days: number) => rules.counted("enfant malade", 0, false, { "jours ouvrés d'absence du motif": `${days} jours` });
+    assert.deepEqual([child(3), child(4)], [100, 0]);
+  });
+});
+
+describe("3230: article 15", async () => {
+  const rules = await thirteenthMonth("3230-presse-information-specialisee", "2025.2", "presse information spécialisée");
+  const sick = (months: number, rank: number, inStop = rank) => rules.counted("maladie", 0, true, dayOf(months, rank, inStop));
+  it("is due to everyone, the stable pay alone, at least the minimum", () => {
+    assert.ok(rules.eligible({ months: 0, leaving: "licenciement" }));
+    assert.equal(rules.read("salaire mensuel plancher"), 1827);
+  });
+  it("counts 100 %, 75 % then 62.5 % of the sick leave, after 3 days", () => {
+    assert.deepEqual([sick(11, 10), sick(12, 3), sick(12, 4), sick(12, 94), sick(12, 95), sick(12, 185), sick(12, 186), sick(12, 276), sick(12, 277)], [0, 0, 100, 100, 75, 75, 62.5, 62.5, 0]);
+  });
+  it("counts the 3 days of the first sick leave after 3 years", () => {
+    assert.deepEqual([sick(36, 1), sick(36, 11, 1)], [100, 0]);
+  });
+  it("counts the work accident from the first day, after 6 months", () => {
+    const off = (months: number, rank: number) => rules.counted("accident du travail", 0, true, dayOf(months, rank, rank));
+    assert.deepEqual([off(5, 1), off(6, 1), off(6, 92), off(6, 183), off(6, 274)], [0, 100, 75, 62.5, 0]);
+  });
+});
+
+describe("3233: articles II.2.3 and II.2.4", async () => {
+  const value = "industrie de la fabrication des ciments";
+  const rules = await thirteenthMonth("3233-industrie-fabrication-ciments", "2026.4", value);
+  const category = (name: string) => ({ extra: { [`paie . convention collective . ${value} . catégorie`]: `'${name}'` } });
+  it("is for the workers and ETAM, with 30 % more on 31 December", () => {
+    assert.ok(rules.eligible({ months: 0, leaving: "démission", ...category("ouvriers et ETAM") }));
+    assert.ok(!rules.eligible(category("ingénieurs et cadres")));
+    assert.equal(rules.read("taux"), 130);
+    assert.equal(rules.read("taux", { leaving: "démission" }), 100);
+  });
+  it("counts a half of the days paid at half the salary", () => {
+    const off = (reason: string, months: number, rank: number, kept = 0) => rules.counted(reason, kept, true, dayOf(months, rank, rank));
+    assert.deepEqual([off("accident du travail", 0, 61), off("accident du travail", 0, 62), off("accident du travail", 0, 123)], [100, 50, 0]);
+    assert.deepEqual([off("accident du travail", 60, 91), off("accident du travail", 120, 122), off("accident du travail", 120, 243)], [100, 100, 50]);
+    assert.deepEqual([off("maladie", 24, 6), off("maladie", 24, 7), off("maladie", 24, 67), off("maladie", 24, 68), off("maladie", 24, 129)], [0, 100, 100, 50, 0]);
+    assert.deepEqual([off("maladie", 12, 20, 90), off("maladie", 5, 20)], [90, 0]);
+  });
+});
+
+describe("3242: article 5.7", async () => {
+  const rules = await thirteenthMonth("3242-presse-regions", "2024.5", "presse en régions");
+  it("needs 6 months, at any departure", () => {
+    assert.ok(!rules.eligible({ months: 5 }));
+    assert.ok(rules.eligible({ months: 6, leaving: "démission" }));
+  });
+  it("is left out of the version of the employers bound by the extension alone, who have 3 years", () => {
+    const extended = COMPILED_VERSIONS["3242-presse-regions"]!.find(({ version }) => version === "2023.5");
+    assert.ok(extended);
+    assert.equal(extended.extension, "2025-11-01");
+    assert.ok(!COMPILED_VERSIONS["3242-presse-regions"]!.some(({ version }) => version === "2023.6"));
   });
 });

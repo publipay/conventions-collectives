@@ -20,3 +20,10 @@ L'accord officiel du 6 février 2025 et son arrêté d'extension portent sur les
 - Le modèle couvre uniquement les salaires minima mensuels de l'accord cité ; les primes, majorations, ancienneté et autres dispositions de la convention ne sont pas modélisées.
 - Le minimum conventionnel est comparé par l'application au SMIC lorsqu'il est plus favorable.
 - La première grille modélisée est applicable à compter du 1er février 2025 ; les périodes antérieures ne sont pas couvertes.
+
+## Prime annuelle (13e mois)
+
+Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à dates d'effet identiques, ajoutent la prime annuelle de l'article 74 bis ([KALIARTI000029253334](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000029253334), lu sur Légifrance le 20 décembre 2026) : 100 % du salaire de base après un an d'ancienneté, au prorata du temps de travail effectif, les périodes assimilées pour les congés payés comprises. La fraction acquise est due à tout départ. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- La période de référence et la date de versement sont fixées par l'établissement : l'année civile et décembre sont décrits.
+- L'accord d'application du 24 septembre 1976, non étendu, sur l'ancienne prime uniforme n'est pas décrit.

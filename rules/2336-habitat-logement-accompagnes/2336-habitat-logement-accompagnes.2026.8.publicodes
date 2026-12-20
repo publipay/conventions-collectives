@@ -1,0 +1,332 @@
+# Convention collective nationale de l'habitat et du logement accompagnés (IDCC 2336).
+# Version 2026.3: avenant n° 70 (HLA base 1 227.74 € and point 2.05 €, PACT ARIM values of 2026)
+# from 1 January 2026, with the former systems until the company applies the HLA one. It replaces
+# 2026.1 (PACT ARIM only, without extension).
+# Révision 2026.4 : ajoute à la version 2026.3, à dates d'effet identiques, la cotisation au
+# fonds d'aide au paritarisme (0,29 % de la masse salariale brute).
+# Version 2026.5 : ajoute à la révision 2026.4, à partir du 1er août 2026, le salaire minimum
+# conventionnel garanti de branche de l'accord n° 33 (1 875 € par mois à temps plein), quel que
+# soit le système de rémunération.
+# Révision 2026.8 : ajoute à la version 2026.5, à dates d'effet identiques, le 13e mois
+# (Article 16.6 de la convention), décrit par les règles `treizième mois`.
+validFrom: 2026-08-01
+extension: 2026-09-30
+sources:
+  - >-
+    Accord n° 33 du 17 juin 2026 relatif à la négociation salariale annuelle obligatoire,
+    KALITEXT000055051370 : article 1er (salaire minimum conventionnel garanti de branche fixé à
+    1 875 € brut par mois pour un salarié à temps plein à compter du 1er août 2026 ; aucun
+    salarié, quelle que soit sa pesée d'emploi, ne peut avoir un salaire inférieur ; sans effet
+    sur les systèmes de rémunération et leurs valeurs ; rappel qu'aucune pesée ne peut être
+    inférieure à 314 points dans le système HLA), entrée en vigueur le 1er août 2026 ; étendu par
+    arrêté du 22 septembre 2026 (JORF du 30 septembre 2026). Texte lu par l'API Légifrance le 26
+    novembre 2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051370
+  - >-
+    Avenant n° 70 du 30 septembre 2025 relatif à la négociation salariale annuelle obligatoire
+    (ancien champ FSJT, ancien champ PACT ARIM et champ HLA), KALITEXT000054872078 : article 5
+    (PACT ARIM : point 2,00 € et partie fixe 887,28 € pour 35 heures payées 35 heures, 2,24 € et
+    979,33 € pour 35 heures payées 39 heures), article 6 (HLA : base 1 227,74 €, point 2,05 €),
+    article 8 (entrée en vigueur le 1er janvier 2026) ; signé par HEXOPÉE, étendu sous réserve du
+    SMIC par arrêté du 6 juillet 2026, JORF du 10 juillet 2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054872078
+  - >-
+    Avenant n° 70, article 4 : l'ancien système FSJT (point socle 1,202 €, point de tranche
+    supérieure 1,179 €) n'est pas calculé, faute des données de tranche du salarié.
+  - >-
+    Avenant n° 67 du 1er juillet 2025 relatif à la classification et au système de rémunération,
+    KALITEXT000052326768 : article 16.2 de la CCN (minimum = coefficient × valeur du point + base,
+    comparé à la rémunération contractuelle hors compléments conventionnels) ; article 7.2 (trois
+    systèmes parallèles jusqu'à la mise en application dans l'entreprise ; base 1 218,00 € et point
+    2,03 € au minimum) ; article 12 (entrée en vigueur le lendemain de la parution de l'extension,
+    mise en application au plus tard 9 mois calendaires après) ; étendu par arrêté du 10 décembre
+    2025, JORF du 20 décembre 2025.
+  - >-
+    Convention collective nationale de l'habitat et du logement accompagnés du 16 juillet 2003,
+    IDCC 2336 : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635560
+  - >-
+    Avenant n° 45 du 14 décembre 2017 relatif à la révision du fonds d'aide au paritarisme
+    (KALITEXT000037079586), étendu par arrêté du 17 février 2020 (JORF du 25 février 2020), en
+    vigueur le 1er janvier 2018 : article 2, article 3.5.1 de la convention, « cette cotisation
+    est fixée à 0,29 % de la masse salariale brute annuelle » ; la réservation de 0,09 % à des
+    actions de formation est exclue de l'extension, pas le taux. Texte lu sur Légifrance le 8
+    novembre 2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000037079586
+  - >-
+    Article 16.6 de la convention (KALIARTI000053125504, avenant n° 67, en vigueur depuis le 21
+    décembre 2025, étendu), lu sur Légifrance le 20 décembre 2026 : treizième mois de tout salarié,
+    sans ancienneté, égal à 1/12 du salaire brut de l'année civile, hors primes exceptionnelles et
+    indemnités ; assiette : rémunération contractuelle, deux valorisations de l'expérience, maintien
+    de l'employeur pendant les 30 ou 60 premiers jours d'arrêt, astreintes, jours fériés, dimanches,
+    nuits, heures supplémentaires et complémentaires, avantages en nature ; exclus : solde Ségur,
+    frais, indemnités de fin de contrat, primes, indemnités journalières, sauf pour la maternité et
+    la paternité ; au prorata à l'embauche et au départ ; versement annuel en décembre (décrit),
+    semestriel ou mensuel. Articles 13.3, 13.6, 14.3 et 11.3 (KALIARTI000045152219,
+    KALIARTI000045152223, KALIARTI000052502137, KALIARTI000052502127) pour les absences, comptées
+    ici dans l'année civile. Les éléments variables de l'année ne sont pas décrits :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000053125504
+---
+paie . convention collective . habitat logement accompagnés:
+  titre: Habitat et logement accompagnés (IDCC 2336)
+  valeur: convention collective = 'habitat logement accompagnés'
+
+paie . convention collective . habitat logement accompagnés . système de rémunération:
+  titre: Système de rémunération de l'entreprise
+  description: |
+    Système HLA de l'avenant n° 67, ou, jusqu'à sa mise en application dans l'entreprise, ancien
+    système PACT ARIM (35 heures payées 35 ou 39 heures) ou ancien système FSJT. Les anciens
+    systèmes sont abrogés au plus tard 9 mois après le lendemain de la parution de l'extension de
+    l'avenant n° 67, soit le 21 septembre 2026 (article 12).
+  applicable si: convention collective = 'habitat logement accompagnés'
+  une possibilité:
+    - "'HLA'"
+    - "'PACT ARIM 35 heures payées 35'"
+    - "'PACT ARIM 35 heures payées 39'"
+    - "'FSJT'"
+  par défaut: "'HLA'"
+
+paie . convention collective . habitat logement accompagnés . anciens systèmes abrogés:
+  titre: Les anciens systèmes FSJT et PACT ARIM sont abrogés
+  applicable si: convention collective = 'habitat logement accompagnés'
+  valeur: paie . date >= 21/09/2026
+
+paie . convention collective . habitat logement accompagnés . grille applicable:
+  titre: Un minimum conventionnel est calculé
+  description: Le système HLA et l'ancien système PACT ARIM ; pas l'ancien système FSJT, non modélisé.
+  applicable si: convention collective = 'habitat logement accompagnés'
+  valeur: système de rémunération != 'FSJT'
+
+paie . convention collective . habitat logement accompagnés . coefficient:
+  titre: Coefficient
+  description: |
+    Système HLA : somme des points des cinq critères classants de la pesée de l'emploi (article
+    16.2.1). Ancien système PACT ARIM : coefficient de sa classification.
+  unité: coefficient
+  applicable si: convention collective = 'habitat logement accompagnés'
+  par défaut: 0 coefficient
+
+paie . convention collective . habitat logement accompagnés . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: |
+    Le plus élevé du minimum du système de rémunération et du salaire minimum conventionnel
+    garanti de branche (1 875 € par mois, accord n° 33). Système HLA : coefficient × valeur du
+    point + base (article 16.2.2) ; ancien système PACT ARIM : partie fixe + coefficient × valeur
+    du point ; ancien système FSJT, non modélisé : le seul minimum garanti de branche. Proratisé
+    selon la quotité de travail.
+  applicable si: convention collective = 'habitat logement accompagnés'
+  unité: €/mois
+  valeur: grille * contrat . temps de travail . quotité
+
+paie . convention collective . habitat logement accompagnés . salaire minimum conventionnel . grille:
+  titre: Minimum mensuel à temps plein
+  unité: €/mois
+  le maximum de:
+    - système
+    - minimum garanti de branche
+
+paie . convention collective . habitat logement accompagnés . salaire minimum conventionnel . grille . minimum garanti de branche:
+  titre: Salaire minimum conventionnel garanti de branche
+  description: |
+    Aucun salarié de la branche, quelle que soit sa pesée d'emploi, ne peut avoir un salaire
+    inférieur à 1 875 € brut par mois pour un temps plein, à compter du 1er août 2026 (accord
+    n° 33 du 17 juin 2026, article 1er). Ce minimum n'a pas d'effet sur les systèmes de
+    rémunération.
+  unité: €/mois
+  valeur: 1875 €/mois
+
+paie . convention collective . habitat logement accompagnés . salaire minimum conventionnel . grille . système:
+  titre: Minimum du système de rémunération à temps plein
+  unité: €/mois
+  variations:
+    - si: système de rémunération = 'HLA'
+      alors: 1227.74 €/mois + coefficient * 2.05 €/coefficient/mois
+    - si: système de rémunération = 'PACT ARIM 35 heures payées 35'
+      alors: 887.28 €/mois + coefficient * 2.00 €/coefficient/mois
+    - si: système de rémunération = 'PACT ARIM 35 heures payées 39'
+      alors: 979.33 €/mois + coefficient * 2.24 €/coefficient/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . habitat logement accompagnés . classification hors grille:
+  titre: Classification absente
+  description: |
+    Un coefficient manquant pour un système qui calcule un minimum, ou un ancien système après
+    son abrogation.
+  applicable si: convention collective = 'habitat logement accompagnés'
+  valeur:
+    une de ces conditions:
+      - toutes ces conditions:
+          - grille applicable
+          - coefficient <= 0 coefficient
+      - toutes ces conditions:
+          - anciens systèmes abrogés
+          - système de rémunération != 'HLA'
+
+paie . convention collective . habitat logement accompagnés . financement du paritarisme:
+  titre: Cotisation au fonds d'aide au paritarisme
+  meta:
+    libellé bulletin: "Fonds d'aide au paritarisme"
+  description: |
+    Cotisation des employeurs au fonds d'aide au paritarisme : 0,29 % de la masse salariale
+    brute (article 3.5.1 de la convention, rédigé par l'avenant n° 45 du 14 décembre 2017). Le
+    montant mensuel est une provision : 0,29 % du brut du mois.
+  applicable si: convention collective = 'habitat logement accompagnés'
+  unité: €/mois
+  produit:
+    - assiette
+    - 0.29%
+
+paie . convention collective . habitat logement accompagnés . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+
+paie . convention collective . habitat logement accompagnés . cotisations employeur avec paritarisme:
+  applicable si: convention collective = 'habitat logement accompagnés'
+  remplace: paie . cotisations . total employeur
+  somme:
+    - paie . cotisations . total employeur
+    - financement du paritarisme
+
+paie . convention collective . habitat logement accompagnés . treizième mois:
+  titre: Treizième mois
+  description: |
+    Article 16.6 : pour tout salarié du système HLA, un douzième du salaire brut de l'année civile, hors
+    primes exceptionnelles et indemnités, au prorata en cas d'embauche ou de départ. La maladie et
+    l'accident comptent pour la part payée par l'employeur, la maternité et la paternité pour les
+    indemnités journalières aussi. L'application de paie renseigne l'ancienneté, le motif du départ et
+    chaque jour d'absence de l'année, et calcule le montant.
+  applicable si: convention collective = 'habitat logement accompagnés'
+  valeur: oui
+
+paie . convention collective . habitat logement accompagnés . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . habitat logement accompagnés . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . habitat logement accompagnés . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . habitat logement accompagnés . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . habitat logement accompagnés . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . habitat logement accompagnés . treizième mois . éligible:
+  titre: Droit au 13e mois
+  description: L'article 16.6 relève du système HLA de l'avenant n° 67.
+  valeur: système de rémunération = 'HLA'
+
+paie . convention collective . habitat logement accompagnés . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année."
+  valeur: "'année'"
+
+paie . convention collective . habitat logement accompagnés . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . habitat logement accompagnés . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . habitat logement accompagnés . treizième mois . éléments variables de l'année:
+  titre: Assiette comprenant des éléments variables payés dans l'année
+  valeur: oui
+
+paie . convention collective . habitat logement accompagnés . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  description: Maladie, la part de l'employeur au-delà des indemnités journalières de 50 % (CSS, article R323-4), 30 jours, ou 60 après un an (article 13.3) ; accident du travail, 60 jours, au-delà de 60 % puis de 80 % à partir du 29e jour (R433-1 et R433-3) ; parentalité, le salaire entier après un an (article 14.3), avant, les indemnités journalières, 79 % du salaire brut (R331-5) ; deuil ; enfant malade, 4 jours (article 11.3). L'adoption suit la maternité.
+  variations:
+    - si: motif d'absence = 'maladie'
+      alors:
+        variations:
+          - si: rang du jour d'absence <= 30 jours
+            alors: 50%
+          - si:
+              toutes ces conditions:
+                - ancienneté au début de l'absence >= 12 mois
+                - rang du jour d'absence <= 60 jours
+            alors: 50%
+          - sinon: 0%
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'accident du travail'
+          - motif d'absence = 'accident de trajet'
+      alors:
+        variations:
+          - si: rang du jour d'absence <= 28 jours
+            alors: 40%
+          - si: rang du jour d'absence <= 60 jours
+            alors: 20%
+          - sinon: 0%
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'maternité'
+          - motif d'absence = 'paternité'
+          - motif d'absence = 'adoption'
+      alors:
+        variations:
+          - si: ancienneté au début de l'absence >= 12 mois
+            alors: 100%
+          - sinon: 79%
+    - si: motif d'absence = 'deuil'
+      alors: 100%
+    - si:
+        toutes ces conditions:
+          - motif d'absence = 'enfant malade'
+          - rang du jour d'absence <= 4 jours
+      alors: 100%
+    - sinon: 0%
+
+paie . convention collective . habitat logement accompagnés . treizième mois . calcul par douzièmes:
+  titre: Somme du douzième du salaire de chaque mois
+  description: Un mois incomplet compte pour sa part de jours.
+  valeur: oui
+
+paie . convention collective . habitat logement accompagnés . treizième mois . ancienneté au début de l'absence:
+  titre: Ancienneté au premier jour de l'absence
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . habitat logement accompagnés . treizième mois . rang du jour d'absence:
+  titre: Rang du jour parmi les absences de même motif de la période de référence
+  description: Jours calendaires, celui-ci compris.
+  unité: jours
+  par défaut: 1 jour

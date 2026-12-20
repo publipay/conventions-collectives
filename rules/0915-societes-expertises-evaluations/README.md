@@ -5,7 +5,7 @@
 Le modèle reprend l'avenant n° 75 du 23 février 2026 relatif aux salaires minima au 1er mars 2026. L'avenant est étendu par arrêté du 18 mai 2026, publié au Journal officiel le 29 mai 2026 ; cette date est retenue comme date d'effet modélisée pour le champ général.
 
 - **Grille :** dix minima annuels bruts des niveaux N 1 à N 10.
-- **Proratisation :** le minimum annuel est multiplié par la quotité de travail ; aucune conversion mensuelle n'est inventée.
+- **Proratisation :** le minimum annuel est multiplié par la quotité de travail ; la révision 2026.3 en déduit le minimum mensuel (voir ci-dessous).
 - **Hors grille :** un niveau absent de N 1 à N 10 est signalé et le minimum vaut 0.
 
 ### Sources officielles
@@ -21,5 +21,5 @@ La révision 2026.2 (version 2026.1), à dates d'effet identiques, ajoute la gra
 
 - Les absences assimilées à du travail effectif pour les congés payés ne la réduisent pas ; pour une autre absence, le mois compte pour le salaire payé.
 - La périodicité est fixée par l'entreprise : le versement est décrit en décembre.
-- Elle compte dans le minimum annuel (article 14), ce que `salaire minimum annuel conventionnel` ne reprend pas.
+- Elle compte dans le minimum annuel (article 14) : la révision 2026.3 ajoute `salaire minimum mensuel conventionnel`, un treizième du minimum annuel pour les non-cadres et un douzième pour les cadres (niveaux 6 à 10).
 - Non décrite : la rémunération variable dont le contrat prévoit qu'elle la comprend.

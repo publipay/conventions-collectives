@@ -1,0 +1,343 @@
+# Éditeurs de la presse magazine, employés et cadres (IDCC 3225).
+# Version 2024.1 : barèmes de l'accord du 17 juin 2024, au 1er juillet 2024.
+# Révision 2024.2 : ajoute à la version 2024.1, à dates d'effet identiques, la contribution
+# conventionnelle mutualisée de formation professionnelle (0,1 % des salaires de 11 à 49
+# salariés, 0,4 % à partir de 50, de 2026 à 2028).
+# Révision 2024.3 : ajoute à la version 2024.2, à dates d'effet identiques, le 13e mois
+# (Article 11 de la convention), décrit par les règles `treizième mois`.
+validFrom: 2024-07-01
+extension: 2024-09-12
+sources:
+  - >-
+    Accord du 17 juin 2024 relatif aux barèmes de salaires minima garantis, articles 1er et 3 et annexe : salaires mensuels bruts minima des groupes 1 à 5 (employés) et 6 à 9 (cadres) pour 151,67 heures, à l'engagement et après 3, 6 et 10 ans d'ancienneté dans l'entreprise, au 1er juillet 2024, étendu par arrêté du 4 septembre 2024 (JORF du 12 septembre 2024).
+  - >-
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000050298949
+  - >-
+    Accord du 8 décembre 2025 relatif à la formation professionnelle (KALITEXT000053721776),
+    conclu pour une durée de trois ans, soit pour les années 2026, 2027 et 2028 : article 9,
+    contribution conventionnelle mutualisée que les entreprises de 11 salariés et plus versent
+    chaque année pendant la durée de l'accord, « 0,1 % du montant des salaires bruts versé aux
+    salariés en CDI et aux salariés en CDD pour les entreprises de 11 à 49 salariés ; 0,4 %
+    [...] pour les entreprises de 50 salariés et plus », versée à l'Afdas. L'accord précédent du
+    21 novembre 2022 (KALITEXT000047348255), aux mêmes taux, couvrait 2023 à 2025 et n'est pas
+    ajouté pour ces années. Texte lu sur Légifrance le 9 novembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000053721776
+  - >-
+    Article 11 de la convention (KALIARTI000036564165, étendu, en vigueur depuis le 30 octobre
+    2017), lu sur Légifrance le 20 décembre 2026 : complément dit treizième mois en fin d'année,
+    égal à 1/12 du salaire annuel perçu, sans l'intéressement, les primes exceptionnelles ou sur
+    objectif et les avantages en nature ; jamais inférieur au salaire minimum garanti de la
+    qualification et de l'ancienneté ; au prorata du temps passé dans l'entreprise ; absences pour
+    maladie, accident du travail ou maternité au prorata des droits aux compléments de salaire.
+    Articles 22 et 23 (KALIARTI000036564187 et KALIARTI000036564188) : après 6 mois de présence, 100
+    % du 1er au 3e mois et 75 % du 4e au 6e, les jours étant comptés ici dans l'année civile. Les
+    heures supplémentaires et primes régulières de l'année, la période d'essai non concluante et un
+    accord d'entreprise (réserve de l'extension) ne sont pas décrits :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000036564165
+---
+paie . convention collective . presse magazine:
+  titre: Éditeurs de la presse magazine, employés et cadres (IDCC 3225)
+  valeur: convention collective = 'presse magazine'
+
+paie . convention collective . presse magazine . groupe:
+  titre: Groupe de classification
+  description: Groupes 1 à 5 pour les employés, 6 à 9 pour les cadres.
+  applicable si: convention collective = 'presse magazine'
+  unité: unité
+  par défaut: 0
+
+paie . convention collective . presse magazine . ancienneté dans l'entreprise:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté retenue par le barème, avec des paliers à 3, 6 et 10 ans.
+  applicable si: convention collective = 'presse magazine'
+  unité: an
+  par défaut: 0 an
+
+paie . convention collective . presse magazine . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Minimum brut à temps plein du barème, proratisé selon la quotité de travail.
+  applicable si: convention collective = 'presse magazine'
+  unité: €/mois
+  valeur: barème * contrat . temps de travail . quotité
+
+paie . convention collective . presse magazine . barème:
+  titre: Minimum brut à temps plein
+  applicable si: convention collective = 'presse magazine'
+  unité: €/mois
+  variations:
+    - si: groupe = 1
+      alors:
+        variations:
+          - si: ancienneté dans l'entreprise >= 10 an
+            alors: 1990.91 €/mois
+          - si: ancienneté dans l'entreprise >= 6 an
+            alors: 1918.51 €/mois
+          - si: ancienneté dans l'entreprise >= 3 an
+            alors: 1864.21 €/mois
+          - sinon: 1809.92 €/mois
+    - si: groupe = 2
+      alors:
+        variations:
+          - si: ancienneté dans l'entreprise >= 10 an
+            alors: 1990.91 €/mois
+          - si: ancienneté dans l'entreprise >= 6 an
+            alors: 1918.51 €/mois
+          - si: ancienneté dans l'entreprise >= 3 an
+            alors: 1864.21 €/mois
+          - sinon: 1809.92 €/mois
+    - si: groupe = 3
+      alors:
+        variations:
+          - si: ancienneté dans l'entreprise >= 10 an
+            alors: 2113.56 €/mois
+          - si: ancienneté dans l'entreprise >= 6 an
+            alors: 2036.70 €/mois
+          - si: ancienneté dans l'entreprise >= 3 an
+            alors: 1979.06 €/mois
+          - sinon: 1921.41 €/mois
+    - si: groupe = 4
+      alors:
+        variations:
+          - si: ancienneté dans l'entreprise >= 10 an
+            alors: 2259.33 €/mois
+          - si: ancienneté dans l'entreprise >= 6 an
+            alors: 2177.17 €/mois
+          - si: ancienneté dans l'entreprise >= 3 an
+            alors: 2115.55 €/mois
+          - sinon: 2053.93 €/mois
+    - si: groupe = 5
+      alors:
+        variations:
+          - si: ancienneté dans l'entreprise >= 10 an
+            alors: 2459.75 €/mois
+          - si: ancienneté dans l'entreprise >= 6 an
+            alors: 2370.30 €/mois
+          - si: ancienneté dans l'entreprise >= 3 an
+            alors: 2303.22 €/mois
+          - sinon: 2236.13 €/mois
+    - si: groupe = 6
+      alors:
+        variations:
+          - si: ancienneté dans l'entreprise >= 10 an
+            alors: 2644.22 €/mois
+          - si: ancienneté dans l'entreprise >= 6 an
+            alors: 2548.07 €/mois
+          - si: ancienneté dans l'entreprise >= 3 an
+            alors: 2475.96 €/mois
+          - sinon: 2403.84 €/mois
+    - si: groupe = 7
+      alors:
+        variations:
+          - si: ancienneté dans l'entreprise >= 10 an
+            alors: 2987.97 €/mois
+          - si: ancienneté dans l'entreprise >= 6 an
+            alors: 2879.32 €/mois
+          - si: ancienneté dans l'entreprise >= 3 an
+            alors: 2797.83 €/mois
+          - sinon: 2716.34 €/mois
+    - si: groupe = 8
+      alors:
+        variations:
+          - si: ancienneté dans l'entreprise >= 10 an
+            alors: 3483.77 €/mois
+          - si: ancienneté dans l'entreprise >= 6 an
+            alors: 3357.09 €/mois
+          - si: ancienneté dans l'entreprise >= 3 an
+            alors: 3262.08 €/mois
+          - sinon: 3167.07 €/mois
+    - si: groupe = 9
+      alors:
+        variations:
+          - si: ancienneté dans l'entreprise >= 10 an
+            alors: 3839.56 €/mois
+          - si: ancienneté dans l'entreprise >= 6 an
+            alors: 3699.94 €/mois
+          - si: ancienneté dans l'entreprise >= 3 an
+            alors: 3595.22 €/mois
+          - sinon: 3490.51 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . presse magazine . groupe hors grille:
+  titre: Groupe absent du barème
+  applicable si: convention collective = 'presse magazine'
+  valeur: barème = 0 €/mois
+
+paie . convention collective . presse magazine . formation professionnelle conventionnelle:
+  titre: Contribution conventionnelle de formation professionnelle
+  description: |
+    Contribution conventionnelle mutualisée de formation professionnelle des entreprises de 11
+    salariés et plus : 0,1 % des salaires de 11 à 49 salariés, 0,4 % à partir de 50, de 2026 à
+    2028 (article 9 de l'accord du 8 décembre 2025), versée à l'Afdas. Le montant mensuel est
+    une provision sur le brut du mois.
+  applicable si: convention collective = 'presse magazine'
+  unité: €/mois
+  produit:
+    - assiette
+    - taux
+
+paie . convention collective . presse magazine . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
+
+paie . convention collective . presse magazine . formation professionnelle conventionnelle . taux:
+  variations:
+    - si: paie . date < 01/01/2026
+      alors: 0%
+    - si: paie . date >= 01/01/2029
+      alors: 0%
+    - si: paie . employeur . effectif >= 50
+      alors: 0.4%
+    - si: paie . employeur . effectif >= 11
+      alors: 0.1%
+    - sinon: 0%
+
+paie . convention collective . presse magazine . cotisations employeur avec formation conventionnelle:
+  applicable si: convention collective = 'presse magazine'
+  remplace: paie . cotisations . total employeur
+  somme:
+    - paie . cotisations . total employeur
+    - formation professionnelle conventionnelle
+
+paie . convention collective . presse magazine . treizième mois:
+  titre: Treizième mois
+  description: |
+    Article 11 : un douzième du salaire de l'année, au moins le salaire minimum garanti de la
+    qualification et de l'ancienneté, au prorata du temps passé dans l'entreprise. La maladie et
+    l'accident du travail comptent comme le maintien de salaire : après 6 mois de présence, 100 %
+    pendant 3 mois, puis 75 % jusqu'à la fin du 6e mois. L'application de paie renseigne l'ancienneté,
+    le motif du départ et chaque jour d'absence de l'année, et calcule le montant.
+  applicable si: convention collective = 'presse magazine'
+  valeur: oui
+
+paie . convention collective . presse magazine . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . presse magazine . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . presse magazine . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . presse magazine . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . presse magazine . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . presse magazine . treizième mois . éligible:
+  titre: Droit au 13e mois
+  valeur: oui
+
+paie . convention collective . presse magazine . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année."
+  valeur: "'année'"
+
+paie . convention collective . presse magazine . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . presse magazine . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . presse magazine . treizième mois . éléments variables de l'année:
+  titre: Assiette comprenant des éléments variables payés dans l'année
+  valeur: oui
+
+paie . convention collective . presse magazine . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  description: Les droits au maintien des articles 22 et 23, la maladie et l'accident du travail ayant chacun les leurs ; l'enfant malade, 3 jours payés par année (article 21) ; les autres absences comme pour les congés payés.
+  variations:
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'maladie'
+          - motif d'absence = 'accident du travail'
+          - motif d'absence = 'accident de trajet'
+      alors:
+        variations:
+          - si: ancienneté au début de l'absence < 6 mois
+            alors: 0%
+          - si: rang du jour d'absence <= 91 jours
+            alors: 100%
+          - si: rang du jour d'absence <= 182 jours
+            alors: 75%
+          - sinon: 0%
+    - si:
+        toutes ces conditions:
+          - motif d'absence = 'enfant malade'
+          - jours ouvrés d'absence du motif <= 3 jours
+      alors: 100%
+    - si: absence assimilée à du travail effectif
+      alors: 100%
+    - sinon: 0%
+
+paie . convention collective . presse magazine . treizième mois . calcul par douzièmes:
+  titre: Somme du douzième du salaire de chaque mois
+  description: Un mois incomplet compte pour sa part de jours.
+  valeur: oui
+
+paie . convention collective . presse magazine . treizième mois . salaire mensuel plancher:
+  titre: Salaire mensuel que le 13e mois vaut au moins
+  description: Le salaire minimum garanti de la qualification et de l'ancienneté, au prorata du temps de travail, pour les jours comptés dans l'année.
+  unité: €/mois
+  valeur: salaire minimum conventionnel
+
+paie . convention collective . presse magazine . treizième mois . plancher des jours comptés:
+  titre: Plancher dû pour les jours comptés, et non pour le seul travail effectif
+  valeur: oui
+
+paie . convention collective . presse magazine . treizième mois . ancienneté au début de l'absence:
+  titre: Ancienneté au premier jour de l'absence
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . presse magazine . treizième mois . rang du jour d'absence:
+  titre: Rang du jour parmi les absences de même motif de la période de référence
+  description: Jours calendaires, celui-ci compris.
+  unité: jours
+  par défaut: 1 jour
+
+paie . convention collective . presse magazine . treizième mois . jours ouvrés d'absence du motif:
+  titre: Jours ouvrés d'absence de même motif dans la période de référence
+  unité: jours
+  par défaut: 1 jour

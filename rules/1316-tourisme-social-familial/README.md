@@ -16,7 +16,7 @@ La valeur Publicodes est `tourisme social et familial` ; les règles sont sous `
 
 ## Limites
 
-- Les primes, le treizième mois, les avantages en nature et les autres éléments de rémunération ne sont pas modélisés.
+- Les primes autres que le 13e mois, les avantages en nature et les autres éléments de rémunération ne sont pas modélisés.
 - La version couvre les salaires minima 2026 à compter du 1er janvier 2026 ; les périodes antérieures sont signalées comme hors couverture.
 - Le modèle ne déduit pas automatiquement les compléments individuels ou les dispositions plus favorables applicables au salarié.
 
@@ -27,3 +27,11 @@ La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financemen
 ## Contribution conventionnelle de formation
 
 La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `formation professionnelle conventionnelle` : contribution supplémentaire conventionnelle de formation professionnelle : 0,40 % de la masse salariale brute sous 300 salariés, 0,20 % à partir de 300, sur les salaires de 2026 et 2027 (avenant n° 3 du 4 décembre 2025). Le minimum de 100 € par entreprise n'est pas calculé ; le montant mensuel est une provision sur le brut du mois (KALITEXT000053721440). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+
+## Prime de 13e mois
+
+La révision 2026.4 (version 2026.3), à dates d'effet identiques, ajoute la prime de 13e mois de l'article 30 ([KALIARTI000048155867](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000048155867), lu sur Légifrance le 20 décembre 2026) : après un an de présence, acquise au prorata à partir du premier jour du 13e mois de présence, et jusqu'à la fin du contrat au départ. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- Le texte ne fixe pas le montant : un mois du salaire de base est retenu, sans la prime d'ancienneté, que l'article 29 traite à part.
+- Les absences, dont le texte ne dit rien, comptent comme pour les congés payés.
+- Le versement est décrit en décembre. Ne sont pas décrits le saisonnier titulaire (12 mois de travail sur 24) et la prime prise en repos (article 42).

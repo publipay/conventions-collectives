@@ -67,3 +67,12 @@ La convention collective nationale de l’industrie de la fabrication des ciment
 - Les minima des ouvriers et ETAM sont modélisés comme minima mensuels pour un temps complet ; les minima des ingénieurs et cadres restent disponibles dans leur unité annuelle et sont aussi exposés au douzième par la règle mensuelle.
 - Les mécanismes de comparaison annuelle, primes, ancienneté et autres compléments conventionnels ne sont pas modélisés.
 - Les classifications ou coefficients absents des annexes restent inapplicables ; aucune valeur n’est extrapolée.
+
+## Treizième mois et allocation de fin d'année
+
+Les révisions 2026.3 (version 2026.1) et 2026.4 (version 2026.2), à dates d'effet identiques, ajoutent, pour les ouvriers et ETAM, la prime de treizième mois de l'article II.2.3 ([KALIARTI000041685891](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000041685891), lu sur Légifrance le 20 décembre 2026), 100 % du salaire mensuel de base, et l'allocation de fin d'année de l'article II.2.4 ([KALIARTI000041685892](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000041685892)), 30 % de ce treizième mois pour un salarié inscrit à l'effectif le 31 décembre : le `taux` vaut 130 % en décembre et 100 % à un départ. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- L'absence compte comme elle est payée (article II.6.4) : en entier à plein traitement, pour la moitié à demi-traitement, 2, 3 ou 4 mois chacun selon l'ancienneté (2, 5, 10 ans). Les 6 jours de carence de la maladie et de l'accident de trajet ne comptent pas. Entre 1 et 2 ans, la part de l'indemnité légale.
+- Les durées sont comptées dans l'année civile, après une seule carence.
+- Le titre III des ingénieurs et cadres ne prévoit pas de treizième mois.
+- La prime de vacances n'est pas décrite.

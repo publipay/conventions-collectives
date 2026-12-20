@@ -50,3 +50,11 @@ Plusieurs minima sont inférieurs au SMIC mensuel en vigueur depuis juin 2026 (1
 ## Financement du paritarisme
 
 La révision 2024.4, à la date d'effet de la version 2024.3, ajoute `financement du paritarisme` : la contribution conventionnelle annuelle des entreprises, quel que soit leur effectif : 0,07 % de la masse salariale brute (article 3 de l'avenant du 18 décembre 2024, KALITEXT000051367412, étendu par arrêté du 22 septembre 2025, en vigueur le 1er janvier 2025), en plus de la contribution légale de 0,016 %. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## 13e mois
+
+La révision 2024.5 (version 2024.4), à dates d'effet identiques, ajoute le 13e mois de l'article 5.7 ([KALIARTI000044340051](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000044340051), lu sur Légifrance le 20 décembre 2026) : après 6 mois d'ancienneté, à défaut d'accord ou d'usage d'entreprise, un douzième du salaire annuel, sans les primes ponctuelles ou sur objectifs ni les avantages en nature, au prorata du temps passé dans l'entreprise. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- Les entreprises liées par la seule extension (JORF du 4 octobre 2025) ont 3 ans pour le mettre en œuvre (article 10.2, [KALIARTI000044340077](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000044340077)) : seule la version 2024.5, des adhérents de l'organisation signataire, le décrit. La version 2023.5, qui s'applique aux autres employeurs, ne change pas.
+- Les absences, dont le texte ne dit rien, comptent comme pour les congés payés.
+- Non décrites : les heures supplémentaires et primes régulières de l'année (signalées).

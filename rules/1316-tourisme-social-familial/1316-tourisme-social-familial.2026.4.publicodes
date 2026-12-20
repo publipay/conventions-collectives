@@ -1,0 +1,286 @@
+# Révision 2026.2 : ajoute à la version 2026.1, à dates d'effet identiques, la contribution au
+# paritarisme et à l'exercice du syndicalisme (0,05 % de la masse salariale brute).
+# Révision 2026.3 : ajoute à la version 2026.2, à dates d'effet identiques, la contribution
+# supplémentaire conventionnelle de formation professionnelle (0,40 % de la masse salariale
+# brute sous 300 salariés, 0,20 % au-delà, jusqu'en 2027).
+# Révision 2026.4 : ajoute à la version 2026.3, à dates d'effet identiques, le 13e mois
+# (Article 30 de la convention), décrit par les règles `treizième mois`.
+validFrom: 2026-01-01
+extension: 2026-02-24
+sources:
+  - "Avenant n° 77 du 4 décembre 2025 relatif aux salaires minima conventionnels, étendu par arrêté du 16 février 2026 (JORF du 24 février 2026), texte officiel Légifrance : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000053721452"
+  - "Avenant n° 78 du 15 janvier 2026 relatif aux salaires minima conventionnels, étendu par arrêté du 4 mai 2026 (JORF du 8 mai 2026), texte officiel Légifrance : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054254013"
+  - >-
+    Avenant n° 41 du 15 mai 2003 relatif au paritarisme et à l'exercice du syndicalisme
+    (KALITEXT000005684557), étendu : article 3, « La contribution financière instaurée par la
+    convention collective nationale du tourisme social et familial est de 0,05 % de la masse
+    salariale brute totale des entreprises », obligatoire à compter du 1er janvier 2004,
+    répartie à raison de 0,02 % pour le fonctionnement du paritarisme et 0,03 % pour l'exercice
+    du syndicalisme. Texte lu sur Légifrance le 8 novembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005684557
+  - >-
+    Avenant n° 3 du 4 décembre 2025 à l'accord du 27 novembre 2019 relatif à la formation
+    professionnelle (KALITEXT000053721440), étendu par arrêté du 26 mars 2026 (JORF du 4 avril
+    2026) : les taux de l'accord du 27 novembre 2019 « sont applicables aux contributions
+    assises sur les masses salariales brutes versées au titre de l'année 2026 et jusqu'à celles
+    versées au titre de l'année 2027 » ; « 0,40 % de la masse salariale brute pour les
+    entreprises de moins de 300 salariés équivalent temps plein. La contribution ne peut être
+    inférieure à 100 € ; 0,20 % de la masse salariale brute pour les entreprises de plus de 300
+    salariés équivalent temps plein ». L'effectif retenu est celui de l'entreprise ; le minimum
+    de 100 € n'est pas calculé. Texte lu sur Légifrance le 9 novembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000053721440
+  - >-
+    Article 30 de la convention (KALIARTI000048155867, étendu, en vigueur depuis le 6 octobre 2023),
+    lu sur Légifrance le 20 décembre 2026 : prime de 13e mois du personnel ayant un an de présence
+    consécutive et des saisonniers titulaires (12 mois de travail sur 24), versée à compter du
+    premier jour du 13e mois de présence, en une ou plusieurs fois selon les usages ; quand le droit
+    s'ouvre en cours d'année ou que le contrat cesse, au prorata du temps écoulé depuis l'ouverture
+    du droit, une fraction de mois étant payée pro rata temporis. Le texte ne fixe pas le montant :
+    un mois du salaire de base, la prime d'ancienneté étant un autre avantage (article 29). Le
+    versement est décrit en décembre ; le saisonnier titulaire et la prime prise en repos (article
+    42) ne sont pas décrits : https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000048155867
+---
+paie . convention collective . tourisme social et familial:
+  titre: Tourisme social et familial (IDCC 1316)
+  valeur: convention collective = 'tourisme social et familial'
+
+paie . convention collective . tourisme social et familial . niveau:
+  titre: Niveau de classification
+  description: Niveau A à G de la grille des salaires minima conventionnels.
+  applicable si: convention collective = 'tourisme social et familial'
+  par défaut: "'A'"
+
+paie . convention collective . tourisme social et familial . date de calcul:
+  titre: Date de vérification du minimum
+  description: Date utilisée pour appliquer les paliers d'entrée en vigueur de 2026.
+  applicable si: convention collective = 'tourisme social et familial'
+  par défaut: 01/01/2026
+
+paie . convention collective . tourisme social et familial . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Minimum mensuel brut pour 151,67 heures, proratisé selon la quotité de travail. Les primes, le treizième mois et les avantages en nature ne sont pas inclus.
+  applicable si: convention collective = 'tourisme social et familial'
+  unité: €/mois
+  produit:
+    - grille mensuelle
+    - contrat . temps de travail . quotité
+
+paie . convention collective . tourisme social et familial . grille mensuelle:
+  titre: Grille mensuelle des minima
+  description: Grille des avenants n° 77 et n° 78, avec les paliers du 1er janvier, du 1er février et du 1er mai 2026.
+  applicable si: convention collective = 'tourisme social et familial'
+  unité: €/mois
+  variations:
+    - si: date de calcul >= 01/05/2026
+      alors:
+        variations:
+          - si: niveau = 'A'
+            alors: 1823.10 €/mois
+          - si: niveau = 'B'
+            alors: 1846.49 €/mois
+          - si: niveau = 'C'
+            alors: 1878.61 €/mois
+          - si: niveau = 'D'
+            alors: 1992.81 €/mois
+          - si: niveau = 'E'
+            alors: 2268.41 €/mois
+          - si: niveau = 'F'
+            alors: 2642.59 €/mois
+          - si: niveau = 'G'
+            alors: 3294.50 €/mois
+          - sinon: 0 €/mois
+    - si: date de calcul >= 01/02/2026
+      alors:
+        variations:
+          - si: niveau = 'A'
+            alors: 1823.10 €/mois
+          - si: niveau = 'B'
+            alors: 1837.30 €/mois
+          - si: niveau = 'C'
+            alors: 1869.26 €/mois
+          - si: niveau = 'D'
+            alors: 1973.08 €/mois
+          - si: niveau = 'E'
+            alors: 2245.95 €/mois
+          - si: niveau = 'F'
+            alors: 2616.43 €/mois
+          - si: niveau = 'G'
+            alors: 3261.88 €/mois
+          - sinon: 0 €/mois
+    - si: date de calcul >= 01/01/2026
+      alors:
+        variations:
+          - si: niveau = 'A'
+            alors: 1821.35 €/mois
+          - si: niveau = 'B'
+            alors: 1837.30 €/mois
+          - si: niveau = 'C'
+            alors: 1869.26 €/mois
+          - si: niveau = 'D'
+            alors: 1973.08 €/mois
+          - si: niveau = 'E'
+            alors: 2245.95 €/mois
+          - si: niveau = 'F'
+            alors: 2616.43 €/mois
+          - si: niveau = 'G'
+            alors: 3261.88 €/mois
+          - sinon: 0 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . tourisme social et familial . niveau hors grille:
+  titre: Niveau absent de la grille
+  applicable si: convention collective = 'tourisme social et familial'
+  valeur: grille mensuelle = 0 €/mois
+
+paie . convention collective . tourisme social et familial . période hors couverture:
+  titre: Date hors période modélisée
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'tourisme social et familial'
+      - date de calcul < 01/01/2026
+
+paie . convention collective . tourisme social et familial . financement du paritarisme:
+  titre: Contribution au paritarisme et à l'exercice du syndicalisme
+  meta:
+    libellé bulletin: Contribution au paritarisme et au syndicalisme
+  description: |
+    Contribution financière des entreprises de 0,05 % de la masse salariale brute, dont 0,02 %
+    pour le fonctionnement du paritarisme et 0,03 % pour l'exercice du syndicalisme (article 3
+    de l'avenant n° 41 du 15 mai 2003).
+  applicable si: convention collective = 'tourisme social et familial'
+  unité: €/mois
+  produit:
+    - assiette
+    - 0.05%
+
+paie . convention collective . tourisme social et familial . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+
+paie . convention collective . tourisme social et familial . cotisations employeur avec paritarisme:
+  applicable si: convention collective = 'tourisme social et familial'
+  remplace: paie . cotisations . total employeur
+  somme:
+    - paie . cotisations . total employeur
+    - financement du paritarisme
+    - formation professionnelle conventionnelle
+
+paie . convention collective . tourisme social et familial . formation professionnelle conventionnelle:
+  titre: Contribution conventionnelle de formation professionnelle
+  description: |
+    Contribution supplémentaire conventionnelle de formation professionnelle : 0,40 % de la
+    masse salariale brute sous 300 salariés, 0,20 % à partir de 300, sur les salaires de 2026 et
+    2027 (avenant n° 3 du 4 décembre 2025). Le minimum de 100 € par entreprise n'est pas calculé
+    ; le montant mensuel est une provision sur le brut du mois.
+  applicable si: convention collective = 'tourisme social et familial'
+  unité: €/mois
+  produit:
+    - assiette
+    - taux
+
+paie . convention collective . tourisme social et familial . formation professionnelle conventionnelle . assiette:
+  titre: Assiette de la contribution conventionnelle de formation
+  unité: €/mois
+  valeur: assiettes . cotisations
+
+paie . convention collective . tourisme social et familial . formation professionnelle conventionnelle . taux:
+  variations:
+    - si: paie . date >= 01/01/2028
+      alors: 0%
+    - si: paie . employeur . effectif >= 300
+      alors: 0.20%
+    - sinon: 0.40%
+
+paie . convention collective . tourisme social et familial . treizième mois:
+  titre: Prime de 13e mois
+  description: |
+    Article 30 : une prime de 13e mois après un an de présence consécutive, acquise au prorata à partir
+    du premier jour du 13e mois de présence, et jusqu'à la fin du contrat en cas de départ. Les
+    absences, dont le texte ne dit rien, comptent comme pour les congés payés. L'application de paie
+    renseigne l'ancienneté, le motif du départ et chaque jour d'absence de l'année, et calcule le
+    montant.
+  applicable si: convention collective = 'tourisme social et familial'
+  valeur: oui
+
+paie . convention collective . tourisme social et familial . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . tourisme social et familial . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . tourisme social et familial . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . tourisme social et familial . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . tourisme social et familial . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . tourisme social et familial . treizième mois . éligible:
+  titre: Droit au 13e mois
+  valeur: ancienneté >= 12 mois
+
+paie . convention collective . tourisme social et familial . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année."
+  valeur: "'dernier mois'"
+
+paie . convention collective . tourisme social et familial . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: non
+
+paie . convention collective . tourisme social et familial . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . tourisme social et familial . treizième mois . ancienneté du premier jour compté:
+  titre: Ancienneté à partir de laquelle la présence compte
+  unité: mois
+  valeur: 12 mois
+
+paie . convention collective . tourisme social et familial . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  variations:
+    - si: absence assimilée à du travail effectif
+      alors: 100%
+    - sinon: 0%

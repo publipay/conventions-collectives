@@ -64,3 +64,13 @@ La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financemen
 ## Version 2026.5
 
 `2026.5`, applicable au **1er août 2026**, ajoute le salaire minimum conventionnel garanti de branche de l'accord n° 33 du 17 juin 2026 ([KALITEXT000055051370](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051370)) : aucun salarié, quels que soient sa pesée d'emploi et le système de rémunération, ne peut percevoir moins de 1 875 € brut par mois à temps plein. Le minimum retenu est le plus élevé du minimum du système (HLA ou ancien PACT ARIM, valeurs de l'avenant n° 70 inchangées) et de ce minimum garanti ; l'ancien système FSJT, non modélisé, reçoit ce seul minimum. Le rappel qu'aucune pesée HLA n'est inférieure à 314 points n'est pas contrôlé. L'accord est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`). Texte lu par l'API Légifrance le 26 novembre 2026.
+
+## Treizième mois
+
+Les révisions 2026.6 (version 2026.2), 2026.7 (version 2026.4) et 2026.8 (version 2026.5), à dates d'effet identiques, ajoutent le treizième mois de l'article 16.6 ([KALIARTI000053125504](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000053125504), lu sur Légifrance le 20 décembre 2026) : un douzième du salaire brut de l'année civile pour tout salarié du système HLA, sans ancienneté, au prorata à l'embauche et au départ. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- Maladie : la part de l'employeur, au-delà des indemnités journalières (50 % du salaire), pendant 30 jours, ou 60 après un an (article 13.3). Accident du travail : 60 jours, au-delà de 60 % du salaire, puis de 80 % à partir du 29e jour (article 13.6).
+- Maternité et paternité : les indemnités journalières comptent aussi, soit le salaire entier après un an (article 14.3) et 79 % avant. L'adoption, que l'article 16.6 ne cite pas, suit la maternité.
+- Les jours d'arrêt sont comptés dans l'année civile, et non sur les 12 mois précédant l'arrêt.
+- Les anciens systèmes FSJT et PACT ARIM n'ont pas ce treizième mois : leurs propres primes ne sont pas décrites.
+- Les éléments variables de l'année (astreintes, jours fériés, dimanches, nuits, heures supplémentaires, avantages en nature) sont signalés, pas comptés. Le versement est décrit en décembre, et non par semestre ni par mois.

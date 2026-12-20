@@ -22,3 +22,11 @@ L'accord et les textes de branche examinés fixent les minima garantis mensuels 
 - [Protocole du 15 novembre 2023 relatif aux minima garantis — Légifrance, KALIARTI000048975121](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000048975121)
 - [Convention collective nationale — Légifrance, KALICONT000038661444](https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000038661444)
 - [Arrêté d'extension du 15 janvier 2024 — Journal officiel](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049009488)
+
+## 13e mois
+
+Les révisions 2024.2 (version 2024.1) et 2025.2 (version 2025.1), à dates d'effet identiques, ajoutent le 13e mois de l'article 15 ([KALIARTI000038632552](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000038632552), lu sur Légifrance le 20 décembre 2026) : un douzième des appointements de l'année civile, éléments stables et permanents seuls, au moins le salaire minimum garanti, au prorata du temps passé dans l'entreprise. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- La maladie (après un an) et l'accident du travail (après 6 mois) comptent comme leur maintien de salaire (articles 30 et 32) : 100 % pendant 3 mois, 75 % jusqu'au 6e, 62,5 % jusqu'au 9e. Les 3 jours de carence de la maladie ne comptent pas, sauf ceux du premier arrêt après 3 ans. Ces jours sont comptés dans l'année civile.
+- Le prorata du licenciement, de la démission, du contrat à durée déterminée et de l'embauche est appliqué aux autres départs.
+- Non décrites : la période d'essai non concluante et la mise en œuvre par tiers sur 3 ans des entreprises nouvellement liées.

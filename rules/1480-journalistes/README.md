@@ -34,7 +34,7 @@ Le minimum est proratisé une seule fois par la quotité de travail. Un groupe a
 
 L'avenant n° 4 porte sur les salaires minima des journalistes permanents d'agences de presse et sur des barèmes de piges. Les sources officielles inspectées pour cette livraison ne fournissent pas de modification générique et calculable de l'assiette générale, des taux ou plafonds de cotisations, des tranches, forfaits, exonérations, avantages en nature, prévoyance, santé, formation professionnelle ou AT/MP. Aucun endpoint payroll-wide n'est donc redéfini sous ce namespace ; le test dédié vérifie l'absence de collision avec `modele-social` et l'isolation hors convention.
 
-Les primes, indemnités, treizième mois, droits d'auteur, intéressement, épargne salariale et dispositions de temps de travail ne sont pas calculés ici : ils nécessitent des entrées et des règles dédiées et restent explicitement hors périmètre plutôt que d'être assimilés au salaire minimum. Les piges ont leurs minima par unité depuis la version `2026.2` (voir plus bas), sans calcul de la rémunération du mois.
+Les primes autres que le 13e mois, indemnités, droits d'auteur, intéressement, épargne salariale et dispositions de temps de travail ne sont pas calculés ici : ils nécessitent des entrées et des règles dédiées et restent explicitement hors périmètre plutôt que d'être assimilés au salaire minimum. Les piges ont leurs minima par unité depuis la version `2026.2` (voir plus bas), sans calcul de la rémunération du mois.
 
 ## Sources officielles
 
@@ -65,3 +65,11 @@ Les primes, indemnités, treizième mois, droits d'auteur, intéressement, épar
 | `image fixe minimum légal` | 75,66 €, puis 76,91 € à partir du 1er janvier 2027 | C. propr. intell. D132-28 et D132-29, arrêté du 9 mai 2017 modifié par les arrêtés du 8 juin 2026 et du 4 décembre 2026 ([JORFTEXT000055202117](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055202117)) |
 
 Les barèmes des agences ne s'appliquent qu'à la forme de presse `agences de presse` ; le minimum légal d'une pige d'images fixes s'applique à toutes les formes de presse (hors Mayotte). Ce sont des montants par unité : le nombre de piges du mois et leur nature ne sont pas des entrées des règles, et aucune règle ne compare la rémunération versée à ces minima. Textes lus par l'API Légifrance le 12 décembre 2026.
+
+## 13e mois
+
+Les révisions 2025.3 (version 2025.2) et 2026.3 (version 2026.2), à dates d'effet identiques, ajoutent le 13e mois de l'article 25 ([KALIARTI000005786620](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005786620), lu sur Légifrance le 20 décembre 2026) : le salaire de décembre avec la prime d'ancienneté, par douzièmes à l'embauche et au départ, après 3 mois de présence, un mois civil comptant en entier à partir de 15 jours. Les règles `treizième mois` le décrivent ; l'application de paie calcule le montant.
+
+- Le texte ne règle le prorata que pour le licenciement, la démission et l'embauche : il est appliqué aux autres départs.
+- Les absences, dont l'article ne dit rien, comptent comme pour les congés payés.
+- Ne sont pas décrits : le versement de février ou de mars pour une embauche en novembre ou en décembre, et le douzième des salaires de l'année des collaborateurs occasionnels, pigistes ou au salaire variable, versé en janvier.

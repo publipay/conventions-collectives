@@ -1,0 +1,403 @@
+# Convention collective nationale de l'industrie de la fabrication des ciments du 2 octobre 2019
+# (IDCC 3233).
+#
+# Version 2026.1, fusionnée avec modele-social.
+# Révision 2026.3 : ajoute à la version 2026.1, à dates d'effet identiques, le 13e mois
+# (Articles II.2.3 et II.2.4 de la convention), décrit par les règles `treizième mois`.
+validFrom: 2026-07-09
+sources:
+  - "Avenant du 16 avril 2026 relatif aux salaires minima garantis 2026, sous-titres II.D et III.B, texte KALI KALITEXT000054872436, publié sur Légifrance."
+  - "Arrêté du 6 juillet 2026 portant extension d'un avenant à la convention collective nationale de l'industrie de la fabrication des ciments (IDCC 3233), publié au Journal officiel du 9 juillet 2026, NOR TRST2616906A : l'avenant est étendu à tous les employeurs et salariés compris dans son champ d'application."
+  - >-
+    Articles II.2.3 et II.2.4 de la convention (KALIARTI000041685891 et KALIARTI000041685892,
+    étendus, en vigueur depuis le 1er septembre 2021), lu sur Légifrance le 20 décembre 2026 : à la
+    fin de l'année, ou au départ, prime de treizième mois égale à 100 % du salaire mensuel de base,
+    proportionnelle au temps payé ou indemnisé à plein traitement, les absences indemnisées à
+    demi-traitement comptant pour la moitié de leur durée ; allocation de fin d'année de 30 % du
+    treizième mois pour chaque salarié inscrit à l'effectif le 31 décembre. Article II.6.4
+    (KALIARTI000041685933) : durées d'indemnisation, par année, carence de 6 jours pour un arrêt non
+    professionnel. La durée de l'indemnisation est comptée après une seule carence ; la prime de
+    vacances n'est pas décrite :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000041685891
+---
+paie . convention collective . industrie de la fabrication des ciments:
+  titre: Industrie de la fabrication des ciments (IDCC 3233)
+  valeur: convention collective = 'industrie de la fabrication des ciments'
+
+paie . convention collective . industrie de la fabrication des ciments . catégorie:
+  titre: Catégorie professionnelle
+  description: Ouvriers et ETAM, ou ingénieurs et cadres.
+  applicable si: convention collective = 'industrie de la fabrication des ciments'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . industrie de la fabrication des ciments . coefficient:
+  titre: Coefficient hiérarchique
+  description: Coefficient de la grille de salaires minima garantis 2026.
+  applicable si: convention collective = 'industrie de la fabrication des ciments'
+  par défaut: 0
+
+paie . convention collective . industrie de la fabrication des ciments . salaire minimum conventionnel:
+  titre: Salaire minimum conventionnel
+  description: |
+    Salaire minimum garanti mensuel à temps plein selon la catégorie et le coefficient,
+    proratisé selon la quotité de travail. Les coefficients absents de la grille valent 0.
+  applicable si: convention collective = 'industrie de la fabrication des ciments'
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . industrie de la fabrication des ciments . grille:
+  titre: Grille mensuelle des salaires minima garantis 2026
+  applicable si: convention collective = 'industrie de la fabrication des ciments'
+  unité: €/mois
+  variations:
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 140
+      alors: 1851 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 150
+      alors: 1861 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 160
+      alors: 1873 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 170
+      alors: 1886 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 180
+      alors: 1900 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 190
+      alors: 1919 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 205
+      alors: 1993 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 215
+      alors: 2089 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 225
+      alors: 2185 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 235
+      alors: 2283 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 245
+      alors: 2387 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 255
+      alors: 2569 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 270
+      alors: 2626 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 290
+      alors: 2824 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 310
+      alors: 3029 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 335
+      alors: 3275 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ouvriers et ETAM'
+          - coefficient = 360
+      alors: 3539 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 185
+      alors: 1896 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 210
+      alors: 2152 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 230
+      alors: 2357 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 250
+      alors: 2562 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 270
+      alors: 2767 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 290
+      alors: 2971 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 310
+      alors: 3176 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 330
+      alors: 3381 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 350
+      alors: 3586 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 360
+      alors: 3689 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 370
+      alors: 3791 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 380
+      alors: 3893 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 390
+      alors: 3996 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 400
+      alors: 4098 €/mois
+    - si:
+        toutes ces conditions:
+          - catégorie = 'ingénieurs et cadres'
+          - coefficient = 600
+      alors: 6147 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . industrie de la fabrication des ciments . coefficient hors grille:
+  titre: Coefficient absent de la grille
+  description: Le coefficient n'existe pas dans la grille de la catégorie sélectionnée.
+  applicable si: convention collective = 'industrie de la fabrication des ciments'
+  valeur: grille = 0 €/mois
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois:
+  titre: Treizième mois et allocation de fin d'année
+  description: |
+    Articles II.2.3 et II.2.4 : pour les ouvriers et ETAM, 100 % du salaire mensuel de base,
+    proportionnel au temps payé, et, pour un salarié présent le 31 décembre, une allocation de fin
+    d'année de 30 % de ce treizième mois. Une absence pour maladie ou accident payée à demi-traitement
+    compte pour la moitié. L'application de paie renseigne l'ancienneté, le motif du départ et chaque
+    jour d'absence de l'année, et calcule le montant.
+  applicable si: convention collective = 'industrie de la fabrication des ciments'
+  valeur: oui
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . éligible:
+  titre: Droit au 13e mois
+  description: Le titre II concerne les ouvriers et les ETDAM ; le titre III des ingénieurs et cadres ne prévoit pas de treizième mois.
+  valeur: catégorie = 'ouvriers et ETAM'
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année."
+  valeur: "'dernier mois'"
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: non
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: non
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . taux:
+  titre: Part du 13e mois due au titre de l'année
+  unité: '%'
+  description: 100 % de treizième mois, et 30 % d'allocation de fin d'année pour un salarié inscrit à l'effectif le 31 décembre.
+  variations:
+    - si: motif de départ = 'aucun'
+      alors: 130%
+    - sinon: 100%
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  description: Article II.6.4 ; accident du travail, 2, 3 ou 4 mois à plein traitement selon l'ancienneté, puis autant à demi-traitement ; maladie et accident de trajet, après 6 jours de carence, les mêmes durées après 2 ans, l'indemnité légale entre 1 et 2 ans. Les autres absences comme pour les congés payés.
+  variations:
+    - si: motif d'absence = 'accident du travail'
+      alors:
+        variations:
+          - si: ancienneté au début de l'absence >= 120 mois
+            alors:
+              variations:
+                - si: rang du jour d'absence <= 122 jours
+                  alors: 100%
+                - si: rang du jour d'absence <= 243 jours
+                  alors: 50%
+                - sinon: 0%
+          - si: ancienneté au début de l'absence >= 60 mois
+            alors:
+              variations:
+                - si: rang du jour d'absence <= 91 jours
+                  alors: 100%
+                - si: rang du jour d'absence <= 182 jours
+                  alors: 50%
+                - sinon: 0%
+          - si: ancienneté au début de l'absence >= 0 mois
+            alors:
+              variations:
+                - si: rang du jour d'absence <= 61 jours
+                  alors: 100%
+                - si: rang du jour d'absence <= 122 jours
+                  alors: 50%
+                - sinon: 0%
+          - sinon: 0%
+    - si:
+        toutes ces conditions:
+          - une de ces conditions:
+              - motif d'absence = 'maladie'
+              - motif d'absence = 'accident de trajet'
+          - rang du jour dans l'absence <= 6 jours
+      alors: taux de maintien de l'absence
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'maladie'
+          - motif d'absence = 'accident de trajet'
+      alors:
+        variations:
+          - si: ancienneté au début de l'absence >= 120 mois
+            alors:
+              variations:
+                - si: rang du jour d'absence <= 128 jours
+                  alors: 100%
+                - si: rang du jour d'absence <= 249 jours
+                  alors: 50%
+                - sinon: 0%
+          - si: ancienneté au début de l'absence >= 60 mois
+            alors:
+              variations:
+                - si: rang du jour d'absence <= 97 jours
+                  alors: 100%
+                - si: rang du jour d'absence <= 188 jours
+                  alors: 50%
+                - sinon: 0%
+          - si: ancienneté au début de l'absence >= 24 mois
+            alors:
+              variations:
+                - si: rang du jour d'absence <= 67 jours
+                  alors: 100%
+                - si: rang du jour d'absence <= 128 jours
+                  alors: 50%
+                - sinon: 0%
+          - sinon: taux de maintien de l'absence
+    - si: absence assimilée à du travail effectif
+      alors: 100%
+    - sinon: 0%
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . ancienneté au début de l'absence:
+  titre: Ancienneté au premier jour de l'absence
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . rang du jour d'absence:
+  titre: Rang du jour parmi les absences de même motif de la période de référence
+  description: Jours calendaires, celui-ci compris.
+  unité: jours
+  par défaut: 1 jour
+
+paie . convention collective . industrie de la fabrication des ciments . treizième mois . rang du jour dans l'absence:
+  titre: Rang du jour dans son absence
+  description: Jours calendaires, celui-ci compris, pour un délai de carence.
+  unité: jours
+  par défaut: 1 jour
