@@ -29,3 +29,13 @@ L'avenant modélisé porte sur les salaires minima. Le modèle ne déduit pas le
 ## Version 2026.3
 
 `2026.3`, applicable au **1er octobre 2026** pour les adhérents des organisations signataires et au **21 novembre 2026** pour les autres (`extension`, arrêté du 20 novembre 2026, JORF du 21 novembre 2026), reprend la grille de l'avenant n° 46 du 15 septembre 2026 ([KALITEXT000055165968](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055165968)) : partie fixe portée à 1 065,114 €, valeur du point inchangée à 4,632 €, coefficients 170 = 1 885,36 € et 185 = 1 936,59 €, jusqu'à 580 = 3 751,67 € par mois ; cadres 760, 1 120 et 1 470 = 55 025,21 €, 75 035,45 € et 94 489,85 € par an. Texte lu par l'API Légifrance le 6 décembre 2026.
+
+## 13e mois et maintien de salaire (2026.4 et 2026.5)
+
+Les versions `2026.4` et `2026.5` reprennent `2026.2` et `2026.3`, aux mêmes dates, et ajoutent des articles étendus lus sur Légifrance le 20 décembre 2026 :
+
+- `treizième mois`, article 5.6 ([KALIARTI000044189078](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000044189078), avenant n° 36 du 6 mai 2021) : le salaire brut mensuel de base, sans prime d'ancienneté ni heure supplémentaire, au salarié présent le 31 décembre. Il est au prorata à l'embauche, et sans condition de présence à la retraite ou pour une rupture à l'initiative de l'employeur.
+- Les périodes indemnisées par le régime de prévoyance en sont déduites : la maladie et l'accident comptent pendant la carence et le maintien de salaire de l'employeur ou, avant un an d'ancienneté, jusqu'au 90e jour d'arrêt.
+- `maintien de salaire`, articles 7.6 et 9.2.1 ([KALIARTI000026430004](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000026430004)) : 90 % du brut pendant 90 jours sur 12 mois, après un an d'ancienneté, à partir du 4e jour (du 1er pour un accident du travail), dans la limite du net.
+
+L'arrêté d'extension du 17 septembre 2021 réserve le principe d'égalité selon le mode de rupture du contrat. La lettre du texte est suivie : la démission et la rupture conventionnelle ne donnent rien. Ne sont pas décrits le versement intégral au décès, la dispense de carence en cas d'hospitalisation de plus de 5 jours et les prestations du régime de prévoyance.

@@ -57,6 +57,11 @@ async function thirteenthMonth(agreement: string, version: string, value: string
 }
 
 const AGREEMENTS = [
+  ["2150-personnels-hlm", "2026.2", "personnels hlm", "2026-01-01", "2026-04-17", ["dernier mois", true, false]],
+  ["2205-notariat", "2026.2", "notariat", "2026-03-01", "2026-03-01", ["dernier mois", true, true]],
+  ["2205-notariat", "2026.3", "notariat", "2026-03-01", undefined, ["dernier mois", true, true]],
+  ["2272-assainissement-maintenance-industrielle", "2026.4", "assainissement et maintenance industrielle", "2026-04-01", "2026-05-16", ["dernier mois", false, false]],
+  ["2272-assainissement-maintenance-industrielle", "2026.5", "assainissement et maintenance industrielle", "2026-10-01", "2026-11-21", ["dernier mois", false, false]],
   ["0843-boulangerie-patisserie-artisanale", "2026.7", "boulangerie-pâtisserie artisanale", "2026-02-01", undefined, ["brut", true, true]],
   ["1487-commerce-detail-horlogerie-bijouterie", "2026.3", "commerce de détail horlogerie bijouterie", "2026-01-01", "2026-02-24", ["brut", true, true]],
   ["1501-restauration-rapide", "2025.2", "restauration rapide", "2025-06-01", "2025-08-07", ["barème de la convention", false, false]],
@@ -836,4 +841,57 @@ describe("3254: article 72", async () => {
     const rules = await thirteenthMonth("3254-boucherie-poissonnerie", "2026.6", value);
     assert.ok(!rules.eligible({ extra: { [`paie . convention collective . ${value} . coefficient`]: "130" } }));
   });
+});
+
+describe("2150: article 28.1, the absences indemnified or assimilated to work count", async () => {
+  const { eligible, counted } = await thirteenthMonth("2150-personnels-hlm", "2026.2", "personnels hlm");
+  it("is due to everyone, whatever the departure", () => {
+    for (const leaving of ["aucun", "démission", "licenciement pour faute grave", "autre"]) assert.ok(eligible({ months: 0, leaving }), leaving);
+  });
+  it("counts the sick days the employer indemnifies, even at half the supplement, and no other", () => {
+    assert.deepEqual([counted("maladie", 100), counted("maladie", 66), counted("maladie", 0, true)], [100, 100, 0]);
+    assert.deepEqual([counted("accident de trajet", 100), counted("accident de trajet", 0, true)], [100, 0]);
+    assert.deepEqual([counted("accident du travail", 0, true), counted("maternité", 0, true), counted("congé sans solde")], [100, 100, 0]);
+  });
+});
+
+describe("2205: article 14.7, acquired as far as the salary is paid", async () => {
+  for (const version of ["2026.2", "2026.3"]) {
+    const { eligible, counted, read } = await thirteenthMonth("2205-notariat", version, "notariat");
+    it(`${version}: is due to everyone and counts a day for the part of the salary kept`, () => {
+      assert.ok(eligible({ months: 0, leaving: "démission" }));
+      assert.deepEqual([counted("maladie", 100), counted("maladie", 90), counted("maladie", 0, true)], [100, 90, 0]);
+      assert.deepEqual([counted("maternité", 100), counted("paternité", 0, true), counted("congé sans solde")], [100, 0, 0]);
+    });
+    it(`${version}: follows the hours of each month and the leave not taken, and signals the variable pay`, () => {
+      assert.equal(read("horaire moyen retenu"), true);
+      assert.equal(read("congés non pris comptés"), true);
+      assert.equal(read("éléments variables de l'année"), true);
+    });
+  }
+});
+
+describe("2272: article 5.6", async () => {
+  for (const version of ["2026.4", "2026.5"]) {
+    const { eligible, counted } = await thirteenthMonth(
+      "2272-assainissement-maintenance-industrielle",
+      version,
+      "assainissement et maintenance industrielle",
+    );
+    it(`${version}: needs the presence on 31 December, but for a retirement or the employer's termination`, () => {
+      for (const leaving of ["aucun", "licenciement", "licenciement économique", "licenciement pour faute grave", "mise à la retraite", "départ volontaire à la retraite"]) {
+        assert.ok(eligible({ months: 3, leaving }), leaving);
+      }
+      for (const leaving of ["démission", "rupture conventionnelle", "autre"]) assert.equal(eligible({ months: 120, leaving }), false, leaving);
+    });
+    it(`${version}: stops counting an illness where the provident scheme takes over`, () => {
+      const day = (inAbsence: number, seniority: number, kept = 0, reason = "maladie") =>
+        counted(reason, kept, false, { "rang du jour dans l'absence": `${inAbsence} jours`, "ancienneté au début de l'absence": `${seniority} mois` });
+      // After a year of service: the three waiting days and the 90 days of the employer.
+      assert.deepEqual([day(1, 24), day(3, 24), day(4, 24, 90), day(93, 24, 90), day(94, 24)], [100, 100, 100, 100, 0]);
+      // Before: the provident scheme pays from the 91st day.
+      assert.deepEqual([day(90, 11), day(91, 11)], [100, 0]);
+      assert.deepEqual([day(120, 24, 0, "accident du travail"), counted("maternité", 0, true), counted("congé sans solde")], [0, 100, 0]);
+    });
+  }
 });

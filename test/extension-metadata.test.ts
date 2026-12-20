@@ -150,13 +150,16 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "2120-banque": { "2026.4": "2026-06-27" },
   "2121-edition": { "2026.3": "2026-09-19", "2026.4": "2026-09-19" },
   "2147-services-eau-assainissement": { "2025.1": "2025-09-10" },
-  "2150-personnels-hlm": { "2026.1": "2026-04-17" },
+  "2150-personnels-hlm": { "2026.1": "2026-04-17", "2026.2": "2026-04-17" },
   "2156-grands-magasins": { "2026.1": "2024-07-06" },
+  // The agreement of 8 June 2001 itself (arrêté du 25 février 2002, JORFTEXT000000227048); the wage
+  // accords, in the version 2026.3, are not extended.
+  "2205-notariat": { "2026.2": "2026-03-01" },
   "2198-commerce-distance": { "2026.1": "2026-05-10", "2026.2": "2026-05-10" },
   "2219-taxis": { "2025.3": "2025-10-15" },
   "2247-courtage-assurances": { "2026.3": "2025-09-04" },
   "2264-hospitalisation-privee": { "2023.5": "2023-02-21" },
-  "2272-assainissement-maintenance-industrielle": { "2026.2": "2026-05-16" },
+  "2272-assainissement-maintenance-industrielle": { "2026.2": "2026-05-16", "2026.4": "2026-05-16", "2026.5": "2026-11-21" },
   "2528-maroquinerie": { "2026.1": "2026-05-08" },
   "2583-societes-autoroutes": { "2025.1": "2026-01-17" },
   "2941-aide-soins-domicile": { "2026.4": "2026-07-23" },
@@ -200,7 +203,6 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
 const NOT_EXTENDED = [
   "0478-societes-financieres",
   "1672-societes-assurances",
-  "2205-notariat",
   "2931-activites-marches-financiers",
   "3203-structures-associatives-peche",
 ];

@@ -1,0 +1,365 @@
+# Convention collective nationale des personnels des sociétés anonymes et fondations d'HLM du 27 avril 2000 (IDCC 2150).
+# Version 2026.1 : avenant n° 15 du 7 janvier 2026, étendu par arrêté du 2 avril 2026.
+# Révision 2026.2 : ajoute à la version 2026.1, à dates d'effet identiques, la gratification de fin
+# d'année (article 28.1, règles `treizième mois`), le maintien de salaire (articles 29 à 31) et le
+# minimum mensuel tiré du barème annuel.
+validFrom: 2026-01-01
+extension: 2026-04-17
+sources:
+  - >-
+    Avenant n° 15 du 7 janvier 2026 relatif au barème de rémunérations minimales de l'IDCC 2150,
+    minima annuels bruts par cotation/coefficient et prime de vacances portée à 900 € brut,
+    applicables au 1er janvier 2026. KALICONT000005635331.
+  - >-
+    Arrêté du 2 avril 2026 portant extension de l'avenant n° 15, publié au Journal officiel
+    du 17 avril 2026, JORFTEXT000053907654.
+  - >-
+    Fédération des entreprises sociales pour l'habitat, page officielle « Convention collective
+    et avenants », entrée du 7 janvier 2026 relative à l'avenant n° 15.
+  - >-
+    Avenant n° 15 du 7 janvier 2026 relatif au barème de rémunérations minimales, étendu par arrêté du 2 avril 2026 (JORF du 17 avril 2026). Texte officiel lu sur Légifrance le 22 octobre 2026, montants des règles vérifiés sur ce texte :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054162105
+  - >-
+    Articles 28.1 (gratification de fin d'année) et 28.3 de la convention (KALIARTI000042354447,
+    étendu), lu sur Légifrance le 20 décembre 2026 : gratification au moins égale au salaire brut de
+    base de décembre, prime d'ancienneté comprise, sans autre prime, heure supplémentaire ni avantage en
+    nature ; payable en décembre ; prorata du temps de travail effectif à l'embauche, au départ et pour
+    la maladie non indemnisée selon l'article 29 ou une absence non assimilée à du travail effectif par
+    la loi. Ne sont pas décrits le versement par douzièmes d'un usage ou d'un accord et la substitution
+    de l'article 28.3 : https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000042354447
+  - >-
+    Articles 29 (maladie, KALIARTI000035831606), 30 (maternité et adoption, KALIARTI000005867139) et 31
+    (accident du travail, KALIARTI000005867149), étendus, lu sur Légifrance le 20 décembre 2026 :
+    maintien du salaire sous déduction des indemnités journalières :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000035831606
+  - >-
+    Annexe I, article 2 (KALIARTI000018892384, étendu), lu sur Légifrance le 20 décembre 2026 : les
+    rémunérations du barème annuel s'entendent y compris la gratification de fin d'année et la prime de
+    vacances, hors prime d'ancienneté ; le minimum mensuel en est déduit :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000018892384
+---
+paie . convention collective . personnels hlm:
+  titre: Personnels des sociétés anonymes et fondations d'HLM (IDCC 2150)
+  valeur: convention collective = 'personnels hlm'
+
+paie . convention collective . personnels hlm . coefficient:
+  titre: Coefficient de classification
+  description: Coefficient administratif, entretien ou maintenance de l'avenant n° 15.
+  applicable si: convention collective = 'personnels hlm'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . personnels hlm . salaire minimum annuel conventionnel:
+  titre: Salaire minimum annuel conventionnel
+  description: Minimum annuel brut à temps plein, proratisé selon la quotité de travail. Les montants restent exprimés en €/an.
+  applicable si: convention collective = 'personnels hlm'
+  unité: €/an
+  produit:
+    - grille annuelle
+    - contrat . temps de travail . quotité
+
+paie . convention collective . personnels hlm . grille annuelle:
+  titre: Grille annuelle à temps plein
+  description: Minima annuels bruts de l'avenant n° 15 du 7 janvier 2026.
+  applicable si: convention collective = 'personnels hlm'
+  unité: €/an
+  variations:
+    - si: coefficient = 'G1'
+      alors: 24599.54 €/an
+    - si: coefficient = 'EE'
+      alors: 24599.54 €/an
+    - si: coefficient = 'OE'
+      alors: 24599.54 €/an
+    - si: coefficient = 'EQ'
+      alors: 24599.54 €/an
+    - si: coefficient = 'OQ1'
+      alors: 24599.54 €/an
+    - si: coefficient = 'G2'
+      alors: 25586.99 €/an
+    - si: coefficient = 'GQ'
+      alors: 25586.99 €/an
+    - si: coefficient = 'AQ'
+      alors: 25586.99 €/an
+    - si: coefficient = 'OQ2'
+      alors: 25586.99 €/an
+    - si: coefficient = 'G3'
+      alors: 27244.72 €/an
+    - si: coefficient = 'GHQ'
+      alors: 27244.72 €/an
+    - si: coefficient = 'OHQ'
+      alors: 27244.72 €/an
+    - si: coefficient = 'G4'
+      alors: 30195.27 €/an
+    - si: coefficient = 'GS'
+      alors: 30195.27 €/an
+    - si: coefficient = 'CE'
+      alors: 30195.27 €/an
+    - si: coefficient = 'G5'
+      alors: 38133.95 €/an
+    - si: coefficient = 'G6'
+      alors: 40318.01 €/an
+    - si: coefficient = 'G7'
+      alors: 46776.54 €/an
+    - si: coefficient = 'G8'
+      alors: 53305.70 €/an
+    - si: coefficient = 'G9'
+      alors: 65261.78 €/an
+    - sinon: 0 €/an
+
+paie . convention collective . personnels hlm . prime de vacances annuelle:
+  titre: Prime de vacances annuelle
+  description: Montant brut annuel de la prime de vacances prévu par l'avenant n° 15, proratisé selon la quotité de travail.
+  applicable si: convention collective = 'personnels hlm'
+  unité: €/an
+  produit:
+    - 900 €/an
+    - contrat . temps de travail . quotité
+
+paie . convention collective . personnels hlm . coefficient hors grille:
+  titre: Coefficient absent de la grille
+  description: Le coefficient ne correspond à aucune ligne de l'avenant n° 15.
+  applicable si: convention collective = 'personnels hlm'
+  valeur: grille annuelle = 0 €/an
+
+paie . convention collective . personnels hlm . salaire minimum mensuel conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: |
+    Le barème annuel s'entend y compris la gratification de fin d'année (article 28.1) et la prime
+    de vacances (annexes I à III, article 2) : le salaire mensuel vaut au moins le treizième du minimum
+    annuel, une fois la prime de vacances déduite.
+  applicable si: convention collective = 'personnels hlm'
+  unité: €/mois
+  arrondi: 2 décimales
+  valeur: (salaire minimum annuel conventionnel - prime de vacances annuelle) / 13 mois/an
+
+paie . convention collective . personnels hlm . maintien de salaire:
+  titre: Maintien de salaire conventionnel
+  description: |
+    Articles 29 à 31 : pour la maladie, dès que les indemnités journalières sont dues, le salaire entier
+    pendant 1 mois puis la moitié de l'indemnité pendant 45 jours, 3 mois et 3 mois à partir de 2 ans
+    révolus d'ancienneté ; pour l'accident du travail, le salaire entier jusqu'à la guérison ; pour la
+    maternité et l'adoption, le salaire entier pendant le congé légal. L'application de paie renseigne
+    le motif et l'ancienneté de chaque absence, lit les durées, taux et modalités ci-dessous, et retient
+    pour chaque arrêt le plus favorable du maintien légal et du maintien conventionnel.
+  applicable si: convention collective = 'personnels hlm'
+
+paie . convention collective . personnels hlm . maintien de salaire . motif:
+  titre: Motif de l'absence
+  description: maladie, accident du travail (y compris la maladie professionnelle), accident de trajet, maternité, paternité ou adoption.
+  par défaut: "'maladie'"
+
+paie . convention collective . personnels hlm . maintien de salaire . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . personnels hlm . maintien de salaire . première période:
+  titre: Première période d'indemnisation
+
+paie . convention collective . personnels hlm . maintien de salaire . seconde période:
+  titre: Seconde période d'indemnisation
+
+paie . convention collective . personnels hlm . maintien de salaire . accident du travail:
+  valeur: motif = 'accident du travail'
+
+paie . convention collective . personnels hlm . maintien de salaire . parentalité:
+  une de ces conditions:
+    - motif = 'maternité'
+    - motif = 'adoption'
+
+paie . convention collective . personnels hlm . maintien de salaire . éligible:
+  titre: Droit au maintien
+  description: Pour la maladie, 1 mois d'ancienneté pour les coefficients G1, EE et OE, 6 mois pour les cadres, 3 mois pour les autres ; aucune condition pour l'accident du travail, la maternité et l'adoption.
+  variations:
+    - si:
+        une de ces conditions:
+          - accident du travail
+          - parentalité
+      alors: oui
+    - si: motif = 'paternité'
+      alors: non
+    - si:
+        une de ces conditions:
+          - coefficient = 'G1'
+          - coefficient = 'EE'
+          - coefficient = 'OE'
+      alors: ancienneté >= 1 mois
+    - si: contrat . statut cadre
+      alors: ancienneté >= 6 mois
+    - sinon: ancienneté >= 3 mois
+
+paie . convention collective . personnels hlm . maintien de salaire . ancienneté en cours d'absence:
+  valeur: non
+
+paie . convention collective . personnels hlm . maintien de salaire . accidents du travail à part:
+  titre: Jours d'accident du travail décomptés à part
+  valeur: oui
+
+paie . convention collective . personnels hlm . maintien de salaire . carence:
+  titre: Délai de carence
+  description: Le complément est dû dès que l'assurance maladie verse ses prestations, à partir du 4e jour d'un arrêt maladie (CSS R323-1).
+  unité: jour
+  variations:
+    - si: motif = 'maladie'
+      alors: 3 jour
+    - sinon: 0 jour
+
+paie . convention collective . personnels hlm . maintien de salaire . première période . durée:
+  unité: jour
+  description: Un mois est compté pour 30 jours ; l'accident du travail jusqu'à la guérison et le congé de maternité ou d'adoption n'ont pas de limite.
+  variations:
+    - si:
+        une de ces conditions:
+          - accident du travail
+          - parentalité
+      alors: 1095 jour
+    - si: ancienneté >= 24 mois
+      alors: 90 jour
+    - sinon: 30 jour
+
+paie . convention collective . personnels hlm . maintien de salaire . première période . taux:
+  unité: '%'
+  valeur: 100%
+
+paie . convention collective . personnels hlm . maintien de salaire . seconde période . durée:
+  unité: jour
+  variations:
+    - si:
+        une de ces conditions:
+          - accident du travail
+          - parentalité
+      alors: 0 jour
+    - si: ancienneté >= 24 mois
+      alors: 90 jour
+    - sinon: 45 jour
+
+paie . convention collective . personnels hlm . maintien de salaire . seconde période . taux:
+  unité: '%'
+  valeur: 100%
+
+paie . convention collective . personnels hlm . maintien de salaire . seconde période . part de l'indemnité:
+  titre: Part de l'indemnité due pendant la seconde période
+  description: L'indemnité est la différence entre le salaire et les indemnités journalières ; c'est elle, et non le salaire, que le texte réduit de moitié.
+  unité: '%'
+  valeur: 50%
+
+paie . convention collective . personnels hlm . maintien de salaire . fenêtre:
+  valeur:
+    variations:
+      - si:
+          une de ces conditions:
+            - accident du travail
+            - parentalité
+        alors: "'arrêt'"
+      - sinon: "'douze mois'"
+
+paie . convention collective . personnels hlm . maintien de salaire . base:
+  valeur: "'brut'"
+
+paie . convention collective . personnels hlm . maintien de salaire . plafond net:
+  titre: Limite du net qu'aurait perçu le salarié
+  description: Écrite pour la maladie seulement (article 29).
+  variations:
+    - si:
+        une de ces conditions:
+          - accident du travail
+          - parentalité
+      alors: non
+    - sinon: oui
+
+paie . convention collective . personnels hlm . treizième mois:
+  titre: Gratification de fin d'année
+  description: |
+    Article 28.1 : au moins le salaire de base de décembre avec la prime d'ancienneté, sans les autres
+    primes, les heures supplémentaires ni les avantages en nature, au prorata du temps de travail
+    effectif en cas d'embauche, de départ, de maladie non indemnisée selon l'article 29 ou d'absence que
+    la loi n'assimile pas à du travail effectif. L'application de paie renseigne l'ancienneté, le motif
+    du départ et chaque jour d'absence de l'année, et calcule le montant.
+  applicable si: convention collective = 'personnels hlm'
+  valeur: oui
+
+paie . convention collective . personnels hlm . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . personnels hlm . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . personnels hlm . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . personnels hlm . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . personnels hlm . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . personnels hlm . treizième mois . éligible:
+  titre: Droit au 13e mois
+  valeur: oui
+
+paie . convention collective . personnels hlm . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "\"« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année.\""
+  valeur: "'dernier mois'"
+
+paie . convention collective . personnels hlm . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . personnels hlm . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: non
+
+paie . convention collective . personnels hlm . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  description: La maladie et l'accident de trajet comptent les jours où l'employeur complète le salaire (article 29) ; les autres absences, celles que la loi assimile à du travail effectif pour les congés payés.
+  variations:
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'maladie'
+          - motif d'absence = 'accident de trajet'
+      alors:
+        variations:
+          - si: taux de maintien de l'absence > 0%
+            alors: 100%
+          - sinon: 0%
+    - si: absence assimilée à du travail effectif
+      alors: 100%
+    - sinon: 0%
