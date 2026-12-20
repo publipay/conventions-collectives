@@ -41,3 +41,9 @@ La convention collective nationale des métiers de la transformation des grains 
 - Les autres dispositions de la convention (congés, primes et classifications détaillées) ne sont pas modélisées.
 - La REMM est modélisée comme un minimum mensuel sur une base de 151,67 heures ; aucune conversion en minimum annuel n’est inventée.
 - Les versions antérieures au 1er février 2026 ne sont pas incluses.
+
+## 13e mois
+
+La révision 2026.5 (version 2026.4), à dates d'effet identiques, ajoute le 13e mois (article 41, [KALIARTI000034331220](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000034331220), lu sur Légifrance le 20 décembre 2026) : le salaire de base mensuel, sans ancienneté ni complément, pour un contrat en cours au 31 décembre et 6 mois d'ancienneté à cette date ; les absences assimilées à du travail effectif pour les congés payés comptent.
+
+L'application de paie renseigne l'ancienneté, le motif d'un départ avant le 31 décembre et chaque jour d'absence de l'année (motif, part du salaire maintenue, assimilation au travail effectif pour les congés payés), lit sous `treizième mois` le droit (`éligible`), le salaire de référence et ce qu'il comprend, la part due et la part de présence d'un jour d'absence, et calcule le montant. Les chiffres et conditions du texte sont vérifiés par `test/thirteenth-month.test.ts`.

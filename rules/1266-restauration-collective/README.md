@@ -93,3 +93,9 @@ La révision 2025.2 ajoute le maintien de salaire conventionnel (articles 25 B e
 La révision 2025.3 ajoute l'indemnité de licenciement (article 14) et l'indemnité de départ à la retraite (article 35), sous `indemnité de rupture`, lus sur Légifrance le 28 octobre 2026 : les barèmes, seuils d'ancienneté et plafonds sont dans les sources de la version et dans `test/termination-indemnity.test.ts`, en mois de salaire de référence. La condition d'âge de 60 ans du départ à la retraite n'est pas reprise.
 
 La révision 2025.4, à date d'effet identique, remplace la contribution annuelle au paritarisme par sa provision mensuelle ajoutée aux cotisations de l'employeur (voir « Paritarisme » plus haut), texte relu sur Légifrance le 8 novembre 2026 (KALITEXT000050135916).
+
+## 13e mois
+
+La révision 2025.5 (version 2025.4), à dates d'effet identiques, ajoute le 13e mois (article 16.3, [KALIARTI000033555311](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000033555311), lu sur Légifrance le 20 décembre 2026) : un douzième du salaire de base de l'année civile, sans prime d'ancienneté ni primes de conditions de travail, après un an d'ancienneté et pour la présence au-delà de ces douze mois ; les absences qui n'ouvrent pas droit à congés payés le réduisent. Elle retire `treizième mois annuel` et ses deux entrées.
+
+L'application de paie renseigne l'ancienneté, le motif d'un départ avant le 31 décembre et chaque jour d'absence de l'année (motif, part du salaire maintenue, assimilation au travail effectif pour les congés payés), lit sous `treizième mois` le droit (`éligible`), le salaire de référence et ce qu'il comprend, la part due et la part de présence d'un jour d'absence, et calcule le montant. Les chiffres et conditions du texte sont vérifiés par `test/thirteenth-month.test.ts`.

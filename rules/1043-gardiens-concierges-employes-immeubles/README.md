@@ -66,3 +66,9 @@ La révision 2026.6 ajoute l'indemnité de licenciement (article 16) et les inde
 ## Financement du paritarisme
 
 Les révisions 2026.7 (version 2026.3) et 2026.8 (version 2026.6), à la date d'effet de chaque version, ajoutent `financement du paritarisme` : contribution conventionnelle des employeurs au paritarisme : 0,02 % des salaires bruts soumis à cotisations (article 7 de la convention). Le montant mensuel est une provision : 0,02 % du brut du mois (KALITEXT000021180979). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## 13e mois
+
+Les révisions 2026.9 (version 2026.7) et 2026.10 (version 2026.8), à dates d'effet identiques, ajoutent le 13e mois (article 22.4, [KALIARTI000036974493](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000036974493), lu sur Légifrance le 20 décembre 2026) : un mois du salaire global brut mensuel contractuel, prime d'ancienneté comprise, versé en décembre ou au départ, pro rata temporis ; une absence payée à 90 % au moins compte comme présence, les autres le réduisent. Les versions précédentes signalaient seulement le 13e mois, sans règle d'absence.
+
+L'application de paie renseigne l'ancienneté, le motif d'un départ avant le 31 décembre et chaque jour d'absence de l'année (motif, part du salaire maintenue, assimilation au travail effectif pour les congés payés), lit sous `treizième mois` le droit (`éligible`), le salaire de référence et ce qu'il comprend, la part due et la part de présence d'un jour d'absence, et calcule le montant. Les chiffres et conditions du texte sont vérifiés par `test/thirteenth-month.test.ts`.

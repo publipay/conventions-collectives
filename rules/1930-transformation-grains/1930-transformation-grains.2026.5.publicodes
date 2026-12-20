@@ -1,0 +1,230 @@
+# Convention collective nationale des métiers de la transformation des grains du 9 novembre 2016
+# (IDCC 1930, brochure 3060).
+#
+# Version 2026.4, fusionnée avec modele-social.
+# Une version publiée ne se modifie plus (voir versions.lock.json) : toute évolution ou
+# correction passe par une nouvelle version.
+# Révision 2026.5 : ajoute à la version 2026.4, à dates d'effet identiques, le 13e mois
+# (Article 41 de la convention), décrit par les règles `treizième mois`.
+validFrom: 2026-06-01
+sources:
+  - "Avenant n° 30 du 9 février 2026 relatif à la rémunération mensuelle minimum (REMM) au 1er février 2026, article 2 et annexe II « Salaires minima », texte KALI KALITEXT000054262186, publié sur Légifrance."
+  - "Avenant n° 31 du 9 février 2026 relatif à la prime d'ancienneté, article 2 (article 40 de la convention), texte KALI KALIARTI000054262205, en vigueur au 1er juin 2026."
+  - "Arrêté du 4 mai 2026 portant extension d'avenants à la convention collective nationale des métiers de la transformation des grains (IDCC 1930), publié au Journal officiel du 10 mai 2026, NOR TRST2610625A : les avenants n° 30 et n° 31 sont étendus à tous les employeurs et salariés compris dans leur champ d'application."
+  - >-
+    Article 41 de la convention (KALIARTI000034331220, étendu), lu sur Légifrance le 20 décembre
+    2026 : prime de 13e mois pour tout contrat en cours au 31 décembre avec au moins 6 mois
+    d'ancienneté, versée au plus tard sur la paie de janvier, égale au salaire de base mensuel hors
+    ancienneté et hors compléments ; au prorata du temps de travail effectif pour une année
+    incomplète, les périodes assimilées à un temps de travail effectif pour les congés payés étant
+    prises en compte : https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000034331220
+---
+paie . convention collective . métiers de la transformation des grains:
+  titre: Métiers de la transformation des grains (IDCC 1930)
+  valeur: convention collective = 'métiers de la transformation des grains'
+
+paie . convention collective . métiers de la transformation des grains . niveau:
+  titre: Niveau de classification
+  description: Niveau I à V, VI.1, VI.2, VII, VIII ou IX de la grille des rémunérations mensuelles minimum.
+  applicable si: convention collective = 'métiers de la transformation des grains'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . métiers de la transformation des grains . salaire minimum conventionnel:
+  titre: Rémunération mensuelle minimum
+  description: |
+    Rémunération mensuelle minimum garantie pour 35 heures par semaine (151,67 heures par mois),
+    proratisée pour un temps partiel. Vaut 0 €/mois si la classification n'existe pas dans la
+    grille (voir « niveau hors grille »).
+  applicable si: convention collective = 'métiers de la transformation des grains'
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . métiers de la transformation des grains . grille:
+  titre: Rémunération mensuelle minimum à temps plein
+  description: Grille de l'avenant n° 30 du 9 février 2026, applicable au 1er février 2026.
+  applicable si: convention collective = 'métiers de la transformation des grains'
+  unité: €/mois
+  variations:
+    - si: niveau = 'I'
+      alors: 1871.06 €/mois
+    - si: niveau = 'II'
+      alors: 1955.58 €/mois
+    - si: niveau = 'III'
+      alors: 2047.84 €/mois
+    - si: niveau = 'IV'
+      alors: 2157.51 €/mois
+    - si: niveau = 'V'
+      alors: 2426.26 €/mois
+    - si: niveau = 'VI.1'
+      alors: 2608.23 €/mois
+    - si: niveau = 'VI.2'
+      alors: 2801.77 €/mois
+    - si: niveau = 'VII'
+      alors: 3399.33 €/mois
+    - si: niveau = 'VIII'
+      alors: 4063.66 €/mois
+    - si: niveau = 'IX'
+      alors: 5055.07 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . métiers de la transformation des grains . niveau hors grille:
+  titre: Classification absente de la grille
+  description: Le niveau ou l'échelon n'existe pas dans la grille des rémunérations mensuelles minimum.
+  applicable si: convention collective = 'métiers de la transformation des grains'
+  valeur: grille = 0 €/mois
+
+paie . convention collective . métiers de la transformation des grains . régime de prime d'ancienneté:
+  titre: Régime de prime d'ancienneté de l'entreprise
+  description: |
+    L'article 40 accorde la prime « quand elle existe » : l'entreprise peut avoir maintenu
+    individuellement les primes atteintes à la date d'application de la réduction du temps de
+    travail, et ne pas l'accorder aux salariés qui n'en bénéficiaient pas à cette date, comme les
+    nouveaux embauchés. « barème » verse la prime de l'article 40 à ses salariés, « aucune prime »
+    ne la verse pas ; « prime d'ancienneté individuelle » renseigne le cas d'un salarié.
+  applicable si: convention collective = 'métiers de la transformation des grains'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . métiers de la transformation des grains . prime d'ancienneté individuelle:
+  titre: Prime d'ancienneté individuelle
+  description: |
+    Le salarié a un montant de prime propre, versé à la place du régime de l'entreprise : prime
+    maintenue individuellement sans plus évoluer, ou 0 €/mois pour un salarié qui n'en bénéficie
+    pas. À « non », le régime de l'entreprise s'applique.
+  applicable si: convention collective = 'métiers de la transformation des grains'
+  par défaut: non
+
+paie . convention collective . métiers de la transformation des grains . prime d'ancienneté individuelle . montant:
+  titre: Montant de la prime d'ancienneté individuelle
+  unité: €/mois
+  par défaut: 0 €/mois
+
+paie . convention collective . métiers de la transformation des grains . ancienneté dans l'entreprise:
+  titre: Ancienneté dans l'entreprise
+  description: Années complètes d'ancienneté du salarié, par défaut celle depuis la date d'embauche.
+  applicable si: convention collective = 'métiers de la transformation des grains'
+  unité: an
+  par défaut: paie . contrat . ancienneté
+
+paie . convention collective . métiers de la transformation des grains . taux de prime d'ancienneté:
+  titre: Taux de prime d'ancienneté
+  description: Taux conventionnel selon l'ancienneté du salarié.
+  applicable si: convention collective = 'métiers de la transformation des grains'
+  unité: "%"
+  variations:
+    - si: ancienneté dans l'entreprise >= 12 an
+      alors: 4 %
+    - si: ancienneté dans l'entreprise >= 9 an
+      alors: 3 %
+    - si: ancienneté dans l'entreprise >= 6 an
+      alors: 2 %
+    - si: ancienneté dans l'entreprise >= 3 an
+      alors: 1 %
+    - sinon: 0 %
+
+paie . convention collective . métiers de la transformation des grains . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Prime mensuelle : le montant individuel du salarié s'il est renseigné ; sinon, avec le régime
+    « barème », le taux de l'article 40 appliqué à la rémunération mensuelle minimum brute de la
+    classification, proratisé selon la quotité ; sinon 0 €/mois.
+  applicable si: convention collective = 'métiers de la transformation des grains'
+  unité: €/mois
+  arrondi: 2 décimales
+  variations:
+    - si: prime d'ancienneté individuelle
+      alors: prime d'ancienneté individuelle . montant
+    - si: régime de prime d'ancienneté = 'barème'
+      alors: taux de prime d'ancienneté * grille * contrat . temps de travail . quotité
+    - sinon: 0 €/mois
+
+paie . convention collective . métiers de la transformation des grains . treizième mois:
+  titre: Prime de 13e mois
+  description: |
+    Article 41 : le salaire de base mensuel, sans l'ancienneté ni aucun complément, pour un contrat en
+    cours au 31 décembre et 6 mois d'ancienneté à cette date, au prorata du travail effectif de l'année.
+    Les absences assimilées à du travail effectif pour les congés payés comptent. L'application de paie
+    renseigne l'ancienneté, le motif du départ et chaque jour d'absence de l'année, et calcule le
+    montant.
+  applicable si: convention collective = 'métiers de la transformation des grains'
+  valeur: oui
+
+paie . convention collective . métiers de la transformation des grains . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . métiers de la transformation des grains . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . métiers de la transformation des grains . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . métiers de la transformation des grains . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . métiers de la transformation des grains . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . métiers de la transformation des grains . treizième mois . éligible:
+  titre: Droit au 13e mois
+  toutes ces conditions:
+    - ancienneté >= 6 mois
+    - motif de départ = 'aucun'
+
+paie . convention collective . métiers de la transformation des grains . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année."
+  valeur: "'dernier mois'"
+
+paie . convention collective . métiers de la transformation des grains . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: non
+
+paie . convention collective . métiers de la transformation des grains . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: non
+
+paie . convention collective . métiers de la transformation des grains . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  variations:
+    - si: absence assimilée à du travail effectif
+      alors: 100%
+    - sinon: 0%

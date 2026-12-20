@@ -50,3 +50,9 @@ L'audit a porté sur l'avenant salarial et les textes dédiés de protection soc
 ## Limites
 
 Les dispositifs de prévoyance, formation, AT/MP, garanties santé et avantages nécessitent des paramètres de contrat, d'effectif, d'activité ou d'organisme. Ils sont audités et explicitement laissés à l'application plutôt que remplacés par des taux ou assiettes par défaut.
+
+## 13e mois
+
+La révision 2026.4 (version 2026.3), à dates d'effet identiques, ajoute le 13e mois (avenant n° 74, articles 1 à 4, [KALIARTI000054454234](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054454234), lu sur Légifrance le 20 décembre 2026) : un douzième du salaire brut annuel, pour un tiers en 2026, deux tiers en 2027 et en entier à partir de 2028, sans condition d'ancienneté ; les indemnités journalières sont hors assiette, sauf celles de la parentalité ; aucun droit en 2026 pour un contrat terminé avant le 1er juillet. Elle retire `treizième mois annuel` et ses entrées. Les heures supplémentaires, astreintes et majorations de l'année entrent dans l'assiette (`éléments variables de l'année`) : le montant calculé sur le seul salaire contractuel est à compléter.
+
+L'application de paie renseigne l'ancienneté, le motif d'un départ avant le 31 décembre et chaque jour d'absence de l'année (motif, part du salaire maintenue, assimilation au travail effectif pour les congés payés), lit sous `treizième mois` le droit (`éligible`), le salaire de référence et ce qu'il comprend, la part due et la part de présence d'un jour d'absence, et calcule le montant. Les chiffres et conditions du texte sont vérifiés par `test/thirteenth-month.test.ts`.

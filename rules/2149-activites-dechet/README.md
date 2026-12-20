@@ -43,3 +43,9 @@ Les minima mensuels de la grille sont comparés au SMIC par `modele-social`; les
 - `2026.4`, applicable au **1er juillet 2026** : valeur du point de **19,13 €** (avenant n° 85 du 11 juin 2026, [KALITEXT000055221720](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221720)), soit 1 913 €/mois au coefficient 100.
 
 Les deux avenants sont étendus par arrêté du 23 novembre 2026 (JORF du 24 novembre 2026) : les employeurs hors organisation signataire restent sur `2026.2` (18,67 €) jusqu'au **24 novembre 2026** (`extension`). L'avenant n° 84 du 20 mai 2026 ([KALITEXT000055221703](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221703)), qui rend mensuel le minimum des coefficients 150 à 167 au 1er janvier 2027, n'est pas étendu et n'est pas modélisé. Textes lus par l'API Légifrance le 17 décembre 2026.
+
+## 13e mois
+
+Les révisions 2026.5 (version 2026.2), 2026.6 (version 2026.3) et 2026.7 (version 2026.4), à dates d'effet identiques, ajoutent le 13e mois (article 3.16, [KALIARTI000043222996](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000043222996), lu sur Légifrance le 20 décembre 2026) : un mois de salaire après 6 mois d'ancienneté pour un salarié présent au 31 décembre, pro rata temporis à l'embauche, et au départ à la retraite sans condition de présence. Le texte laisse les absences à l'entreprise : elles sont comptées comme pour les congés payés. Le changement de titulaire d'un marché public, autre cas de prorata, n'est pas décrit.
+
+L'application de paie renseigne l'ancienneté, le motif d'un départ avant le 31 décembre et chaque jour d'absence de l'année (motif, part du salaire maintenue, assimilation au travail effectif pour les congés payés), lit sous `treizième mois` le droit (`éligible`), le salaire de référence et ce qu'il comprend, la part due et la part de présence d'un jour d'absence, et calcule le montant. Les chiffres et conditions du texte sont vérifiés par `test/thirteenth-month.test.ts`.

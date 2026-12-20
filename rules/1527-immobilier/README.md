@@ -57,3 +57,9 @@ La révision 2026.4 ajoute l'indemnité de départ en retraite (article 34), sou
 ## Financement du paritarisme
 
 La révision 2026.5, à la date d'effet de la version 2026.4, ajoute `financement du paritarisme` : contribution conventionnelle des entreprises au dialogue social, en pourcentage de la masse salariale brute selon l'effectif : 0,0125 % jusqu'à 10 salariés, 0,0075 % de 11 à 49, 0,005 % de 50 à 299, 0,0015 % à partir de 300 (article 3 de l'avenant n° 106 du 28 mai 2025). Le minimum annuel par entreprise n'est pas calculé (KALITEXT000052018210). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## 13e mois
+
+La révision 2026.6 (version 2026.5), à dates d'effet identiques, ajoute le 13e mois (article 38, [KALIARTI000042096636](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000042096636), lu sur Légifrance le 20 décembre 2026) : un mois du salaire global brut mensuel contractuel, prime d'ancienneté comprise, au prorata du temps de présence ; les périodes de maintien à 90 % ou 100 % comptent comme présence. Le 13e mois des négociateurs (annexe IV) et celui qu'un barème de commissions inclut ne sont pas décrits.
+
+L'application de paie renseigne l'ancienneté, le motif d'un départ avant le 31 décembre et chaque jour d'absence de l'année (motif, part du salaire maintenue, assimilation au travail effectif pour les congés payés), lit sous `treizième mois` le droit (`éligible`), le salaire de référence et ce qu'il comprend, la part due et la part de présence d'un jour d'absence, et calcule le montant. Les chiffres et conditions du texte sont vérifiés par `test/thirteenth-month.test.ts`.

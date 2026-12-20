@@ -40,3 +40,9 @@ La révision 2026.2, à la date d'effet de la version 2026.1, sort la part conve
 ## Version 2026.3
 
 `2026.3`, applicable au **1er juillet 2026** (article 4), reprend les salaires bruts mensuels du personnel non-avocat de l'accord n° 1 du 26 juin 2026 relatif aux salaires minima au 1er juillet 2026 ([KALITEXT000055101183](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055101183)), article 1er : de 1 906,77 € (coefficient 207) à 4 407,33 € (coefficient 560), toujours sur treize mensualités. Elle garde la cotisation au financement du paritarisme et la contribution conventionnelle de formation de la révision 2026.2. Les salaires minima annuels des avocats salariés (article 2) ne sont pas modélisés. L'accord est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`). Texte lu par l'API Légifrance le 26 novembre 2026.
+
+## 13e mois
+
+Les révisions 2025.3 (version 2025.2), 2026.4 (version 2026.2) et 2026.5 (version 2026.3), à dates d'effet identiques, ajoutent le 13e mois (article 59, [KALIARTI000050220217](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000050220217), lu sur Légifrance le 20 décembre 2026) : au moins le salaire mensuel le plus favorable de l'année civile, à tout le personnel non-avocat, pro rata temporis à l'embauche et au départ ; maladie, accident du travail et maternité comptent comme travail effectif. La rémunération variable (moyenne des 12 derniers mois) n'est pas décrite.
+
+L'application de paie renseigne l'ancienneté, le motif d'un départ avant le 31 décembre et chaque jour d'absence de l'année (motif, part du salaire maintenue, assimilation au travail effectif pour les congés payés), lit sous `treizième mois` le droit (`éligible`), le salaire de référence et ce qu'il comprend, la part due et la part de présence d'un jour d'absence, et calcule le montant. Les chiffres et conditions du texte sont vérifiés par `test/thirteenth-month.test.ts`.

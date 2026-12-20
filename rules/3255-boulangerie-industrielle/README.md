@@ -63,3 +63,8 @@ Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à la date d'
 
 L'avenant ajoute un article 21.2 : à Mayotte, les minima sont ceux de l'article 21.1 multipliés par le rapport entre le Smic mensuel brut de Mayotte et le Smic national. Ce coefficient n'est pas calculé : le modèle ne connaît pas le lieu de travail, et le minimum calculé est celui de la métropole.
 
+## 13e mois
+
+La révision 2026.4 (version 2026.3), à dates d'effet identiques, ajoute le 13e mois (article 23, [KALIARTI000053507185](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000053507185), lu sur Légifrance le 20 décembre 2026) : un mois du salaire de base moyen de l'année civile pour un salarié présent au 31 décembre, sans prorata au départ, à partir de 3 ans d'ancienneté en 2026, 2 ans en 2027 et 1 an en 2028 ; toutes les absences le réduisent, sauf celles que l'article énumère. Les heures supplémentaires et majorations de l'année entrent dans l'assiette (`éléments variables de l'année`) : le montant calculé sur le seul salaire contractuel est à compléter. La limite d'un an pour l'accident du travail et l'assiette propre aux œufs ne sont pas décrites.
+
+L'application de paie renseigne l'ancienneté, le motif d'un départ avant le 31 décembre et chaque jour d'absence de l'année (motif, part du salaire maintenue, assimilation au travail effectif pour les congés payés), lit sous `treizième mois` le droit (`éligible`), le salaire de référence et ce qu'il comprend, la part due et la part de présence d'un jour d'absence, et calcule le montant. Les chiffres et conditions du texte sont vérifiés par `test/thirteenth-month.test.ts`.

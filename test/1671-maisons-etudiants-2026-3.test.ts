@@ -34,9 +34,9 @@ function minimum(revision: keyof typeof engines, classe: number, quota = "100%")
 const COEFFICIENTS = [333, 340, 347, 356, 365, 373, 381, 390, 400, 410, 420, 431, 459, 469, 499, 529, 559, 587, 627, 677];
 
 describe("IDCC 1671 — 2026.3 (avenants n° 75 and n° 76)", () => {
-  it("takes effect on 1 January 2026, for the employers of a signatory organisation", () => {
+  it("takes effect on 1 January 2026, for the employers of a signatory organisation (replaced by 2026.4, with the 13th month)", () => {
     assert.equal(list.find((v) => v.version === "2026.3")?.validFrom, "2026-01-01");
-    assert.equal(list.filter((v) => v.validFrom <= "2026-01-01").map((v) => v.version).sort().at(-1), "2026.3");
+    assert.equal(list.filter((v) => v.validFrom <= "2026-01-01").map((v) => v.version).sort().at(-1), "2026.4");
   });
 
   COEFFICIENTS.forEach((coefficient, index) => {
