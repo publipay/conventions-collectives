@@ -23,3 +23,7 @@ Les coefficients proches de 130 donnent un minimum inférieur au SMIC mensuel de
 - La RMAG ne calcule pas l'écart à verser : l'assiette des éléments de rémunération à comparer n'est pas une entrée standard suffisamment déterminée par `modele-social`.
 - Les primes de poste, les indemnités de repas et les autres éléments de la convention ne sont pas modélisés.
 - Les grilles antérieures au 1er janvier 2026 ne sont pas modélisées : la première version couvre les périodes à partir de cette date.
+
+## Prime d'ancienneté
+
+La révision `2026.3`, à dates d'effet identiques, ajoute `prime d'ancienneté`, en €/mois (article 405 de la convention, [KALIARTI000020406810](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000020406810), étendu) : 1 % du salaire minimum hiérarchique par année d'ancienneté, de 1 à 20 ans (`ancienneté`, années révolues), pour les ouvriers, les employés et les agents de maîtrise ; rien pour les cadres. Elle suit les heures du mois, les heures supplémentaires avec leur majoration (« Elle subit, le cas échéant, les majorations pour heures supplémentaires »). Les majorations en points ou en pourcentage de certains emplois, que l'article ajoute à sa base, ne sont pas décrites. Textes lus par l'API Légifrance le 23 décembre 2026.

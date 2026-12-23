@@ -19,3 +19,9 @@ La convention et les textes salariaux officiellement consultés ont été recher
 - Le modèle ne calcule pas les cotisations légales ou les régimes collectifs qui ne sont pas propres à l'IDCC 669.
 - Le SMP horaire est exposé séparément ; il ne remplace pas le calcul du salaire mensuel.
 - Le modèle ne calcule pas le SMIC : le minimum légal reste fourni par le modèle légal.
+
+## Prime d'ancienneté
+
+La révision `2025.2`, à dates d'effet identiques, ajoute `prime d'ancienneté`, en €/mois (article 8 de l'annexe I, [KALIARTI000005780649](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005780649), et article 7 de l'annexe II, [KALIARTI000005780667](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005780667), étendus) : 3, 5, 7, 9, 11, 13 et 15 % à partir de 3, 5, 7, 9, 11, 13 et 15 ans (`ancienneté`, années révolues), pour les ouvriers, les employés, les agents de maîtrise et les techniciens ; rien pour les cadres.
+
+Sa base est les « appointements minima » de l'article 31 des clauses générales ([KALIARTI000030187408](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000030187408)), le salaire minimal professionnel horaire (5,265 €) multiplié par le coefficient divisé par 100, et non les appointements mensuels garantis de la grille, que l'article en distingue et qui sont plus élevés. Elle suit les heures du mois, les heures supplémentaires avec leur majoration : « La prime d'ancienneté est prise en compte pour le calcul des majorations pour heures supplémentaires ». Textes lus par l'API Légifrance le 23 décembre 2026.

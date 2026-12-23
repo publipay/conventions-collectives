@@ -23,3 +23,7 @@ L'article 15 prévoit un prorata de la durée de travail effectif et des périod
 - [Accord du 7 mai 2026 relatif aux rémunérations minimales garanties](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054825266?idConteneur=KALICONT000005635810)
 - [Article 15 du livre I, rémunérations minimales garanties](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000031531211)
 - [Convention collective nationale des sociétés financières du 22 novembre 1968](https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635810)
+
+## Prime d'ancienneté
+
+L'article 16 (prime d'ancienneté) a été dénoncé par l'ASF le 5 décembre 2012 ([KALITEXT000027036053](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000027036053)) et a cessé de produire effet le 31 mars 2014 : la branche ne prévoit plus de prime d'ancienneté. Seuls les salariés présents au 31 mars 2013 peuvent en conserver une à titre d'avantage individuel acquis ; son montant leur est propre et se saisit dans la paie. Textes lus par l'API Légifrance le 23 décembre 2026.

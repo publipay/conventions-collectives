@@ -1,0 +1,270 @@
+# Convention collective nationale des employés, techniciens et cadres des agences de presse
+# du 7 avril 2017 (IDCC 3221). Elle a remplacé la convention du 1er juin 1998.
+# Version 2026.2 : avenant n° 10 du 1er juin 2026 relatif aux salaires minima.
+# L'accord s'applique aux employeurs signataires ou adhérents au 1er juillet 2026,
+# puis à tous les employeurs à compter de l'extension publiée le 4 septembre 2026.
+# Révision 2026.3 : ajoute à la version 2026.2, à dates d'effet identiques, le 13e mois
+# (Article 6.5 de la convention), décrit par les règles `treizième mois`.
+# Révision 2026.4 : ajoute à la version 2026.3, à dates d'effet identiques, la prime d'ancienneté de
+# l'article 6.4.
+validFrom: 2026-07-01
+extension: 2026-09-04
+sources:
+  - "Avenant n° 10 du 1er juin 2026 relatif aux salaires minima, publié au Bulletin officiel des conventions collectives 2026/26, texte officiel DILA : https://www.legifrance.gouv.fr/download/pdf/bocc?id=boc_20260026_0000_0009.pdf&isForGlobalBocc=false"
+  - "Article 6.4 de la convention collective : prime d'ancienneté mensuelle calculée sur le salaire minimum conventionnel garanti ; texte officiel Légifrance : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046565704"
+  - "Arrêté du 29 août 2026 portant extension de l'avenant n° 10, publié au Journal officiel le 4 septembre 2026, JORFTEXT000054794445."
+  - >-
+    Article 6.5 de la convention (KALIARTI000041926487, étendu), lu sur Légifrance le 20 décembre
+    2026 : 13e mois perçu en décembre, égal au salaire total brut de décembre (base, ancienneté,
+    complément personnel), plus 1/12 des heures majorées et des majorations de nuit de l'année ; au
+    licenciement, à la démission et à l'embauche, un douzième par mois ou fraction de mois de plus
+    de 15 jours calendaires ; pour la maladie et l'accident du travail, au prorata des droits au
+    maintien (100 % ou 75 %). Articles 9.1 et 9.2 (KALIARTI000041932492 et KALIARTI000041932173) :
+    après 6 mois de présence, 100 % pendant 91 jours calendaires, puis 75 % du 4e au 6e mois, les
+    arrêts étant comptés ici dans l'année civile. Le même prorata est appliqué aux autres départs,
+    que le texte ne règle pas ; les heures majorées, les majorations de nuit, le calcul des
+    commerciaux à la commission et la période d'essai non concluante, qui ne donne aucun prorata, ne
+    sont pas décrits : https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000041926487
+  - >-
+    Article 6.4 de la convention (KALIARTI000041926481, étendu) : prime d'ancienneté mensuelle des
+    employés, techniciens et cadres, calculée sur le salaire minimum conventionnel du groupe, qui «
+    ne peut être inférieure à » 3 % à 3 ans, 4 % à 4 ans, 5 % à 5 ans, 6 % à 6 ans, 9 % à 9 ans, 12
+    % à 12 ans, 15 % à 15 ans, 18 % à 18 ans et 20 % à 20 ans et plus. Texte lu par l'API Légifrance
+    le 23 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000041926481
+  - >-
+    Annexe 4 de l'avenant n° 10 du 1er juin 2026 (étendu par arrêté du 24 août 2026, JORF du 4
+    septembre 2026) : montants de la prime d'ancienneté par groupe. L'article 6.4 ne prévoit pour
+    les cadres (groupes 6 à 9) aucun palier à 4 et 5 ans, et l'annexe de 2025 y gardait 3 % ; celle
+    de 2026 publie 4 % et 5 % pour eux aussi (groupe 6 : 90,88 € et 113,60 €) : ces montants, plus
+    récents et plus favorables, sont retenus.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054886460
+---
+paie . convention collective . agences de presse:
+  titre: Agences de presse (IDCC 3221)
+  valeur: convention collective = 'agences de presse'
+
+paie . convention collective . agences de presse . groupe:
+  titre: Groupe de classification
+  description: Groupe 1 à 9 de la grille de l'avenant n° 10 relatif aux salaires minima.
+  applicable si: convention collective = 'agences de presse'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . agences de presse . grille:
+  titre: Salaire minimum mensuel à temps plein
+  description: Grille mensuelle de l'avenant n° 10 du 1er juin 2026, en euros pour 151,67 heures.
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'agences de presse'
+  unité: €/mois
+  variations:
+    - si: groupe = '1'
+      alors: 1873.86 €/mois
+    - si: groupe = '2'
+      alors: 1905.50 €/mois
+    - si: groupe = '3'
+      alors: 1929.10 €/mois
+    - si: groupe = '4'
+      alors: 1995.02 €/mois
+    - si: groupe = '5'
+      alors: 2142.63 €/mois
+    - si: groupe = '6'
+      alors: 2272.02 €/mois
+    - si: groupe = '7'
+      alors: 2500.03 €/mois
+    - si: groupe = '8'
+      alors: 2888.55 €/mois
+    - si: groupe = '9'
+      alors: 3260.89 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . agences de presse . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Salaire minimum mensuel du groupe pour 151,67 heures, proratisé selon la quotité de travail.
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'agences de presse'
+      - grille > 0 €/mois
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . agences de presse . groupe hors grille:
+  titre: Groupe absent de la grille
+  description: Le groupe n'existe pas dans la grille des salaires minima.
+  applicable si: convention collective = 'agences de presse'
+  valeur: grille = 0 €/mois
+
+paie . convention collective . agences de presse . treizième mois:
+  titre: 13e mois
+  description: |
+    Article 6.5 : le salaire de décembre avec la prime d'ancienneté, par douzièmes à l'embauche et au
+    départ, un mois civil comptant à partir de 16 jours. La maladie et l'accident du travail comptent
+    comme le maintien de salaire des articles 9.1 et 9.2 : 100 % pendant 91 jours, 75 % jusqu'à la fin
+    du 6e mois, après 6 mois de présence. L'application de paie renseigne l'ancienneté, le motif du
+    départ et chaque jour d'absence de l'année, et calcule le montant.
+  applicable si: convention collective = 'agences de presse'
+  valeur: oui
+
+paie . convention collective . agences de presse . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . agences de presse . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . agences de presse . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . agences de presse . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . agences de presse . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . agences de presse . treizième mois . éligible:
+  titre: Droit au 13e mois
+  valeur: oui
+
+paie . convention collective . agences de presse . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année."
+  valeur: "'dernier mois'"
+
+paie . convention collective . agences de presse . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . agences de presse . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . agences de presse . treizième mois . éléments variables de l'année:
+  titre: Assiette comprenant des éléments variables payés dans l'année
+  valeur: oui
+
+paie . convention collective . agences de presse . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  description: Les droits au maintien de salaire des articles 9.1 et 9.2, la maladie et l'accident du travail ayant chacun les leurs ; les autres absences, dont le texte ne dit rien, comme pour les congés payés, qui reconnaissent l'enfant malade (article 8.1).
+  variations:
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'maladie'
+          - motif d'absence = 'accident du travail'
+          - motif d'absence = 'accident de trajet'
+      alors:
+        variations:
+          - si: ancienneté au début de l'absence < 6 mois
+            alors: 0%
+          - si: rang du jour d'absence <= 91 jours
+            alors: 100%
+          - si: rang du jour d'absence <= 182 jours
+            alors: 75%
+          - sinon: 0%
+    - si:
+        une de ces conditions:
+          - absence assimilée à du travail effectif
+          - motif d'absence = 'enfant malade'
+      alors: 100%
+    - sinon: 0%
+
+paie . convention collective . agences de presse . treizième mois . mois de plus de 15 jours de présence:
+  titre: Mois civils de l'année avec au moins 16 jours de présence
+  unité: mois
+  par défaut: 12 mois
+
+paie . convention collective . agences de presse . treizième mois . part de l'année due:
+  titre: Part du 13e mois due pour la présence dans l'année
+  unité: '%'
+  valeur: mois de plus de 15 jours de présence / 12 mois * 100%
+
+paie . convention collective . agences de presse . treizième mois . ancienneté au début de l'absence:
+  titre: Ancienneté au premier jour de l'absence
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . agences de presse . treizième mois . rang du jour d'absence:
+  titre: Rang du jour parmi les absences de même motif de la période de référence
+  description: Jours calendaires, celui-ci compris.
+  unité: jours
+  par défaut: 1 jour
+
+paie . convention collective . agences de presse . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté en années révolues, pour la prime d'ancienneté (article 6.4).
+  unité: années
+  applicable si: convention collective = 'agences de presse'
+  par défaut: 0 années
+
+paie . convention collective . agences de presse . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  description: Taux des neuf paliers de l'annexe 4, les mêmes pour les employés, les techniciens et les cadres depuis l'avenant n° 10.
+  applicable si: convention collective = 'agences de presse'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 20 années
+      alors: 20%
+    - si: ancienneté >= 18 années
+      alors: 18%
+    - si: ancienneté >= 15 années
+      alors: 15%
+    - si: ancienneté >= 12 années
+      alors: 12%
+    - si: ancienneté >= 9 années
+      alors: 9%
+    - si: ancienneté >= 6 années
+      alors: 6%
+    - si: ancienneté >= 5 années
+      alors: 5%
+    - si: ancienneté >= 4 années
+      alors: 4%
+    - si: ancienneté >= 3 années
+      alors: 3%
+    - sinon: 0%
+
+paie . convention collective . agences de presse . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: Taux appliqué au salaire minimum conventionnel du groupe, au prorata du temps de travail du contrat.
+  applicable si: convention collective = 'agences de presse'
+  unité: €/mois
+  produit:
+    - salaire minimum conventionnel
+    - taux de la prime d'ancienneté

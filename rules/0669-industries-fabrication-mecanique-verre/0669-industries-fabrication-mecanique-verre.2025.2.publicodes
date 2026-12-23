@@ -1,0 +1,171 @@
+# Révision 2025.2 : ajoute à la version 2025.1, à dates d'effet identiques, la prime d'ancienneté des
+# annexes I et II.
+validFrom: 2025-04-01
+extension: 2025-07-03
+sources:
+  - "Accord du 6 mars 2025 relatif aux salaires minima, texte officiel Légifrance : https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000051947463"
+  - "Convention collective nationale des industries de fabrication mécanique du verre du 8 juin 1972, IDCC 669 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051947437"
+  - "Arrêté du 1er juillet 2025 portant extension, publié au Journal officiel le 3 juillet 2025, JORFTEXT000051837212 : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051837212"
+  - >-
+    Article 8 de l'annexe I « Ouvriers et employés » (KALIARTI000005780649) et article 7 de l'annexe
+    II « Agents de maîtrise, techniciens et assimilés » (KALIARTI000005780667), étendus : prime
+    d'ancienneté de 3 % après 3 ans d'ancienneté, 5 % après 5 ans, 7 % après 7 ans, 9 % après 9 ans,
+    11 % après 11 ans, 13 % après 13 ans et 15 % après 15 ans, « calculée sur les appointements
+    minima de la catégorie dans laquelle est classé l'agent, proportionnellement à son horaire de
+    travail », prise en compte dans les majorations pour heures supplémentaires et ajoutée aux
+    appointements réels. L'annexe II n'en prévoit pas pour les cadres. Texte lu par l'API Légifrance
+    le 23 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005780649
+  - >-
+    Article 31 des clauses générales (KALIARTI000030187408, étendu), qui distingue les «
+    appointements mensuels minimaux », le salaire minimal professionnel (SMP) horaire du coefficient
+    100 multiplié par le coefficient divisé par 100, des « appointements mensuels garantis » de la
+    grille : la prime est calculée sur les premiers.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000030187408
+---
+paie . convention collective . industries fabrication mecanique verre:
+  titre: Industries de fabrication mécanique du verre (IDCC 669)
+  valeur: convention collective = 'industries fabrication mecanique verre'
+
+paie . convention collective . industries fabrication mecanique verre . coefficient:
+  titre: Coefficient hiérarchique
+  description: Coefficient de la grille des appointements garantis de l'accord du 6 mars 2025.
+  applicable si: convention collective = 'industries fabrication mecanique verre'
+  par défaut: 0
+
+paie . convention collective . industries fabrication mecanique verre . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Appointement mensuel garanti à temps complet, proratisé selon la quotité de travail.
+  applicable si: convention collective = 'industries fabrication mecanique verre'
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . industries fabrication mecanique verre . grille:
+  titre: Appointement mensuel garanti à temps plein
+  description: Les éléments conventionnellement inclus sont le salaire de base, la compensation pour réduction d'horaire et les majorations ayant le caractère de complément de salaire ; les majorations de dimanche, jours fériés, nuit, heures supplémentaires et la prime d'ancienneté sont exclues.
+  applicable si: convention collective = 'industries fabrication mecanique verre'
+  unité: €/mois
+  variations:
+    - si: coefficient = 125
+      alors: 1801.84 €/mois
+    - si: coefficient = 135
+      alors: 1823.64 €/mois
+    - si: coefficient = 145
+      alors: 1843.19 €/mois
+    - si: coefficient = 155
+      alors: 1860.74 €/mois
+    - si: coefficient = 165
+      alors: 1880.94 €/mois
+    - si: coefficient = 180
+      alors: 1901.78 €/mois
+    - si: coefficient = 190
+      alors: 1922.70 €/mois
+    - si: coefficient = 200
+      alors: 1945.93 €/mois
+    - si: coefficient = 215
+      alors: 2023.82 €/mois
+    - si: coefficient = 230
+      alors: 2100.33 €/mois
+    - si: coefficient = 250
+      alors: 2252.23 €/mois
+    - si: coefficient = 270
+      alors: 2409.67 €/mois
+    - si: coefficient = 290
+      alors: 2567.08 €/mois
+    - si: coefficient = 315
+      alors: 2723.60 €/mois
+    - si: coefficient = 345
+      alors: 2956.31 €/mois
+    - si: coefficient = 375
+      alors: 3189.01 €/mois
+    - si: coefficient = 390
+      alors: 3272.64 €/mois
+    - si: coefficient = 410
+      alors: 3426.23 €/mois
+    - si: coefficient = 450
+      alors: 3733.43 €/mois
+    - si: coefficient = 550
+      alors: 4501.45 €/mois
+    - si: coefficient = 660
+      alors: 5346.21 €/mois
+    - si: coefficient = 880
+      alors: 7035.82 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . industries fabrication mecanique verre . salaire minimum professionnel horaire:
+  titre: Salaire minimum professionnel horaire
+  description: SMP horaire fixé par l'accord du 6 mars 2025.
+  applicable si: convention collective = 'industries fabrication mecanique verre'
+  valeur: 5.265 €/heure
+
+paie . convention collective . industries fabrication mecanique verre . coefficient hors grille:
+  titre: Coefficient absent de la grille conventionnelle
+  applicable si: convention collective = 'industries fabrication mecanique verre'
+  valeur: grille = 0 €/mois
+
+paie . convention collective . industries fabrication mecanique verre . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté en années révolues, pour la prime d'ancienneté (article 37 des clauses générales).
+  unité: années
+  applicable si: convention collective = 'industries fabrication mecanique verre'
+  par défaut: 0 années
+
+paie . convention collective . industries fabrication mecanique verre . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  description: Pour les ouvriers, les employés, les agents de maîtrise, les techniciens et assimilés.
+  applicable si: convention collective = 'industries fabrication mecanique verre'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 15 années
+      alors: 15%
+    - si: ancienneté >= 13 années
+      alors: 13%
+    - si: ancienneté >= 11 années
+      alors: 11%
+    - si: ancienneté >= 9 années
+      alors: 9%
+    - si: ancienneté >= 7 années
+      alors: 7%
+    - si: ancienneté >= 5 années
+      alors: 5%
+    - si: ancienneté >= 3 années
+      alors: 3%
+    - sinon: 0%
+
+paie . convention collective . industries fabrication mecanique verre . heures de la prime d'ancienneté:
+  titre: Heures de la prime d'ancienneté
+  description: |
+    Les heures du mois, les heures supplémentaires avec leur majoration (« La prime d'ancienneté est
+    prise en compte pour le calcul des majorations pour heures supplémentaires »).
+  applicable si: convention collective = 'industries fabrication mecanique verre'
+  unité: heure/mois
+  somme:
+    - contrat . temps de travail
+    - paie . temps de travail . heures complémentaires
+    - variations:
+        - si: paie . temps de travail . heures supplémentaires > 0 heure/mois
+          alors: paie . salaire . heures supplémentaires / paie . salaire . taux horaire . heures supplémentaires
+        - sinon: 0 heure/mois
+
+paie . convention collective . industries fabrication mecanique verre . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Calculée sur les appointements mensuels minimaux de l'article 31 (le salaire minimal
+    professionnel horaire du coefficient 100, multiplié par le coefficient divisé par 100), et non
+    sur les appointements mensuels garantis de la grille, plus élevés, proportionnellement à
+    l'horaire de travail.
+  applicable si: convention collective = 'industries fabrication mecanique verre'
+  unité: €/mois
+  variations:
+    - si: contrat . statut cadre
+      alors: 0 €/mois
+    - si: coefficient hors grille
+      alors: 0 €/mois
+    - sinon:
+        produit:
+          - salaire minimum professionnel horaire
+          - coefficient / 100
+          - taux de la prime d'ancienneté
+          - heures de la prime d'ancienneté

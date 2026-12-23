@@ -18,7 +18,7 @@ La valeur Publicodes est `installation aeraulique thermique frigorifique` ; les 
 
 ## Audit paie et limites
 
-L'arrêté d'extension du 27 juin 2026 rend également obligatoire l'avenant n° 78 du 26 mars 2026 relatif à la prime d'ancienneté. Cette première version documente cette disposition mais ne la calcule pas : le taux dépend de l'ancienneté et sa base conventionnelle doit être saisie avec les bornes d'application correspondantes dans une version ultérieure. Les régimes de santé, de prévoyance, les astreintes et les autres primes ne sont pas modélisés ici.
+L'arrêté d'extension du 27 juin 2026 rend également obligatoire l'avenant n° 78 du 26 mars 2026 relatif à la prime d'ancienneté. Elle est calculée depuis les révisions `2026.6` et `2026.7` (voir « Prime d'ancienneté »). Les régimes de santé, de prévoyance, les astreintes et les autres primes ne sont pas modélisés ici.
 
 Les montants des coefficients 370, 375 et 380 concernent les jeunes diplômés dans les conditions de l'article X-2 de la convention. Aucune classification absente n'est extrapolée.
 
@@ -39,3 +39,7 @@ La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `formation 
 ## Version 2026.5
 
 `2026.5`, applicable au **1er juillet 2026**, reprend la grille de l'avenant n° 80 du 30 juin 2026 ([KALITEXT000055051143](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051143)), réévaluée de 1,34 % sur tous les coefficients (article 3) : minima mensuels de 1 897 € (176) à 6 000,41 € (700), forfait annuel de 1 607 heures de 31 788,12 € à 72 004,94 €, forfait de 218 jours de 36 556,34 € à 82 805,68 €. Elle garde la contribution conventionnelle de formation de la révision 2026.3. L'avenant est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`). Texte lu par l'API Légifrance le 26 novembre 2026.
+
+## Prime d'ancienneté
+
+Les révisions `2026.6` et `2026.7`, aux dates d'effet de `2026.4` et `2026.5`, ajoutent `prime d'ancienneté`, en €/mois, de l'article 3-6 de la convention ([KALIARTI000054433658](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054433658), étendu) : le coefficient par la valeur du point (`valeur du point d'ancienneté`, 5,90 € à compter du 1er avril 2026, avenant n° 78, 5,80 € avant, avenant n° 76) et par le taux, 4 % à 3 ans, 6 % à 5 ans, puis un point de plus par an jusqu'à 10 % à 9 ans, 12 % à 10 ans, 13 % à 11 ans, 14 % à 12 ans, 15 % à 13 ans, 16 % à 14 ans et 18 % à 15 ans (`ancienneté`, années révolues). Au prorata du temps partiel ; « Les heures supplémentaires ne sont pas prises en compte ». Les cadres des niveaux VI et VII (coefficients 370 à 700) n'en ont pas (article 10-13). Textes lus par l'API Légifrance le 23 décembre 2026.

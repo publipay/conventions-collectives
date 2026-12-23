@@ -50,7 +50,7 @@ Le minimum est proratisé une seule fois par la quotité de travail. Un niveau a
 
 L'accord du 25 novembre 2025 porte sur les salaires minima conventionnels. Les sources officielles inspectées pour cette livraison ne fournissent pas de modification générique et calculable de l'assiette générale, des taux ou plafonds de cotisations, des tranches, forfaits, exonérations, avantages en nature, prévoyance, santé, formation professionnelle ou AT/MP. Aucun endpoint payroll-wide n'est donc redéfini sous ce namespace ; le test dédié vérifie l'absence de collision avec `modele-social` et l'isolation hors convention.
 
-Les primes, indemnités, ancienneté, treizième mois, intéressement, épargne salariale et dispositions de temps de travail ne sont pas calculés ici : ils nécessitent des entrées et des règles dédiées et restent explicitement hors périmètre plutôt que d'être assimilés au salaire minimum.
+La prime d'ancienneté est calculée depuis la révision `2026.6`. Les autres primes, indemnités, treizième mois, intéressement, épargne salariale et dispositions de temps de travail ne sont pas calculés ici : ils nécessitent des entrées et des règles dédiées et restent explicitement hors périmètre plutôt que d'être assimilés au salaire minimum.
 
 ## Sources officielles
 
@@ -65,3 +65,7 @@ La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financemen
 ## Contribution conventionnelle de formation
 
 La révision 2026.5, à la date d'effet de la version 2026.4, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle des employeurs de 10 à 299 salariés : 0,1 % de la masse salariale (accord du 16 septembre 2015). Le montant mensuel est une provision : 0,1 % du brut du mois (KALITEXT000032003321). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+
+## Prime d'ancienneté
+
+La révision `2026.6`, à la date d'effet de `2026.5`, ajoute `prime d'ancienneté`, en €/mois, de l'accord du 25 novembre 2025 ([KALITEXT000054034034](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054034034), étendu, articles 2, 4.1 et 4.2), pour 151,67 heures et au prorata du temps partiel. Niveaux 1 à 8 : 30, 50, 60, 80, 100 et 120 € à 3, 6, 9, 12, 15 et 20 ans. Niveaux 9 à 12, à 12, 15 et 20 ans : 26, 33 et 40 € à partir du 1er avril 2026, 53, 66 et 80 € à partir du 1er avril 2027, 80, 100 et 120 € à partir du 1er avril 2028. Entrée : `ancienneté` (années révolues). Textes lus par l'API Légifrance le 23 décembre 2026.

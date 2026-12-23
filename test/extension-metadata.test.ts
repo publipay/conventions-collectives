@@ -26,7 +26,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   // avenant n° 32, arrêté du 22 septembre 2026, JORFTEXT000054914142 (JORF du 30 septembre 2026); article 3: the same
   "0493-vins-cidres-spiritueux": { "2026.2": "2026-06-01", "2026.3": "2026-06-01", "2026.4": "2026-10-01" },
   // Arrêtés of 11 December 2023 (JORF 14 December 2023) and 5 February 2026 (JORF 10 February 2026).
-  "0787-experts-comptables": { "2024.1": "2023-12-14", "2026.4": "2026-02-10" },
+  "0787-experts-comptables": { "2024.1": "2023-12-14", "2024.2": "2023-12-14", "2026.4": "2026-02-10", "2026.5": "2026-02-10" },
   "1405-expedition-exportation-fruits-legumes": {
     "2026.3": "2026-05-29", // JORFTEXT000054149405
     "2026.5": "2026-12-19", // avenants n° 34 and n° 15, arrêté du 10 décembre 2026, JORFTEXT000055296417
@@ -74,7 +74,9 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   },
   "1987-pates-alimentaires-seches": {
     "2024.3": "2024-06-01", // arrêté du 21 mai 2024, JORFTEXT000049630689
+    "2024.4": "2024-06-01",
     "2026.3": "2026-05-29", // arrêté du 20 mai 2026, JORFTEXT000054149468
+    "2026.4": "2026-05-29",
   },
   "2335-agences-generales-assurances": {
     "2025.2": "2025-05-10", // avenant n° 5, JORFTEXT000051576272
@@ -82,7 +84,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
     "2026.4": "2026-09-19", // avenant n° 7, JORFTEXT000054860951
   },
   "2728-sucreries": { "2026.2": "2026-06-27" },
-  "3221-agences-presse": { "2026.2": "2026-09-04" },
+  "3221-agences-presse": { "2026.2": "2026-09-04", "2026.4": "2026-09-04" },
   // accords du 2 et du 30 juin 2023, arrêté du 22 septembre 2025, JORFTEXT000052353580 (JORF du
   // 4 octobre 2025); articles 8 and 9: first day of the following month
   "3242-presse-regions": { "2023.5": "2025-11-01" },
@@ -93,33 +95,33 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "0044-industries-chimiques": { "2026.6": "2026-02-24" },
   "0112-industrie-laitiere": { "2026.2": "2026-05-10" },
   "0176-industrie-pharmaceutique": { "2026.2": "2026-02-24" },
-  "0200-exploitations-frigorifiques": { "2026.1": "2026-07-09" },
+  "0200-exploitations-frigorifiques": { "2026.1": "2026-07-09", "2026.3": "2026-07-09", "2026.4": "2026-11-28" },
   "0247-industries-habillement": { "2026.2": "2026-05-08" },
   "0292-plasturgie": { "2026.3": "2026-10-03" },
   "0454-remontees-mecaniques-domaines-skiables": { "2026.1": "2026-02-18" },
   "0468-commerce-succursaliste-chaussure": { "2025.2": "2025-03-14", "2026.2": "2026-09-19" },
-  "0489-industries-cartonnage": { "2025.5": "2025-05-31" },
+  "0489-industries-cartonnage": { "2025.5": "2025-05-31", "2025.6": "2025-05-31" },
   "0500-commerces-gros-habillement": { "2024.2": "2025-02-14" },
-  "0669-industries-fabrication-mecanique-verre": { "2025.1": "2025-07-03" },
+  "0669-industries-fabrication-mecanique-verre": { "2025.1": "2025-07-03", "2025.2": "2025-07-03" },
   "0675-succursales-habillement": { "2026.3": "2026-07-10" },
   "0759-pompes-funebres": { "2025.1": "2025-03-29", "2026.1": "2026-04-10" },
   "0897-services-prevention-sante-travail-interentreprises": { "2026.3": "2026-05-10" },
-  "0959-laboratoires-biologie-medicale": { "2024.1": "2024-04-18", "2026.2": "2026-09-19" },
+  "0959-laboratoires-biologie-medicale": { "2024.1": "2024-04-18", "2024.2": "2024-04-18", "2026.2": "2026-09-19", "2026.3": "2026-09-19" },
   "1000-cabinets-avocats": { "2025.2": "2025-04-26" },
-  "1077-negoce-produits-du-sol-engrais": { "2025.1": "2025-06-12" },
+  "1077-negoce-produits-du-sol-engrais": { "2025.1": "2025-06-12", "2025.2": "2025-06-12" },
   "1147-cabinets-medicaux": { "2024.3": "2024-06-01" },
   "1182-ports-plaisance": { "2025.2": "2025-10-15" },
   "1267-patisserie": { "2025.1": "2025-04-26", "2026.2": "2026-04-17" },
   "1307-exploitation-cinematographique": { "2025.2": "2025-06-07" },
   "1316-tourisme-social-familial": { "2026.3": "2026-02-24" },
-  "1388-industrie-petrole": { "2026.2": "2026-02-05" },
+  "1388-industrie-petrole": { "2026.2": "2026-02-05", "2026.3": "2026-02-05" },
   "1396-industries-produits-alimentaires-elabores": { "2026.1": "2026-04-17" },
   "1404-maintenance-distribution-location": { "2026.2": "2026-05-29" },
   "1411-fabrication-ameublement": { "2026.1": "2026-09-04", "2026.3": "2026-09-04" },
-  "1412-installation-aeraulique-thermique-frigorifique": { "2026.3": "2026-06-27" },
+  "1412-installation-aeraulique-thermique-frigorifique": { "2026.3": "2026-06-27", "2026.6": "2026-09-30", "2026.7": "2026-09-30" },
   "1413-travail-temporaire": { "2026.3": "2026-05-10" },
   "1487-commerce-detail-horlogerie-bijouterie": { "2026.2": "2026-02-24", "2026.3": "2026-02-24" },
-  "1499-miroiterie": { "2025.2": "2025-06-19", "2026.1": "2026-05-29" },
+  "1499-miroiterie": { "2025.2": "2025-06-19", "2025.3": "2025-06-19", "2026.1": "2026-05-29", "2026.2": "2026-05-29" },
   "1501-restauration-rapide": { "2025.1": "2025-08-07", "2025.2": "2025-08-07", "2026.10": "2026-06-03", "2026.12": "2026-06-03" },
   "1513-eaux-embouteillees-boissons-bieres": { "2026.1": "2026-04-17" },
   "1527-immobilier": { "2026.5": "2026-09-19" },
@@ -167,10 +169,10 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "3017-ports-manutention": { "2025.1": "2025-10-30", "2026.1": "2026-03-05" },
   "3109-industries-alimentaires-diverses": { "2026.1": "2026-04-17" },
   "3205-cooperatives-consommateurs": { "2026.1": "2026-05-10", "2026.2": "2026-07-10", "2026.3": "2026-09-19" },
-  "3216-negoce-materiaux-construction": { "2026.1": "2026-05-10" },
+  "3216-negoce-materiaux-construction": { "2026.1": "2026-05-10", "2026.2": "2026-05-10" },
   "3217-branche-ferroviaire": { "2025.1": "2025-06-11", "2026.1": "2026-03-20" },
   "3220-offices-publics-habitat": { "2026.1": "2026-04-17" },
-  "3222-menuiseries-charpentes-portes-planes": { "2026.1": "2026-07-10" },
+  "3222-menuiseries-charpentes-portes-planes": { "2026.1": "2026-07-10", "2026.3": "2026-07-10", "2026.4": "2026-09-30" },
   "3223-personnels-navigants-officiers": { "2025.1": "2026-04-17" },
   "3224-distribution-commerce-gros-papiers-cartons": { "2025.1": "2025-08-01" },
   "3228-groupement-armateurs-passages-eau": { "2025.1": "2025-12-18", "2026.1": "2026-10-13" },

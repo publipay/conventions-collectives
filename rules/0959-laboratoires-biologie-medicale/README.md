@@ -20,7 +20,7 @@ Le barème fixe des minima horaires et mensuels pour 151,67 heures. Les coeffici
 
 Les valeurs mensuelles communes à un même coefficient sont regroupées en une grille unique. Le minimum est proratisé une seule fois par `paie . contrat . temps de travail . quotité`. Une classification absente renvoie zéro et active `coefficient hors grille`.
 
-L'accord indique qu'au salaire réel s'ajoute une prime d'ancienneté calculée sur le salaire minimum de l'emploi occupé proportionnellement aux heures effectives. La prime n'est pas calculée ici : ses paramètres d'ancienneté et d'heures effectives doivent être fournis séparément.
+L'accord indique qu'au salaire réel s'ajoute une prime d'ancienneté calculée sur le salaire minimum de l'emploi occupé proportionnellement aux heures effectives. Elle est calculée depuis les révisions `2024.2` et `2026.3` (voir « Prime d'ancienneté »).
 
 ## Audit explicite des rubriques de paie
 
@@ -32,7 +32,7 @@ L'accord et son arrêté d'extension ont été examinés avec les textes rattach
 - **Prévoyance** : les textes de prévoyance sont autonomes ; aucune variation de taux ou d'assiette n'est introduite par l'accord salarial.
 - **Formation professionnelle** : les contributions légales et éventuelles contributions conventionnelles dépendent de l'effectif et du dispositif ; aucun taux additionnel calculable n'est fixé.
 - **AT/MP** : aucun taux conventionnel n'est fixé ; la tarification dépend de l'activité et du régime réglementaire. Non calculé.
-- **Primes et majorations** : prime d'ancienneté exposée mais non automatisée ; aucune autre prime, majoration, astreinte ou sujétion n'est calculée.
+- **Primes et majorations** : prime d'ancienneté calculée ; aucune autre prime, majoration, astreinte ou sujétion n'est calculée.
 - **Avantages et frais** : avantages en nature, repas, déplacements et remboursements de frais ne sont pas déduits automatiquement.
 - **Bases et unités** : le minimum est mensuel pour 151,67 heures et proratisé par la quotité ; aucune base de cotisation implicite n'est ajoutée.
 
@@ -48,3 +48,7 @@ Le modèle couvre le barème salarial étendu de 2024. Les régimes autonomes de
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la cotisation des laboratoires à l'association paritaire, quel que soit leur effectif : 0,04 % des salaires bruts dans la limite du plafond de la sécurité sociale (avenant du 14 juin 2018 à l'accord du 3 octobre 2005, KALITEXT000038014422, étendu par arrêté du 17 février 2020). Les périodes qui choisissent la version 2024.1 ne la calculent pas. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
+
+## Prime d'ancienneté
+
+Les révisions `2024.2` et `2026.3`, aux dates d'effet de `2024.1` et `2026.2`, ajoutent `prime d'ancienneté`, en €/mois : 3, 6, 9, 12 et 15 % du minimum du coefficient à partir de 3, 6, 9, 12 et 15 ans (`ancienneté`, années révolues), pour tous les salariés, cadres compris (article 14 de la convention, [KALIARTI000005842682](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005842682), étendu). Elle suit les heures du mois (`paie . temps de travail`), heures supplémentaires ou complémentaires comprises, sans leur majoration, comme l'article l'écrit. Elle ne compte pas dans la comparaison au minimum. Textes lus par l'API Légifrance le 23 décembre 2026.

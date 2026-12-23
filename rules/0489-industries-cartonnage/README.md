@@ -25,3 +25,7 @@ Les textes officiels de l'IDCC 489 et l'avenant n° 166 ont été examinés pour
 ## Financement du paritarisme
 
 La révision 2025.5, à la date d'effet de la version 2025.4, ajoute `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,02 % de la masse salariale (article 3.2 de l'avenant n° 167 du 11 mars 2025, en vigueur le 1er janvier 2026). Le montant mensuel est une provision : 0,02 % du brut du mois (KALITEXT000051843319). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Prime d'ancienneté
+
+La révision `2025.6`, à dates d'effet identiques, ajoute `prime d'ancienneté`, en €/mois (article 32 de la convention, [KALIARTI000038907623](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000038907623), étendu) : 2 % du minimum mensuel de 3 à 5 ans, 4 % de 6 à 8 ans, 6 % à partir de 9 ans (`ancienneté`, années révolues), pour les ouvriers, les employés et les agents de maîtrise. Elle suit les heures du mois, heures supplémentaires ou complémentaires comprises, sans leur majoration. Les cadres n'en ont pas. Textes lus par l'API Légifrance le 23 décembre 2026.

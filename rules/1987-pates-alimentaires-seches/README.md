@@ -23,3 +23,7 @@ Les textes officiels de l’IDCC 1987 et l’avenant n° 2024-01 ont été exami
 
 - Avenant n° 2024-01 du 22 février 2024 relatif aux salaires minima horaires, primes d’ancienneté, prime de vacances et indemnités, IDCC 1987, Bulletin officiel des conventions collectives 2024.
 - Recherche Légifrance/KALI des textes et arrêtés d’extension de l’IDCC 1987 ; l'arrêté d'extension de l'accord du 5 mars 2026 est modélisé à partir de la version 2026.3 et celui de l'avenant n° 2024-01 (arrêté du 21 mai 2024) à partir de la version 2024.3.
+
+## Prime d'ancienneté
+
+Les révisions `2024.4` et `2026.4`, aux dates d'effet de `2024.3` et `2026.3`, ajoutent `prime d'ancienneté`, en €/mois ; la prime par heure, qui portait le nom `prime ancienneté`, s'appelle désormais `prime ancienneté horaire`. Article 10 de l'annexe I ([KALIARTI000054356871](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054356871), étendu) pour les ouvriers et les employés, article 7 de l'annexe des techniciens et agents de maîtrise ([KALIARTI000005827426](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005827426)) « dans les mêmes conditions » ; rien pour les cadres. Elle suit les heures du mois (`paie . temps de travail`), heures supplémentaires ou complémentaires comprises, sans leur majoration. Textes lus par l'API Légifrance le 23 décembre 2026.

@@ -69,3 +69,9 @@ Les taux horaires de l'annexe, la prime d'ancienneté, la prévoyance et les
 autres dispositions de la convention ne sont pas modélisés. Les contrôles SMIC
 et le choix de la version applicable à la période de paie restent à la charge
 de l'application consommatrice.
+
+## Prime d'ancienneté
+
+La révision `2025.2`, à la date d'effet de `2025.1`, ajoute `prime d'ancienneté`, en €/mois, de l'avenant du 4 juillet 2023 ([KALITEXT000048436923](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000048436923), étendu, JORF du 28 novembre 2023) : 3 % à partir de 3 ans, 4 % à 6 ans, 5 % à 9 ans, 6 % à 12 ans, 7 % à 15 ans, 8 % à 20 ans, 9 % à 25 ans et 10 % à 30 ans (`ancienneté`, années révolues), pour toutes les catégories. Elle est « assise sur le réel du salarié, qui correspond au salaire mensuel brut » et non sur le minimum.
+
+**Lecture à confirmer** : `assiette de la prime d'ancienneté` retient le salaire de base et la rémunération des heures supplémentaires ou complémentaires, majorations comprises, sans les autres primes ; ni le texte ni la jurisprudence consultée ne le précisent. Textes lus par l'API Légifrance le 23 décembre 2026.

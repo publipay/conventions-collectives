@@ -115,7 +115,8 @@ describe("IDCC 1499 — 2026.1 (accord du 3 mars 2026)", async () => {
     assert.equal(version.validFrom, "2026-05-01");
     assert.ok(version.sources.some((source) => source.includes("KALITEXT000054337384")));
     assert.ok(version.sources.some((source) => source.includes("19 mai 2026")));
-    assert.equal(versions[versions.length - 1]?.version, "2026.1");
+    // 2026.2 adds the monthly seniority bonus at the same dates.
+    assert.equal(versions[versions.length - 1]?.version, "2026.2");
   });
   for (const [coefficient, monthly, hourly, premiums] of GRID_2026) {
     it(`${coefficient}: ${monthly} €/mois, ${hourly} €/heure`, () => {

@@ -1,0 +1,198 @@
+# Convention collective nationale de l'industrie du pétrole du 3 septembre 1985 (IDCC 1388,
+# brochure 3001).
+#
+# Version 2026.2, fusionnée avec modele-social.
+# Une version publiée ne se modifie plus (voir versions.lock.json) : toute évolution ou
+# correction passe par une nouvelle version.
+#
+# Premier document : métadonnées de la version. Second document : règles publicodes, en
+# français comme dans modele-social.
+
+# Date d'application de l'accord du 27 novembre 2025.
+# Révision 2026.3 : ajoute à la version 2026.2, à dates d'effet identiques, la prime d'ancienneté de
+# l'article 405.
+validFrom: 2026-01-01
+extension: 2026-02-05
+sources:
+  - Accord du 27 novembre 2025 relatif aux salaires minima (revalorisation de 1 % au
+    1er janvier 2026 ; valeur minimale du point de 9,9749 € par mois, majoration conventionnelle
+    de 0,2517 € par point d'écart entre le coefficient 880 et le coefficient du salarié, et
+    surmajoration de 3,1855 € par point d'écart entre le coefficient 215 et le coefficient du
+    salarié pour les coefficients inférieurs à 215), applicable à compter du 1er janvier 2026,
+    étendu par arrêté du 27 janvier 2026 (JORF n° 0030 du 5 février 2026). Paramètres recoupés
+    sur plusieurs pages de synthèse concordantes (juristique.org, salaire-minimum.com,
+    convention.fr) et avec les montants mensuels publiés pour les coefficients 150, 200, 215,
+    310, 400, 550 et 880 ; l'accord est publié sous KALITEXT000053576572, notamment son
+    article 2 (KALIARTI000053576577), et étendu par arrêté du 27 janvier 2026.
+  - |
+    Article 2 de l'accord du 27 novembre 2025 relatif aux salaires (KALIARTI000053576577) :
+    ressource minimale annuelle garantie (RMAG) de 23 550 € au 1er janvier 2026 pour tout
+    salarié à temps complet ayant six mois de présence continue ; toutes primes et
+    gratifications sont comprises, à l'exclusion des primes d'ancienneté et de quart.
+  - >-
+    Article 405 de la convention, « Prime d'ancienneté » (KALIARTI000020406810, étendu), pour les
+    ouvriers, les employés, les agents de maîtrise ou assimilés : 1 % après 1 an d'ancienneté dans
+    l'entreprise, puis un point de plus par année jusqu'à 20 % après 20 ans, « calculée sur le
+    salaire minimum de l'emploi correspondant à la classification de l'intéressé » ; « Elle subit,
+    le cas échéant, les majorations pour heures supplémentaires ». Le a de l'article vise encore les
+    salariés « ayant plus de 3 ans d'ancienneté », antérieur aux taux ajoutés au c pour 1 et 2 ans
+    (1er janvier 2007 et 1er janvier 2006), qui sont retenus. Texte lu par l'API Légifrance le 23
+    décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000020406810
+---
+paie . convention collective . industrie pétrole:
+  titre: Industrie du pétrole (IDCC 1388)
+  valeur: convention collective = 'industrie pétrole'
+
+paie . convention collective . industrie pétrole . coefficient:
+  titre: Coefficient hiérarchique
+  description: |
+    Coefficient de la classification, de 130 à 880.
+  applicable si: convention collective = 'industrie pétrole'
+  par défaut: 0
+
+paie . convention collective . industrie pétrole . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel garanti
+  description: |
+    Salaire minimum hiérarchique mensuel du coefficient, proratisé pour un temps partiel. Vaut
+    0 €/mois pour un coefficient hors de la plage de 130 à 880 (voir « coefficient hors
+    grille »).
+  applicable si: convention collective = 'industrie pétrole'
+  unité: €/mois
+  produit:
+    - minimum hiérarchique
+    - contrat . temps de travail . quotité
+
+paie . convention collective . industrie pétrole . salaire minimum conventionnel . minimum hiérarchique:
+  titre: Salaire minimum hiérarchique à temps plein
+  description: |
+    Coefficient multiplié par la valeur minimale du point (9,9749 €), plus la majoration
+    conventionnelle (0,2517 € par point d'écart avec le coefficient 880), plus, pour les
+    coefficients inférieurs à 215, la surmajoration (3,1855 € par point d'écart avec 215).
+    Arrondi au centime.
+  unité: €/mois
+  arrondi: 2 décimales
+  variations:
+    - si: coefficient hors grille
+      alors: 0 €/mois
+    - sinon:
+        somme:
+          - coefficient * 9.9749 €/mois
+          - (880 - coefficient) * 0.2517 €/mois
+          - (215 - coefficient) * 3.1855 €/mois * (coefficient < 215)
+
+paie . convention collective . industrie pétrole . coefficient hors grille:
+  titre: Coefficient hors de la plage de la classification
+  description: Le coefficient est inférieur à 130 ou supérieur à 880, ou non renseigné.
+  applicable si: convention collective = 'industrie pétrole'
+  une de ces conditions:
+    - coefficient < 130
+    - coefficient > 880
+
+paie . convention collective . industrie pétrole . ancienneté en mois:
+  titre: Présence continue dans l'entreprise
+  description: Nombre de mois de présence continue dans l'entreprise pour la RMAG.
+  applicable si: convention collective = 'industrie pétrole'
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . industrie pétrole . ressource minimale annuelle garantie:
+  titre: Ressource minimale annuelle garantie
+  description: |
+    RMAG annuelle, toutes primes et gratifications comprises à l'exclusion des primes
+    d'ancienneté et de quart. Elle s'applique à partir de six mois de présence continue et
+    est proratisée par la quotité pour un temps partiel. Les éléments de rémunération à
+    comparer avec cette garantie restent fournis par l'application.
+  applicable si: convention collective = 'industrie pétrole'
+  unité: €/an
+  variations:
+    - si: ancienneté en mois >= 6 mois
+      alors: 23550 €/an * contrat . temps de travail . quotité
+    - sinon: 0 €/an
+
+paie . convention collective . industrie pétrole . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté en années révolues, pour la prime d'ancienneté (article 405).
+  unité: années
+  applicable si: convention collective = 'industrie pétrole'
+  par défaut: 0 années
+
+paie . convention collective . industrie pétrole . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  description: 1 % par année d'ancienneté, de 1 à 20 ans, pour les ouvriers, les employés et les agents de maîtrise.
+  applicable si: convention collective = 'industrie pétrole'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 20 années
+      alors: 20%
+    - si: ancienneté >= 19 années
+      alors: 19%
+    - si: ancienneté >= 18 années
+      alors: 18%
+    - si: ancienneté >= 17 années
+      alors: 17%
+    - si: ancienneté >= 16 années
+      alors: 16%
+    - si: ancienneté >= 15 années
+      alors: 15%
+    - si: ancienneté >= 14 années
+      alors: 14%
+    - si: ancienneté >= 13 années
+      alors: 13%
+    - si: ancienneté >= 12 années
+      alors: 12%
+    - si: ancienneté >= 11 années
+      alors: 11%
+    - si: ancienneté >= 10 années
+      alors: 10%
+    - si: ancienneté >= 9 années
+      alors: 9%
+    - si: ancienneté >= 8 années
+      alors: 8%
+    - si: ancienneté >= 7 années
+      alors: 7%
+    - si: ancienneté >= 6 années
+      alors: 6%
+    - si: ancienneté >= 5 années
+      alors: 5%
+    - si: ancienneté >= 4 années
+      alors: 4%
+    - si: ancienneté >= 3 années
+      alors: 3%
+    - si: ancienneté >= 2 années
+      alors: 2%
+    - si: ancienneté >= 1 années
+      alors: 1%
+    - sinon: 0%
+
+paie . convention collective . industrie pétrole . heures de la prime d'ancienneté:
+  titre: Heures de la prime d'ancienneté
+  description: |
+    Les heures du mois, les heures supplémentaires avec leur majoration (« Elle subit, le cas
+    échéant, les majorations pour heures supplémentaires »).
+  applicable si: convention collective = 'industrie pétrole'
+  unité: heure/mois
+  somme:
+    - contrat . temps de travail
+    - paie . temps de travail . heures complémentaires
+    - variations:
+        - si: paie . temps de travail . heures supplémentaires > 0 heure/mois
+          alors: paie . salaire . heures supplémentaires / paie . salaire . taux horaire . heures supplémentaires
+        - sinon: 0 heure/mois
+
+paie . convention collective . industrie pétrole . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Le taux appliqué au salaire minimum hiérarchique du coefficient, pour les heures du mois. Les
+    majorations en points ou en pourcentage de certains emplois, que l'article ajoute à ce minimum,
+    ne sont pas décrites. Les cadres n'en ont pas.
+  applicable si: convention collective = 'industrie pétrole'
+  unité: €/mois
+  variations:
+    - si: contrat . statut cadre
+      alors: 0 €/mois
+    - sinon:
+        produit:
+          - salaire minimum conventionnel . minimum hiérarchique
+          - taux de la prime d'ancienneté
+          - heures de la prime d'ancienneté / paie . paramètres . durée légale du travail . mensuelle

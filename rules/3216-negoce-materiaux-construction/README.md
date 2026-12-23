@@ -8,7 +8,7 @@
 - [2025.2](3216-negoce-materiaux-construction.2025.2.publicodes) : même date d'effet (26 avril 2025), elle remplace 2025.1 : même grille mensuelle, plus les minima annuels des cadres (niveaux VI à IX, coefficients 350 à 750, article 3.2.5, VPA 93,80 €).
 - [2026.1](3216-negoce-materiaux-construction.2026.1.publicodes) : 1er mars 2026, avenant du 12 février 2026 (KALITEXT000054304021, BO 2026-13, étendu par arrêté du 4 mai 2026, JORF du 10 mai 2026) : grille mensuelle 165 à 350 (165 = 1 848,65 € … 350 = 2 549 €) et minima annuels des cadres (VPA 94,83 € : 350 = 33 190,50 € … 750 = 71 122,50 €).
 
-Règles à partir de 2025.2 : `coefficient` (non-cadres, 0 pour un cadre), `coefficient cadre` (0 pour un non-cadre), `salaire minimum conventionnel` (€/mois), `salaire minimum annuel conventionnel cadre` (€/an), `coefficient hors grille` (couvre les deux grilles). La prime d'ancienneté (article 2.3, inchangée) n'est pas modélisée.
+Règles à partir de 2025.2 : `coefficient` (non-cadres, 0 pour un cadre), `coefficient cadre` (0 pour un non-cadre), `salaire minimum conventionnel` (€/mois), `salaire minimum annuel conventionnel cadre` (€/an), `coefficient hors grille` (couvre les deux grilles). La prime d'ancienneté est calculée depuis `2025.3` et `2026.2` (voir « Prime d'ancienneté »).
 
 Le texte ci-dessous décrit la version 2025.1.
 
@@ -56,3 +56,7 @@ La source examinée ne fixe pas de taux ou plafond de cotisations, d'assiette fo
 - La grille modélisée est celle de l'avenant du 21 janvier 2025 ; les textes ultérieurs nécessiteront une nouvelle version immuable.
 - Les minima sont exprimés pour la durée légale et proratisés uniquement par la quotité fournie.
 - Un minimum légal supérieur doit être appliqué par le moteur de paie ; ce modèle expose le minimum conventionnel publié et ne remplace pas le contrôle du Smic.
+
+## Prime d'ancienneté
+
+Les révisions `2025.3` et `2026.2`, aux dates d'effet de `2025.2` et `2026.1`, ajoutent `prime d'ancienneté`, en €/mois : le barème de l'article 2.3.3 ([KALIARTI000054308545](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054308545), étendu), inchangé au 1er mars 2026, pour les coefficients 165 à 350 à partir de 3, 6, 9, 12 et 15 ans (`ancienneté`, années révolues). Elle suit les heures du mois (`paie . temps de travail`), heures supplémentaires ou complémentaires comprises, sans leur majoration : il est « applicable pour la durée légale du travail » et « calculé proportionnellement à l'horaire de travail du salarié ». Rien pour les cadres. Elle est due à compter du premier jour du mois de la date anniversaire : c'est l'application de paie qui renseigne l'ancienneté en conséquence. Textes lus par l'API Légifrance le 23 décembre 2026.

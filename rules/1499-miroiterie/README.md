@@ -79,3 +79,7 @@ Les accords modifient les minima et, pour 2025, la prime de panier de nuit. Ils 
 - Accord du 26 mars 2025 relatif aux salaires minima professionnels (SMP) au 1er mai 2025, Légifrance, `KALITEXT000051910288` ; arrêté du 13 juin 2025, JORF du 19 juin 2025.
 - Accord du 3 mars 2026 relatif aux salaires minima professionnels (SMP) au 1er mai 2026, Légifrance, `KALITEXT000054337384` (BO 2026-16) ; arrêté du 19 mai 2026, JORF du 29 mai 2026.
 - Article 29 de la convention collective nationale de la miroiterie, de la transformation et du négoce du verre du 9 mars 1988 (travail de nuit), `KALIARTI000005864135`.
+
+## Prime d'ancienneté
+
+Les révisions `2025.3` et `2026.2`, aux dates d'effet de `2025.2` et `2026.1`, ajoutent `prime d'ancienneté`, en €/mois : la prime horaire du coefficient pour les heures du mois. L'article 15 de la convention ([KALIARTI000005864107](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005864107), étendu) la calcule sur le salaire minimum professionnel « proportionnellement à son horaire de travail », pour les non-cadres jusqu'au coefficient 330, et l'ajoute aux appointements réels ; son dernier palier est à 15 ans révolus. Elle suit les heures du mois (`paie . temps de travail`), heures supplémentaires ou complémentaires comprises, sans leur majoration. Textes lus par l'API Légifrance le 23 décembre 2026.
