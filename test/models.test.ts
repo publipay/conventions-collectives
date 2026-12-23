@@ -155,7 +155,7 @@ const models = [
   { name: "3250-commissaires-justice", value: "commissaires de justice et sociétés de ventes volontaires", classification: "classification", input: "'II-296'", minimums: { "2025.2": 2522.68, "2026.2": 2569.76 } },
   { name: "2002-blanchisserie-teinturerie", value: "blanchisserie teinturerie", classification: "classification", input: "'5-1'", minimums: { "2025.2": 1963.18, "2026.2": 1986.35 } },
   { name: "3205-cooperatives-consommateurs", value: "coopératives de consommateurs", classification: "groupe", input: "'8a'", minimums: { "2026.1": 2511.04, "2026.2": 2518.57, "2026.3": 2531.16 } },
-  { name: "1077-negoce-produits-du-sol-engrais", value: "négoce et industrie des produits du sol, engrais et produits connexes", classification: "coefficient", input: 350, minimums: { "2025.1": 2439.28 } },
+  { name: "1077-negoce-produits-du-sol-engrais", value: "négoce et industrie des produits du sol, engrais et produits connexes", classification: "coefficient", input: 350, minimums: { "2025.1": 2439.28, "2026.1": 2463.67 } },
   { name: "3255-boulangerie-industrielle", value: "boulangerie industrielle", classification: "niveau", input: "'L3'", minimums: { "2025.2": 4578.52, "2026.2": 4632.55 } },
   { name: "0478-societes-financieres", value: "sociétés financières", classification: "coefficient", input: 400, minimums: { "2026.1": 2785.25 } },
   { name: "3252-entreprises-creation-evenement", value: "entreprises au service de la création et de l'événement", classification: "classification", input: "'5'", minimums: { "2025.4": 2420, "2026.2": 2445 } },

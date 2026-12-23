@@ -101,6 +101,8 @@ const FIXED: {
   { model: "2002-blanchisserie-teinturerie", version: "2026.2", rule: "classification hors grille", input: "classification", valid: "'5-1'", invalid: ["'10-1'", "'non renseigné'"] },
   { model: "3205-cooperatives-consommateurs", version: "2026.3", rule: "groupe hors grille", input: "groupe", valid: "'8a'", invalid: ["'8'", "'non renseigné'"] },
   { model: "1077-negoce-produits-du-sol-engrais", version: "2025.1", rule: "coefficient hors grille", input: "coefficient", valid: 350, invalid: [0, 130, 681] },
+  // The coefficients of the former classification and the levels 1 to 22 of the new one.
+  { model: "1077-negoce-produits-du-sol-engrais", version: "2026.1", rule: "coefficient hors grille", input: "coefficient", valid: 22, invalid: [0, 23, 130, 681] },
   { model: "3255-boulangerie-industrielle", version: "2026.2", rule: "niveau hors grille", input: "niveau", valid: "'L3'", invalid: ["'OE1'", "'non renseigné'"] },
   { model: "0478-societes-financieres", version: "2026.1", rule: "coefficient hors grille", input: "coefficient", valid: 400, invalid: [0, 260, 1000] },
   { model: "3252-entreprises-creation-evenement", version: "2026.2", rule: "classification hors grille", input: "classification", valid: "'5'", invalid: ["'1'", "'11'", "'non renseigné'"] },

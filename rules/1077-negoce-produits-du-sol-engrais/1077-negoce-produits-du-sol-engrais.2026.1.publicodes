@@ -1,0 +1,256 @@
+# Convention collective nationale des entreprises du négoce et de l'industrie des produits du sol, engrais et produits connexes
+# du 2 juillet 1980 (IDCC 1077).
+# Version 2026.1 : avenant n° 75 du 29 septembre 2026 relatif aux salaires, applicable au 1er octobre 2026, étendu par arrêté
+# du 10 décembre 2026 (JORF du 19 décembre 2026). Base 35 heures. Deux grilles : celle des coefficients de l'ancienne
+# classification et, première publiée, celle des niveaux de la classification du 3 juillet 2025. Reprend la prime
+# d'ancienneté de la version 2025.2.
+validFrom: 2026-10-01
+extension: 2026-12-19
+sources:
+  - >-
+    Avenant n° 75 du 29 septembre 2026 relatif aux salaires au 1er octobre 2026 (IDCC 1077), article 1er
+    (KALIARTI000055249066) : au 1.1, la grille des coefficients 115 à 680 de la classification issue de l'avenant du
+    15 janvier 1981, que les entreprises peuvent continuer d'appliquer « tant qu'elles n'ont pas mis en œuvre la nouvelle
+    classification » ; au 1.2, la grille des niveaux 1 à 22, « dès lors que les entreprises ont déployé la classification
+    issue de l'accord du 3 juillet 2025 auprès de l'ensemble des salariés de l'entreprise ». Étendu par arrêté du
+    10 décembre 2026, JORF du 19 décembre 2026. Texte lu par l'API Légifrance le 23 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055249061
+  - >-
+    Accord du 3 juillet 2025, annexe I « Classification », étendu par arrêté du 6 février 2026 (JORF du 12 février 2026) :
+    niveaux 1 à 8 pour les ouvriers et employés, 9 à 16 pour les techniciens et agents de maîtrise, 17 à 22 pour les cadres
+    (article 4.5) ; son article VIII laisse aux entreprises deux ans au plus à compter de l'extension pour l'appliquer à
+    l'ensemble de leurs salariés, les dispositions antérieures continuant de s'appliquer jusque-là. Texte lu par l'API
+    Légifrance le 23 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000052986152
+  - >-
+    Avenant du 4 juillet 2023 relatif à la prime d'ancienneté au 1er octobre 2023, article 1er
+    (étendu par arrêté du 13 novembre 2023, JORF du 28 novembre 2023), qui revoit l'article 58 de la
+    convention collective : 3 % à partir de 3 ans d'ancienneté, 4 % de 6 ans, 5 % de 9 ans, 6 % de
+    12 ans, 7 % de 15 ans, 8 % de 20 ans, 9 % de 25 ans, 10 % de 30 ans ; « Cette prime est assise
+    sur le réel du salarié, qui correspond au salaire mensuel brut. » Elle est due à toutes les
+    catégories. Texte lu par l'API Légifrance le 23 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000048436923
+---
+paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes:
+  titre: Négoce et industrie des produits du sol, engrais et produits connexes (IDCC 1077)
+  valeur: convention collective = 'négoce et industrie des produits du sol, engrais et produits connexes'
+
+paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes . coefficient:
+  titre: Coefficient ou niveau de classification
+  description: |
+    Le coefficient de l'ancienne classification (115 à 680, par exemple 220 ou 350), ou le niveau
+    de la classification du 3 juillet 2025 (1 à 22) dès que l'entreprise l'applique à tous ses
+    salariés, au plus tard deux ans après son extension du 12 février 2026. Le coefficient 115 est
+    transitoire (deux mois après l'embauche).
+  applicable si: convention collective = 'négoce et industrie des produits du sol, engrais et produits connexes'
+  par défaut: 0
+
+paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes . minimum mensuel à temps plein:
+  titre: Grille mensuelle des salaires conventionnels
+  description: |
+    Les deux grilles de l'article 1er de l'avenant n° 75, base 35 heures (151,67 heures),
+    applicables au 1er octobre 2026 : coefficients 115 à 680 et niveaux 1 à 22. Vaut 0 €/mois si la
+    classification est absente des grilles.
+  applicable si: convention collective = 'négoce et industrie des produits du sol, engrais et produits connexes'
+  unité: €/mois
+  variations:
+    # Classification issue de l'avenant du 15 janvier 1981 (article 1.1).
+    - si: coefficient = 115
+      alors: 1871.65 €/mois
+    - si: coefficient = 120
+      alors: 1895.01 €/mois
+    - si: coefficient = 140
+      alors: 1901.37 €/mois
+    - si: coefficient = 155
+      alors: 1908.55 €/mois
+    - si: coefficient = 165
+      alors: 1916.58 €/mois
+    - si: coefficient = 180
+      alors: 1925.69 €/mois
+    - si: coefficient = 200
+      alors: 1935.88 €/mois
+    - si: coefficient = 220
+      alors: 1946.11 €/mois
+    - si: coefficient = 235
+      alors: 1988.47 €/mois
+    - si: coefficient = 240
+      alors: 2010.15 €/mois
+    - si: coefficient = 245
+      alors: 2031.84 €/mois
+    - si: coefficient = 250
+      alors: 2053.53 €/mois
+    - si: coefficient = 255
+      alors: 2075.2 €/mois
+    - si: coefficient = 260
+      alors: 2096.87 €/mois
+    - si: coefficient = 270
+      alors: 2140.25 €/mois
+    - si: coefficient = 275
+      alors: 2161.94 €/mois
+    - si: coefficient = 285
+      alors: 2205.3 €/mois
+    - si: coefficient = 290
+      alors: 2226.98 €/mois
+    - si: coefficient = 295
+      alors: 2248.65 €/mois
+    - si: coefficient = 305
+      alors: 2292.03 €/mois
+    - si: coefficient = 310
+      alors: 2313.71 €/mois
+    - si: coefficient = 315
+      alors: 2335.38 €/mois
+    - si: coefficient = 325
+      alors: 2378.77 €/mois
+    - si: coefficient = 335
+      alors: 2422.15 €/mois
+    - si: coefficient = 340
+      alors: 2443.8 €/mois
+    - si: coefficient = 350
+      alors: 2463.67 €/mois
+    - si: coefficient = 400
+      alors: 2678.45 €/mois
+    - si: coefficient = 425
+      alors: 2785.84 €/mois
+    - si: coefficient = 430
+      alors: 2807.33 €/mois
+    - si: coefficient = 450
+      alors: 2893.24 €/mois
+    - si: coefficient = 460
+      alors: 2936.19 €/mois
+    - si: coefficient = 470
+      alors: 2979.15 €/mois
+    - si: coefficient = 495
+      alors: 3086.53 €/mois
+    - si: coefficient = 520
+      alors: 3193.92 €/mois
+    - si: coefficient = 540
+      alors: 3279.85 €/mois
+    - si: coefficient = 560
+      alors: 3365.74 €/mois
+    - si: coefficient = 580
+      alors: 3451.66 €/mois
+    - si: coefficient = 600
+      alors: 3537.57 €/mois
+    - si: coefficient = 620
+      alors: 3623.48 €/mois
+    - si: coefficient = 680
+      alors: 3881.23 €/mois
+    # Niveaux de l'accord du 3 juillet 2025 (article 1.2).
+    - si: coefficient = 1
+      alors: 1874.96 €/mois
+    - si: coefficient = 2
+      alors: 1895.42 €/mois
+    - si: coefficient = 3
+      alors: 1903.19 €/mois
+    - si: coefficient = 4
+      alors: 1910.96 €/mois
+    - si: coefficient = 5
+      alors: 1926.49 €/mois
+    - si: coefficient = 6
+      alors: 1942.03 €/mois
+    - si: coefficient = 7
+      alors: 1957.56 €/mois
+    - si: coefficient = 8
+      alors: 1973.1 €/mois
+    - si: coefficient = 9
+      alors: 1988.64 €/mois
+    - si: coefficient = 10
+      alors: 2050.78 €/mois
+    - si: coefficient = 11
+      alors: 2105.16 €/mois
+    - si: coefficient = 12
+      alors: 2167.3 €/mois
+    - si: coefficient = 13
+      alors: 2221.68 €/mois
+    - si: coefficient = 14
+      alors: 2283.82 €/mois
+    - si: coefficient = 15
+      alors: 2338.2 €/mois
+    - si: coefficient = 16
+      alors: 2400.35 €/mois
+    - si: coefficient = 17
+      alors: 2462.49 €/mois
+    - si: coefficient = 18
+      alors: 2749.91 €/mois
+    - si: coefficient = 19
+      alors: 3029.56 €/mois
+    - si: coefficient = 20
+      alors: 3316.98 €/mois
+    - si: coefficient = 21
+      alors: 3596.64 €/mois
+    - si: coefficient = 22
+      alors: 3884.06 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes . coefficient hors grille:
+  titre: Coefficient ou niveau absent des grilles
+  description: La valeur n'est ni un coefficient ni un niveau des grilles de l'avenant n° 75.
+  applicable si: convention collective = 'négoce et industrie des produits du sol, engrais et produits connexes'
+  valeur: minimum mensuel à temps plein = 0 €/mois
+
+paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Minimum mensuel pour 151,67 heures, proratisé une seule fois selon la quotité de travail. Vaut 0 €/mois si la classification est absente des grilles.
+  applicable si: convention collective = 'négoce et industrie des produits du sol, engrais et produits connexes'
+  unité: €/mois
+  produit:
+    - minimum mensuel à temps plein
+    - contrat . temps de travail . quotité
+
+paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes . audit paie:
+  titre: Audit des rubriques de paie
+  description: Les deux grilles des salaires minima conventionnels sont modélisées ; la prime d'ancienneté est calculée ; les autres rubriques conventionnelles (prévoyance, etc.) n'ont pas été auditées dans cette version.
+  applicable si: convention collective = 'négoce et industrie des produits du sol, engrais et produits connexes'
+  valeur: non
+
+paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté en années révolues, pour la prime d'ancienneté (avenant du 4 juillet 2023).
+  unité: années
+  applicable si: convention collective = 'négoce et industrie des produits du sol, engrais et produits connexes'
+  par défaut: 0 années
+
+paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  applicable si: convention collective = 'négoce et industrie des produits du sol, engrais et produits connexes'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 30 années
+      alors: 10%
+    - si: ancienneté >= 25 années
+      alors: 9%
+    - si: ancienneté >= 20 années
+      alors: 8%
+    - si: ancienneté >= 15 années
+      alors: 7%
+    - si: ancienneté >= 12 années
+      alors: 6%
+    - si: ancienneté >= 9 années
+      alors: 5%
+    - si: ancienneté >= 6 années
+      alors: 4%
+    - si: ancienneté >= 3 années
+      alors: 3%
+    - sinon: 0%
+
+paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes . assiette de la prime d'ancienneté:
+  titre: Assiette de la prime d'ancienneté
+  description: |
+    « Le réel du salarié, qui correspond au salaire mensuel brut » : le salaire de base du contrat
+    et la rémunération des heures supplémentaires ou complémentaires du mois, majorations comprises.
+    Les autres primes ne sont pas comptées, le texte parlant du salaire.
+  applicable si: convention collective = 'négoce et industrie des produits du sol, engrais et produits connexes'
+  unité: €/mois
+  somme:
+    - contrat . salaire de base
+    - salaire . heures supplémentaires
+    - salaire . heures complémentaires
+
+paie . convention collective . négoce et industrie des produits du sol, engrais et produits connexes . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: Taux de 3 % à 10 % selon l'ancienneté, appliqué au salaire mensuel brut réel et non au minimum de la grille.
+  applicable si: convention collective = 'négoce et industrie des produits du sol, engrais et produits connexes'
+  unité: €/mois
+  produit:
+    - assiette de la prime d'ancienneté
+    - taux de la prime d'ancienneté

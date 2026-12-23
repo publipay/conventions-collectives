@@ -108,7 +108,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "0897-services-prevention-sante-travail-interentreprises": { "2026.3": "2026-05-10" },
   "0959-laboratoires-biologie-medicale": { "2024.1": "2024-04-18", "2024.2": "2024-04-18", "2026.2": "2026-09-19", "2026.3": "2026-09-19" },
   "1000-cabinets-avocats": { "2025.2": "2025-04-26" },
-  "1077-negoce-produits-du-sol-engrais": { "2025.1": "2025-06-12", "2025.2": "2025-06-12" },
+  "1077-negoce-produits-du-sol-engrais": { "2025.1": "2025-06-12", "2025.2": "2025-06-12", "2026.1": "2026-12-19" },
   "1147-cabinets-medicaux": { "2024.3": "2024-06-01" },
   "1182-ports-plaisance": { "2025.2": "2025-10-15" },
   "1267-patisserie": { "2025.1": "2025-04-26", "2026.2": "2026-04-17" },
