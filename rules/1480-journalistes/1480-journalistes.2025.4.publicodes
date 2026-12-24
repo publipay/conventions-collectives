@@ -1,0 +1,283 @@
+# Convention collective nationale des journalistes du 1er novembre 1976 (IDCC 1480).
+#
+# Version 2025.2: the grid of version 2025.1 (avenant n° 4 of 4 July 2025, journalists of press
+# agencies), with the same effective date, which it replaces. It declares the extension and the
+# form of press: the agencies' grid applies to the journalists of press agencies only; the other
+# forms of press have their own salary accords, not modelled, so no minimum here.
+# A released version is immutable: later corrections require a new version.
+
+# Révision 2025.3 : ajoute à la version 2025.2, à dates d'effet identiques, le 13e mois
+# (Article 25 de la convention), décrit par les règles `treizième mois`.
+# Révision 2025.4 : ajoute à la version 2025.3, à dates d'effet identiques, la prime d'ancienneté
+# des articles 23 et 24.
+validFrom: 2025-09-01
+extension: 2025-09-19
+sources:
+  - >-
+    Avenant n° 4 du 4 juillet 2025 à l'accord du 3 juillet 2019 relatif à la classification
+    et aux salaires minima des journalistes d'agences de presse, Légifrance, KALIARTI000052299406 :
+    article 2 et annexe 1 (nouvelle annexe 4 de l'accord) pour les salaires mensuels bruts minima
+    garantis des groupes 1 à 8 pour 35 heures, de 1 905,12 € à 3 612,64 € ; article 4, application
+    au 1er septembre 2025 pour les entreprises adhérentes à l'organisation professionnelle
+    d'employeurs signataire, et à partir du jour de la publication de l'arrêté d'extension pour les
+    autres entreprises du champ de l'accord du 3 juillet 2019 (agences de presse).
+  - >-
+    Arrêté du 12 septembre 2025 portant extension de l'avenant n° 4,
+    Journal officiel du 19 septembre 2025, NOR TSST2525479A, JORFTEXT000052260481.
+  - >-
+    Convention collective nationale des journalistes (KALICONT000005635444) : les autres formes de
+    presse (presse quotidienne nationale et régionale, presse hebdomadaire régionale, presse
+    magazine, presse d'information spécialisée, radiodiffusion…) ont leurs propres accords de
+    salaires, que cette version ne modélise pas.
+  - >-
+    Article 25 de la convention (KALIARTI000005786620, étendu), lu sur Légifrance le 20 décembre
+    2026 : à la fin de décembre, somme égale au salaire de décembre ; au licenciement ou à la
+    démission, un douzième du dernier salaire par mois passé dans l'entreprise depuis le 1er janvier
+    ; à l'embauche, un douzième par mois ; dans tous les cas après 3 mois de présence ; une fraction
+    de mois d'au moins 15 jours compte pour un mois. Le même prorata est appliqué aux autres
+    départs, que le texte ne règle pas. Ne sont pas décrits : le versement de février ou de mars
+    pour une embauche en novembre ou en décembre, et le douzième des salaires de l'année des
+    collaborateurs occasionnels, pigistes ou au salaire variable, versé en janvier :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005786620
+  - >-
+    Articles 23 (KALIARTI000005786618) et 24 (KALIARTI000005786619) de la convention, étendus :
+    les barèmes minima sont majorés d'une prime d'ancienneté de 3, 6, 9 et 11 % pour 5, 10, 15 et
+    20 années d'exercice « dans la profession en qualité de journaliste professionnel », et de 2,
+    4, 6 et 9 % pour 5, 10, 15 et 20 années de présence « dans l'entreprise en qualité de
+    journaliste professionnel ». Les deux s'ajoutent, comme le confirment les taux de 5, 10, 15 et
+    20 % de l'accord du 7 novembre 2008 pour les journalistes rémunérés à la pige
+    (KALIARTI000020277608), dont l'assiette et l'ancienneté (la carte de presse) sont autres et
+    qui n'est pas décrit ici. Texte lu sur Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005786618
+---
+paie . convention collective . journalistes:
+  titre: Journalistes (IDCC 1480)
+  valeur: convention collective = 'journalistes'
+
+paie . convention collective . journalistes . forme de presse:
+  titre: Forme de presse de l'employeur
+  description: |
+    Les agences de presse relèvent de l'accord du 3 juillet 2019 et de son avenant n° 4 ; les
+    autres formes de presse ont leurs propres accords de salaires, non modélisés.
+  applicable si: convention collective = 'journalistes'
+  une possibilité:
+    - "'agences de presse'"
+    - "'autres formes de presse'"
+  par défaut: "'agences de presse'"
+
+paie . convention collective . journalistes . grille applicable:
+  titre: La grille des agences de presse s'applique
+  applicable si: convention collective = 'journalistes'
+  valeur: forme de presse = 'agences de presse'
+
+paie . convention collective . journalistes . groupe:
+  titre: Groupe de qualification
+  description: Groupe 1 à 8 de la grille des salaires minima conventionnels des journalistes d'agences de presse.
+  applicable si: convention collective = 'journalistes'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . journalistes . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: |
+    Minimum mensuel brut à temps plein des journalistes d'agences de presse, proratisé selon la
+    quotité de travail ; 0 pour les autres formes de presse.
+  applicable si: convention collective = 'journalistes'
+  unité: €/mois
+  valeur: grille * contrat . temps de travail . quotité
+
+paie . convention collective . journalistes . salaire minimum conventionnel . grille:
+  titre: Grille mensuelle à temps plein
+  unité: €/mois
+  variations:
+    - si: grille applicable = non
+      alors: 0 €/mois
+    - si: groupe = '1'
+      alors: 1905.12 €/mois
+    - si: groupe = '2'
+      alors: 2105.71 €/mois
+    - si: groupe = '3'
+      alors: 2299.90 €/mois
+    - si: groupe = '4'
+      alors: 2506.54 €/mois
+    - si: groupe = '5'
+      alors: 2752.38 €/mois
+    - si: groupe = '6'
+      alors: 3010.45 €/mois
+    - si: groupe = '7'
+      alors: 3252.50 €/mois
+    - si: groupe = '8'
+      alors: 3612.64 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . journalistes . groupe hors grille:
+  titre: Groupe absent de la grille
+  description: Le groupe n'existe pas dans la grille des agences de presse ; jamais pour les autres formes de presse.
+  applicable si: convention collective = 'journalistes'
+  valeur:
+    toutes ces conditions:
+      - grille applicable
+      - salaire minimum conventionnel . grille = 0 €/mois
+
+paie . convention collective . journalistes . treizième mois:
+  titre: 13e mois
+  description: |
+    Article 25 : le salaire du mois de décembre, par douzièmes à l'embauche et au départ, après 3 mois
+    de présence, un mois comptant en entier à partir de 15 jours. Les absences, dont l'article ne dit
+    rien, comptent comme pour les congés payés. L'application de paie renseigne l'ancienneté, le motif
+    du départ et chaque jour d'absence de l'année, et calcule le montant.
+  applicable si: convention collective = 'journalistes'
+  valeur: oui
+
+paie . convention collective . journalistes . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . journalistes . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . journalistes . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . journalistes . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . journalistes . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . journalistes . treizième mois . éligible:
+  titre: Droit au 13e mois
+  valeur: ancienneté >= 3 mois
+
+paie . convention collective . journalistes . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année."
+  valeur: "'dernier mois'"
+
+paie . convention collective . journalistes . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . journalistes . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . journalistes . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  variations:
+    - si: absence assimilée à du travail effectif
+      alors: 100%
+    - sinon: 0%
+
+paie . convention collective . journalistes . treizième mois . mois d'au moins 15 jours de présence:
+  titre: Mois civils de l'année avec au moins 15 jours de présence
+  unité: mois
+  par défaut: 12 mois
+
+paie . convention collective . journalistes . treizième mois . part de l'année due:
+  titre: Part du 13e mois due pour la présence dans l'année
+  unité: '%'
+  valeur: mois d'au moins 15 jours de présence / 12 mois * 100%
+
+paie . convention collective . journalistes . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Années de présence dans l'entreprise en qualité de journaliste professionnel, révolues (articles 23 et 24).
+  unité: années
+  applicable si: convention collective = 'journalistes'
+  par défaut: 0 années
+
+paie . convention collective . journalistes . ancienneté dans la profession:
+  titre: Ancienneté dans la profession
+  description: |
+    Années d'exercice effectif du métier de journaliste professionnel, révolues, dans toutes les
+    entreprises, celle de l'employeur comprise (articles 23 et 24).
+  unité: années
+  applicable si: convention collective = 'journalistes'
+  par défaut: 0 années
+
+paie . convention collective . journalistes . taux de la prime d'ancienneté dans la profession:
+  titre: Taux pour l'ancienneté dans la profession
+  applicable si: convention collective = 'journalistes'
+  unité: '%'
+  variations:
+    - si: ancienneté dans la profession >= 20 années
+      alors: 11%
+    - si: ancienneté dans la profession >= 15 années
+      alors: 9%
+    - si: ancienneté dans la profession >= 10 années
+      alors: 6%
+    - si: ancienneté dans la profession >= 5 années
+      alors: 3%
+    - sinon: 0%
+
+paie . convention collective . journalistes . taux de la prime d'ancienneté dans l'entreprise:
+  titre: Taux pour l'ancienneté dans l'entreprise
+  applicable si: convention collective = 'journalistes'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 20 années
+      alors: 9%
+    - si: ancienneté >= 15 années
+      alors: 6%
+    - si: ancienneté >= 10 années
+      alors: 4%
+    - si: ancienneté >= 5 années
+      alors: 2%
+    - sinon: 0%
+
+paie . convention collective . journalistes . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  description: Les taux des deux anciennetés, dans la profession et dans l'entreprise.
+  applicable si: convention collective = 'journalistes'
+  unité: '%'
+  somme:
+    - taux de la prime d'ancienneté dans la profession
+    - taux de la prime d'ancienneté dans l'entreprise
+
+paie . convention collective . journalistes . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Le taux appliqué au minimum du groupe, au prorata du temps partiel. Vaut 0 pour les autres
+    formes de presse que les agences, dont les barèmes ne sont pas décrits ici.
+  applicable si: convention collective = 'journalistes'
+  unité: €/mois
+  produit:
+    - salaire minimum conventionnel . grille
+    - taux de la prime d'ancienneté
+    - contrat . temps de travail . quotité

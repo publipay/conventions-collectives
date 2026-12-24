@@ -15,7 +15,9 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   },
   "0158-industries-bois": {
     "2025.1": "2025-05-02", // avenant n° 6, arrêté du 25 avril 2025, JORFTEXT000051540518
+    "2025.2": "2025-05-02",
     "2026.2": "2026-07-11", // avenant n° 7, arrêté du 7 juillet 2026, JORFTEXT000054415943
+    "2026.3": "2026-07-11",
   },
   "0275-transport-aerien-personnel-sol": {
     // arrêté du 2 juin 2025, JORF du 27 juin 2025; article 7: a clear day after the publication
@@ -41,7 +43,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
     "2026.4": "2026-07-10", // avenant n° 70, arrêté du 6 juillet 2026
   },
   // avenant n° 4 (journalistes d'agences de presse), arrêté du 12 septembre 2025, JORFTEXT000052260481
-  "1480-journalistes": { "2025.2": "2025-09-19" },
+  "1480-journalistes": { "2025.2": "2025-09-19", "2025.4": "2025-09-19", "2026.4": "2026-09-30" },
   // avenant du 25 février 2026 (paritarisme), arrêté du 3 juillet 2026, JORF du 11 juillet 2026
   "1431-optique-lunetterie-detail": { "2026.1": "2026-07-11" },
   // avenant n° 33, arrêté du 5 novembre 2024, JORF du 9 novembre 2024 (applicable from 1 December 2024)
@@ -73,6 +75,9 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
     "2025.1": "2025-04-09", // avenant n° 73, JORF du 9 avril 2025
     "2026.2": "2026-07-11", // avenants n° 74 and 75, JORF du 11 juillet 2026
     "2026.3": "2026-10-03", // avenant n° 76, JORF du 3 octobre 2026
+    "2025.2": "2025-04-09",
+    "2026.5": "2026-07-11",
+    "2026.6": "2026-10-03",
   },
   "1987-pates-alimentaires-seches": {
     "2024.3": "2024-06-01", // arrêté du 21 mai 2024, JORFTEXT000049630689
@@ -170,20 +175,24 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "2941-aide-soins-domicile": { "2026.4": "2026-07-23" },
   "2972-navigation-personnel-sedentaire": { "2026.1": "2026-07-23" },
   "3017-ports-manutention": { "2025.1": "2025-10-30", "2026.1": "2026-03-05" },
-  "3109-industries-alimentaires-diverses": { "2026.1": "2026-04-17" },
+  "3109-industries-alimentaires-diverses": { "2026.1": "2026-04-17", "2026.2": "2026-04-17" },
   "3205-cooperatives-consommateurs": { "2026.1": "2026-05-10", "2026.2": "2026-07-10", "2026.3": "2026-09-19" },
   "3216-negoce-materiaux-construction": { "2026.1": "2026-05-10", "2026.2": "2026-05-10" },
   "3217-branche-ferroviaire": { "2025.1": "2025-06-11", "2026.1": "2026-03-20" },
   "3220-offices-publics-habitat": { "2026.1": "2026-04-17" },
   "3222-menuiseries-charpentes-portes-planes": { "2026.1": "2026-07-10", "2026.3": "2026-07-10", "2026.4": "2026-09-30" },
   "3223-personnels-navigants-officiers": { "2025.1": "2026-04-17" },
-  "3224-distribution-commerce-gros-papiers-cartons": { "2025.1": "2025-08-01" },
+  "3224-distribution-commerce-gros-papiers-cartons": {
+    "2025.1": "2025-08-01",
+    "2025.2": "2025-08-01",
+    "2026.1": "2026-10-15", // avenant n° 13, arrêté du 12 octobre 2026, JORFTEXT000054983850
+  },
   "3228-groupement-armateurs-passages-eau": { "2025.1": "2025-12-18", "2026.1": "2026-10-13" },
   "3229-navigation-interieure": { "2026.2": "2026-05-29" },
   "3230-presse-information-specialisee": { "2024.1": "2024-01-24", "2025.1": "2026-01-17" },
   "3233-industrie-fabrication-ciments": { "2026.2": "2026-07-09" },
   "3236-industrie-services-nautiques": { "2025.2": "2025-07-02", "2025.3": "2025-07-02" },
-  "3238-production-transformation-papiers-cartons": { "2026.2": "2026-05-08" },
+  "3238-production-transformation-papiers-cartons": { "2026.2": "2026-05-08", "2026.3": "2026-05-08" },
   "3245-operateurs-voyages-guides": { "2025.1": "2025-04-24", "2025.2": "2025-04-24" },
   "3248-metallurgie": { "2026.6": "2026-06-05" },
   "3249-carrieres-materiaux": { "2026.4": "2026-09-04" }, // avenant n° 2 du 30 avril 2026 (préfabrication béton)
@@ -198,7 +207,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "0998-exploitation-equipements-thermiques": { "2025.1": "2025-12-20" },
   "1256-cadres-exploitation-equipements-thermiques": { "2025.1": "2025-12-20" },
   "1285-entreprises-artistiques-culturelles": { "2026.2": "2026-09-19" },
-  "1794-institutions-retraite-complementaire": { "2025.1": "2025-05-31" },
+  "1794-institutions-retraite-complementaire": { "2025.1": "2025-05-31", "2025.2": "2025-05-31" },
   // avenant du 15 février 2024: first day of the month after the publication (JORF du 31 mai 2024)
   "3168-professions-photographie": { "2024.2": "2024-06-01", "2024.3": "2024-06-01" },
   "3210-banque-populaire": { "2024.1": "2024-03-16" },

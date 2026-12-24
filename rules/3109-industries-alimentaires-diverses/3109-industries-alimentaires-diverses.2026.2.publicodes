@@ -1,0 +1,188 @@
+# Convention collective nationale des cinq branches industries alimentaires diverses (IDCC 3109, brochure 3384).
+# Version 2026.1 : avenant n° 31 du 16 janvier 2026 relatif aux salaires minima conventionnels.
+# L'avenant est étendu par arrêté du 2 avril 2026, publié au Journal officiel le 17 avril 2026.
+# Révision 2026.2 : ajoute à la version 2026.1, à dates d'effet identiques, la prime d'ancienneté
+# de l'article 6.2.2 et le barème d'assiette de primes.
+validFrom: 2026-01-01
+extension: 2026-04-17
+sources:
+  - "Avenant n° 31 du 16 janvier 2026 relatif aux salaires minima conventionnels, article 1er et annexe, texte officiel Légifrance : https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054162160"
+  - "Arrêté du 2 avril 2026 portant extension de l'avenant n° 31, publié au Journal officiel le 17 avril 2026, JORFTEXT000053907584."
+  - >-
+    Article 6.2.2 de la convention (KALIARTI000046529997, étendu) : prime d'ancienneté de toutes
+    les catégories sauf les cadres, de 3, 6, 9, 12 et 15 % après 3, 6, 9, 12 et 15 ans du «
+    montant figurant au barème d'assiette de primes de la catégorie » ; elle « est adapté[e] à
+    l'horaire de travail et supporte de ce fait les majorations pour heures supplémentaires ». Les
+    articles 6.1.1 et 6.1.2 l'excluent de la rémunération comparée au minimum. Texte lu sur
+    Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000046529997
+  - >-
+    Avenant n° 31 du 16 janvier 2026, annexe (KALIARTI000054162168, étendu par arrêté du 2 avril
+    2026) : barème d'assiettes de primes 2026, base 151,67 heures par mois, de 970,63 € (N1-E1) à
+    1 766,23 € (N6-E2), applicable au 1er janvier 2026. Texte lu sur Légifrance le 24 décembre
+    2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054162168
+---
+paie . convention collective . industries alimentaires diverses:
+  titre: Cinq branches industries alimentaires diverses (IDCC 3109)
+  valeur: convention collective = 'industries alimentaires diverses'
+
+paie . convention collective . industries alimentaires diverses . position:
+  titre: Position de classification
+  description: Position N1-E1 à N9-E1 de la grille de l'avenant n° 31 relatif aux salaires minima conventionnels.
+  applicable si: convention collective = 'industries alimentaires diverses'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . industries alimentaires diverses . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Salaire minimum mensuel correspondant à la position de classification, pour un temps plein.
+  applicable si: convention collective = 'industries alimentaires diverses'
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . industries alimentaires diverses . grille:
+  titre: Salaire minimum mensuel à temps plein
+  description: Grille de l'annexe de l'avenant n° 31 du 16 janvier 2026.
+  applicable si: convention collective = 'industries alimentaires diverses'
+  unité: €/mois
+  variations:
+    - si: position = 'N1-E1'
+      alors: 1841.03 €/mois
+    - si: position = 'N1-E2'
+      alors: 1859.03 €/mois
+    - si: position = 'N1-E3'
+      alors: 1877.03 €/mois
+    - si: position = 'N2-E1'
+      alors: 1899.03 €/mois
+    - si: position = 'N2-E2'
+      alors: 1928.03 €/mois
+    - si: position = 'N2-E3'
+      alors: 1967.03 €/mois
+    - si: position = 'N3-E1'
+      alors: 2013.03 €/mois
+    - si: position = 'N3-E2'
+      alors: 2054.03 €/mois
+    - si: position = 'N3-E3'
+      alors: 2100.03 €/mois
+    - si: position = 'N4-E1'
+      alors: 2165.03 €/mois
+    - si: position = 'N4-E2'
+      alors: 2233.03 €/mois
+    - si: position = 'N5-E1'
+      alors: 2324.03 €/mois
+    - si: position = 'N5-E2'
+      alors: 2464.03 €/mois
+    - si: position = 'N6-E1'
+      alors: 2610.03 €/mois
+    - si: position = 'N6-E2'
+      alors: 2870.03 €/mois
+    - si: position = 'N7-E1'
+      alors: 2974.03 €/mois
+    - si: position = 'N7-E2'
+      alors: 3078.03 €/mois
+    - si: position = 'N8-E1'
+      alors: 3202.03 €/mois
+    - si: position = 'N8-E2'
+      alors: 4248.03 €/mois
+    - si: position = 'N9-E1'
+      alors: 5294.03 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . industries alimentaires diverses . position hors grille:
+  titre: Position absente de la grille
+  description: La position n'existe pas dans la grille des salaires minima de l'avenant n° 31.
+  applicable si: convention collective = 'industries alimentaires diverses'
+  valeur: grille = 0 €/mois
+
+paie . convention collective . industries alimentaires diverses . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté en années révolues, pour la prime d'ancienneté (article 6.2.2).
+  unité: années
+  applicable si: convention collective = 'industries alimentaires diverses'
+  par défaut: 0 années
+
+paie . convention collective . industries alimentaires diverses . barème d'assiette de primes:
+  titre: Barème d'assiette de primes
+  description: |
+    Base de la prime d'ancienneté pour 151,67 heures (avenant n° 31, annexe), distincte des minima de la
+    « grille ». Vaut 0 €/mois pour les cadres (niveaux 7 à 9), qui n'y figurent pas.
+  applicable si: convention collective = 'industries alimentaires diverses'
+  unité: €/mois
+  variations:
+    - si: position = 'N1-E1'
+      alors: 970.63 €/mois
+    - si: position = 'N1-E2'
+      alors: 1028.97 €/mois
+    - si: position = 'N1-E3'
+      alors: 1082.02 €/mois
+    - si: position = 'N2-E1'
+      alors: 1140.36 €/mois
+    - si: position = 'N2-E2'
+      alors: 1150.97 €/mois
+    - si: position = 'N2-E3'
+      alors: 1156.27 €/mois
+    - si: position = 'N3-E1'
+      alors: 1177.49 €/mois
+    - si: position = 'N3-E2'
+      alors: 1182.79 €/mois
+    - si: position = 'N3-E3'
+      alors: 1198.70 €/mois
+    - si: position = 'N4-E1'
+      alors: 1214.62 €/mois
+    - si: position = 'N4-E2'
+      alors: 1326.00 €/mois
+    - si: position = 'N5-E1'
+      alors: 1432.08 €/mois
+    - si: position = 'N5-E2'
+      alors: 1543.46 €/mois
+    - si: position = 'N6-E1'
+      alors: 1649.54 €/mois
+    - si: position = 'N6-E2'
+      alors: 1766.23 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . industries alimentaires diverses . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  applicable si: convention collective = 'industries alimentaires diverses'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 15 années
+      alors: 15%
+    - si: ancienneté >= 12 années
+      alors: 12%
+    - si: ancienneté >= 9 années
+      alors: 9%
+    - si: ancienneté >= 6 années
+      alors: 6%
+    - si: ancienneté >= 3 années
+      alors: 3%
+    - sinon: 0%
+
+paie . convention collective . industries alimentaires diverses . heures de la prime d'ancienneté:
+  titre: Heures de la prime d'ancienneté
+  description: |
+    Les heures du mois, les heures supplémentaires avec leur majoration (« supporte de ce fait les
+    majorations pour heures supplémentaires »).
+  applicable si: convention collective = 'industries alimentaires diverses'
+  unité: heure/mois
+  somme:
+    - contrat . temps de travail
+    - paie . temps de travail . heures complémentaires
+    - variations:
+        - si: paie . temps de travail . heures supplémentaires > 0 heure/mois
+          alors: paie . salaire . heures supplémentaires / paie . salaire . taux horaire . heures supplémentaires
+        - sinon: 0 heure/mois
+
+paie . convention collective . industries alimentaires diverses . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Le taux appliqué au barème d'assiette de primes de la position, pour les heures du mois. Les
+    cadres n'en ont pas.
+  applicable si: convention collective = 'industries alimentaires diverses'
+  unité: €/mois
+  produit:
+    - barème d'assiette de primes
+    - taux de la prime d'ancienneté
+    - heures de la prime d'ancienneté / paie . paramètres . durée légale du travail . mensuelle

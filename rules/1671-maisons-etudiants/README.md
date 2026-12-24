@@ -33,7 +33,7 @@ L'audit a porté sur l'avenant salarial et les textes dédiés de protection soc
 - **Prévoyance** : les textes autonomes ne fournissent pas, dans le périmètre calculable de cette version, un taux universel salarié/employeur et une assiette indépendante de l'organisme ; aucune valeur par défaut n'est ajoutée.
 - **Formation professionnelle** : les contributions légales et éventuelles contributions conventionnelles dépendent de l'effectif, de la masse salariale et du dispositif ; aucun taux additionnel suffisamment paramétré n'est calculé.
 - **AT/MP** : aucun taux conventionnel n'est fixé par les avenants modélisés ; la tarification dépend de l'activité et du régime réglementaire, donc elle reste hors modèle.
-- **Primes et avantages** : le treizième mois est exposé avec son assiette externe et sa montée en charge. Les primes d'ancienneté, indemnités, avantages en nature, repas/logement, congés et remboursements de frais ne sont pas calculés faute d'entrées et de conditions d'attribution sûres.
+- **Primes et avantages** : le treizième mois est exposé avec son assiette externe et sa montée en charge. La prime d'ancienneté est calculée depuis les révisions `2025.2`, `2026.5` et `2026.6` (voir plus bas). Les indemnités, avantages en nature, repas/logement, congés et remboursements de frais ne sont pas calculés faute d'entrées et de conditions d'attribution sûres.
 - **Comparaison et proratisation** : le minimum légalement modélisé reste annuel en `€/an`; seul son équivalent indicatif est divisé par douze, et le prorata est appliqué à la quotité de travail.
 
 ## Sources officielles
@@ -56,3 +56,13 @@ Les dispositifs de prévoyance, formation, AT/MP, garanties santé et avantages 
 La révision 2026.4 (version 2026.3), à dates d'effet identiques, ajoute le 13e mois (avenant n° 74, articles 1 à 4, [KALIARTI000054454234](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054454234), lu sur Légifrance le 20 décembre 2026) : un douzième du salaire brut annuel, pour un tiers en 2026, deux tiers en 2027 et en entier à partir de 2028, sans condition d'ancienneté ; les indemnités journalières sont hors assiette, sauf celles de la parentalité ; aucun droit en 2026 pour un contrat terminé avant le 1er juillet. Elle retire `treizième mois annuel` et ses entrées. Les heures supplémentaires, astreintes et majorations de l'année entrent dans l'assiette (`éléments variables de l'année`) : le montant calculé sur le seul salaire contractuel est à compléter.
 
 L'application de paie renseigne l'ancienneté, le motif d'un départ avant le 31 décembre et chaque jour d'absence de l'année (motif, part du salaire maintenue, assimilation au travail effectif pour les congés payés), lit sous `treizième mois` le droit (`éligible`), le salaire de référence et ce qu'il comprend, la part due et la part de présence d'un jour d'absence, et calcule le montant. Les chiffres et conditions du texte sont vérifiés par `test/thirteenth-month.test.ts`.
+
+## Prime d'ancienneté
+
+Les révisions `2025.2`, `2026.5` et `2026.6`, aux dates d'effet de `2025.1`, `2026.2` et `2026.4`, ajoutent `prime d'ancienneté`, en €/mois (article 9.6, [KALIARTI000036571582](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000036571582), étendu), pour toutes les classes : 2 points à 3 ans révolus dans l'entreprise, puis 2 de plus tous les 3 ans jusqu'à 16 points à 24 ans, et 20 points à 27 ans, multipliés par le douzième de la valeur annuelle du point, au prorata du temps partiel.
+
+- **Valeur du point** : l'article 9.6 consolidé cite « la valeur annuelle du point de la fonction publique », mais l'avenant n° 54 du 17 octobre 2013 ([KALIARTI000028568525](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000028568525), étendu) a créé un point conventionnel « en lieu et place de la référence à la valeur annuelle du point de la fonction publique » : la prime prend le point conventionnel, 67,78 € puis 68,80 €.
+- Le congé parental à temps plein compte à 100 % dans l'ancienneté (article 10.1), au lieu de la moitié selon la loi : c'est à l'application d'en tenir compte dans `ancienneté`.
+- « Ne peut pas être proratisée en fonction du nombre d'années ou du nombre de mois » vise les tranches de 3 ans : pas de fraction de tranche.
+
+Entrée : `ancienneté` (années révolues). Elle entre dans l'assiette du 13e mois. Textes lus sur Légifrance le 24 décembre 2026.

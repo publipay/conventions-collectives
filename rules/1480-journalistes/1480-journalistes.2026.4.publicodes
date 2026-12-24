@@ -1,0 +1,390 @@
+# Convention collective nationale des journalistes du 1er novembre 1976 (IDCC 1480).
+#
+# Version 2026.1 : grille des journalistes d'agences de presse de l'avenant n° 5 du 6 juillet 2026
+# au 1er septembre 2026, avec la même forme de presse que la version 2025.2 ; les autres formes de
+# presse ont leurs propres accords de salaires, non modélisés.
+#
+# Version 2026.2, à la même date : ajoute les barèmes minima de piges des agences de presse
+# (annexe 2 de l'avenant n° 5, nouvelle annexe 5 de l'accord du 3 juillet 2019) et le salaire
+# minimum légal d'une pige des journalistes auteurs d'images fixes (C. propr. intell. D132-28 et
+# D132-29, arrêté du 9 mai 2017 modifié), pour toutes les formes de presse : 75,66 € depuis le
+# 1er juillet 2026, 76,91 € à partir du 1er janvier 2027. Ce sont des montants par pige ; le
+# nombre de piges du mois et leur nature ne sont pas des entrées des règles.
+
+# Révision 2026.3 : ajoute à la version 2026.2, à dates d'effet identiques, le 13e mois
+# (Article 25 de la convention), décrit par les règles `treizième mois`.
+# Révision 2026.4 : ajoute à la version 2026.3, à dates d'effet identiques, la prime d'ancienneté
+# des articles 23 et 24.
+validFrom: 2026-09-01
+extension: 2026-09-30
+sources:
+  - >-
+    Avenant n° 5 du 6 juillet 2026 à l'accord du 3 juillet 2019 relatif à la classification
+    et aux salaires minima des journalistes d'agences de presse, Légifrance, KALITEXT000055051246 :
+    article 2 (salaires mensuels bruts minima garantis revalorisés au 1er septembre 2026, de 3 %
+    pour le groupe 1 et de 1 % pour les groupes 2 à 8) et annexe 1 (nouvelle annexe 4 de
+    l'accord), de 1 962,27 € à 3 648,77 € pour 35 heures ; article 4, application au 1er septembre 2026 pour les entreprises adhérentes à
+    l'organisation professionnelle d'employeurs signataire, et à partir du jour de la
+    publication de l'arrêté d'extension pour les autres ; étendu par arrêté du 22 septembre 2026
+    (JORF du 30 septembre 2026). Texte lu par l'API Légifrance le 26 novembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051246
+  - >-
+    Avenant n° 5 du 6 juillet 2026, article 3 (revalorisation au 1er septembre 2026 des barèmes
+    minima de piges brutes : + 1 % pour les agences de presse écrites, radios et audiovisuelles,
+    + 1,5 % la demi-journée et + 1 % la journée pour les agences de presse photographiques) et
+    annexe 2 (nouvelle annexe 5 de l'accord, barème minimum de piges brutes : photo 74,10 € la
+    demi-journée et 147,46 € la journée ; écrite 60,60 € le feuillet de 1 500 signes ; radio
+    47,47 € le son, 52,52 € le papier, 104,86 € la journée de journaux radio de 6 heures au plus
+    et 120,59 € au-delà ; audiovisuelle, cas n° 1, 104,86 € la journée et 120,59 € avec le
+    commentaire, cas n° 2, 136,32 € la journée), KALITEXT000055051246, lu par l'API Légifrance
+    le 12 décembre 2026.
+  - >-
+    Code de la propriété intellectuelle, articles D132-28 (journalistes professionnels qui tirent
+    le principal de leurs revenus de l'exploitation d'images fixes et collaborent de manière
+    occasionnelle à un titre de presse) et D132-29 (salaire minimum d'une pige, fixé par arrêté,
+    revalorisé aux mêmes dates et taux que le SMIC), lus sur Légifrance le 12 décembre 2026.
+  - >-
+    Arrêté du 9 mai 2017 fixant le salaire minimum des journalistes professionnels auteurs
+    d'images fixes rémunérés à la pige (JORFTEXT000034640127), article 1er : 75,66 € pour une pige
+    du 1er juillet 2026 au 31 décembre 2026 (rédaction de l'arrêté du 8 juin 2026, JORF du
+    12 juin 2026, LEGIARTI000054241685), 76,91 € à partir du 1er janvier 2027 (arrêté du
+    4 décembre 2026, JORF du 8 décembre 2026, JORFTEXT000055202117, LEGIARTI000055202947) ;
+    article 2, non applicable à Mayotte. Lu par l'API Légifrance le 12 décembre 2026.
+    https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055202117
+  - >-
+    Convention collective nationale des journalistes (KALICONT000005635444) : les autres formes de
+    presse (presse quotidienne nationale et régionale, presse hebdomadaire régionale, presse
+    magazine, presse d'information spécialisée, radiodiffusion…) ont leurs propres accords de
+    salaires, que cette version ne modélise pas.
+  - >-
+    Article 25 de la convention (KALIARTI000005786620, étendu), lu sur Légifrance le 20 décembre
+    2026 : à la fin de décembre, somme égale au salaire de décembre ; au licenciement ou à la
+    démission, un douzième du dernier salaire par mois passé dans l'entreprise depuis le 1er janvier
+    ; à l'embauche, un douzième par mois ; dans tous les cas après 3 mois de présence ; une fraction
+    de mois d'au moins 15 jours compte pour un mois. Le même prorata est appliqué aux autres
+    départs, que le texte ne règle pas. Ne sont pas décrits : le versement de février ou de mars
+    pour une embauche en novembre ou en décembre, et le douzième des salaires de l'année des
+    collaborateurs occasionnels, pigistes ou au salaire variable, versé en janvier :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005786620
+  - >-
+    Articles 23 (KALIARTI000005786618) et 24 (KALIARTI000005786619) de la convention, étendus :
+    les barèmes minima sont majorés d'une prime d'ancienneté de 3, 6, 9 et 11 % pour 5, 10, 15 et
+    20 années d'exercice « dans la profession en qualité de journaliste professionnel », et de 2,
+    4, 6 et 9 % pour 5, 10, 15 et 20 années de présence « dans l'entreprise en qualité de
+    journaliste professionnel ». Les deux s'ajoutent, comme le confirment les taux de 5, 10, 15 et
+    20 % de l'accord du 7 novembre 2008 pour les journalistes rémunérés à la pige
+    (KALIARTI000020277608), dont l'assiette et l'ancienneté (la carte de presse) sont autres et
+    qui n'est pas décrit ici. Texte lu sur Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005786618
+---
+paie . convention collective . journalistes:
+  titre: Journalistes (IDCC 1480)
+  valeur: convention collective = 'journalistes'
+
+paie . convention collective . journalistes . forme de presse:
+  titre: Forme de presse de l'employeur
+  description: |
+    Les agences de presse relèvent de l'accord du 3 juillet 2019 et de son avenant n° 5 ; les
+    autres formes de presse ont leurs propres accords de salaires, non modélisés.
+  applicable si: convention collective = 'journalistes'
+  une possibilité:
+    - "'agences de presse'"
+    - "'autres formes de presse'"
+  par défaut: "'agences de presse'"
+
+paie . convention collective . journalistes . grille applicable:
+  titre: La grille des agences de presse s'applique
+  applicable si: convention collective = 'journalistes'
+  valeur: forme de presse = 'agences de presse'
+
+paie . convention collective . journalistes . groupe:
+  titre: Groupe de qualification
+  description: Groupe 1 à 8 de la grille des salaires minima conventionnels des journalistes d'agences de presse.
+  applicable si: convention collective = 'journalistes'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . journalistes . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: |
+    Minimum mensuel brut à temps plein des journalistes d'agences de presse, proratisé selon la
+    quotité de travail ; 0 pour les autres formes de presse.
+  applicable si: convention collective = 'journalistes'
+  unité: €/mois
+  valeur: grille * contrat . temps de travail . quotité
+
+paie . convention collective . journalistes . salaire minimum conventionnel . grille:
+  titre: Grille mensuelle à temps plein
+  unité: €/mois
+  variations:
+    - si: grille applicable = non
+      alors: 0 €/mois
+    - si: groupe = '1'
+      alors: 1962.27 €/mois
+    - si: groupe = '2'
+      alors: 2126.77 €/mois
+    - si: groupe = '3'
+      alors: 2322.9 €/mois
+    - si: groupe = '4'
+      alors: 2531.61 €/mois
+    - si: groupe = '5'
+      alors: 2779.9 €/mois
+    - si: groupe = '6'
+      alors: 3040.55 €/mois
+    - si: groupe = '7'
+      alors: 3285.03 €/mois
+    - si: groupe = '8'
+      alors: 3648.77 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . journalistes . groupe hors grille:
+  titre: Groupe absent de la grille
+  description: Le groupe n'existe pas dans la grille des agences de presse ; jamais pour les autres formes de presse.
+  applicable si: convention collective = 'journalistes'
+  valeur:
+    toutes ces conditions:
+      - grille applicable
+      - salaire minimum conventionnel . grille = 0 €/mois
+
+paie . convention collective . journalistes . piges:
+  titre: Minima de piges
+  description: |
+    Salaires minima bruts d'une pige, par unité de travail commandée. Les barèmes des agences de
+    presse (accord du 3 juillet 2019, annexe 5) ne s'appliquent qu'aux agences ; le minimum légal
+    d'une pige d'images fixes (C. propr. intell. D132-29), à toutes les formes de presse.
+  applicable si: convention collective = 'journalistes'
+  valeur: oui
+
+paie . convention collective . journalistes . piges . agences de presse:
+  titre: Barème minimum de piges des agences de presse
+  applicable si: grille applicable
+
+paie . convention collective . journalistes . piges . agences de presse . photographique demi-journée:
+  titre: Reporter photo, la demi-journée
+  unité: €
+  valeur: 74.10 €
+
+paie . convention collective . journalistes . piges . agences de presse . photographique journée:
+  titre: Reporter photo, la journée
+  unité: €
+  valeur: 147.46 €
+
+paie . convention collective . journalistes . piges . agences de presse . écrite feuillet:
+  titre: Rédacteur-reporter, le feuillet de 1 500 signes
+  unité: €
+  valeur: 60.60 €
+
+paie . convention collective . journalistes . piges . agences de presse . radio son:
+  titre: Radio, la fourniture d'un son
+  unité: €
+  valeur: 47.47 €
+
+paie . convention collective . journalistes . piges . agences de presse . radio papier:
+  titre: Radio, la fourniture d'un papier
+  unité: €
+  valeur: 52.52 €
+
+paie . convention collective . journalistes . piges . agences de presse . radio journée:
+  titre: Radio, la journée de journaux radio de 6 heures au plus
+  unité: €
+  valeur: 104.86 €
+
+paie . convention collective . journalistes . piges . agences de presse . radio journée longue:
+  titre: Radio, la journée de journaux radio de plus de 6 heures
+  unité: €
+  valeur: 120.59 €
+
+paie . convention collective . journalistes . piges . agences de presse . audiovisuelle correspondance journée:
+  titre: Reporter vidéo ou JRI d'une agence liée à un diffuseur (cas n° 1), la journée
+  description: |
+    Agence ayant conclu avec un diffuseur audiovisuel un contrat de correspondance locale ou
+    régionale, ou de fourniture d'éléments audiovisuels d'information (EAI) sur une zone
+    géographique déterminée.
+  unité: €
+  valeur: 104.86 €
+
+paie . convention collective . journalistes . piges . agences de presse . audiovisuelle correspondance journée avec commentaire:
+  titre: Reporter vidéo ou JRI d'une agence liée à un diffuseur (cas n° 1), la journée avec le commentaire
+  unité: €
+  valeur: 120.59 €
+
+paie . convention collective . journalistes . piges . agences de presse . audiovisuelle journée:
+  titre: Reporter vidéo ou JRI des autres agences audiovisuelles (cas n° 2), la journée
+  unité: €
+  valeur: 136.32 €
+
+paie . convention collective . journalistes . piges . image fixe minimum légal:
+  titre: Salaire minimum légal d'une pige d'images fixes
+  description: |
+    Salaire minimum d'une pige (commande d'une image fixe ou d'une série d'images de même objet
+    réalisées dans un même lieu) d'un journaliste qui tire le principal de ses revenus de
+    l'exploitation d'images fixes et collabore de manière occasionnelle à un titre de presse
+    (C. propr. intell. D132-28, D132-29, arrêté du 9 mai 2017 modifié). Non applicable à Mayotte.
+  unité: €
+  variations:
+    - si: paie . date >= 01/01/2027
+      alors: 76.91 €
+    - sinon: 75.66 €
+
+paie . convention collective . journalistes . treizième mois:
+  titre: 13e mois
+  description: |
+    Article 25 : le salaire du mois de décembre, par douzièmes à l'embauche et au départ, après 3 mois
+    de présence, un mois comptant en entier à partir de 15 jours. Les absences, dont l'article ne dit
+    rien, comptent comme pour les congés payés. L'application de paie renseigne l'ancienneté, le motif
+    du départ et chaque jour d'absence de l'année, et calcule le montant.
+  applicable si: convention collective = 'journalistes'
+  valeur: oui
+
+paie . convention collective . journalistes . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . journalistes . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . journalistes . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . journalistes . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . journalistes . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . journalistes . treizième mois . éligible:
+  titre: Droit au 13e mois
+  valeur: ancienneté >= 3 mois
+
+paie . convention collective . journalistes . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année."
+  valeur: "'dernier mois'"
+
+paie . convention collective . journalistes . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . journalistes . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . journalistes . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  variations:
+    - si: absence assimilée à du travail effectif
+      alors: 100%
+    - sinon: 0%
+
+paie . convention collective . journalistes . treizième mois . mois d'au moins 15 jours de présence:
+  titre: Mois civils de l'année avec au moins 15 jours de présence
+  unité: mois
+  par défaut: 12 mois
+
+paie . convention collective . journalistes . treizième mois . part de l'année due:
+  titre: Part du 13e mois due pour la présence dans l'année
+  unité: '%'
+  valeur: mois d'au moins 15 jours de présence / 12 mois * 100%
+
+paie . convention collective . journalistes . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Années de présence dans l'entreprise en qualité de journaliste professionnel, révolues (articles 23 et 24).
+  unité: années
+  applicable si: convention collective = 'journalistes'
+  par défaut: 0 années
+
+paie . convention collective . journalistes . ancienneté dans la profession:
+  titre: Ancienneté dans la profession
+  description: |
+    Années d'exercice effectif du métier de journaliste professionnel, révolues, dans toutes les
+    entreprises, celle de l'employeur comprise (articles 23 et 24).
+  unité: années
+  applicable si: convention collective = 'journalistes'
+  par défaut: 0 années
+
+paie . convention collective . journalistes . taux de la prime d'ancienneté dans la profession:
+  titre: Taux pour l'ancienneté dans la profession
+  applicable si: convention collective = 'journalistes'
+  unité: '%'
+  variations:
+    - si: ancienneté dans la profession >= 20 années
+      alors: 11%
+    - si: ancienneté dans la profession >= 15 années
+      alors: 9%
+    - si: ancienneté dans la profession >= 10 années
+      alors: 6%
+    - si: ancienneté dans la profession >= 5 années
+      alors: 3%
+    - sinon: 0%
+
+paie . convention collective . journalistes . taux de la prime d'ancienneté dans l'entreprise:
+  titre: Taux pour l'ancienneté dans l'entreprise
+  applicable si: convention collective = 'journalistes'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 20 années
+      alors: 9%
+    - si: ancienneté >= 15 années
+      alors: 6%
+    - si: ancienneté >= 10 années
+      alors: 4%
+    - si: ancienneté >= 5 années
+      alors: 2%
+    - sinon: 0%
+
+paie . convention collective . journalistes . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  description: Les taux des deux anciennetés, dans la profession et dans l'entreprise.
+  applicable si: convention collective = 'journalistes'
+  unité: '%'
+  somme:
+    - taux de la prime d'ancienneté dans la profession
+    - taux de la prime d'ancienneté dans l'entreprise
+
+paie . convention collective . journalistes . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Le taux appliqué au minimum du groupe, au prorata du temps partiel. Vaut 0 pour les autres
+    formes de presse que les agences, dont les barèmes ne sont pas décrits ici.
+  applicable si: convention collective = 'journalistes'
+  unité: €/mois
+  produit:
+    - salaire minimum conventionnel . grille
+    - taux de la prime d'ancienneté
+    - contrat . temps de travail . quotité

@@ -1,0 +1,196 @@
+# Convention collective nationale des maisons d'étudiants du 27 mai 1992 (IDCC 1671).
+# Version 2025.1 : coefficients de l'avenant n° 70 (au 1er janvier 2023, étendu au JORF du
+# 12 octobre 2023) et point annuel à 67,78 € au 1er janvier 2025 (avenant n° 73, étendu au JORF
+# du 9 avril 2025). Elle reste la grille des employeurs non adhérents d'une organisation
+# signataire jusqu'à l'extension de l'avenant n° 75 (JORF du 11 juillet 2026).
+# Révision 2025.2 : ajoute à la version 2025.1, à dates d'effet identiques, la prime d'ancienneté
+# de l'article 9.6.
+validFrom: 2025-01-01
+extension: 2025-04-09
+sources:
+  - >-
+    Avenant n° 73 du 11 décembre 2024 relatif aux négociations annuelles obligatoires, article 1er
+    (valeur annuelle du point portée de 66,45 € à 67,78 € au 1er janvier 2025), étendu par arrêté
+    du 21 mars 2025 (JORF n° 0085 du 9 avril 2025, JORFTEXT000051439764, article 2 : effet à la
+    date de publication).
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051314792
+  - >-
+    Avenant n° 70 du 1er décembre 2022 relatif aux négociations annuelles obligatoires, article 2
+    (grille des coefficients à compter du 1er janvier 2023 : classes 1 à 20, coefficients 333 à
+    677), étendu par arrêté du 18 septembre 2023 (JORF n° 0237 du 12 octobre 2023,
+    JORFTEXT000048193558).
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000047618299
+  - >-
+    Avenant n° 71 du 12 décembre 2023, article 3 (article 11.1 : prise en charge employeur de la
+    complémentaire santé à 60 % au 1er janvier 2024), étendu par arrêté du 13 décembre 2024
+    (JORF du 24 décembre 2024).
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000049495970
+  - https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635917
+  - >-
+    Article 9.6 de la convention (KALIARTI000036571582, étendu) : à partir de 3 ans d'ancienneté
+    révolus dans l'entreprise, 2 points par an, puis 2 de plus tous les 3 ans jusqu'à 16 points à
+    24 ans, et 20 points à 27 ans ; montant mensuel égal au nombre de points multiplié par la
+    valeur annuelle du point, divisé par 12. Texte lu sur Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000036571582
+  - >-
+    Avenant n° 54 du 17 octobre 2013 (KALIARTI000028568525, étendu par arrêté du 21 février 2014,
+    JORF du 11 mars 2014) : « un point conventionnel annuel est créé en lieu et place de la
+    référence à la valeur annuelle du point de la fonction publique à compter du 1er septembre
+    2014 ». L'article 9.6 consolidé cite encore le point de la fonction publique : la prime est
+    calculée avec le point conventionnel qui l'a remplacé. Texte lu sur Légifrance le 24 décembre
+    2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000028568525
+---
+paie . convention collective . maisons d'étudiants:
+  titre: Maisons d'étudiants (IDCC 1671)
+  valeur: convention collective = 'maisons d'étudiants'
+
+paie . convention collective . maisons d'étudiants . classe:
+  titre: Classe de classification
+  description: Classe 1 à 20 de l'annexe 1 « Classification » d'avant l'avenant n° 75 ; coefficients de l'avenant n° 70.
+  applicable si: convention collective = 'maisons d'étudiants'
+  par défaut: 0
+
+paie . convention collective . maisons d'étudiants . coefficient conventionnel:
+  titre: Coefficient conventionnel minimum
+  description: Coefficient minimum correspondant à la classe fournie.
+  applicable si: convention collective = 'maisons d'étudiants'
+  variations:
+    - si: classe = 1
+      alors: 333
+    - si: classe = 2
+      alors: 340
+    - si: classe = 3
+      alors: 347
+    - si: classe = 4
+      alors: 356
+    - si: classe = 5
+      alors: 365
+    - si: classe = 6
+      alors: 373
+    - si: classe = 7
+      alors: 381
+    - si: classe = 8
+      alors: 390
+    - si: classe = 9
+      alors: 400
+    - si: classe = 10
+      alors: 410
+    - si: classe = 11
+      alors: 420
+    - si: classe = 12
+      alors: 431
+    - si: classe = 13
+      alors: 459
+    - si: classe = 14
+      alors: 469
+    - si: classe = 15
+      alors: 499
+    - si: classe = 16
+      alors: 529
+    - si: classe = 17
+      alors: 559
+    - si: classe = 18
+      alors: 587
+    - si: classe = 19
+      alors: 627
+    - si: classe = 20
+      alors: 677
+    - sinon: 0
+
+paie . convention collective . maisons d'étudiants . valeur annuelle du point:
+  titre: Valeur annuelle du point conventionnel
+  description: Valeur portée de 66,45 € à 67,78 € au 1er janvier 2025 par l'avenant n° 73.
+  applicable si: convention collective = 'maisons d'étudiants'
+  unité: €/an
+  valeur: 67.78 €/an
+
+paie . convention collective . maisons d'étudiants . salaire minimum annuel conventionnel:
+  titre: Salaire minimum annuel conventionnel
+  description: Minimum brut annuel à temps plein, en euros par an, proratisé selon la quotité de travail.
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'maisons d'étudiants'
+      - coefficient conventionnel > 0
+  unité: €/an
+  arrondi: 2 décimales
+  valeur: coefficient conventionnel * valeur annuelle du point * contrat . temps de travail . quotité
+
+paie . convention collective . maisons d'étudiants . salaire minimum mensuel indicatif:
+  titre: Salaire minimum mensuel indicatif
+  description: Équivalent indicatif du minimum annuel, sans transformer la garantie annuelle en nouvelle obligation mensuelle.
+  applicable si: convention collective = 'maisons d'étudiants'
+  unité: €/mois
+  arrondi: 2 décimales
+  valeur: salaire minimum annuel conventionnel
+
+paie . convention collective . maisons d'étudiants . classe hors grille:
+  titre: Classe absente de la grille
+  description: La classe fournie n'est pas comprise entre 1 et 20.
+  applicable si: convention collective = 'maisons d'étudiants'
+  valeur: coefficient conventionnel = 0
+
+paie . convention collective . maisons d'étudiants . cotisation santé mensuelle conventionnelle:
+  titre: Cotisation santé mensuelle conventionnelle
+  description: Montant total externe de la cotisation de complémentaire santé ; le taux ou forfait de l'organisme assureur n'est pas déduit ici.
+  applicable si: convention collective = 'maisons d'étudiants'
+  unité: €/mois
+  par défaut: 0 €/mois
+
+paie . convention collective . maisons d'étudiants . prise en charge employeur santé:
+  titre: Prise en charge employeur santé
+  description: Part employeur de 60 % depuis le 1er janvier 2024 (article 11.1 créé par l'avenant n° 71).
+  applicable si: convention collective = 'maisons d'étudiants'
+  unité: €/mois
+  valeur: cotisation santé mensuelle conventionnelle * 60%
+
+paie . convention collective . maisons d'étudiants . part salarié santé:
+  titre: Part salarié santé
+  description: Solde de la cotisation après prise en charge employeur conventionnelle.
+  applicable si: convention collective = 'maisons d'étudiants'
+  unité: €/mois
+  valeur: cotisation santé mensuelle conventionnelle - prise en charge employeur santé
+
+paie . convention collective . maisons d'étudiants . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté en années révolues, pour la prime d'ancienneté (article 9.6).
+  unité: années
+  applicable si: convention collective = 'maisons d'étudiants'
+  par défaut: 0 années
+
+paie . convention collective . maisons d'étudiants . points d'ancienneté:
+  titre: Points d'ancienneté
+  description: Tableau de l'article 9.6, par ancienneté révolue.
+  applicable si: convention collective = 'maisons d'étudiants'
+  variations:
+    - si: ancienneté >= 27 années
+      alors: 20
+    - si: ancienneté >= 24 années
+      alors: 16
+    - si: ancienneté >= 21 années
+      alors: 14
+    - si: ancienneté >= 18 années
+      alors: 12
+    - si: ancienneté >= 15 années
+      alors: 10
+    - si: ancienneté >= 12 années
+      alors: 8
+    - si: ancienneté >= 9 années
+      alors: 6
+    - si: ancienneté >= 6 années
+      alors: 4
+    - si: ancienneté >= 3 années
+      alors: 2
+    - sinon: 0
+
+paie . convention collective . maisons d'étudiants . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Les points d'ancienneté multipliés par le douzième de la valeur annuelle du point
+    conventionnel, au prorata du temps partiel, pour toutes les classes.
+  applicable si: convention collective = 'maisons d'étudiants'
+  unité: €/mois
+  produit:
+    - points d'ancienneté
+    - valeur annuelle du point / 12 mois/an
+    - contrat . temps de travail . quotité

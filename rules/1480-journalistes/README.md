@@ -73,3 +73,22 @@ Les révisions 2025.3 (version 2025.2) et 2026.3 (version 2026.2), à dates d'ef
 - Le texte ne règle le prorata que pour le licenciement, la démission et l'embauche : il est appliqué aux autres départs.
 - Les absences, dont l'article ne dit rien, comptent comme pour les congés payés.
 - Ne sont pas décrits : le versement de février ou de mars pour une embauche en novembre ou en décembre, et le douzième des salaires de l'année des collaborateurs occasionnels, pigistes ou au salaire variable, versé en janvier.
+
+## Prime d'ancienneté
+
+Les révisions `2025.4` et `2026.4`, aux dates d'effet de `2025.3` et `2026.3`, ajoutent `prime d'ancienneté`, en €/mois (articles 23, [KALIARTI000005786618](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005786618), et 24, [KALIARTI000005786619](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005786619), étendus), somme de deux taux appliqués au minimum du groupe, au prorata du temps partiel :
+
+| Années | Dans la profession | Dans l'entreprise |
+|---:|---:|---:|
+| 5 | 3 % | 2 % |
+| 10 | 6 % | 4 % |
+| 15 | 9 % | 6 % |
+| 20 | 11 % | 9 % |
+
+Entrées : `ancienneté` (années révolues dans l'entreprise, en qualité de journaliste professionnel) et `ancienneté dans la profession` (années révolues d'exercice du métier, toutes entreprises, celle de l'employeur comprise).
+
+- Les formes de presse autres que les agences, dont les barèmes ne sont pas décrits, ont une prime de 0 €.
+- Les journalistes rémunérés à la pige ont leur propre prime, non décrite : 5, 10, 15 et 20 % selon la durée de détention de la carte de presse, sur le barème de piges ou un coefficient de référence (accord du 7 novembre 2008, [KALIARTI000020277608](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000020277608), étendu).
+- Les heures supplémentaires, dont l'article 23 ne dit rien, ne l'augmentent pas.
+
+Elle entre dans le 13e mois, égal au salaire de décembre. Textes lus sur Légifrance le 24 décembre 2026.
