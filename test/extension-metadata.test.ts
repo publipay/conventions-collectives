@@ -92,9 +92,9 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   // extension order (the text holding their grid, cited in their sources), which bind the
   // employers outside a signatory organisation from that publication only.
   "0043-import-export": { "2026.1": "2026-05-10" },
-  "0044-industries-chimiques": { "2026.6": "2026-02-24" },
+  "0044-industries-chimiques": { "2026.6": "2026-02-24", "2026.8": "2026-02-24" },
   "0112-industrie-laitiere": { "2026.2": "2026-05-10" },
-  "0176-industrie-pharmaceutique": { "2026.2": "2026-02-24" },
+  "0176-industrie-pharmaceutique": { "2026.2": "2026-02-24", "2026.3": "2026-02-24" },
   "0200-exploitations-frigorifiques": { "2026.1": "2026-07-09", "2026.3": "2026-07-09", "2026.4": "2026-11-28" },
   "0247-industries-habillement": { "2026.2": "2026-05-08" },
   "0292-plasturgie": { "2026.3": "2026-10-03" },
@@ -116,7 +116,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "1316-tourisme-social-familial": { "2026.3": "2026-02-24" },
   "1388-industrie-petrole": { "2026.2": "2026-02-05", "2026.3": "2026-02-05" },
   "1396-industries-produits-alimentaires-elabores": { "2026.1": "2026-04-17" },
-  "1404-maintenance-distribution-location": { "2026.2": "2026-05-29" },
+  "1404-maintenance-distribution-location": { "2026.2": "2026-05-29", "2026.3": "2026-05-29" },
   "1411-fabrication-ameublement": { "2026.1": "2026-09-04", "2026.3": "2026-09-04" },
   "1412-installation-aeraulique-thermique-frigorifique": { "2026.3": "2026-06-27", "2026.6": "2026-09-30", "2026.7": "2026-09-30" },
   "1413-travail-temporaire": { "2026.3": "2026-05-10" },
@@ -125,7 +125,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "1501-restauration-rapide": { "2025.1": "2025-08-07", "2025.2": "2025-08-07", "2026.10": "2026-06-03", "2026.12": "2026-06-03" },
   "1513-eaux-embouteillees-boissons-bieres": { "2026.1": "2026-04-17" },
   "1527-immobilier": { "2026.5": "2026-09-19" },
-  "1534-industrie-commerces-gros-viandes": { "2026.2": "2026-06-06" },
+  "1534-industrie-commerces-gros-viandes": { "2026.2": "2026-06-06", "2026.4": "2026-06-06" },
   "1536-distributeurs-conseils-hors-domicile": { "2026.1": "2026-05-29" },
   "1543-boyauderie": { "2026.1": "2026-04-17" },
   "1557-commerce-articles-sports-loisirs": { "2025.2": "2025-05-24" },
@@ -134,7 +134,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "1580-industrie-chaussure": { "2026.2": "2026-06-27" },
   "1586-industries-charcutieres": { "2026.1": "2026-04-17", "2026.2": "2026-04-17" },
   "1607-jeux-jouets": { "2026.3": "2026-05-29" },
-  "1619-cabinets-dentaires": { "2026.2": "2026-07-23" },
+  "1619-cabinets-dentaires": { "2026.2": "2026-07-23", "2026.3": "2026-07-23" },
   "1621-repartition-pharmaceutique": { "2025.2": "2025-07-05" },
   // avenant n° 51, arrêté du 20 mai 2026, JORFTEXT000054219138 (JORF du 9 juin 2026)
   "1512-promotion-immobiliere": { "2026.6": "2026-06-09" },
@@ -160,7 +160,8 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "2198-commerce-distance": { "2026.1": "2026-05-10", "2026.2": "2026-05-10" },
   "2219-taxis": { "2025.3": "2025-10-15" },
   "2247-courtage-assurances": { "2026.3": "2025-09-04" },
-  "2264-hospitalisation-privee": { "2023.5": "2023-02-21" },
+  "2149-activites-dechet": { "2026.9": "2026-11-24", "2026.10": "2026-11-24" }, // avenants n° 82 and n° 85
+  "2264-hospitalisation-privee": { "2023.5": "2023-02-21", "2023.6": "2023-02-21" },
   "2272-assainissement-maintenance-industrielle": { "2026.2": "2026-05-16", "2026.4": "2026-05-16", "2026.5": "2026-11-21" },
   "2528-maroquinerie": { "2026.1": "2026-05-08" },
   "2583-societes-autoroutes": { "2025.1": "2026-01-17" },

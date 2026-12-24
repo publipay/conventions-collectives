@@ -22,7 +22,7 @@ Les niveaux 1 à 3 (de 1 829 € à 1 843 €) et le niveau 4 (1 867 €) sont i
 - Le niveau 1 est un niveau de débutant, qui ne peut être appliqué au-delà de 6 mois de présence dans l’entreprise, sauf pour les employés de nettoyage (rappel de l’avenant). Cette durée n’est pas contrôlée.
 - Les rémunérations de l’avenant s’entendent pour 151,67 heures par mois et sont proratisées selon la quotité. Les cadres n’ont pas de minimum distinct : la grille est unique pour les 9 niveaux.
 - Une page de synthèse du CDNA donne 1 836 € pour le niveau 2, alors que le texte de l’avenant, dans ses deux exemplaires consultés, donne 1 838 € : le texte est retenu.
-- Les primes, majorations, la prévoyance et les autres éléments de la convention ne sont pas modélisés.
+- Les primes autres que la prime d'ancienneté, les majorations, la prévoyance et les autres éléments de la convention ne sont pas modélisés.
 - Les grilles antérieures au 1er juin 2026, notamment celle de l’avenant n° 14 du 27 novembre 2024, ne sont pas modélisées : la première version couvre les périodes à partir de cette date.
 
 ## Maintien de salaire
@@ -34,3 +34,7 @@ La révision 2026.3 ajoute les indemnités de licenciement (article 4), de dépa
 ## Financement du paritarisme
 
 La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `financement du paritarisme` : la part de 0,07 % de la masse salariale brute de la contribution conventionnelle au dialogue social (article 3 de l'accord du 27 juin 2019, KALITEXT000041439724, étendu par arrêté du 6 novembre 2020). Le forfait de 50 € par établissement et les plafonds par établissement ne sont pas calculés. Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+
+## Prime d'ancienneté
+
+La révision `2026.5`, à la date d'effet de `2026.4`, ajoute `prime d'ancienneté`, en €/mois (article 2 du chapitre XIII, [KALIARTI000047011097](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000047011097), étendu) : 3, 6, 9, 12 et 15 % après 3, 6, 9, 12 et 15 ans, pour les niveaux 1 à 6, toujours du salaire minimum du niveau 1 (1 829 €), au prorata du temps partiel. Les heures supplémentaires ne l'augmentent pas. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

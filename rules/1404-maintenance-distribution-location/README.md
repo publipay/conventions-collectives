@@ -19,7 +19,7 @@ La valeur Publicodes est `maintenance distribution location` et les règles sont
 
 ## Limites
 
-Le modèle ne déduit pas le niveau du poste et ne modélise pas les primes, majorations, ancienneté ou autres dispositions de la convention.
+Le modèle ne déduit pas le niveau du poste et ne modélise pas les primes autres que la prime d'ancienneté, les majorations ou les autres dispositions de la convention.
 
 ## Tests
 
@@ -28,3 +28,7 @@ Le modèle ne déduit pas le niveau du poste et ne modélise pas les primes, maj
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du dialogue social : 0,07 % de la masse salariale (article 4 de l'accord du 14 septembre 2011). Le minimum annuel de 100 € par entreprise n'est pas calculé ; le montant mensuel est une provision : 0,07 % du brut du mois (KALITEXT000025202009). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Prime d'ancienneté
+
+La révision `2026.3`, aux dates d'effet de `2026.2`, ajoute `prime d'ancienneté`, en €/mois (article 4.23, [KALIARTI000026356056](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000026356056), étendu) : 5, 7, 10 et 13 % du salaire minimum du niveau après 5, 8, 11 et 15 ans révolus, pour tous les salariés. Elle suit les heures du mois, les heures supplémentaires avec leur majoration. Elle ne compte pas dans la comparaison au minimum (article 4.21.2). L'ancienneté compte aussi les contrats antérieurs avec la même entreprise, à saisir comme ancienneté reprise. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

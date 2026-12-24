@@ -17,7 +17,7 @@ L'accord du 29 janvier 2025 porte sur les salaires minima. L'audit a recherché,
 - santé et prévoyance : les garanties et contrats dépendent du régime, du collège et de paramètres contractuels ; aucun montant ou taux national automatiquement calculable n'est ajouté ;
 - formation professionnelle : les accords consultés organisent les dispositifs et financements de branche, sans base de paie générique sûre à appliquer dans ce modèle ;
 - AT/MP, assiettes, plafonds/tranches, forfaits et exonérations : aucune dérogation générique propre à l'IDCC 45 n'est appliquée, les règles de `modele-social` restent en vigueur ;
-- primes, indemnités et avantages : ils dépendent de conditions de travail, d'ancienneté, de catégorie ou de paramètres d'entreprise non fournis et ne sont pas calculés.
+- primes autres que la prime d'ancienneté (voir plus bas), indemnités et avantages : ils dépendent de conditions de travail, de catégorie ou de paramètres d'entreprise non fournis et ne sont pas calculés.
 
 La source de périmètre auditée est la [convention collective étendue sur Légifrance](https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635597), en complément de l'accord salarial et de son arrêté d'extension cités dans les métadonnées. Le test `caoutchouc.test.ts` compare explicitement les endpoints de cotisations AT/MP, formation, prévoyance conventionnelle, assiette forfaitaire et les sorties standard à la baseline droit commun.
 
@@ -26,3 +26,7 @@ La source de périmètre auditée est la [convention collective étendue sur Lé
 - Cette première version couvre la grille salariale applicable à compter du 1er mai 2025 ; les barèmes antérieurs et les éventuels accords ultérieurs ne sont pas modélisés.
 - Les coefficients non listés par l'accord salarial ne sont pas extrapolés à partir de la valeur du point.
 - Le SMIC légal reste un plancher distinct à appliquer par l'outil de paie lorsque le minimum conventionnel lui est inférieur.
+
+## Prime d'ancienneté
+
+La révision `2025.2`, à la date d'effet de `2025.1`, ajoute `prime d'ancienneté`, en €/mois, des ouvriers (article 2 de l'accord du 13 janvier 1971, [KALIARTI000005836958](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005836958)) et des collaborateurs (article 13 de leur avenant, [KALIARTI000029466669](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000029466669)), étendus : 3, 6, 9, 12 et 15 % après 3, 6, 9, 12 et 15 ans. Sa base est le `salaire minimum hiérarchique`, le coefficient multiplié par le point mensuel de 7,45 € (article 15 des clauses communes, [KALIARTI000029466507](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000029466507)), et non le taux effectif garanti de la grille, plus élevé au-dessous du coefficient 270. Elle suit les heures du mois, heures supplémentaires comprises, sans leur majoration : l'accord des ouvriers le précise, l'avenant des collaborateurs ne dit rien des heures. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

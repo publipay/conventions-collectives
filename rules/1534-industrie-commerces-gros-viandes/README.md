@@ -23,7 +23,7 @@ Les positions `I.1` à `I.3` (de 1 835 € à 1 859 €) sont inférieures au SM
 - L’avenant ne précise pas le nombre d’heures de la grille. Elle est lue comme un salaire mensuel pour 35 heures par semaine (151,67 heures par mois), proratisé selon la quotité, comme l’indiquent les synthèses de la grille (juristique.org). Pour les cadres au forfait, le minimum annuel équivalent n’est pas défini par l’avenant.
 - L’avenant entre en vigueur à sa signature pour les adhérents des organisations signataires (Culture Viande, APV, FNEAP) et au plus tard à son extension. L’arrêté d’extension prend effet à sa publication, le 6 juin 2026 : pour les employeurs non adhérents, les périodes de février à mai 2026 sont donc incertaines. La version retient le 1er février 2026.
 - L’exemplaire de l’avenant consulté ne reproduit pas ses articles 3 et 4, absents du texte publié par juristique.org. La grille est celle de l’article 2.
-- La prime à l’obtention d’un CQP (800 € minimum, article 5) et les autres éléments de la convention (primes, majorations, prévoyance) ne sont pas modélisés.
+- La prime à l’obtention d’un CQP (800 € minimum, article 5) et les autres éléments de la convention (primes autres que la prime d'ancienneté et celle de fin d'année, majorations, prévoyance) ne sont pas modélisés.
 - Les grilles antérieures au 1er février 2026 ne sont pas modélisées : la première version couvre les périodes à partir de cette date.
 
 ## Financement du paritarisme
@@ -36,3 +36,7 @@ La révision 2026.3 (version 2026.2), à dates d'effet identiques, ajoute la pri
 
 - Jusqu'à deux mois d'absence dans l'année civile, soit 61 jours calendaires, elle est entière ; au-delà, elle est calculée au prorata de toutes ces absences. L'accident du travail, la maladie professionnelle, la maternité et la paternité ne sont pas décomptés ; l'adoption et l'accident de trajet, que le texte ne nomme pas, le sont.
 - Elle n'est pas due quand le contrat est suspendu toute l'année civile.
+
+## Prime d'ancienneté
+
+La révision `2026.4`, aux dates d'effet de `2026.3`, ajoute `prime d'ancienneté`, en €/mois (article 42, [KALIARTI000044226772](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000044226772), étendu) : 3 % du salaire de base mensuel minimum du niveau et de l'échelon après 3 ans, puis 1 % de plus par année, jusqu'à 10 % à 10 ans, au prorata du temps partiel, pour tous les salariés. Les heures supplémentaires ne l'augmentent pas. Elle n'est pas due quand l'entreprise verse une prime de même nature au moins équivalente : c'est à l'application de le savoir. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

@@ -33,9 +33,13 @@ Les emplois d’entretien et de réception (12,02 €/h, soit 1 823,07 €) sont
 - Les pages consultées donnent des montants mensuels qui diffèrent d’un centime de ceux de la règle (par exemple 2 112,77 € contre 2 112,76 € pour l’assistant dentaire), selon l’arrondi de 151,67 heures : la règle multiplie le taux horaire par 151,67 heures.
 - Le texte de l’accord n’a pas pu être lu : les neuf taux viennent de trois pages de synthèse concordantes (juristique.org, cftc-santesociaux.fr et payfit.com), les dates de l’arrêté de pages de presse syndicale et d’un éditeur, son numéro de texte et son NOR ne sont pas vérifiés. Une page consultée, qui donnait une valeur du point et des coefficients, était incohérente avec les autres et n’a pas été retenue. À recouper avec l’accord sur Légifrance.
 - Les employeurs non adhérents aux organisations signataires ne sont tenus par l’accord qu’à compter du lendemain de la publication de l’arrêté (24 juillet 2026) : cette distinction n’est pas modélisée.
-- La prime d’ancienneté (2 % à partir de 2 ans, puis 1 % par an, plafonnée à 20 %), les primes de mention (administrative, ODF, secrétariat à l’embauche, de 205 € à 220 € par mois d’après les pages consultées) et les règles des contrats de formation ne sont pas modélisées.
+- Les primes de mention (administrative, ODF, secrétariat à l’embauche, de 205 € à 220 € par mois d’après les pages consultées) et les règles des contrats de formation ne sont pas modélisées.
 - Les grilles antérieures au 1er janvier 2026 ne sont pas modélisées : la première version couvre les périodes à partir de cette date.
 
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : la cotisation annuelle des employeurs au fonds pour le paritarisme : 0,05 % de la masse salariale brute (accord du 16 mars 2007, KALITEXT000017579573, étendu par arrêté du 4 octobre 2007). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle n'est pas calculée.
+
+## Prime d'ancienneté
+
+La révision `2026.3`, aux dates d'effet de `2026.2`, ajoute `prime d'ancienneté`, en €/mois (article 3.15, [KALIARTI000049692992](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000049692992), étendu) : 2 % du salaire minimum de l'emploi à partir de 2 ans, puis 1 % de plus par année, jusqu'à 20 % à 20 ans, au prorata du temps partiel. Les heures supplémentaires ne l'augmentent pas. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

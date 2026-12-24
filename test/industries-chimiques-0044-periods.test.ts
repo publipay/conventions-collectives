@@ -52,10 +52,10 @@ function inForce(date: string) {
 describe("IDCC 44 — periods: 2025 grid with health, then 2026 grid with health", () => {
   it("selects the right version for each period", () => {
     assert.equal(inForce("2025-08-31"), undefined);
-    assert.equal(inForce("2025-09-01"), "2026.3");
-    assert.equal(inForce("2025-12-31"), "2026.3");
-    assert.equal(inForce("2026-01-01"), "2026.6");
-    assert.equal(inForce("2026-10-16"), "2026.6");
+    assert.equal(inForce("2025-09-01"), "2026.7");
+    assert.equal(inForce("2025-12-31"), "2026.7");
+    assert.equal(inForce("2026-01-01"), "2026.8");
+    assert.equal(inForce("2026-10-16"), "2026.8");
   });
 
   for (const [revision, step] of Object.entries(VERSIONS)) {

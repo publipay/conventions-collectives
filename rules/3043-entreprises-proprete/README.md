@@ -29,7 +29,7 @@ La colonne B des familles AS, AQS et ATQS est réservée aux salariés remplissa
 
 ### Règles de rémunération complémentaires modélisées
 
-- `prime d'expérience` : 2 % à 4 ans, puis 3 %, 4 %, 5 %, 6 % et 7 % aux seuils de 7, 10, 15, 20 et 25 ans d'expérience professionnelle reconnue ;
+- `prime d'expérience` : 2, 3, 4, 5, 5,5, 6 et 7 % après 4, 6, 8, 10, 15, 20 et 25 ans d'expérience professionnelle reconnue (paliers corrigés par la révision `2026.7`, voir « Prime d'expérience ») ;
 - travail de nuit : majoration de 20 % des heures régulières et de 100 % des heures exceptionnelles ; repos compensateur de 2 % pour un salarié de nuit ;
 - dimanche : majoration de 25 % si le travail est prévu et de 100 % s'il est exceptionnel, à compter du 1er juillet 2026 ;
 - jours fériés : 50 % si le travail est prévu, 100 % s'il est exceptionnel, et 100 % les 1er janvier, 1er mai, 14 juillet et 25 décembre ;
@@ -71,3 +71,7 @@ La révision 2026.6 (version 2026.5), à date d'effet identique, ajoute la prime
 - L'expérience dans la branche chez un autre employeur est à saisir comme ancienneté reprise.
 - Les absences qui ne sont pas assimilées à du travail effectif pour les congés payés la réduisent toutes quand elles dépassent 36 jours calendaires, 10 % de l'année. La maladie leur est assimilée depuis 2024 (C. trav. L3141-5).
 - Ne sont pas décrits : l'exclusion de la désinfection et du ramonage, le congé de l'article 4.10.2 et le versement en deux fois.
+
+## Prime d'expérience
+
+La révision `2026.7`, à la date d'effet de `2026.6`, corrige les paliers de `taux de la prime d'expérience`, que les versions précédentes décalaient (3 % à 7 ans, 4 % à 10 ans, 5 % à 15 ans). L'article 4.7.6 en vigueur ([KALIARTI000054488535](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054488535), étendu) prévoit 2, 3, 4, 5, 5,5, 6 et 7 % après 4, 6, 8, 10, 15, 20 et 25 ans d'expérience professionnelle, de la rémunération minimale hiérarchique, dans la limite d'un temps plein (les heures supplémentaires n'y entrent pas) et au prorata du temps partiel, pour toutes les classifications. L'expérience s'apprécie dans la branche en cas de changement d'entreprise, si l'interruption n'excède pas 12 mois : elle est à saisir comme ancienneté reprise. La règle `ancienneté`, ajoutée par cette révision, donne `expérience professionnelle reconnue` à défaut d'une autre valeur. Le maintien de l'indemnité d'ancienneté de la convention de 1981, quand elle est plus élevée, n'est pas décrit. Textes lus sur Légifrance le 24 décembre 2026.
