@@ -30,7 +30,7 @@ Le minimum est proratisé une seule fois par la quotité de travail. Une qualifi
 
 L’accord du 15 juin 2026 porte sur les salaires minima et les primes liées aux qualifications. L’extension ne modifie pas l’assiette générale, les taux ou plafonds des cotisations, les tranches, forfaits, exonérations, avantages en nature, prévoyance, santé, formation professionnelle ou AT dans le périmètre de ce modèle. Aucun changement de ces rubriques n’est donc ajouté sous le namespace de la convention : le test dédié vérifie l’absence de collision avec `modele-social` et l’isolation des endpoints de paie.
 
-Ne sont pas calculées ici : les primes de qualification elles-mêmes, l’ancienneté, l’apprentissage et les dispositions de temps de travail. Elles nécessitent des entrées dédiées et restent explicitement hors périmètre plutôt que d’être assimilées au salaire minimum.
+Ne sont pas calculées ici : les primes de qualification elles-mêmes, l’apprentissage et les dispositions de temps de travail. Elles nécessitent des entrées dédiées et restent explicitement hors périmètre plutôt que d’être assimilées au salaire minimum.
 
 ## Sources officielles
 
@@ -40,3 +40,7 @@ Ne sont pas calculées ici : les primes de qualification elles-mêmes, l’ancie
 ## Financement du paritarisme
 
 La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `financement du paritarisme` : la cotisation annuelle des employeurs au fonds d'aide au paritarisme : 0,15 % de la masse salariale brute servant d'assiette aux cotisations sociales (article 3 de l'accord du 27 juin 2008, rédigé par l'avenant n° 1 du 10 octobre 2014, KALITEXT000029954440, étendu par arrêté du 9 avril 2015). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
+
+## Prime d'ancienneté
+
+La révision `2026.4`, à la date d'effet de `2026.3`, ajoute `prime d'ancienneté`, en €/mois (article 33 rédigé par l'avenant du 15 mars 2024, [KALIARTI000049612068](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000049612068), étendu) : 1 % du salaire minimum de l'emploi après 2 ans dans le laboratoire, puis 1 % de plus par an, soit 20 % au plus à 21 ans, pour tous les salariés. Elle suit le temps de travail du contrat, sans les heures supplémentaires ni complémentaires. Les années d'apprentissage dans l'entreprise comptent, comme l'ancienneté d'un salarié licencié puis réembauché : à saisir comme ancienneté reprise si l'embauche est postérieure. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

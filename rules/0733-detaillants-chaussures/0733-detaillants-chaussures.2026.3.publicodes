@@ -1,0 +1,157 @@
+# Révision 2026.2 : ajoute à la version 2026.1, à dates d'effet identiques, la partie
+# proportionnelle de la contribution au fonds du paritarisme (0,1 % de la masse salariale
+# brute).
+# Révision 2026.3 : ajoute à la version 2026.2, à dates d'effet identiques, la prime d'ancienneté
+# de l'article 28.
+validFrom: 2026-07-01
+sources:
+  - Avenant n° 108 du 9 mars 2026 relatif aux salaires minima des employés, des agents de maîtrise et des cadres de la convention collective nationale des détaillants en chaussures (IDCC 733), grille mensuelle pour 151,67 heures, applicable à compter du premier jour du mois suivant la publication de l'arrêté d'extension.
+  - Arrêté du 11 juin 2026 portant extension de l'avenant n° 108, publié au Journal officiel du 27 juin 2026 ; extension applicable à compter du 1er juillet 2026, sous réserve du respect du SMIC.
+  - Textes consultés sur Légifrance, convention collective IDCC 733.
+  - >-
+    Avenant n° 108 du 9 mars 2026 relatif aux salaires minima, étendu par arrêté du 11 juin 2026 (JORF du 27 juin 2026). Texte officiel lu sur Légifrance le 22 octobre 2026, montants des règles vérifiés sur ce texte :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054454086
+  - >-
+    Avenant n° 46 du 23 novembre 1995 relatif au paritarisme (KALITEXT000005683909), modifiant
+    l'avenant n° 42 du 4 janvier 1994 étendu le 6 juillet 1994 : article 1er, en vigueur étendu,
+    « Le financement de ce fonds sera assuré au moyen d'une contribution obligatoire fixée
+    forfaitairement à : 350 F par entreprise avec salarié(s) pour lesquels s'ajouteront : + 0,1
+    % sur la masse salariale brute totale, plafonnée à 2 150 000 F, soit 2 150 F ». Le forfait
+    par entreprise (350 F, soit 53,36 €) et le plafond ne sont pas calculés. Texte lu sur
+    Légifrance le 9 novembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005683909
+  - >-
+    Article 28 de la convention (KALIARTI000031755901, avenant n° 79 du 8 décembre 2014, étendu
+    par arrêté du 11 décembre 2015, JORF du 23 décembre 2015) : prime d'ancienneté calculée « sur
+    les salaires mensuels minima garantis, qui ne pourront être inférieurs au Smic à raison de 3
+    %, 6 %, 9 %, 12 %, et 15 % après respectivement 3 ans, 6 ans, 9 ans, 12 ans et 15 ans de
+    présence dans l'entreprise » ; elle s'ajoute au salaire réel. Texte lu sur Légifrance le 24
+    décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000031755901
+---
+paie . convention collective . détaillants chaussures:
+  titre: Détaillants en chaussures (IDCC 733)
+  valeur: convention collective = 'détaillants chaussures'
+
+paie . convention collective . détaillants chaussures . niveau:
+  titre: Classe de classification
+  description: Catégorie de la grille de l'avenant n° 108.
+  applicable si: convention collective = 'détaillants chaussures'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . détaillants chaussures . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Minimum mensuel pour 151,67 heures, proratisé selon la quotité de travail.
+  applicable si: convention collective = 'détaillants chaussures'
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . détaillants chaussures . salaire minimum conventionnel . grille:
+  titre: Salaire minimum mensuel à temps plein
+  description: Grille de l'avenant n° 108, pour 151,67 heures mensuelles.
+  unité: €/mois
+  variations:
+    - si: niveau = 1
+      alors: 1828 €/mois
+    - si: niveau = 2
+      alors: 1838 €/mois
+    - si: niveau = 3
+      alors: 1869 €/mois
+    - si: niveau = 4
+      alors: 1935 €/mois
+    - si: niveau = 5
+      alors: 2033 €/mois
+    - si: niveau = 6
+      alors: 2407 €/mois
+    - si: niveau = 7
+      alors: 2710 €/mois
+    - si: niveau = 8
+      alors: 3732 €/mois
+    - si: niveau = 9
+      alors: 4302 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . détaillants chaussures . niveau hors grille:
+  titre: Classe absente de la grille
+  description: La classe n'existe pas dans la grille modélisée des salaires minima.
+  applicable si: convention collective = 'détaillants chaussures'
+  valeur: salaire minimum conventionnel . grille = 0 €/mois
+
+paie . convention collective . détaillants chaussures . financement du paritarisme:
+  titre: Contribution au fonds du paritarisme
+  meta:
+    libellé bulletin: Fonds du paritarisme
+  description: |
+    Partie proportionnelle de la contribution des entreprises au fonds du paritarisme : 0,1 % de
+    la masse salariale brute (article 1er de l'avenant n° 46 du 23 novembre 1995). Le forfait de
+    350 F (53,36 €) par entreprise et le plafond de la masse salariale (2 150 000 F) ne sont pas
+    calculés ; le montant mensuel est une provision : 0,1 % du brut du mois.
+  applicable si: convention collective = 'détaillants chaussures'
+  unité: €/mois
+  produit:
+    - assiette
+    - 0.1%
+
+paie . convention collective . détaillants chaussures . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+
+paie . convention collective . détaillants chaussures . cotisations employeur avec paritarisme:
+  applicable si: convention collective = 'détaillants chaussures'
+  remplace: paie . cotisations . total employeur
+  somme:
+    - paie . cotisations . total employeur
+    - financement du paritarisme
+
+paie . convention collective . détaillants chaussures . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté en années révolues, pour la prime d'ancienneté (article 28).
+  unité: années
+  applicable si: convention collective = 'détaillants chaussures'
+  par défaut: 0 années
+
+paie . convention collective . détaillants chaussures . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  applicable si: convention collective = 'détaillants chaussures'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 15 années
+      alors: 15%
+    - si: ancienneté >= 12 années
+      alors: 12%
+    - si: ancienneté >= 9 années
+      alors: 9%
+    - si: ancienneté >= 6 années
+      alors: 6%
+    - si: ancienneté >= 3 années
+      alors: 3%
+    - sinon: 0%
+
+paie . convention collective . détaillants chaussures . base de la prime d'ancienneté:
+  titre: Base de la prime d'ancienneté
+  description: |
+    Le salaire minimum de la grille à temps plein, au moins le SMIC (« qui ne pourront être
+    inférieurs au Smic »).
+  applicable si: convention collective = 'détaillants chaussures'
+  unité: €/mois
+  variations:
+    - si: niveau hors grille
+      alors: 0 €/mois
+    - sinon:
+        valeur: salaire minimum conventionnel . grille
+        plancher: paie . paramètres . SMIC
+
+paie . convention collective . détaillants chaussures . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Le taux appliqué au salaire minimum de la catégorie, au moins le SMIC, au prorata du temps
+    partiel.
+  applicable si: convention collective = 'détaillants chaussures'
+  unité: €/mois
+  produit:
+    - base de la prime d'ancienneté
+    - taux de la prime d'ancienneté
+    - contrat . temps de travail . quotité

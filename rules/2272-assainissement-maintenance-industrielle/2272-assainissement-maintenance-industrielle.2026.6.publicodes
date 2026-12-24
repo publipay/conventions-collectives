@@ -1,0 +1,343 @@
+# Convention collective nationale de l'assainissement et de la maintenance industrielle du 21 mai 2002
+# (IDCC 2272, brochure 3309).
+#
+# Version 2026.2 (remplace 2026.1 : montants du tableau publié repris tels quels),
+# fusionnée avec modele-social.
+# Une version publiée ne se modifie plus (voir versions.lock.json) : toute évolution ou
+# correction passe par une nouvelle version.
+# Révision 2026.4 : ajoute à la version 2026.2, à dates d'effet identiques, le 13e mois (article 5.6,
+# règles `treizième mois`) et le maintien de salaire (articles 7.6 et 9.2.1).
+# Révision 2026.6 : ajoute à la version 2026.4, à dates d'effet identiques, la prime d'ancienneté
+# de l'article 5.3.2.
+validFrom: 2026-04-01
+extension: 2026-05-16
+sources:
+  - Avenant n° 45 du 20 février 2026 relatif à la réévaluation des salaires minima
+    conventionnels au 1er avril 2026, article 1 (valeur du point de 4,632 €, partie fixe
+    de 1 052,484 €, exceptions 2026 pour les coefficients 170 et 185), texte KALI
+    KALITEXT000054303965 et articles KALIARTI000054303969 et KALIARTI000054303970.
+  - Arrêté du 5 mai 2026 portant extension d'un avenant à la convention collective
+    nationale de l'assainissement et de la maintenance industrielle (n° 2272), publié
+    au Journal officiel du 16 mai 2026, JORFTEXT000054104243.
+  - >-
+    Article 5.6 de la convention, rédigé par l'avenant n° 36 du 6 mai 2021 (KALITEXT000044159678, étendu
+    par arrêté du 17 septembre 2021), lu sur Légifrance le 20 décembre 2026 : 13e mois égal au salaire
+    brut mensuel de base (KALIARTI000044159689), conditions et prorata (KALIARTI000044159688).
+    L'extension réserve le principe d'égalité selon le mode de rupture du contrat ; la démission et la
+    rupture conventionnelle, que le texte écarte, ne donnent rien ici. Le versement intégral au décès
+    n'est pas décrit : https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000044189078
+  - >-
+    Articles 7.6 (KALIARTI000005826831) et 9.2 (KALIARTI000026430004), étendus, lu sur Légifrance le 20
+    décembre 2026 : 90 % du salaire brut pendant 90 jours après 1 an d'ancienneté, puis régime de
+    prévoyance : https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000026430004
+  - >-
+    Article 5.3.2 de la convention, rédigé par l'article 4 de l'accord du 10 juillet 2023
+    (KALIARTI000048226652, étendu par arrêté du 8 décembre 2023, JORF du 15 décembre 2023) : prime
+    d'ancienneté du personnel des niveaux I à IV de 2, 3, 6, 9, 12 et 15 % des salaires minimaux
+    après 2, 3, 6, 9, 12 et 15 ans, à partir du premier jour du mois civil qui suit la date
+    anniversaire. Le même accord classe les coefficients 170 à 320 aux niveaux I à IV, et 430 à 1
+    470 aux niveaux V à IX. Texte lu sur Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000048226652
+---
+paie . convention collective . assainissement et maintenance industrielle:
+  titre: Assainissement et maintenance industrielle (IDCC 2272)
+  valeur: convention collective = 'assainissement et maintenance industrielle'
+
+paie . convention collective . assainissement et maintenance industrielle . coefficient:
+  titre: Coefficient de classification
+  description: |
+    Coefficient de la classification des ouvriers, employés, techniciens, agents de maîtrise
+    et cadres. Les coefficients 260, 280, 430, 500 et 580 peuvent correspondre à plusieurs
+    catégories, mais leur minimum est identique dans la grille.
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  par défaut: 0
+
+paie . convention collective . assainissement et maintenance industrielle . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel garanti
+  description: |
+    Salaire brut mensuel minimum pour 151,67 heures, repris du tableau de l'avenant n° 45,
+    puis proratisé selon la quotité de travail. Les deux premiers coefficients bénéficient de
+    montants exceptionnels en 2026.
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  unité: €/mois
+  arrondi: 2 décimales
+  valeur: grille mensuelle * contrat . temps de travail . quotité
+
+paie . convention collective . assainissement et maintenance industrielle . grille mensuelle:
+  titre: Salaire mensuel minimum à temps plein
+  description: |
+    Grille applicable au 1er avril 2026 pour 151,67 heures, reprise du tableau publié à
+    l'article I de l'avenant n° 45 (le tableau est arrondi à partir d'une valeur du point non
+    arrondie : il ne se retrouve pas exactement avec 1 052,484 € + coefficient × 4,632 €).
+    Les coefficients 170 et 185 sont les montants exceptionnels de 2026. Pour les coefficients
+    760, 1 120 et 1 470 (cadres), le texte donne un montant annuel, divisé ici par 12.
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  unité: €/mois
+  variations:
+    - si: coefficient = 170
+      alors: 1863.00 €/mois
+    - si: coefficient = 185
+      alors: 1913.63 €/mois
+    - si: coefficient = 200
+      alors: 1978.92 €/mois
+    - si: coefficient = 215
+      alors: 2048.40 €/mois
+    - si: coefficient = 230
+      alors: 2117.89 €/mois
+    - si: coefficient = 245
+      alors: 2187.37 €/mois
+    - si: coefficient = 260
+      alors: 2256.85 €/mois
+    - si: coefficient = 280
+      alors: 2349.50 €/mois
+    - si: coefficient = 320
+      alors: 2534.78 €/mois
+    - si: coefficient = 430
+      alors: 3044.32 €/mois
+    - si: coefficient = 500
+      alors: 3368.58 €/mois
+    - si: coefficient = 580
+      alors: 3739.15 €/mois
+    - si: coefficient = 760
+      alors: 54875.85 €/mois / 12
+    - si: coefficient = 1120
+      alors: 74886.40 €/mois / 12
+    - si: coefficient = 1470
+      alors: 94341.59 €/mois / 12
+    - sinon: 0 €/mois
+
+paie . convention collective . assainissement et maintenance industrielle . coefficient hors grille:
+  titre: Coefficient absent de la grille
+  description: Le coefficient n'existe pas dans la grille des salaires minima modélisée.
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  valeur: grille mensuelle = 0 €/mois
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire:
+  titre: Maintien de salaire conventionnel
+  description: |
+    Articles 7.6 et 9.2.1 : après 1 an d'ancienneté au premier jour de l'absence, 90 % du salaire brut
+    pendant 90 jours au cours de 12 mois, à partir du 4e jour, du 1er pour un accident du travail, sans
+    dépasser le salaire net. Le régime de prévoyance prend le relais. L'application de paie renseigne le
+    motif et l'ancienneté de chaque absence, lit les durées, taux et modalités ci-dessous, et retient
+    pour chaque arrêt le plus favorable du maintien légal et du maintien conventionnel.
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . motif:
+  titre: Motif de l'absence
+  description: maladie, accident du travail (y compris la maladie professionnelle), accident de trajet, maternité, paternité ou adoption.
+  par défaut: "'maladie'"
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . première période:
+  titre: Première période d'indemnisation
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . éligible:
+  titre: Droit au maintien
+  variations:
+    - si:
+        une de ces conditions:
+          - motif = 'maladie'
+          - motif = 'accident du travail'
+          - motif = 'accident de trajet'
+      alors: ancienneté >= 12 mois
+    - sinon: non
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . ancienneté en cours d'absence:
+  valeur: non
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . carence:
+  titre: Délai de carence
+  description: L'hospitalisation de plus de 5 jours, qui en dispense, n'est pas décrite.
+  unité: jour
+  variations:
+    - si: motif = 'accident du travail'
+      alors: 0 jour
+    - sinon: 3 jour
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . première période . durée:
+  unité: jour
+  valeur: 90 jour
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . première période . taux:
+  unité: '%'
+  valeur: 90%
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . fenêtre:
+  valeur: "'douze mois'"
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . base:
+  valeur: "'brut'"
+
+paie . convention collective . assainissement et maintenance industrielle . maintien de salaire . plafond net:
+  titre: Limite du net qu'aurait perçu le salarié
+  valeur: oui
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois:
+  titre: Gratification annuelle, dite de 13e mois
+  description: |
+    Article 5.6 : le salaire brut mensuel de base, au salarié présent le 31 décembre, au prorata en cas
+    d'embauche dans l'année, de départ à la retraite et de rupture à l'initiative de l'employeur,
+    déduction faite des périodes de maladie ou d'accident indemnisées par le régime de prévoyance.
+    L'application de paie renseigne l'ancienneté, le motif du départ et chaque jour d'absence de
+    l'année, et calcule le montant.
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  valeur: oui
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . éligible:
+  titre: Droit au 13e mois
+  une de ces conditions:
+    - motif de départ = 'aucun'
+    - motif de départ = 'licenciement'
+    - motif de départ = 'licenciement économique'
+    - motif de départ = 'licenciement pour faute grave'
+    - motif de départ = 'mise à la retraite'
+    - motif de départ = 'départ volontaire à la retraite'
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "\"« dernier mois » : le salaire de décembre ou du départ ; « meilleur mois » : le plus élevé de l'année ; « année » : le douzième des salaires de l'année.\""
+  valeur: "'dernier mois'"
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: non
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: non
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  description: "La maladie et l'accident comptent jusqu'au relais du régime de prévoyance (article 9.2.2) : à la fin du maintien de salaire de l'employeur ou, avant 1 an d'ancienneté, au 91e jour d'arrêt ; les autres absences, celles que la loi assimile à du travail effectif pour les congés payés."
+  variations:
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'maladie'
+          - motif d'absence = 'accident du travail'
+          - motif d'absence = 'accident de trajet'
+      alors:
+        variations:
+          - si:
+              une de ces conditions:
+                - taux de maintien de l'absence > 0%
+                - rang du jour dans l'absence <= 3 jours
+            alors: 100%
+          - si:
+              toutes ces conditions:
+                - ancienneté au début de l'absence < 12 mois
+                - rang du jour dans l'absence <= 90 jours
+            alors: 100%
+          - sinon: 0%
+    - si: absence assimilée à du travail effectif
+      alors: 100%
+    - sinon: 0%
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . ancienneté au début de l'absence:
+  titre: Ancienneté au premier jour de l'absence
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . assainissement et maintenance industrielle . treizième mois . rang du jour dans l'absence:
+  titre: Rang du jour dans son absence
+  description: Jours calendaires, celui-ci compris.
+  unité: jours
+  par défaut: 1 jour
+
+paie . convention collective . assainissement et maintenance industrielle . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté en années révolues, pour la prime d'ancienneté (article 5.3.2).
+  unité: années
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  par défaut: 0 années
+
+paie . convention collective . assainissement et maintenance industrielle . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 15 années
+      alors: 15%
+    - si: ancienneté >= 12 années
+      alors: 12%
+    - si: ancienneté >= 9 années
+      alors: 9%
+    - si: ancienneté >= 6 années
+      alors: 6%
+    - si: ancienneté >= 3 années
+      alors: 3%
+    - si: ancienneté >= 2 années
+      alors: 2%
+    - sinon: 0%
+
+paie . convention collective . assainissement et maintenance industrielle . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Le taux appliqué au salaire minimum du coefficient, au prorata du temps partiel, pour les
+    niveaux I à IV (coefficients 170 à 320).
+  applicable si: convention collective = 'assainissement et maintenance industrielle'
+  unité: €/mois
+  variations:
+    - si: coefficient > 320
+      alors: 0 €/mois
+    - sinon:
+        produit:
+          - grille mensuelle
+          - taux de la prime d'ancienneté
+          - contrat . temps de travail . quotité

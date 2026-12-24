@@ -14,7 +14,7 @@ La version `2025.1` omettait le niveau II, échelon 3 (`II.3` = 1 888,21 €) : 
 - `salaire minimum conventionnel` expose le minimum mensuel brut proratisé une seule fois par `paie . contrat . temps de travail . quotité`.
 - Une classification absente de la grille est signalée par `niveau et échelon hors grille` et produit un minimum nul.
 
-Le modèle couvre la grille salariale publiée. Les primes, indemnités, frais de santé, prévoyance, formation, AT/MP, forfaits et exonérations ne sont pas calculés automatiquement : l'accord retenu ne fournit pas de règle générique supplémentaire nécessaire aux endpoints standards de paie.
+Le modèle couvre la grille salariale publiée. Les primes autres que la prime d'ancienneté, indemnités, frais de santé, prévoyance, formation, AT/MP, forfaits et exonérations ne sont pas calculés automatiquement : l'accord retenu ne fournit pas de règle générique supplémentaire nécessaire aux endpoints standards de paie.
 
 ## Sources officielles
 
@@ -26,3 +26,6 @@ Le modèle couvre la grille salariale publiée. Les primes, indemnités, frais d
 
 `2026.1`, applicable au **1er juin 2026**, reprend les rémunérations minimales de l'avenant du 10 juillet 2026 relatif aux salaires minima mensuels ([KALITEXT000055051420](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055051420)), base 151,67 heures, sur les mêmes 18 niveaux et échelons que la version 2025.2 : de 1 867,02 € (I.1) à 5 128,67 € (VII.4). L'avenant est étendu par arrêté du 22 septembre 2026 (JORF du 30 septembre 2026, `extension: 2026-09-30`) : avant cette date, la version ne lie que les adhérents d'une organisation signataire. Texte lu par l'API Légifrance le 14 novembre 2026.
 
+## Prime d'ancienneté
+
+Les révisions `2025.3` et `2026.2`, aux dates d'effet de `2025.2` et `2026.1`, ajoutent `prime d'ancienneté`, en €/mois (article 32, [KALIARTI000043146006](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000043146006), étendu) : 3, 6, 9, 12 et 15 % du salaire minimum du niveau et de l'échelon après 3, 6, 9, 12 et 15 ans, pour les ouvriers, employés, techniciens et agents de maîtrise (niveaux I à VI). Elle suit les heures du mois, les heures supplémentaires avec leur majoration. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

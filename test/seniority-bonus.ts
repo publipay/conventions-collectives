@@ -18,6 +18,8 @@ export type Query = {
   seniorityUnit?: string;
   weeklyHours?: number;
   overtime?: number;
+  /** Additional hours of a part time (heures complémentaires) in the month. */
+  additional?: number;
   salary?: number;
   executive?: boolean;
   date?: string;
@@ -51,6 +53,7 @@ export async function load(agreement: string, version: string, value: string) {
           }
         : {}),
       ...(query.overtime ? { "paie . temps de travail . heures supplémentaires": `${query.overtime} heures/mois` } : {}),
+      ...(query.additional ? { "paie . temps de travail . heures complémentaires": `${query.additional} heures/mois` } : {}),
       [`${namespace} . ${query.field}`]: /^\d{3}$/.test(query.level) ? query.level : `'${query.level}'`,
       [`${namespace} . ${query.seniority ?? "ancienneté"}`]: `${query.years} ${query.seniorityUnit ?? "années"}`,
       ...Object.fromEntries(Object.entries(query.others ?? {}).map(([name, input]) => [`${namespace} . ${name}`, input])),

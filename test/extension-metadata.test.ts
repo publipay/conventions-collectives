@@ -91,7 +91,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   // Declared on 23 October 2026: versions effective before the publication of their accord's
   // extension order (the text holding their grid, cited in their sources), which bind the
   // employers outside a signatory organisation from that publication only.
-  "0043-import-export": { "2026.1": "2026-05-10" },
+  "0043-import-export": { "2026.1": "2026-05-10", "2026.2": "2026-05-10" },
   "0044-industries-chimiques": { "2026.6": "2026-02-24", "2026.8": "2026-02-24" },
   "0112-industrie-laitiere": { "2026.2": "2026-05-10" },
   "0176-industrie-pharmaceutique": { "2026.2": "2026-02-24", "2026.3": "2026-02-24" },
@@ -135,14 +135,14 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "1586-industries-charcutieres": { "2026.1": "2026-04-17", "2026.2": "2026-04-17" },
   "1607-jeux-jouets": { "2026.3": "2026-05-29" },
   "1619-cabinets-dentaires": { "2026.2": "2026-07-23", "2026.3": "2026-07-23" },
-  "1621-repartition-pharmaceutique": { "2025.2": "2025-07-05" },
+  "1621-repartition-pharmaceutique": { "2025.2": "2025-07-05", "2025.3": "2025-07-05" },
   // avenant n° 51, arrêté du 20 mai 2026, JORFTEXT000054219138 (JORF du 9 juin 2026)
   "1512-promotion-immobiliere": { "2026.6": "2026-06-09" },
   "1659-rouissage-teillage-lin": { "2025.1": "2025-07-16" },
   "1790-espaces-loisirs": { "2026.4": "2026-07-10", "2026.5": "2026-07-10" },
   "1821-cristal-verre-vitrail": { "2026.3": "2026-06-27" },
   "1875-cabinets-cliniques-veterinaires": { "2026.2": "2026-04-17" },
-  "1880-commerce-ameublement": { "2026.2": "2026-06-27" },
+  "1880-commerce-ameublement": { "2026.2": "2026-06-27", "2026.3": "2026-06-27" },
   "1909-organismes-tourisme": { "2026.5": "2026-04-17", "2026.6": "2026-04-17" },
   "1930-transformation-grains": { "2026.1": "2026-05-10" },
   "1938-industries-transformation-volailles": { "2025.1": "2025-04-26", "2026.1": "2026-04-17" },
@@ -162,7 +162,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "2247-courtage-assurances": { "2026.3": "2025-09-04" },
   "2149-activites-dechet": { "2026.9": "2026-11-24", "2026.10": "2026-11-24" }, // avenants n° 82 and n° 85
   "2264-hospitalisation-privee": { "2023.5": "2023-02-21", "2023.6": "2023-02-21" },
-  "2272-assainissement-maintenance-industrielle": { "2026.2": "2026-05-16", "2026.4": "2026-05-16", "2026.5": "2026-11-21" },
+  "2272-assainissement-maintenance-industrielle": { "2026.2": "2026-05-16", "2026.4": "2026-05-16", "2026.5": "2026-11-21", "2026.6": "2026-05-16", "2026.7": "2026-11-21" },
   "2528-maroquinerie": { "2026.1": "2026-05-08" },
   "2583-societes-autoroutes": { "2025.1": "2026-01-17" },
   "2941-aide-soins-domicile": { "2026.4": "2026-07-23" },
@@ -180,9 +180,9 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "3229-navigation-interieure": { "2026.2": "2026-05-29" },
   "3230-presse-information-specialisee": { "2024.1": "2024-01-24", "2025.1": "2026-01-17" },
   "3233-industrie-fabrication-ciments": { "2026.2": "2026-07-09" },
-  "3236-industrie-services-nautiques": { "2025.2": "2025-07-02" },
+  "3236-industrie-services-nautiques": { "2025.2": "2025-07-02", "2025.3": "2025-07-02" },
   "3238-production-transformation-papiers-cartons": { "2026.2": "2026-05-08" },
-  "3245-operateurs-voyages-guides": { "2025.1": "2025-04-24" },
+  "3245-operateurs-voyages-guides": { "2025.1": "2025-04-24", "2025.2": "2025-04-24" },
   "3248-metallurgie": { "2026.6": "2026-06-05" },
   "3249-carrieres-materiaux": { "2026.4": "2026-09-04" }, // avenant n° 2 du 30 avril 2026 (préfabrication béton)
   "3251-bijouterie-joaillerie-horlogerie": { "2025.1": "2025-09-19" },
@@ -198,7 +198,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "1285-entreprises-artistiques-culturelles": { "2026.2": "2026-09-19" },
   "1794-institutions-retraite-complementaire": { "2025.1": "2025-05-31" },
   // avenant du 15 février 2024: first day of the month after the publication (JORF du 31 mai 2024)
-  "3168-professions-photographie": { "2024.2": "2024-06-01" },
+  "3168-professions-photographie": { "2024.2": "2024-06-01", "2024.3": "2024-06-01" },
   "3210-banque-populaire": { "2024.1": "2024-03-16" },
 };
 

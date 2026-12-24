@@ -1,0 +1,196 @@
+# Convention collective nationale du négoce de l'ameublement du 31 mai 1995 (IDCC 1880).
+# Version 2026.1, grille des salaires minima de l'accord du 19 mars 2026.
+# Applicable au 1er mai 2026 pour les adhérents de la CNEF ; accord étendu par arrêté du 11 juin 2026.
+
+# Révision 2026.2 : ajoute à la version 2026.1, à dates d'effet identiques, la contribution au
+# financement du paritarisme (0,02 % de la masse salariale brute).
+# Révision 2026.3 : ajoute à la version 2026.2, à dates d'effet identiques, la prime d'ancienneté
+# de l'article 32.
+validFrom: 2026-05-01
+extension: 2026-06-27
+sources:
+  - Accord du 19 mars 2026 relatif aux salaires minima pour l'année 2026, signé par la CNEF, la FNECS CFE-CGC, la CFTC CSFV et la FS CFDT ; BO 2026-18. Étendu sous réserve de l'application des dispositions réglementaires portant fixation du SMIC.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054426659
+  - Article 1er de l'accord, grille des salaires minima mensuels sur la base de 151,67 heures, groupes 1 à 9 (23 positions).
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054426659
+  - Article 2 de l'accord, qui annule et remplace la grille de l'accord du 14 mai 2024 ; application au 1er mai 2026 pour les adhérents à la CNEF, et à compter de l'extension pour les entreprises non adhérentes du champ de la convention.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054426659
+  - Arrêté du 11 juin 2026 portant extension de l'accord, publié au JORF du 27 juin 2026 (mention lue sur la page Légifrance de l'accord ; le texte de l'arrêté n'a pas été ouvert). Pour les employeurs non adhérents, la grille s'applique donc à partir du 28 juin 2026.
+  - >-
+    Accord du 21 septembre 2010 relatif au dialogue social (KALITEXT000023556576), étendu par
+    arrêté du 29 décembre 2011 (JORF du 5 janvier 2012), article 1er en vigueur : « Le taux de
+    la contribution est fixé à 0,02 % de la masse salariale brute annuelle (hors charges
+    sociales) sans que son montant ne puisse être inférieur à 50 € », à laquelle s'ajoute une
+    contribution forfaitaire annuelle de 45 € par établissement. Le minimum et le forfait ne
+    sont pas calculés. Texte lu sur Légifrance le 8 novembre 2026 :
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000023556576
+  - >-
+    Article 32 de la convention (KALIARTI000021245175, étendu), sauf pour les cadres : prime
+    d'ancienneté de 3, 4, 5, 6, 9, 12 et 15 % du salaire minimum conventionnel après 3, 4, 5, 6,
+    9, 12 et 15 ans dans l'entreprise, attribuée le premier jour du mois qui suit la date où
+    l'ancienneté est acquise ; elle s'ajoute au salaire réel, « ne s'applique pas sur les heures
+    supérieures, à l'heure actuelle, à 151,67 heures mensuelles » et est au prorata des heures
+    travaillées à temps partiel. Texte lu sur Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000021245175
+---
+paie . convention collective . commerce de l'ameublement:
+  titre: Négoce de l'ameublement (IDCC 1880)
+  valeur: convention collective = 'commerce de l'ameublement'
+
+paie . convention collective . commerce de l'ameublement . niveau:
+  titre: Groupe et niveau de classification
+  description: Groupe et niveau de la grille, par exemple 2.1 ou 9.2. Le groupe 1 n'a qu'un niveau unique, noté 1.
+  applicable si: convention collective = 'commerce de l'ameublement'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . commerce de l'ameublement . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel garanti
+  description: Minimum mensuel pour 151,67 heures, proratisé selon la quotité de travail. Vaut 0 €/mois si la classification est absente de la grille.
+  applicable si: convention collective = 'commerce de l'ameublement'
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . commerce de l'ameublement . grille:
+  titre: Grille mensuelle des minima salariaux
+  description: Grille de l'article 1er de l'accord du 19 mars 2026 (groupes 1 à 9, base 151,67 heures).
+  applicable si: convention collective = 'commerce de l'ameublement'
+  unité: €/mois
+  variations:
+    - si: niveau = '1'
+      alors: 1830 €/mois
+    - si: niveau = '2.1'
+      alors: 1835 €/mois
+    - si: niveau = '2.2'
+      alors: 1839 €/mois
+    - si: niveau = '2.3'
+      alors: 1845 €/mois
+    - si: niveau = '3.1'
+      alors: 1863 €/mois
+    - si: niveau = '3.2'
+      alors: 1885 €/mois
+    - si: niveau = '3.3'
+      alors: 1916 €/mois
+    - si: niveau = '4.1'
+      alors: 1956 €/mois
+    - si: niveau = '4.2'
+      alors: 1986 €/mois
+    - si: niveau = '4.3'
+      alors: 2016 €/mois
+    - si: niveau = '5.1'
+      alors: 2098 €/mois
+    - si: niveau = '5.2'
+      alors: 2139 €/mois
+    - si: niveau = '5.3'
+      alors: 2244 €/mois
+    - si: niveau = '6.1'
+      alors: 2395 €/mois
+    - si: niveau = '6.2'
+      alors: 2468 €/mois
+    - si: niveau = '6.3'
+      alors: 2541 €/mois
+    - si: niveau = '7.1'
+      alors: 2725 €/mois
+    - si: niveau = '7.2'
+      alors: 3129 €/mois
+    - si: niveau = '7.3'
+      alors: 3354 €/mois
+    - si: niveau = '8.1'
+      alors: 3545 €/mois
+    - si: niveau = '8.2'
+      alors: 3862 €/mois
+    - si: niveau = '9.1'
+      alors: 4507 €/mois
+    - si: niveau = '9.2'
+      alors: 4970 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . commerce de l'ameublement . niveau hors grille:
+  titre: Classification absente de la grille
+  description: Le groupe et le niveau n'existent pas dans la grille des minima salariaux.
+  applicable si: convention collective = 'commerce de l'ameublement'
+  valeur: grille = 0 €/mois
+
+paie . convention collective . commerce de l'ameublement . audit paie:
+  titre: Audit de paie
+  applicable si: convention collective = 'commerce de l'ameublement'
+  valeur: non
+
+paie . convention collective . commerce de l'ameublement . financement du paritarisme:
+  titre: Contribution au financement du paritarisme
+  description: |
+    Contribution des entreprises au financement du paritarisme : 0,02 % de la masse salariale
+    brute (article 1er de l'accord du 21 septembre 2010). Le minimum de 50 € et le forfait de 45
+    € par établissement ne sont pas calculés.
+  applicable si: convention collective = 'commerce de l'ameublement'
+  unité: €/mois
+  produit:
+    - assiette
+    - 0.02%
+
+paie . convention collective . commerce de l'ameublement . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+
+paie . convention collective . commerce de l'ameublement . cotisations employeur avec paritarisme:
+  applicable si: convention collective = 'commerce de l'ameublement'
+  remplace: paie . cotisations . total employeur
+  somme:
+    - paie . cotisations . total employeur
+    - financement du paritarisme
+
+paie . convention collective . commerce de l'ameublement . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté en années révolues, pour la prime d'ancienneté (article 32).
+  unité: années
+  applicable si: convention collective = 'commerce de l'ameublement'
+  par défaut: 0 années
+
+paie . convention collective . commerce de l'ameublement . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  applicable si: convention collective = 'commerce de l'ameublement'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 15 années
+      alors: 15%
+    - si: ancienneté >= 12 années
+      alors: 12%
+    - si: ancienneté >= 9 années
+      alors: 9%
+    - si: ancienneté >= 6 années
+      alors: 6%
+    - si: ancienneté >= 5 années
+      alors: 5%
+    - si: ancienneté >= 4 années
+      alors: 4%
+    - si: ancienneté >= 3 années
+      alors: 3%
+    - sinon: 0%
+
+paie . convention collective . commerce de l'ameublement . heures de la prime d'ancienneté:
+  titre: Heures de la prime d'ancienneté
+  description: Les heures du mois, les heures complémentaires comprises, dans la limite de la durée légale.
+  applicable si: convention collective = 'commerce de l'ameublement'
+  unité: heure/mois
+  somme:
+    - contrat . temps de travail
+    - paie . temps de travail . heures complémentaires
+  plafond: paie . paramètres . durée légale du travail . mensuelle
+
+paie . convention collective . commerce de l'ameublement . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Le taux appliqué au salaire minimum du groupe et du niveau, pour les heures du mois dans la
+    limite de la durée légale. Les cadres n'en ont pas.
+  applicable si: convention collective = 'commerce de l'ameublement'
+  unité: €/mois
+  variations:
+    - si: contrat . statut cadre
+      alors: 0 €/mois
+    - sinon:
+        produit:
+          - grille
+          - taux de la prime d'ancienneté
+          - heures de la prime d'ancienneté / paie . paramètres . durée légale du travail . mensuelle

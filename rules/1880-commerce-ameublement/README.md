@@ -46,10 +46,14 @@ et donne un minimum nul.
 
 ## Limites
 
-Seule la grille des minima est modélisée. Les primes, indemnités et autres dispositions
-de la convention ne le sont pas. Les contrôles SMIC (l'extension est prononcée sous
+Seules la grille des minima et la prime d'ancienneté sont modélisées. Les autres primes, les
+indemnités et autres dispositions de la convention ne le sont pas. Les contrôles SMIC (l'extension est prononcée sous
 réserve) et le choix de la version applicable restent à la charge de l'application.
 
 ## Financement du paritarisme
 
 La révision 2026.2, à la date d'effet de la version 2026.1, ajoute `financement du paritarisme` : contribution des entreprises au financement du paritarisme : 0,02 % de la masse salariale brute (article 1er de l'accord du 21 septembre 2010). Le minimum de 50 € et le forfait de 45 € par établissement ne sont pas calculés (KALITEXT000023556576). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Prime d'ancienneté
+
+La révision `2026.3`, à la date d'effet de `2026.2`, ajoute `prime d'ancienneté`, en €/mois (article 32, [KALIARTI000021245175](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000021245175), étendu) : 3, 4, 5, 6, 9, 12 et 15 % du salaire minimum du groupe et du niveau après 3, 4, 5, 6, 9, 12 et 15 ans, sauf pour les cadres (`paie . contrat . statut cadre`, la grille ne disant pas quels groupes sont cadres). Elle est attribuée le premier jour du mois qui suit la date où l'ancienneté est acquise. Elle suit les heures du mois, heures complémentaires comprises, dans la limite de 35 heures par semaine. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

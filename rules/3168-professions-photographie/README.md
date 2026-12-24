@@ -14,7 +14,7 @@ La valeur Publicodes est `photographie` ; les règles sont sous `paie . conventi
 
 ## Limites
 
-- Seuls les minima de salaire sont modélisés : primes, majorations, maintien de salaire, indemnités de rupture, santé et prévoyance ne le sont pas.
+- Seuls les minima de salaire et la prime d'ancienneté sont modélisés : les autres primes, majorations, maintien de salaire, indemnités de rupture, santé et prévoyance ne le sont pas.
 - Le SMIC reste un plancher à appliquer par le moteur de paie lorsque le minimum conventionnel lui est inférieur.
 
 ## Sources
@@ -26,3 +26,7 @@ La valeur Publicodes est `photographie` ; les règles sont sous `paie . conventi
 ## Financement du paritarisme
 
 La révision 2024.2, à la date d'effet de la version 2024.1, ajoute `financement du paritarisme` : contribution des entreprises au financement de l'amélioration de la négociation et de l'information : 0,05 % de la masse salariale brute (accord du 12 juin 2007). Le minimum annuel n'est pas calculé (KALITEXT000018562985). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Prime d'ancienneté
+
+La révision `2024.3`, à la date d'effet de `2024.2`, ajoute `prime d'ancienneté`, en €/mois (article 24, [KALIARTI000027751261](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000027751261), et tableau de l'annexe, [KALIARTI000027751329](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000027751329), étendus) : 2 % du salaire minimum du coefficient à 3 ans, 2,5 % à 4 ans, 3,5 % à 5 ans, 4 % à 6 ans, 4,5 % à 7 ans, 5 % à 8 ans, 5,5 % à 9 ans, 6,5 % à 10 ans, 7 % à 11 ans, 7,5 % à 12 ans, 8 % à 13 ans, 9 % à 14 ans et 10 % à 15 ans, sauf pour les cadres (`paie . contrat . statut cadre`). `base de la prime d'ancienneté` est ce minimum ou le SMIC du mois s'il est plus élevé (« qui ne peut être inférieur au Smic »). Elle est au prorata du temps partiel ; le texte ne dit rien des heures supplémentaires, qui ne l'augmentent pas. Le « point PA » de l'accord du 15 juillet 2008 (KALITEXT000019747323) n'est pas repris : la convention de 2013, postérieure, fixe ce calcul en pourcentage. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

@@ -23,7 +23,7 @@ Le modèle prorate le minimum exposé selon la quotité de travail et arrondit l
 ## Limites explicites
 
 - La catégorie et le niveau doivent être validés à partir de la classification applicable dans l'entreprise.
-- Les montants sont ceux de l'accord salarial modélisé ; les règles légales de comparaison avec le SMIC, les primes, avantages en nature, ancienneté, apprentis, contrats de professionnalisation et situations particulières ne sont pas automatiquement déduites.
+- Les montants sont ceux de l'accord salarial modélisé ; les règles légales de comparaison avec le SMIC, les primes autres que la prime d'ancienneté, avantages en nature, apprentis, contrats de professionnalisation et situations particulières ne sont pas automatiquement déduites.
 - Le modèle ne modélise pas les dispositions de prévoyance, santé ou frais propres à la branche.
 - La contribution conventionnelle de formation professionnelle de 0,30 % de l'assiette des cotisations est ajoutée à la contribution légale de droit commun. Aucun taux conventionnel distinct d'assiette, de prévoyance, de santé, d'AT/MP, de forfait ou d'exonération n'est modélisé faute de disposition de branche identifiée dans les sources consultées.
 
@@ -31,7 +31,7 @@ Le modèle prorate le minimum exposé selon la quotité de travail et arrondit l
 
 - Avenant du 19 mars 2025 relatif aux salaires minima : [KALITEXT000051910235](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051910235), notamment l'article 1er [KALIARTI000051910239](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000051910239) et l'article 3 [KALIARTI000051910251](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000051910251).
 - Arrêté d'extension du 13 juin 2025 : [JORFTEXT000051760692](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051760692).
-- Convention collective et dispositions de classification : [KALITEXT000005678091](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005678091) et [KALITEXT000005678101](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005678101).
+- Convention collective et dispositions de classification : [KALITEXT000005682357](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005682357) et son annexe II [KALITEXT000005682379](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000005682379). Les versions antérieures à `2025.6` et `2026.2` citent par erreur deux textes d'autres conventions (KALITEXT000005678091 et KALITEXT000005678101).
 - Stock officiel KALI de la DILA : [OPENDATA/KALI](https://echanges.dila.gouv.fr/OPENDATA/KALI/).
 - Accord du 18 décembre 2015 relatif à la formation professionnelle, article 28.1.2 : contribution conventionnelle de 0,30 % : [KALIARTI000042181870](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000042181870).
 
@@ -54,3 +54,7 @@ La révision 2025.5, à la date d'effet de la version 2025.4, sort la part conve
 | Cadres | 2 475 € | 2 714 € | 3 199 € | 4 188 € |
 
 Elle garde le financement du paritarisme et la contribution conventionnelle de formation de la révision 2025.5. La garantie annuelle (somme des minima mensuels des douze derniers mois) n'est pas calculée. L'avenant précise qu'il ne constitue pas l'accord de salaires de la nouvelle classification du 25 mars 2026 (« Accord Amélie Cayzac »), non modélisée. Texte lu par l'API Légifrance le 6 décembre 2026.
+
+## Prime d'ancienneté
+
+Les révisions `2025.6` et `2026.2`, aux dates d'effet de `2025.5` et `2026.1`, ajoutent `prime d'ancienneté`, en €/mois : 3 % du salaire minimum de la catégorie et du niveau après 3 ans révolus dans l'entreprise, puis 1 % de plus par année, 15 % au plus, pour les employés (article 18, [KALIARTI000005857286](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005857286), étendu) et les techniciens et agents de maîtrise (article 36, [KALIARTI000005857316](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005857316), étendu). Le chapitre des cadres n'en prévoit pas. Elle est au prorata du temps partiel ; le texte ne dit rien des heures supplémentaires, qui ne l'augmentent pas. L'ancienneté peut comprendre celle que le contrat reprend, à saisir comme ancienneté reprise. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

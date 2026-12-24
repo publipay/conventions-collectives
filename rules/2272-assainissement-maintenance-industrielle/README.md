@@ -20,7 +20,7 @@ La valeur Publicodes est `assainissement et maintenance industrielle` et les rè
 
 ## Audit paie et limites
 
-L'avenant modélisé porte sur les salaires minima. Le modèle ne déduit pas le coefficient du poste et ne calcule pas les primes, majorations, indemnités, frais, prévoyance ou autres obligations conventionnelles ; ces éléments nécessitent des données contractuelles ou des règles distinctes.
+L'avenant modélisé porte sur les salaires minima. Le modèle ne déduit pas le coefficient du poste et ne calcule pas les primes autres que le 13e mois et la prime d'ancienneté, majorations, indemnités, frais, prévoyance ou autres obligations conventionnelles ; ces éléments nécessitent des données contractuelles ou des règles distinctes.
 
 ## Tests
 
@@ -39,3 +39,7 @@ Les versions `2026.4` et `2026.5` reprennent `2026.2` et `2026.3`, aux mêmes da
 - `maintien de salaire`, articles 7.6 et 9.2.1 ([KALIARTI000026430004](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000026430004)) : 90 % du brut pendant 90 jours sur 12 mois, après un an d'ancienneté, à partir du 4e jour (du 1er pour un accident du travail), dans la limite du net.
 
 L'arrêté d'extension du 17 septembre 2021 réserve le principe d'égalité selon le mode de rupture du contrat. La lettre du texte est suivie : la démission et la rupture conventionnelle ne donnent rien. Ne sont pas décrits le versement intégral au décès, la dispense de carence en cas d'hospitalisation de plus de 5 jours et les prestations du régime de prévoyance.
+
+## Prime d'ancienneté
+
+Les révisions `2026.6` et `2026.7`, aux dates d'effet de `2026.4` et `2026.5`, ajoutent `prime d'ancienneté`, en €/mois (article 5.3.2 rédigé par l'accord du 10 juillet 2023, [KALIARTI000048226652](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000048226652), étendu) : 2, 3, 6, 9, 12 et 15 % du salaire minimum du coefficient après 2, 3, 6, 9, 12 et 15 ans, pour les niveaux I à IV, soit les coefficients 170 à 320. Elle est due à partir du premier jour du mois civil qui suit la date anniversaire et au prorata du temps partiel ; le texte ne dit rien des heures supplémentaires, qui ne l'augmentent pas. La rémunération globale garantie lors d'une promotion au niveau V n'est pas décrite. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.
