@@ -65,7 +65,7 @@ La convention collective nationale de l’industrie de la fabrication des ciment
 
 - Seules les grilles de salaires minima de l’avenant n° 18 sont modélisées ; les autres dispositions de la convention ne le sont pas.
 - Les minima des ouvriers et ETAM sont modélisés comme minima mensuels pour un temps complet ; les minima des ingénieurs et cadres restent disponibles dans leur unité annuelle et sont aussi exposés au douzième par la règle mensuelle.
-- Les mécanismes de comparaison annuelle, primes, ancienneté et autres compléments conventionnels ne sont pas modélisés.
+- La prime d'ancienneté est calculée depuis les révisions 2026.5 et 2026.6 (voir plus bas). Les mécanismes de comparaison annuelle, les autres primes et les autres compléments conventionnels ne sont pas modélisés.
 - Les classifications ou coefficients absents des annexes restent inapplicables ; aucune valeur n’est extrapolée.
 
 ## Treizième mois et allocation de fin d'année
@@ -76,3 +76,13 @@ Les révisions 2026.3 (version 2026.1) et 2026.4 (version 2026.2), à dates d'ef
 - Les durées sont comptées dans l'année civile, après une seule carence.
 - Le titre III des ingénieurs et cadres ne prévoit pas de treizième mois.
 - La prime de vacances n'est pas décrite.
+
+## Prime d'ancienneté
+
+Les révisions `2026.5` et `2026.6`, aux dates d'effet de `2026.3` et `2026.4`, ajoutent `prime d'ancienneté`, en €/mois (article II.2.5, [KALIARTI000041685893](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000041685893), étendu), pour les ouvriers et ETDAM : 3, 6, 9, 12, 15 et 18 % du salaire de base réel après 3, 6, 9, 12, 15 et 18 ans. Le titre III, celui des ingénieurs et cadres, n'en prévoit pas.
+
+- **Assiette** : le salaire de base du contrat, « primes et accessoires exclus », sans les heures supplémentaires. La prime de polyvalence de niveau supérieur s'y ajoute selon l'article 3.I.g de l'annexe des classifications ([KALIARTI000041686025](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000041686025)) : l'application ne la connaît pas, elle n'est pas comptée.
+- **Minimum** : l'article II.2.1 compare au minimum mensuel le seul salaire de base, sans la prime. La garantie annuelle de l'article II.2.2 ([KALIARTI000041685890](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000041685890)), elle, la comprend ; elle n'est pas vérifiée.
+- **13e mois** : il porte sur le salaire mensuel de base (article II.2.3), sans la prime.
+
+Entrée : `ancienneté` (années révolues). La durée des contrats antérieurs dans l'entreprise se saisit comme ancienneté reprise. Textes lus sur Légifrance le 24 décembre 2026.

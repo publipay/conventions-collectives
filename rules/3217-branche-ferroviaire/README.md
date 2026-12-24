@@ -26,7 +26,7 @@ Les textes officiels de la convention, l'accord de classifications et rémunéra
 - **Retraite complémentaire et supplémentaire** : aucun taux ou assiette n'est modifié par l'accord salarial.
 - **Formation professionnelle** : aucune contribution additionnelle calculable n'est créée par ce texte.
 - **AT/MP** : aucun taux conventionnel ; la tarification relève du régime réglementaire et de l'activité.
-- **Primes, indemnités, avantages, exonérations et frais** : non calculés sans paramètres contractuels ou de situation sûrs ; ils ne sont pas inclus automatiquement dans le minimum annuel.
+- **Primes, indemnités, avantages, exonérations et frais** : la prime d'ancienneté est calculée depuis les révisions 2025.2 et 2026.2 (voir plus bas) ; les autres ne sont pas calculés sans paramètres contractuels ou de situation sûrs ; ils ne sont pas inclus automatiquement dans le minimum annuel.
 
 Ces omissions sont intentionnelles : aucun taux salarié/employeur, base, plafond, tranche ou forfait n'est inventé ou mis à zéro.
 
@@ -35,3 +35,15 @@ Ces omissions sont intentionnelles : aucun taux salarié/employeur, base, plafon
 - [Convention collective nationale de la branche ferroviaire — Légifrance](https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000033373201)
 - [Accord du 6 décembre 2021 relatif aux classifications et rémunérations — Légifrance](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000045396776)
 - Accord du 18 décembre 2024 relatif aux salaires minimaux, BOCC 2025-07 TRA, et arrêté d'extension publié au Journal officiel du 11 juin 2025.
+
+## Prime d'ancienneté
+
+Les révisions `2025.2` et `2026.2`, aux dates d'effet de `2025.1` et `2026.1`, ajoutent `prime d'ancienneté`, en €/mois (article 13 de l'accord relatif à la classification et aux rémunérations, [KALIARTI000049350583](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000049350583), dans la rédaction de l'avenant du 6 décembre 2023, [KALITEXT000049337540](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000049337540), étendu) :
+
+- classes 1 à 6 : 1,8 % par période de 3 ans, 19,8 % au plus à 33 ans ;
+- classes 7 et 8 : 0,9 % par période de 3 ans, 9,9 % au plus ;
+- classe 9 : aucune.
+
+Le texte donne un montant **annuel**, en pourcentage du salaire de base brut du contrat sur les douze mois, sans dire quand il est payé : la règle en paie un douzième par mois. Les heures supplémentaires et les autres primes ne comptent pas. Les salariés en contrat d'apprentissage ou de professionnalisation n'en ont pas ([KALIARTI000045396844](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000045396844)) ; les contrats aidés, exclus eux aussi, ne sont pas reconnus.
+
+L'ancienneté est celle du barème, `ancienneté` : la plus favorable entre celle de l'entreprise et celle de la branche, comptée depuis le 1er mai 2015. Elle ne compte pas dans la comparaison au minimum (article 10.2, [KALIARTI000045396848](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000045396848)). Textes lus sur Légifrance le 24 décembre 2026.

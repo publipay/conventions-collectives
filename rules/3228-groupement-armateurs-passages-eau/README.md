@@ -29,7 +29,7 @@ L'accord salarial, la convention collective et les textes dédiés accessibles s
 - **Retraite** : aucune cotisation de retraite complémentaire ou supplémentaire n'est fixée ou modifiée par ce texte ; les taux de régime ne sont pas remplacés.
 - **Formation professionnelle** : aucune contribution conventionnelle additionnelle chiffrée n'est créée par l'accord ; les contributions dépendent notamment de l'effectif et du dispositif.
 - **AT/MP** : aucun taux conventionnel n'est fixé ; la tarification relève du régime réglementaire et de l'activité.
-- **Primes, accessoires, avantages et frais** : le barème concerne le salaire minimum hors accessoires. Primes de service, indemnités de repas/déplacement, avantages en nature, congés et remboursements de frais ne sont pas calculés sans paramètres contractuels et de navigation sûrs.
+- **Primes, accessoires, avantages et frais** : la prime d'ancienneté est calculée depuis les révisions 2025.2 et 2026.2 (voir plus bas). Le barème concerne le salaire minimum hors accessoires. Primes de service, indemnités de repas/déplacement, avantages en nature, congés et remboursements de frais ne sont pas calculés sans paramètres contractuels et de navigation sûrs.
 - **Base et plafond de comparaison** : la base modélisée est le minimum mensuel brut de l'annexe 1 ; seule la quotité de travail la prorate. Aucune base de cotisation ni conversion annuelle implicite n'est ajoutée.
 
 Ces omissions sont intentionnelles : aucun taux salarié/employeur, base, plafond, tranche, forfait ou montant de régime ne peut être calculé sûrement à partir de l'accord salarial seul.
@@ -38,3 +38,12 @@ Ces omissions sont intentionnelles : aucun taux salarié/employeur, base, plafon
 
 - [Accord du 14 mars 2022 relatif aux salaires minima — Légifrance](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000046565704)
 - Arrêté du 26 juillet 2022 portant extension, cité dans le texte officiel.
+
+## Prime d'ancienneté
+
+Les révisions `2025.2` et `2026.2`, aux dates d'effet de `2025.1` et `2026.1`, ajoutent `prime d'ancienneté`, en €/mois (article 26, [KALIARTI000037975948](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000037975948)) : 0,3 % du salaire brut de base de l'armement par année d'ancienneté, 37,5 années au plus, soit 11,25 %. Les heures supplémentaires et les autres primes ne comptent pas.
+
+- **Ancienneté** : celle acquise dans tout armement relevant des conventions du GASPE. `ancienneté` la reçoit en entier, en années révolues : celle d'un autre armement se saisit comme ancienneté reprise.
+- Un armement qui a un dispositif équivalent garde le sien : l'application saisit le montant du salarié.
+
+Textes lus sur Légifrance le 24 décembre 2026.

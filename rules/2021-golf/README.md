@@ -30,7 +30,7 @@ Préfixe : `paie . convention collective . golf` ; choix de convention : `'golf'
 - `deux ans d'ancienneté` : booléen, par défaut `non`. Il doit être fourni par le consommateur à partir des dates et règles d'ancienneté applicables.
 - `contrat . temps de travail . quotité` : entrée standard de `modele-social` utilisée pour la proratisation.
 
-Ne sont pas modélisés : classifications détaillées au sein des groupes, primes, majorations, congés, maintien de salaire, indemnités, temps de travail, régularisations annuelles et autres dispositions de la convention. Le minimum légal ou contractuel plus favorable reste à comparer par l'application consommatrice.
+Ne sont pas modélisés : classifications détaillées au sein des groupes, primes autres que la prime d'ancienneté (révision 2026.5, voir plus bas), majorations, congés, maintien de salaire, indemnités, temps de travail, régularisations annuelles et autres dispositions de la convention. Le minimum légal ou contractuel plus favorable reste à comparer par l'application consommatrice.
 
 ## Sources officielles
 
@@ -49,3 +49,9 @@ La révision 2026.3, à la date d'effet de la version 2026.2, ajoute `financemen
 ## Contribution conventionnelle de formation
 
 La révision 2026.4, à la date d'effet de la version 2026.3, ajoute `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,25 % des rémunérations brutes, pour toutes les structures (article 9.2.4 de la convention, avenant n° 89 du 19 septembre 2023), versée à l'Afdas. Le montant mensuel est une provision : 0,25 % du brut du mois (KALITEXT000048638502). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+
+## Prime d'ancienneté
+
+La révision `2026.5`, à la date d'effet de `2026.4`, ajoute `prime d'ancienneté`, en €/mois (article 10.2.4, [KALIARTI000054108488](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054108488), étendu), pour tous les groupes : 2 % du salaire de base tous les deux ans, 10 % au plus à 10 ans. Les heures supplémentaires et les autres primes ne comptent pas.
+
+Entrée : `ancienneté` (années révolues). Elle est distincte de `deux ans d'ancienneté`, l'ancienneté dans le groupe que lit le minimum annuel. Textes lus sur Légifrance le 24 décembre 2026.

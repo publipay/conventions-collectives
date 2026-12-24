@@ -23,10 +23,19 @@ Les positions 4 et 5 (1 782,14 € et 1 815,79 €) sont inférieures au SMIC me
 - Le texte de l’avenant n’a pas pu être lu (PDF inexploitable) : les 13 montants viennent de deux pages de synthèse concordantes (convention.fr et payfit.com), les références de l’arrêté de Légifrance. À recouper avec l’avenant.
 - Aucun avenant de salaires postérieur à celui du 14 décembre 2023 n’a été trouvé, sans que son absence soit établie : la grille date de 2024.
 - L’arrêté d’extension produit ses effets à compter de sa publication (1er juin 2024) : pour les employeurs non adhérents aux organisations signataires, la grille n’est opposable qu’à partir de cette date, ce qui n’est pas modélisé.
-- La prime d’ancienneté (de 4 % à 20 % selon l’ancienneté, d’après les pages consultées), les jours de congés supplémentaires et les autres éléments de la convention ne sont pas modélisés.
+- La prime d’ancienneté est calculée depuis la révision 2024.4 (voir plus bas). Les jours de congés supplémentaires et les autres éléments de la convention ne sont pas modélisés.
 - Les garanties, dispenses et organismes du régime de prévoyance restent contractuels et ne sont pas modélisés.
 - Les grilles antérieures au 1er janvier 2024 ne sont pas modélisées : la première version couvre les périodes à partir de cette date.
 
 ## Financement du paritarisme
 
 La révision 2024.3, à la date d'effet de la version 2024.2, ajoute `financement du paritarisme` : la cotisation annuelle des employeurs au fonds pour le paritarisme : 0,02 % de la masse salariale brute (avenant n° 56 du 24 août 2011, KALITEXT000024983918, étendu par arrêté du 2 avril 2012). Lu sur Légifrance le 8 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`. Le montant mensuel est une provision sur le brut du mois ; la régularisation annuelle et les éventuels minimums par entreprise ne sont pas calculés.
+
+## Prime d'ancienneté
+
+La révision `2024.4`, à la date d'effet de `2024.3`, ajoute `prime d'ancienneté`, en €/mois (article 14, [KALIARTI000005856074](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005856074), étendu), pour tout le personnel : 4, 7, 10, 13, 16, 18 et 20 % après 3, 6, 9, 12, 15, 18 et 20 ans.
+
+- **Assiette** : l'article 14 ne la donne pas. Le salaire de base du contrat est retenu, et non le minimum de la position. Les heures supplémentaires et les autres primes ne comptent pas.
+- **Reprise** : la moitié de l'ancienneté acquise dans le cabinet précédent est reprise ; elle se saisit comme ancienneté reprise. Elle compte aussi pour l'indemnité de licenciement (Cass. soc., 1er juillet 2026, n° 25-15.732, [JURITEXT000054392403](https://www.legifrance.gouv.fr/juri/id/JURITEXT000054392403)).
+
+Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

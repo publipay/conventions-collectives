@@ -54,16 +54,16 @@ describe("IDCC 3233 — 2026.2 minimum salaries", () => {
     assert.ok(version.sources.some((source) => source.includes("TRST2616906A")));
   });
 
-  it("is selected from January to 8 July 2026, then 2026.1 (same grid) takes over, both with the 13th month since", () => {
+  it("is selected from January to 8 July 2026, then 2026.1 (same grid) takes over, both with the 13th month and the seniority bonus since", () => {
     const list = COMPILED_VERSIONS[agreement]!;
     const inForce = (date: string) => {
       const eligible = list.filter((entry) => entry.validFrom <= date);
       const latest = eligible.map((entry) => entry.validFrom).sort().at(-1);
       return eligible.filter((entry) => entry.validFrom === latest).map((entry) => entry.version).sort().at(-1);
     };
-    assert.equal(inForce("2026-01-01"), "2026.4");
-    assert.equal(inForce("2026-07-08"), "2026.4");
-    assert.equal(inForce("2026-07-09"), "2026.3");
+    assert.equal(inForce("2026-01-01"), "2026.6");
+    assert.equal(inForce("2026-07-08"), "2026.6");
+    assert.equal(inForce("2026-07-09"), "2026.5");
     assert.equal(inForce("2025-12-31"), undefined);
   });
 

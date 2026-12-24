@@ -35,3 +35,9 @@ La révision 2026.6 (version 2026.5), à dates d'effet identiques, ajoute la gra
 
 - Elle est au prorata du temps de présence effective, au sens de l'article 16.1 : la maladie y compte trois mois après un an de présence, l'accident du travail un an.
 - Le texte ne prévoit rien au départ : elle n'est due qu'au salarié présent au versement, décrit en décembre.
+
+## Prime d'ancienneté
+
+La révision `2026.7`, à la date d'effet de `2026.6`, ajoute `prime d'ancienneté`, en €/mois (article 20, [KALIARTI000005821771](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005821771), étendu), pour tout le personnel : 3 % du salaire de base après 3 ans, 1 % de plus par an, 20 % au plus à 20 ans, à partir de la première paie du mois civil suivant. Les heures supplémentaires et les autres primes ne comptent pas.
+
+Entrée : `ancienneté` (années révolues). La gratification de l'article 21 porte sur la rémunération de base : elle ne la comprend pas. Textes lus sur Légifrance le 24 décembre 2026.

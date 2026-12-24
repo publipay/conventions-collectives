@@ -22,6 +22,8 @@ export type Query = {
   additional?: number;
   salary?: number;
   executive?: boolean;
+  /** The kind of contract, permanent by default. */
+  contract?: "apprentissage" | "professionnalisation";
   date?: string;
   /** Other rules of the agreement. */
   others?: Record<string, string>;
@@ -45,6 +47,7 @@ export async function load(agreement: string, version: string, value: string) {
       "paie . convention collective": `'${value}'`,
       "paie . date": query.date ?? "01/12/2026",
       "paie . contrat . statut cadre": query.executive ? "oui" : "non",
+      ...(query.contract ? { "paie . contrat": `'${query.contract}'` } : {}),
       "paie . contrat . salaire de base": `${query.salary ?? 3000} €/mois`,
       ...(query.weeklyHours
         ? {

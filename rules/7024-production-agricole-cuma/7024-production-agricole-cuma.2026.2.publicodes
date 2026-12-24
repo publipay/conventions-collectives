@@ -1,0 +1,197 @@
+# Convention collective nationale de la production agricole et cuma (IDCC 7024)
+# Version 2026.1 : avenant n° 10 du 20 janvier 2026, étendu par arrêté du 1er avril 2026, applicable au 1er mai 2026.
+# Mêmes règles que 2025.3 ; seuls les taux horaires des paliers changent.
+# Révision 2026.2 : ajoute à la version 2026.1, à dates d'effet identiques, la prime d'ancienneté
+# de l'accord territorial de Bretagne.
+validFrom: 2026-05-01
+sources:
+  - >-
+    Avenant n° 10 du 20 janvier 2026 relatif aux salaires, annexe 1 : paliers 1 à 12, taux
+    horaires de 12,02 € à 24,16 € ; il entre en vigueur le premier jour du mois civil suivant la
+    parution de l'arrêté d'extension, soit le 1er mai 2026. Texte officiel Légifrance
+    KALITEXT000054162294 (BO 2026-8).
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054162294
+  - >-
+    Arrêté du 1er avril 2026 portant extension de l'avenant n° 10 à la convention collective
+    nationale de la production agricole et des CUMA, publié au Journal officiel n° 0081 du
+    4 avril 2026 (texte n° 90), sans réserve :
+    https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053762935
+  - >-
+    Conteneur officiel de la convention collective nationale de la production
+    agricole et CUMA, IDCC 7024, sur Légifrance ; les textes dédiés aux
+    cotisations, santé, prévoyance, retraite, formation, AT/MP, primes,
+    avantages et frais ont été recherchés pour l'audit de paie.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000043036630
+  - >-
+    Article 4.5 de la convention collective nationale de la production agricole et CUMA du
+    15 septembre 2020, tableau des paliers : palier 1 pour les coefficients 9 à 11, palier 2 de
+    12 à 16, palier 3 de 17 à 24, palier 4 de 25 à 35, palier 5 de 36 à 51, palier 6 de 52 à 73,
+    palier 7 de 74 à 104, palier 8 de 105 à 143, palier 9 de 144 à 196, palier 10 de 197 à 270,
+    palier 11 de 271 à 399, palier 12 à partir de 400 sans borne supérieure, Légifrance :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000042949918
+  - >-
+    Accord territorial du 30 août 2023, Bretagne (KALITEXT000049337609, étendu par arrêté du 10
+    avril 2024, JORF du 20 avril 2024, en vigueur le 1er juillet 2024), article 7 : prime
+    d'ancienneté de 1 % après 2 ans, 2 % après 3 ans, puis 0,5 % de plus par an jusqu'à 8 % à 15
+    ans, sur la rémunération brute de base, hors heures supplémentaires et autres majorations ou
+    primes, à partir du premier jour du mois suivant. Texte lu sur Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000049337629
+---
+paie . convention collective . production agricole et cuma:
+  titre: Production agricole et CUMA (IDCC 7024)
+  valeur: convention collective = 'production agricole et cuma'
+
+paie . convention collective . production agricole et cuma . coefficient:
+  titre: Coefficient de l'emploi
+  description: Coefficient de l'emploi servant à déterminer le palier salarial national.
+  applicable si: convention collective = 'production agricole et cuma'
+  par défaut: 0
+
+paie . convention collective . production agricole et cuma . taux horaire minimum:
+  titre: Taux horaire minimum conventionnel
+  description: Minimum horaire brut de l'annexe 1 pour un emploi à temps plein ; le salaire réel doit respecter au moins ce minimum pour les heures rémunérées.
+  applicable si: convention collective = 'production agricole et cuma'
+  unité: €/heure
+  arrondi: 2 décimales
+  variations:
+    - si: coefficient >= 400
+      alors: 24.16 €/heure
+    - si: coefficient >= 271
+      alors: 21.15 €/heure
+    - si: coefficient >= 197
+      alors: 18.58 €/heure
+    - si: coefficient >= 144
+      alors: 16.78 €/heure
+    - si: coefficient >= 105
+      alors: 15.50 €/heure
+    - si: coefficient >= 74
+      alors: 14.50 €/heure
+    - si: coefficient >= 52
+      alors: 13.70 €/heure
+    - si: coefficient >= 36
+      alors: 13.08 €/heure
+    - si: coefficient >= 25
+      alors: 12.55 €/heure
+    - si: coefficient >= 17
+      alors: 12.28 €/heure
+    - si: coefficient >= 12
+      alors: 12.11 €/heure
+    - si: coefficient >= 9
+      alors: 12.02 €/heure
+    - sinon: 0 €/heure
+
+paie . convention collective . production agricole et cuma . salaire minimum conventionnel:
+  titre: Salaire minimum conventionnel
+  description: Minimum mensuel calculé à partir du taux horaire conventionnel et des heures contractuelles.
+  applicable si: convention collective = 'production agricole et cuma'
+  unité: €/mois
+  produit:
+    - taux horaire minimum
+    - contrat . temps de travail
+
+paie . convention collective . production agricole et cuma . coefficient hors grille:
+  titre: Coefficient absent de la grille modélisée
+  description: >-
+    Les paliers de l'article 4.5 commencent au coefficient 9 (palier 1) et le palier 12
+    couvre 400 points et plus : seul un coefficient inférieur à 9 est hors grille.
+  applicable si: convention collective = 'production agricole et cuma'
+  valeur: coefficient < 9
+
+paie . convention collective . production agricole et cuma . audit paie:
+  titre: Éléments conventionnels modélisés et non automatisés
+  description: >-
+    L'avenant n° 10 modifie les minima horaires ; le présent modèle ne calcule
+    que la grille nationale par coefficient. Les changements de cotisations
+    salarié et employeur, assiettes, taux, plafonds, tranches et forfaits, la
+    complémentaire santé, la prévoyance, la retraite complémentaire, la
+    formation professionnelle, l'AT/MP, les primes, indemnités, frais et
+    avantages en nature ont été recherchés dans la convention, les accords
+    dédiés et leurs arrêtés d'extension. Aucun taux ou assiette conventionnel
+    générique supplémentaire n'est calculable avec les seules entrées du
+    modèle : ces rubriques restent externes et ne sont ni remplacées par zéro
+    ni redéfinies.
+  applicable si: convention collective = 'production agricole et cuma'
+  valeur: oui
+
+paie . convention collective . production agricole et cuma . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: |
+    Ancienneté en années révolues au premier jour du mois, pour la prime d'ancienneté (article 7
+    de l'accord territorial de Bretagne).
+  unité: années
+  applicable si: convention collective = 'production agricole et cuma'
+  par défaut: 0 années
+
+paie . convention collective . production agricole et cuma . département:
+  titre: Département de l'établissement
+  description: |
+    Les deux premiers chiffres du code postal de l'établissement, ou les trois premiers outre-mer.
+    Il désigne l'accord territorial applicable. Renseigné par l'application de paie.
+  applicable si: convention collective = 'production agricole et cuma'
+  type: texte
+  par défaut: "'non renseigné'"
+
+paie . convention collective . production agricole et cuma . territoire de la prime d'ancienneté:
+  titre: Établissement dans le champ de l'accord de Bretagne
+  description: |
+    Oui dans les Côtes-d'Armor, le Finistère, l'Ille-et-Vilaine et le Morbihan. Les autres
+    territoires ont leurs propres textes, qui ne sont pas décrits.
+  applicable si: convention collective = 'production agricole et cuma'
+  une de ces conditions:
+    - département = '22'
+    - département = '29'
+    - département = '35'
+    - département = '56'
+
+paie . convention collective . production agricole et cuma . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  description: |
+    1 % après 2 ans, 2 % après 3 ans, puis 0,5 % de plus par an, 8 % au plus.
+  applicable si: convention collective = 'production agricole et cuma'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 15 années
+      alors: 8%
+    - si: ancienneté >= 14 années
+      alors: 7.5%
+    - si: ancienneté >= 13 années
+      alors: 7%
+    - si: ancienneté >= 12 années
+      alors: 6.5%
+    - si: ancienneté >= 11 années
+      alors: 6%
+    - si: ancienneté >= 10 années
+      alors: 5.5%
+    - si: ancienneté >= 9 années
+      alors: 5%
+    - si: ancienneté >= 8 années
+      alors: 4.5%
+    - si: ancienneté >= 7 années
+      alors: 4%
+    - si: ancienneté >= 6 années
+      alors: 3.5%
+    - si: ancienneté >= 5 années
+      alors: 3%
+    - si: ancienneté >= 4 années
+      alors: 2.5%
+    - si: ancienneté >= 3 années
+      alors: 2%
+    - si: ancienneté >= 2 années
+      alors: 1%
+    - sinon: 0%
+
+paie . convention collective . production agricole et cuma . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    En Bretagne, le taux, appliqué au salaire de base du contrat, sans les heures supplémentaires,
+    les majorations ni les autres primes. Ailleurs, la règle n'en calcule pas : les autres accords
+    territoriaux ne sont pas décrits.
+  applicable si: convention collective = 'production agricole et cuma'
+  unité: €/mois
+  variations:
+    - si: territoire de la prime d'ancienneté = non
+      alors: 0 €/mois
+    - sinon:
+        produit:
+          - contrat . salaire de base
+          - taux de la prime d'ancienneté

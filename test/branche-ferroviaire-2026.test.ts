@@ -43,7 +43,7 @@ function minimum(classe: number, seniority: number, quota = "100%") {
 describe("IDCC 3217 branche ferroviaire — 2026.1", () => {
   it("is effective on 1 January 2026 and ordered after 2025.1", () => {
     assert.equal(version.validFrom, "2026-01-01");
-    assert.deepEqual(versions.map((v) => v.version).slice(0, 2), ["2025.1", "2026.1"]);
+    assert.deepEqual(versions.map((v) => v.version), ["2025.1", "2025.2", "2026.1", "2026.2"]);
     assert.ok(version.sources.some((s) => s.includes("KALITEXT000053973515")));
   });
   for (const [classe, amounts] of Object.entries(GRID)) {

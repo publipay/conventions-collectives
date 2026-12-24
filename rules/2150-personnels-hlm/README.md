@@ -23,7 +23,7 @@ Les textes dédiés de la branche ont été recherchés en plus de l'avenant sal
 - **Prévoyance** : les régimes et leurs cotisations sont organisés par des textes autonomes ; aucun changement de taux ou d'assiette directement introduit par l'avenant n° 15 n'est calculé.
 - **Formation professionnelle** : les contributions légales et conventionnelles dépendent notamment de l'effectif et des dispositifs ; aucun taux additionnel calculable n'est fixé par l'avenant n° 15.
 - **AT/MP** : aucun taux conventionnel n'est fixé par l'avenant salarial ; la tarification dépend de l'activité et du régime réglementaire. Non calculé.
-- **Primes et avantages** : la prime de vacances est modélisée séparément à 900 € bruts annuels ; le treizième mois, les avantages en nature, les primes fixes et la prime d'ancienneté ne sont pas calculés faute d'entrées et de conditions d'attribution suffisamment sûres. Le texte précise que certains éléments entrent dans la comparaison annuelle, sans justifier leur calcul automatique.
+- **Primes et avantages** : la prime de vacances est modélisée séparément à 900 € bruts annuels ; le treizième mois, les avantages en nature et les primes fixes ne sont pas calculés faute d'entrées et de conditions d'attribution suffisamment sûres ; la prime d'ancienneté l'est depuis la révision 2026.3 (voir plus bas). Le texte précise que certains éléments entrent dans la comparaison annuelle, sans justifier leur calcul automatique.
 - **Bases de comparaison** : le minimum reste en `€/an`, pour un temps plein, et est proratisé uniquement par la quotité de travail ; aucune mensualisation ou base de cotisation implicite n'est ajoutée.
 
 ## Sources officielles
@@ -34,7 +34,7 @@ Les textes dédiés de la branche ont été recherchés en plus de l'avenant sal
 
 ## Limites de la version 2026.1
 
-Les dispositions autonomes de santé, prévoyance, formation, AT/MP, treizième mois, avantages en nature et prime d'ancienneté nécessitent leurs propres entrées, dates d'effet et périmètres. Elles sont auditées et explicitement omises plutôt que calculées avec des taux ou bases par défaut.
+Les dispositions autonomes de santé, prévoyance, formation, AT/MP, treizième mois et avantages en nature nécessitent leurs propres entrées, dates d'effet et périmètres. Elles sont auditées et explicitement omises plutôt que calculées avec des taux ou bases par défaut.
 
 ## Gratification de fin d'année, maintien de salaire et minimum mensuel (2026.2)
 
@@ -45,3 +45,13 @@ La version `2026.2`, à dates d'effet identiques à la `2026.1`, ajoute des règ
 - `salaire minimum mensuel conventionnel` : le barème annuel s'entend gratification et prime de vacances comprises ([KALIARTI000018892384](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000018892384)). Le minimum d'un mois est donc (minimum annuel − prime de vacances) / 13, soit 1 823,04 € au coefficient G1.
 
 Deux lectures du texte : le complément de maladie est dû « dès que » les prestations de la sécurité sociale sont versées, soit après 3 jours de carence ; un mois vaut 30 jours. Ne sont pas décrits le versement par douzièmes, la substitution de l'article 28.3 et la prime de vacances comme ligne de paie.
+
+## Prime d'ancienneté
+
+La révision `2026.3`, à la date d'effet de `2026.2`, ajoute `prime d'ancienneté`, en €/mois (article 27, [KALIARTI000035831598](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000035831598), étendu), pour tout le personnel sauf les coefficients G7 à G9 : 0,6 % par année, par périodes de trois ans révolus, soit 1,8, 3,6, 5,4, 7,2, 9 et 10,8 % après 3, 6, 9, 12, 15 et 18 ans.
+
+- **Ancienneté au même coefficient** : le texte compte les années « au même coefficient ». `ancienneté` n'est donc pas l'ancienneté dans l'entreprise : elle repart de zéro à chaque changement de coefficient, et l'application a besoin de la date d'arrivée au coefficient.
+- **Assiette** : le salaire brut mensuel de base, sans prime ni gratification, avantage en nature ni heure supplémentaire.
+- Un accord d'entreprise peut y déroger : l'application saisit alors le montant du salarié.
+
+Elle ne compte pas dans la comparaison au minimum (annexe I, article 2, [KALIARTI000018892384](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000018892384)). La gratification de l'article 28.1 la comprend : elle augmente donc avec elle. Textes lus sur Légifrance le 24 décembre 2026.

@@ -18,7 +18,7 @@ La valeur Publicodes est `coopération maritime` et les règles sont sous `paie 
 
 ## Périmètre paie audité
 
-L'accord salarial fixe une garantie annuelle et précise les éléments de rémunération pris en compte pour la comparaison. Le modèle expose uniquement cette garantie, car les éléments effectivement versés, les absences, les primes, le treizième mois, la rémunération variable, le temps de travail décompté et les autres modalités de comparaison nécessitent des données de paie qui ne sont pas des entrées génériques du modèle. Les cotisations de santé, prévoyance, formation, AT/MP, les primes d'ancienneté et les indemnités ne sont pas remplacées sans taux ou assiette calculables et explicitement prévus par cet accord salarial.
+L'accord salarial fixe une garantie annuelle et précise les éléments de rémunération pris en compte pour la comparaison. Le modèle expose uniquement cette garantie, car les éléments effectivement versés, les absences, les primes, le treizième mois, la rémunération variable, le temps de travail décompté et les autres modalités de comparaison nécessitent des données de paie qui ne sont pas des entrées génériques du modèle. La prime d'ancienneté est calculée depuis la révision 2026.3 (voir plus bas). Les cotisations de santé, prévoyance, formation, AT/MP et les indemnités ne sont pas remplacées sans taux ou assiette calculables et explicitement prévus par cet accord salarial.
 
 ## Sources officielles
 
@@ -29,3 +29,11 @@ L'accord salarial fixe une garantie annuelle et précise les éléments de rému
 ## Limites
 
 La version couvre la grille étendue à compter du 1er juillet 2026 ; les entreprises adhérentes aux organisations signataires y étaient tenues dès le 1er avril 2026, ce qui n'est pas modélisé. Au 18 octobre 2026, Légifrance ne publie aucun texte de salaires postérieur à l'accord du 31 mars 2026 (une version précédente de ce README citait à tort un avenant du 8 juillet 2026).
+
+## Prime d'ancienneté
+
+La révision `2026.3`, à la date d'effet de `2026.2`, ajoute `prime d'ancienneté`, en €/mois (article 40, [KALIARTI000026277449](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000026277449)), pour tous les niveaux : 3 % du salaire de base après 3 ans, 1 % de plus par an, 15 % au plus à 15 ans, à partir du premier jour du mois qui suit l'anniversaire. Les heures supplémentaires et les autres primes ne comptent pas.
+
+Dans une structure qui n'avait pas de prime avant la convention, l'ancienneté peut partir de l'entrée en vigueur du texte : l'application saisit alors le montant du salarié.
+
+Entrée : `ancienneté` (années révolues). Elle ne compte pas dans la comparaison au minimum (article 37, [KALIARTI000026277446](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000026277446)). Textes lus sur Légifrance le 24 décembre 2026.

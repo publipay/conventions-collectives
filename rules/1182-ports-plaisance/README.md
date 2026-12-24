@@ -24,7 +24,7 @@ Les textes salariaux, de classification, de santé-prévoyance et de prime de tr
 - **Prévoyance** : répartition 60/40 pour les non-cadres ; la participation cadre et l'obligation légale de 1,5 % TA restent distinguées, sans taux total inventé.
 - **Formation professionnelle** : aucun taux conventionnel additionnel calculable n'a été identifié dans les textes inspectés ; contribution légale laissée au modèle social.
 - **AT/MP** : aucun taux conventionnel ; détermination réglementaire selon l'activité, non calculée.
-- **Primes et avantages** : l'accord distinct du 22 mai 2025 relatif à la prime de transport est applicable au plus tard en janvier 2026, avec mise en œuvre anticipée possible au 1er juillet 2025 ; son montant et ses conditions nécessitent des entrées de déplacement qui ne sont pas ajoutées au minimum salarial. Les autres primes, indemnités, avantages en nature et maintien maladie ne sont pas injectés automatiquement.
+- **Primes et avantages** : l'accord distinct du 22 mai 2025 relatif à la prime de transport est applicable au plus tard en janvier 2026, avec mise en œuvre anticipée possible au 1er juillet 2025 ; son montant et ses conditions nécessitent des entrées de déplacement qui ne sont pas ajoutées au minimum salarial. La prime d'ancienneté est calculée depuis les révisions 2025.3, 2026.3 et 2026.4 (voir plus bas). Les autres primes, indemnités, avantages en nature et maintien maladie ne sont pas injectés automatiquement.
 - **Base de comparaison** : le minimum modélisé est mensuel brut, coefficient × valeur du point, puis proratisé ; aucune assiette générique de comparaison n'est inventée.
 
 ## Sources officielles
@@ -42,3 +42,11 @@ Les taux légaux, le taux total des contrats santé/prévoyance, les AT/MP, la f
 - `2026.2`, applicable au **1er septembre 2026** : valeur du point de **12,14 €** (accord du 15 septembre 2026, [KALITEXT000055165915](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055165915)).
 
 Les deux accords sont étendus par arrêtés du 13 novembre 2026 (JORF du 18 novembre 2026) : les deux versions lient les employeurs hors organisation signataire à partir du **18 novembre 2026** (`extension`). L'accord du 15 septembre 2026 relatif à l'intégration de la prime de 5 points d'indice supplémentaires ([KALITEXT000055165906](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055165906)) intègre ces points au coefficient de base au plus tard le 30 novembre 2026 : le coefficient est une saisie, qui les comprend une fois intégrés. Textes lus par l'API Légifrance le 6 décembre 2026.
+
+## Prime d'ancienneté
+
+Les révisions `2025.3`, `2026.3` et `2026.4`, aux dates d'effet de `2025.2`, `2026.1` et `2026.2`, ajoutent `prime d'ancienneté`, en €/mois (article 40, dans la rédaction de l'avenant du 11 mars 2015, [KALITEXT000030778527](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000030778527), étendu) : 1,5 % après 2 ans, 1,5 % de plus tous les 2 ans, 21 % au plus à 28 ans, à partir du mois civil qui suit.
+
+- **Assiette** : « le salaire du coefficient », sans compléments ni points supplémentaires, donc notre `salaire minimum conventionnel` (coefficient × valeur du point, au prorata du temps partiel), et non le salaire réel. Elle change avec la valeur du point.
+
+Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.
