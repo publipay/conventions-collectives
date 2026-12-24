@@ -1,0 +1,625 @@
+# Convention collective nationale de l'industrie laitière du 20 mai 1955
+# (IDCC 0112, brochure 3124).
+#
+# Version 2026.2, merged with modele-social.
+# A released version is immutable (see versions.lock.json): every amendment or correction
+# must use a new version.
+
+# Révision 2026.3 : ajoute à la version 2026.2, à dates d'effet identiques, le 13e mois
+# (Article 6.7 de la convention), décrit par les règles `treizième mois`.
+# Révision 2026.4 : ajoute à la version 2026.3, à dates d'effet identiques, la prime d'ancienneté
+# des articles 6.6 de la convention et 8 de son annexe II.
+validFrom: 2026-02-01
+extension: 2026-05-10
+sources:
+  - Avenant n° 57 du 22 janvier 2026 à l'annexe I de la convention collective nationale de
+    l'industrie laitière, article 1er (salaires minima mensuels par niveau et échelon à
+    compter du 1er février 2026), étendu par arrêté du 4 mai 2026 (JORF du 10 mai 2026,
+    BOCC 2026-12). Texte consolidé consulté sur Légifrance, KALITEXT000054261949.
+  - Avenant n° 45 du 22 janvier 2026 à l'annexe I bis, relatif aux rémunérations annuelles
+    minimales (RAM) à compter du 1er janvier 2026, étendu par arrêté du 4 mai 2026 (JORF du
+    10 mai 2026, BOCC 2026-12). Légifrance, KALIARTI000054261945.
+  - Avenant n° 30 du 22 janvier 2026 à l'annexe I ter, relatif aux RAM de l'encadrement
+    bénéficiant d'un forfait annuel à compter du 1er janvier 2026, étendu par arrêté du 4 mai
+    2026 (JORF du 10 mai 2026, BOCC 2026-12). Légifrance, KALITEXT000054261933.
+  - Avenant n° 39 du 16 avril 2025 relatif au régime de prévoyance, applicable au 1er juillet
+    2025, étendu par arrêté du 18 mars 2026 (JORF du 3 avril 2026). Légifrance,
+    KALIARTI000053504081. Les taux et catégories dépendent du régime contractuel et des
+    entrées de paie ; aucun taux automatique n'est ajouté ici.
+  - Accord du 19 septembre 2025 relatif à la formation professionnelle et l'apprentissage,
+    applicable au 1er janvier 2026 pour trois ans, étendu par arrêté du 16 avril 2026 (JORF du
+    23 avril 2026). Aucun taux générique de cotisation calculable n'est ajouté ici.
+  - >-
+    Article 6.7 de la convention (KALIARTI000033115687, étendu, en vigueur depuis le 3 juin 2016),
+    lu sur Légifrance le 20 décembre 2026 : prime annuelle des salariés comptant au moins une année
+    d'ancienneté, égale au salaire minimum mensuel de leur positionnement dans la classification, au
+    prorata du temps de travail effectif d'une période de référence de 12 mois déterminée par
+    l'établissement, y compris les périodes assimilées pour la durée des congés payés ; elle ne se
+    cumule pas, à concurrence de son montant, avec les primes annuelles non aléatoires de
+    l'entreprise ; fraction acquise due en cas de départ, quel qu'en soit le motif ; hors de
+    l'indemnité de congé payé. La période décrite est l'année civile et le versement est en décembre
+    : https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000033115687
+  - >-
+    Article 6.6 de la convention (KALIARTI000033115684, étendu) et article 8 de l'annexe II pour
+    l'encadrement : prime d'ancienneté dont les montants sont fixés à l'annexe I quater, en dehors
+    du salaire individuel ; l'article 6.3 la laisse hors de la rémunération annuelle minimale.
+    L'article 5.5 apprécie l'ancienneté au premier jour du mois de l'anniversaire. Texte lu sur
+    Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000033115684
+  - >-
+    Avenant n° 12 du 22 janvier 2026 à l'annexe I quater, étendu par arrêté du 4 mai 2026 (JORF du
+    10 mai 2026) : montants mensuels de la prime d'ancienneté au 1er février 2026 pour un temps
+    complet, après 3, 6, 9, 12 et 15 ans pour les niveaux 1 à 8, et de 2 à 10 ans pour les niveaux
+    9 à 12. Texte lu sur Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054261919
+---
+paie . convention collective . industrie laitière:
+  titre: Industrie laitière (IDCC 0112)
+  valeur: convention collective = 'industrie laitière'
+
+paie . convention collective . industrie laitière . niveau:
+  titre: Niveau et échelon de classification
+  description: |
+    Saisir le niveau et l'échelon au format « niveau.échelon ». La grille comprend les
+    ouvriers et employés 1.1 à 5.3, les techniciens et agents de maîtrise 6.1 à 8.3, et les
+    cadres 9.1, 9.2, 10, 11 et 12.
+  applicable si: convention collective = 'industrie laitière'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . industrie laitière . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: |
+    Salaire minimum mensuel du niveau et de l'échelon pour un travail à temps complet,
+    proratisé pour un temps partiel. Vaut 0 €/mois lorsque la classification n'est pas dans
+    la grille (voir « niveau hors grille »).
+  applicable si: convention collective = 'industrie laitière'
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . industrie laitière . salaire minimum conventionnel . grille:
+  titre: Salaire minimum mensuel à temps plein
+  description: Montants de l'annexe I modifiée par l'avenant n° 57 du 22 janvier 2026.
+  unité: €/mois
+  variations:
+    # Ouvriers et employés
+    - si: niveau = '1.1'
+      alors: 1833.26 €/mois
+    - si: niveau = '1.2'
+      alors: 1843.58 €/mois
+    - si: niveau = '2.1'
+      alors: 1853.90 €/mois
+    - si: niveau = '2.2'
+      alors: 1864.23 €/mois
+    - si: niveau = '2.3'
+      alors: 1874.55 €/mois
+    - si: niveau = '3.1'
+      alors: 1874.55 €/mois
+    - si: niveau = '3.2'
+      alors: 1884.87 €/mois
+    - si: niveau = '3.3'
+      alors: 1895.19 €/mois
+    - si: niveau = '4.1'
+      alors: 1895.19 €/mois
+    - si: niveau = '4.2'
+      alors: 1905.52 €/mois
+    - si: niveau = '4.3'
+      alors: 1916.87 €/mois
+    - si: niveau = '5.1'
+      alors: 1916.87 €/mois
+    - si: niveau = '5.2'
+      alors: 1930.29 €/mois
+    - si: niveau = '5.3'
+      alors: 1943.71 €/mois
+    # Techniciens et agents de maîtrise
+    - si: niveau = '6.1'
+      alors: 1943.71 €/mois
+    - si: niveau = '6.2'
+      alors: 2036.61 €/mois
+    - si: niveau = '6.3'
+      alors: 2129.60 €/mois
+    - si: niveau = '7.1'
+      alors: 2129.60 €/mois
+    - si: niveau = '7.2'
+      alors: 2235.92 €/mois
+    - si: niveau = '7.3'
+      alors: 2342.25 €/mois
+    - si: niveau = '8.1'
+      alors: 2342.25 €/mois
+    - si: niveau = '8.2'
+      alors: 2461.32 €/mois
+    - si: niveau = '8.3'
+      alors: 2628.25 €/mois
+    # Cadres
+    - si: niveau = '9.1'
+      alors: 2628.25 €/mois
+    - si: niveau = '9.2'
+      alors: 2925.95 €/mois
+    - si: niveau = '10'
+      alors: 3574.50 €/mois
+    - si: niveau = '11'
+      alors: 4309.18 €/mois
+    - si: niveau = '12'
+      alors: 4931.15 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . industrie laitière . salaire minimum annuel conventionnel . grille:
+  titre: Rémunération annuelle minimale à temps plein
+  description: Montants de l'annexe I bis modifiée par l'avenant n° 45 du 22 janvier 2026, applicables au 1er janvier 2026.
+  unité: €/an
+  variations:
+    - si: niveau = '1.1'
+      alors: 23936.12 €/an
+    - si: niveau = '1.2'
+      alors: 24068.54 €/an
+    - si: niveau = '2.1'
+      alors: 24196.35 €/an
+    - si: niveau = '2.2'
+      alors: 24297.75 €/an
+    - si: niveau = '2.3'
+      alors: 24425.94 €/an
+    - si: niveau = '3.1'
+      alors: 24425.94 €/an
+    - si: niveau = '3.2'
+      alors: 24552.62 €/an
+    - si: niveau = '3.3'
+      alors: 24672.89 €/an
+    - si: niveau = '4.1'
+      alors: 24672.89 €/an
+    - si: niveau = '4.2'
+      alors: 24902.47 €/an
+    - si: niveau = '4.3'
+      alors: 25106.60 €/an
+    - si: niveau = '5.1'
+      alors: 25106.60 €/an
+    - si: niveau = '5.2'
+      alors: 25549.22 €/an
+    - si: niveau = '5.3'
+      alors: 26003.89 €/an
+    - si: niveau = '6.1'
+      alors: 26003.89 €/an
+    - si: niveau = '6.2'
+      alors: 27485.12 €/an
+    - si: niveau = '6.3'
+      alors: 28659.72 €/an
+    - si: niveau = '7.1'
+      alors: 28659.72 €/an
+    - si: niveau = '7.2'
+      alors: 29861.78 €/an
+    - si: niveau = '7.3'
+      alors: 31058.68 €/an
+    - si: niveau = '8.1'
+      alors: 31058.68 €/an
+    - si: niveau = '8.2'
+      alors: 33355.82 €/an
+    - si: niveau = '8.3'
+      alors: 35682.52 €/an
+    - si: niveau = '9.1'
+      alors: 35682.52 €/an
+    - si: niveau = '9.2'
+      alors: 38158.49 €/an
+    - si: niveau = '10'
+      alors: 48522.87 €/an
+    - si: niveau = '11'
+      alors: 58310.40 €/an
+    - si: niveau = '12'
+      alors: 68526.56 €/an
+    - sinon: 0 €/an
+
+paie . convention collective . industrie laitière . salaire minimum annuel conventionnel:
+  titre: Rémunération annuelle minimale conventionnelle
+  description: Minimum annuel brut de l'annexe I bis, exprimé en euros par an. Le modèle ne convertit pas ce minimum annuel en mensualité.
+  applicable si: convention collective = 'industrie laitière'
+  unité: €/an
+  valeur: salaire minimum annuel conventionnel . grille
+
+paie . convention collective . industrie laitière . forfait annuel:
+  titre: Encadrement bénéficiant d'un forfait annuel
+  description: Activer pour un salarié relevant de l'annexe I ter relative aux rémunérations annuelles minimales de l'encadrement au forfait annuel.
+  applicable si: convention collective = 'industrie laitière'
+  par défaut: non
+
+paie . convention collective . industrie laitière . salaire minimum annuel conventionnel au forfait:
+  titre: Rémunération annuelle minimale conventionnelle au forfait
+  description: Minimum annuel brut de l'annexe I ter pour l'encadrement bénéficiant d'un forfait annuel. Exprimé en euros par an, sans conversion mensuelle.
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'industrie laitière'
+      - forfait annuel = oui
+  unité: €/an
+  variations:
+    - si: niveau = '6.1'
+      alors: 28575.95 €/an
+    - si: niveau = '6.2'
+      alors: 30203.70 €/an
+    - si: niveau = '6.3'
+      alors: 31494.48 €/an
+    - si: niveau = '7.1'
+      alors: 31494.48 €/an
+    - si: niveau = '7.2'
+      alors: 32815.43 €/an
+    - si: niveau = '7.3'
+      alors: 34130.72 €/an
+    - si: niveau = '8.1'
+      alors: 34130.72 €/an
+    - si: niveau = '8.2'
+      alors: 36655.07 €/an
+    - si: niveau = '8.3'
+      alors: 39211.91 €/an
+    - si: niveau = '9.1'
+      alors: 39211.91 €/an
+    - si: niveau = '9.2'
+      alors: 41932.79 €/an
+    - si: niveau = '10'
+      alors: 53322.31 €/an
+    - si: niveau = '11'
+      alors: 64077.94 €/an
+    - si: niveau = '12'
+      alors: 75304.58 €/an
+    - sinon: 0 €/an
+
+paie . convention collective . industrie laitière . niveau hors grille:
+  titre: Niveau et échelon absents de la grille
+  description: Le niveau ou l'échelon n'existe pas dans la grille des salaires minima.
+  applicable si: convention collective = 'industrie laitière'
+  # `est non applicable` does not test the absence of a value and depends on evaluation order.
+  valeur: salaire minimum conventionnel . grille = 0 €/mois
+
+paie . convention collective . industrie laitière . treizième mois:
+  titre: Prime annuelle
+  description: |
+    Article 6.7 : le salaire minimum mensuel de la classification après un an d'ancienneté, au prorata
+    du temps de travail effectif de l'année, les périodes assimilées pour les congés payés comprises ;
+    la fraction acquise est due à tout départ. L'application de paie renseigne l'ancienneté, le motif du
+    départ et chaque jour d'absence de l'année, et calcule le montant.
+  applicable si: convention collective = 'industrie laitière'
+  valeur: oui
+
+paie . convention collective . industrie laitière . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . industrie laitière . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . industrie laitière . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . industrie laitière . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . industrie laitière . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . industrie laitière . treizième mois . éligible:
+  titre: Droit au 13e mois
+  valeur: ancienneté >= 12 mois
+
+paie . convention collective . industrie laitière . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« minimum de la convention » : celui de la classification en décembre ou au départ, au temps de travail de chaque jour de l'année."
+  valeur: "'minimum de la convention'"
+
+paie . convention collective . industrie laitière . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: non
+
+paie . convention collective . industrie laitière . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: non
+
+paie . convention collective . industrie laitière . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  variations:
+    - si: absence assimilée à du travail effectif
+      alors: 100%
+    - sinon: 0%
+
+paie . convention collective . industrie laitière . treizième mois . salaire minimum à temps plein:
+  titre: Salaire minimum mensuel de la classification à temps plein
+  unité: €/mois
+  valeur: salaire minimum conventionnel . grille
+
+paie . convention collective . industrie laitière . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: |
+    Ancienneté en années révolues, pour la prime d'ancienneté (article 6.6). L'article 5.5
+    l'apprécie au premier jour du mois de l'anniversaire : un palier compte dès le mois où il est
+    atteint.
+  unité: années
+  applicable si: convention collective = 'industrie laitière'
+  par défaut: 0 années
+
+paie . convention collective . industrie laitière . barème de la prime d'ancienneté:
+  titre: Barème de la prime d'ancienneté à temps plein
+  description: |
+    Montants de l'annexe I quater au 1er février 2026 (avenant n° 12 du 22 janvier 2026), par
+    niveau, le même pour tous les échelons : après 3, 6, 9, 12 et 15 ans pour les niveaux 1 à 8,
+    chaque année de 2 à 10 ans pour les niveaux 9 à 12.
+  applicable si: convention collective = 'industrie laitière'
+  unité: €/mois
+  variations:
+    - si:
+        une de ces conditions:
+          - niveau = '1.1'
+          - niveau = '1.2'
+      alors:
+        variations:
+          - si: ancienneté >= 15 années
+            alors: 210.47 €/mois
+          - si: ancienneté >= 12 années
+            alors: 168.38 €/mois
+          - si: ancienneté >= 9 années
+            alors: 126.28 €/mois
+          - si: ancienneté >= 6 années
+            alors: 84.19 €/mois
+          - si: ancienneté >= 3 années
+            alors: 42.09 €/mois
+          - sinon: 0 €/mois
+    - si:
+        une de ces conditions:
+          - niveau = '2.1'
+          - niveau = '2.2'
+          - niveau = '2.3'
+      alors:
+        variations:
+          - si: ancienneté >= 15 années
+            alors: 214.19 €/mois
+          - si: ancienneté >= 12 années
+            alors: 172.09 €/mois
+          - si: ancienneté >= 9 années
+            alors: 128.76 €/mois
+          - si: ancienneté >= 6 années
+            alors: 86.66 €/mois
+          - si: ancienneté >= 3 années
+            alors: 43.33 €/mois
+          - sinon: 0 €/mois
+    - si:
+        une de ces conditions:
+          - niveau = '3.1'
+          - niveau = '3.2'
+          - niveau = '3.3'
+      alors:
+        variations:
+          - si: ancienneté >= 15 années
+            alors: 220.38 €/mois
+          - si: ancienneté >= 12 années
+            alors: 175.81 €/mois
+          - si: ancienneté >= 9 années
+            alors: 132.47 €/mois
+          - si: ancienneté >= 6 années
+            alors: 87.90 €/mois
+          - si: ancienneté >= 3 années
+            alors: 44.57 €/mois
+          - sinon: 0 €/mois
+    - si:
+        une de ces conditions:
+          - niveau = '4.1'
+          - niveau = '4.2'
+          - niveau = '4.3'
+      alors:
+        variations:
+          - si: ancienneté >= 15 années
+            alors: 229.04 €/mois
+          - si: ancienneté >= 12 années
+            alors: 183.23 €/mois
+          - si: ancienneté >= 9 années
+            alors: 137.43 €/mois
+          - si: ancienneté >= 6 années
+            alors: 91.62 €/mois
+          - si: ancienneté >= 3 années
+            alors: 45.81 €/mois
+          - sinon: 0 €/mois
+    - si:
+        une de ces conditions:
+          - niveau = '5.1'
+          - niveau = '5.2'
+          - niveau = '5.3'
+      alors:
+        variations:
+          - si: ancienneté >= 15 années
+            alors: 241.42 €/mois
+          - si: ancienneté >= 12 années
+            alors: 193.14 €/mois
+          - si: ancienneté >= 9 années
+            alors: 144.85 €/mois
+          - si: ancienneté >= 6 années
+            alors: 96.57 €/mois
+          - si: ancienneté >= 3 années
+            alors: 48.28 €/mois
+          - sinon: 0 €/mois
+    - si:
+        une de ces conditions:
+          - niveau = '6.1'
+          - niveau = '6.2'
+          - niveau = '6.3'
+      alors:
+        variations:
+          - si: ancienneté >= 15 années
+            alors: 259.99 €/mois
+          - si: ancienneté >= 12 années
+            alors: 208.00 €/mois
+          - si: ancienneté >= 9 années
+            alors: 156.00 €/mois
+          - si: ancienneté >= 6 années
+            alors: 104.00 €/mois
+          - si: ancienneté >= 3 années
+            alors: 52.00 €/mois
+          - sinon: 0 €/mois
+    - si:
+        une de ces conditions:
+          - niveau = '7.1'
+          - niveau = '7.2'
+          - niveau = '7.3'
+      alors:
+        variations:
+          - si: ancienneté >= 15 années
+            alors: 289.71 €/mois
+          - si: ancienneté >= 12 années
+            alors: 232.76 €/mois
+          - si: ancienneté >= 9 années
+            alors: 173.33 €/mois
+          - si: ancienneté >= 6 années
+            alors: 116.38 €/mois
+          - si: ancienneté >= 3 années
+            alors: 58.19 €/mois
+          - sinon: 0 €/mois
+    - si:
+        une de ces conditions:
+          - niveau = '8.1'
+          - niveau = '8.2'
+          - niveau = '8.3'
+      alors:
+        variations:
+          - si: ancienneté >= 15 années
+            alors: 329.33 €/mois
+          - si: ancienneté >= 12 années
+            alors: 263.71 €/mois
+          - si: ancienneté >= 9 années
+            alors: 198.09 €/mois
+          - si: ancienneté >= 6 années
+            alors: 132.47 €/mois
+          - si: ancienneté >= 3 années
+            alors: 66.86 €/mois
+          - sinon: 0 €/mois
+    - si:
+        une de ces conditions:
+          - niveau = '9.1'
+          - niveau = '9.2'
+      alors:
+        variations:
+          - si: ancienneté >= 10 années
+            alors: 368.94 €/mois
+          - si: ancienneté >= 9 années
+            alors: 331.80 €/mois
+          - si: ancienneté >= 8 années
+            alors: 294.66 €/mois
+          - si: ancienneté >= 7 années
+            alors: 257.52 €/mois
+          - si: ancienneté >= 6 années
+            alors: 220.38 €/mois
+          - si: ancienneté >= 5 années
+            alors: 183.23 €/mois
+          - si: ancienneté >= 4 années
+            alors: 146.09 €/mois
+          - si: ancienneté >= 3 années
+            alors: 108.95 €/mois
+          - si: ancienneté >= 2 années
+            alors: 73.05 €/mois
+          - sinon: 0 €/mois
+    - si: niveau = '10'
+      alors:
+        variations:
+          - si: ancienneté >= 10 années
+            alors: 513.80 €/mois
+          - si: ancienneté >= 9 années
+            alors: 461.80 €/mois
+          - si: ancienneté >= 8 années
+            alors: 411.04 €/mois
+          - si: ancienneté >= 7 années
+            alors: 359.04 €/mois
+          - si: ancienneté >= 6 années
+            alors: 308.28 €/mois
+          - si: ancienneté >= 5 années
+            alors: 256.28 €/mois
+          - si: ancienneté >= 4 années
+            alors: 205.52 €/mois
+          - si: ancienneté >= 3 années
+            alors: 153.52 €/mois
+          - si: ancienneté >= 2 années
+            alors: 102.76 €/mois
+          - sinon: 0 €/mois
+    - si: niveau = '11'
+      alors:
+        variations:
+          - si: ancienneté >= 10 années
+            alors: 616.56 €/mois
+          - si: ancienneté >= 9 années
+            alors: 554.65 €/mois
+          - si: ancienneté >= 8 années
+            alors: 492.75 €/mois
+          - si: ancienneté >= 7 années
+            alors: 430.85 €/mois
+          - si: ancienneté >= 6 années
+            alors: 370.18 €/mois
+          - si: ancienneté >= 5 années
+            alors: 308.28 €/mois
+          - si: ancienneté >= 4 années
+            alors: 246.38 €/mois
+          - si: ancienneté >= 3 années
+            alors: 184.47 €/mois
+          - si: ancienneté >= 2 années
+            alors: 122.57 €/mois
+          - sinon: 0 €/mois
+    - si: niveau = '12'
+      alors:
+        variations:
+          - si: ancienneté >= 10 années
+            alors: 719.32 €/mois
+          - si: ancienneté >= 9 années
+            alors: 646.27 €/mois
+          - si: ancienneté >= 8 années
+            alors: 574.46 €/mois
+          - si: ancienneté >= 7 années
+            alors: 502.66 €/mois
+          - si: ancienneté >= 6 années
+            alors: 430.85 €/mois
+          - si: ancienneté >= 5 années
+            alors: 359.04 €/mois
+          - si: ancienneté >= 4 années
+            alors: 287.23 €/mois
+          - si: ancienneté >= 3 années
+            alors: 215.42 €/mois
+          - si: ancienneté >= 2 années
+            alors: 143.62 €/mois
+          - sinon: 0 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . industrie laitière . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Le montant du barème, au prorata du temps partiel. Elle s'ajoute au salaire et ne compte pas
+    dans la rémunération annuelle minimale.
+  applicable si: convention collective = 'industrie laitière'
+  unité: €/mois
+  produit:
+    - barème de la prime d'ancienneté
+    - contrat . temps de travail . quotité

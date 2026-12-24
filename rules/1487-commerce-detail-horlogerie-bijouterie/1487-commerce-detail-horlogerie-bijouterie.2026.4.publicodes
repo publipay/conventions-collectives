@@ -1,0 +1,342 @@
+# Convention collective nationale du commerce de détail de l'horlogerie-bijouterie du 17 décembre 1987
+# (IDCC 1487, brochure 3240).
+#
+# Version 2026.1, fusionnée avec modele-social.
+# Une version publiée ne se modifie plus (voir versions.lock.json) : toute évolution ou
+# correction passe par une nouvelle version.
+# Révision 2026.2 : ajoute à la version 2026.1, à dates d'effet identiques, la contribution au
+# financement du paritarisme (0,08 % de la masse salariale brute).
+# Révision 2026.3 : ajoute à la version 2026.2, à dates d'effet identiques, le 13e mois
+# (Article 38 de la convention), décrit par les règles `treizième mois`.
+# Révision 2026.4 : ajoute à la version 2026.3, à dates d'effet identiques, la prime d'ancienneté
+# de l'article 37.
+validFrom: 2026-01-01
+extension: 2026-02-24
+sources:
+  - Avenant n° 33 du 21 novembre 2025 relatif aux salaires minima conventionnels, grille des
+    minima mensuels pour 151,67 heures, applicable au 1er janvier 2026, texte KALI
+    KALITEXT000054033785 et article KALIARTI000054033788.
+  - Arrêté du 17 février 2026 portant extension de l'avenant n° 33, publié au Journal officiel
+    du 24 février 2026.
+  - >-
+    Accord du 10 octobre 2018 relatif au renforcement du dialogue social (KALITEXT000038616327),
+    étendu par arrêté du 17 février 2020 (JORF du 25 février 2020) : article 1er, toute
+    entreprise ayant au moins un salarié dans l'année est redevable d'une contribution «
+    calculée sur la base de 0,08 % de la masse salariale brute de l'entreprise avec un montant
+    plancher minimum de 60 € », plafonnée par entreprise au-delà de 200 salariés (3 500 € à 10
+    000 € et plus). Le plancher et les plafonds ne sont pas calculés. Texte lu sur Légifrance le
+    8 novembre 2026 : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000038616327
+  - >-
+    Article 38 de la convention (KALIARTI000019299201, avenant n° 18 du 20 mars 2008, étendu par
+    arrêté du 19 mars 2009 sous réserve des articles L. 1132-1, L. 1132-2, L. 2511-1 et L. 1221-1 du
+    code du travail), lu sur Légifrance le 20 décembre 2026 : au 31 décembre, prime annuelle de 1/24
+    des salaires bruts perçus du 1er décembre de l'année précédente au 30 novembre, la prime
+    précédente exclue ; acquise avec 8 mois d'activité dans l'année, dont la semaine précédant la
+    Saint-Valentin et ce jour, les 2 semaines précédant la fête des mères et ce jour et le mois de
+    décembre, sans aucun jour d'absence durant les jours ouvrables de ces périodes, hors absences
+    expressément autorisées par l'employeur ; congé de maternité ou d'adoption assimilé ; pour une
+    embauche en cours d'année, 1/24 des salaires bruts de l'entrée au 31 décembre, sous réserve de
+    présence continue en décembre :
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000019299201
+  - >-
+    Article 37 de la convention, dans la rédaction de l'avenant n° 35 du 2 mars 2017
+    (KALITEXT000035590493, étendu par arrêté du 11 janvier 2018, JORF du 23 janvier 2018), à
+    partir du 1er janvier 2018 : prime mensuelle d'ancienneté des salariés non cadres de 25, 40,
+    55, 65, 85 et 100 € après 3, 6, 9, 12, 15 et 18 ans. L'article 36 (KALIARTI000005839983) la
+    laisse hors du salaire comparé au minimum. Texte lu sur Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000036529082
+---
+paie . convention collective . commerce de détail horlogerie bijouterie:
+  titre: Commerce de détail de l'horlogerie-bijouterie (IDCC 1487)
+  valeur: convention collective = 'commerce de détail horlogerie bijouterie'
+
+paie . convention collective . commerce de détail horlogerie bijouterie . niveau:
+  titre: Niveau de classification
+  description: Niveau de A à J de la grille des salaires minima.
+  applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
+  par défaut: "'non renseigné'"
+
+paie . convention collective . commerce de détail horlogerie bijouterie . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel garanti
+  description: |
+    Salaire minimum mensuel conventionnel du niveau pour 151,67 heures, proratisé pour un temps
+    partiel. Vaut 0 €/mois si le niveau n'existe pas dans la grille (voir « niveau hors grille »).
+  applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . commerce de détail horlogerie bijouterie . grille:
+  titre: Salaire mensuel minimum à temps plein
+  description: Grille de l'avenant n° 33 du 21 novembre 2025, applicable au 1er janvier 2026.
+  applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
+  unité: €/mois
+  variations:
+    - si: niveau = 'A'
+      alors: 1830 €/mois
+    - si: niveau = 'B'
+      alors: 1850 €/mois
+    - si: niveau = 'C'
+      alors: 1910 €/mois
+    - si: niveau = 'D'
+      alors: 1983 €/mois
+    - si: niveau = 'E'
+      alors: 2080 €/mois
+    - si: niveau = 'F'
+      alors: 2210 €/mois
+    - si: niveau = 'G'
+      alors: 2786 €/mois
+    - si: niveau = 'H'
+      alors: 3866 €/mois
+    - si: niveau = 'I'
+      alors: 4070 €/mois
+    - si: niveau = 'J'
+      alors: 4467 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . commerce de détail horlogerie bijouterie . niveau hors grille:
+  titre: Niveau absent de la grille
+  description: Le niveau n'existe pas dans la grille des salaires minima.
+  applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
+  valeur: grille = 0 €/mois
+
+paie . convention collective . commerce de détail horlogerie bijouterie . financement du paritarisme:
+  titre: Contribution au financement du paritarisme
+  description: |
+    Contribution des entreprises au financement du paritarisme : 0,08 % de la masse salariale
+    brute (article 1er de l'accord du 10 octobre 2018). Le plancher de 60 € et les plafonds par
+    entreprise au-delà de 200 salariés ne sont pas calculés.
+  applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
+  unité: €/mois
+  produit:
+    - assiette
+    - 0.08%
+
+paie . convention collective . commerce de détail horlogerie bijouterie . financement du paritarisme . assiette:
+  titre: Assiette de la contribution au financement du paritarisme
+  unité: €/mois
+  valeur: assiettes . cotisations
+
+paie . convention collective . commerce de détail horlogerie bijouterie . cotisations employeur avec paritarisme:
+  applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
+  remplace: paie . cotisations . total employeur
+  somme:
+    - paie . cotisations . total employeur
+    - financement du paritarisme
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois:
+  titre: Prime de fin d'année
+  description: |
+    Article 38 : 1/24 des salaires bruts perçus du 1er décembre de l'année précédente au 30 novembre, ou
+    de l'embauche au 31 décembre pour un salarié embauché dans l'année. Elle suppose huit mois
+    d'activité et aucune absence non autorisée la semaine de la Saint-Valentin, les deux semaines avant
+    la fête des mères et en décembre. L'application de paie renseigne l'ancienneté, le motif du départ
+    et chaque jour d'absence de l'année, et calcule le montant.
+  applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
+  valeur: oui
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . ancienneté:
+  titre: Ancienneté au 31 décembre, ou à la fin du contrat
+  unité: mois
+  par défaut: 0 mois
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . motif de départ:
+  titre: Motif de la fin du contrat avant le 31 décembre
+  une possibilité:
+    - "'aucun'"
+    - "'licenciement'"
+    - "'licenciement économique'"
+    - "'licenciement pour faute grave'"
+    - "'rupture conventionnelle'"
+    - "'mise à la retraite'"
+    - "'départ volontaire à la retraite'"
+    - "'démission'"
+    - "'autre'"
+  par défaut: "'aucun'"
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . motif d'absence:
+  titre: Motif du jour d'absence
+  une possibilité:
+    - "'maladie'"
+    - "'accident du travail'"
+    - "'accident de trajet'"
+    - "'maternité'"
+    - "'paternité'"
+    - "'adoption'"
+    - "'congé de naissance'"
+    - "'deuil'"
+    - "'congé sans solde'"
+    - "'absence injustifiée'"
+    - "'congé parental'"
+    - "'enfant malade'"
+    - "'présence parentale'"
+    - "'proche aidant'"
+    - "'solidarité familiale'"
+    - "'congé sabbatique'"
+    - "'création d’entreprise'"
+    - "'mise à pied'"
+    - "'grève'"
+  par défaut: "'maladie'"
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . absence assimilée à du travail effectif:
+  titre: Jour d'absence assimilé à du travail effectif pour les congés payés
+  par défaut: non
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . taux de maintien de l'absence:
+  titre: Part du salaire maintenue le jour d'absence, indemnités journalières comprises
+  unité: '%'
+  par défaut: 0%
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . éligible:
+  titre: Droit au 13e mois
+  description: Huit mois d'activité, soit au plus 121 jours calendaires d'absence dans l'année ; pour un salarié embauché dans l'année, la présence continue en décembre, donc une embauche au plus tard le 1er décembre.
+  toutes ces conditions:
+    - motif de départ = 'aucun'
+    - jours d'absence excluant la prime = 0 jours
+    - une de ces conditions:
+        - toutes ces conditions:
+            - embauche en cours d'année
+            - ancienneté >= 1 mois
+        - toutes ces conditions:
+            - embauche en cours d'année = non
+            - jours d'absence décomptés <= 121 jours
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . salaire de référence:
+  titre: Salaire mensuel dont le 13e mois est calculé
+  description: "« brut » : le salaire brut payé, celui des cumuls de l'année, ou le salaire de base des mois qu'ils ne donnent pas."
+  valeur: "'brut'"
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . prime d'ancienneté comprise:
+  titre: Prime d'ancienneté comprise dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . heures supplémentaires contractuelles comprises:
+  titre: Heures supplémentaires contractuelles comprises dans le salaire de référence
+  valeur: oui
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . taux:
+  titre: Part du 13e mois due au titre de l'année
+  unité: '%'
+  description: Un vingt-quatrième.
+  valeur: 100% / 24
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . jour d'absence compté:
+  titre: Part d'un jour d'absence comptée comme présence
+  unité: '%'
+  valeur: taux de maintien de l'absence
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . période de référence:
+  titre: Mois dont les salaires comptent
+  variations:
+    - si: embauche en cours d'année
+      alors: "'année'"
+    - sinon: "'décembre à novembre'"
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . embauche en cours d'année:
+  titre: Contrat commencé après le 1er janvier de l'année
+  par défaut: non
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . mois du jour d'absence:
+  titre: Mois civil du jour d'absence
+  par défaut: 1
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . jours jusqu'à la Saint-Valentin:
+  titre: Jours entre le jour d'absence et le 14 février
+  unité: jours
+  par défaut: 100 jours
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . jours jusqu'à la fête des mères:
+  titre: Jours entre le jour d'absence et la fête des mères
+  unité: jours
+  par défaut: 100 jours
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . absence excluant la prime:
+  titre: Absence d'un jour ouvrable qui fait perdre la prime
+  description: >-
+    La maternité et l'adoption sont assimilées à du travail effectif. Les congés que l'employeur accorde ou que la loi
+    ouvre sont lus comme des absences autorisées. La grève n'exclut pas la prime : l'extension réserve l'article L. 2511-1
+    du code du travail, et le texte ne traite pas toutes les absences de la même façon.
+  toutes ces conditions:
+    - une de ces conditions:
+        - motif d'absence = 'maladie'
+        - motif d'absence = 'accident du travail'
+        - motif d'absence = 'accident de trajet'
+        - motif d'absence = 'absence injustifiée'
+        - motif d'absence = 'mise à pied'
+    - une de ces conditions:
+        - mois du jour d'absence = 12
+        - toutes ces conditions:
+            - embauche en cours d'année = non
+            - une de ces conditions:
+                - toutes ces conditions:
+                    - jours jusqu'à la Saint-Valentin >= 0 jours
+                    - jours jusqu'à la Saint-Valentin <= 7 jours
+                - toutes ces conditions:
+                    - jours jusqu'à la fête des mères >= 0 jours
+                    - jours jusqu'à la fête des mères <= 14 jours
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . jours d'absence excluant la prime:
+  titre: Jours d'absence de l'année qui font perdre la prime
+  unité: jours
+  par défaut: 0 jours
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . absence décomptée:
+  titre: Absence qui ne compte pas dans les huit mois d'activité
+  variations:
+    - si:
+        une de ces conditions:
+          - motif d'absence = 'maternité'
+          - motif d'absence = 'adoption'
+      alors: non
+    - sinon: oui
+
+paie . convention collective . commerce de détail horlogerie bijouterie . treizième mois . jours d'absence décomptés:
+  titre: Jours d'absence décomptés dans l'année
+  description: Jours calendaires, continus ou non, des absences décomptées.
+  unité: jours
+  par défaut: 1 jour
+
+paie . convention collective . commerce de détail horlogerie bijouterie . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: |
+    Ancienneté en années révolues, pour la prime d'ancienneté (article 37).
+  unité: années
+  applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
+  par défaut: 0 années
+
+paie . convention collective . commerce de détail horlogerie bijouterie . barème de la prime d'ancienneté:
+  titre: Barème de la prime d'ancienneté à temps plein
+  description: |
+    Montants de l'article 37, les mêmes pour tous les niveaux, après 3, 6, 9, 12, 15 et 18 ans.
+  applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
+  unité: €/mois
+  variations:
+    - si: ancienneté >= 18 années
+      alors: 100 €/mois
+    - si: ancienneté >= 15 années
+      alors: 85 €/mois
+    - si: ancienneté >= 12 années
+      alors: 65 €/mois
+    - si: ancienneté >= 9 années
+      alors: 55 €/mois
+    - si: ancienneté >= 6 années
+      alors: 40 €/mois
+    - si: ancienneté >= 3 années
+      alors: 25 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . commerce de détail horlogerie bijouterie . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Le montant du barème, pour les salariés non cadres. Le texte ne dit rien du temps partiel :
+    elle suit le temps de travail (C. trav. L3123-5).
+  applicable si: convention collective = 'commerce de détail horlogerie bijouterie'
+  unité: €/mois
+  variations:
+    - si: contrat . statut cadre
+      alors: 0 €/mois
+    - sinon:
+        produit:
+          - barème de la prime d'ancienneté
+          - contrat . temps de travail . quotité

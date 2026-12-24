@@ -22,7 +22,7 @@ La valeur Publicodes est `commerces de gros habillement` ; les règles sont sous
 ## Limites et audit paie
 
 - Les montants modélisés sont des minima conventionnels mensuels ; le SMIC légal reste le plancher lorsqu'il est supérieur.
-- Les primes, majorations, indemnités, frais de santé, prévoyance, formation, retraite complémentaire et accidents du travail ne sont pas calculés automatiquement : aucun taux forfaitaire exploitable et directement applicable à tous les salariés n'a été ajouté à cette version.
+- La prime d'ancienneté est calculée depuis les révisions `2024.3` et `2026.3` (voir plus bas). Les autres primes, majorations, indemnités, frais de santé, prévoyance, formation, retraite complémentaire et accidents du travail ne sont pas calculés automatiquement : aucun taux forfaitaire exploitable et directement applicable à tous les salariés n'a été ajouté à cette version.
 - Les classifications sont conservées comme valeurs textuelles afin d'éviter toute conversion ou extrapolation entre catégories.
 - Le passage automatique de l'échelon I A à l'échelon I B après un an d'ancienneté dans l'entreprise (note de la grille de 2024) n'est pas modélisé : l'application doit saisir la bonne classification.
 
@@ -39,3 +39,9 @@ Les références et les liens officiels figurent également dans l'en-tête du f
 ## Financement du paritarisme
 
 L'avenant du 16 juin 2025 à l'accord du 11 avril 2019 relatif au financement du dialogue social (KALITEXT000052283451) fixe une contribution annuelle de l'employeur selon l'effectif déclaré dans la DSN de l'année précédente : 55 € sans salarié, 220 € de 1 à moins de 10 salariés, 550 € de 10 à moins de 50, 1 100 € de 50 à moins de 300 et 2 200 € à partir de 300 salariés. Ce montant est dû par l'entreprise, non par salarié et par mois : il n'est pas calculé sur le bulletin et aucune version ne l'ajoute. Lu sur Légifrance le 9 novembre 2026.
+
+## Prime d'ancienneté
+
+Les révisions `2024.3` et `2026.3`, aux dates d'effet de `2024.2` et `2026.2`, ajoutent `prime d'ancienneté`, en €/mois (article 22, [KALIARTI000046265676](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000046265676), étendu), pour les employés et les agents de maîtrise (niveaux I à VII) : un montant par niveau après 3, 6, 9, 12, 15, 18 et 21 ans, de 30,03 € (niveau I, 3 ans) à 289,20 € (niveau VII, 21 ans) pour 35 heures par semaine, au prorata du temps partiel (avenant n° 37 B du 26 novembre 2024, [KALITEXT000051190929](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051190929), étendu, applicable au 1er décembre 2024). Les cadres n'en ont pas.
+
+L'avenant du 25 juin 2026, et l'arrêté qui l'étend, ne portent que sur les salaires (annexe 56/A) : le barème de 2024 reste le dernier publié. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

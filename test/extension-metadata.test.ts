@@ -90,7 +90,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
     "2026.3": "2026-03-19", // avenant n° 6, JORF du 19 mars 2026
     "2026.4": "2026-09-19", // avenant n° 7, JORFTEXT000054860951
   },
-  "2728-sucreries": { "2026.2": "2026-06-27" },
+  "2728-sucreries": { "2026.2": "2026-06-27", "2026.3": "2026-06-27" },
   "3221-agences-presse": { "2026.2": "2026-09-04", "2026.4": "2026-09-04" },
   // accords du 2 et du 30 juin 2023, arrêté du 22 septembre 2025, JORFTEXT000052353580 (JORF du
   // 4 octobre 2025); articles 8 and 9: first day of the following month
@@ -100,7 +100,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   // employers outside a signatory organisation from that publication only.
   "0043-import-export": { "2026.1": "2026-05-10", "2026.2": "2026-05-10" },
   "0044-industries-chimiques": { "2026.6": "2026-02-24", "2026.8": "2026-02-24" },
-  "0112-industrie-laitiere": { "2026.2": "2026-05-10" },
+  "0112-industrie-laitiere": { "2026.2": "2026-05-10", "2026.4": "2026-05-10" },
   "0176-industrie-pharmaceutique": { "2026.2": "2026-02-24", "2026.3": "2026-02-24" },
   "0200-exploitations-frigorifiques": { "2026.1": "2026-07-09", "2026.3": "2026-07-09", "2026.4": "2026-11-28" },
   "0247-industries-habillement": { "2026.2": "2026-05-08" },
@@ -108,7 +108,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "0454-remontees-mecaniques-domaines-skiables": { "2026.1": "2026-02-18" },
   "0468-commerce-succursaliste-chaussure": { "2025.2": "2025-03-14", "2026.2": "2026-09-19" },
   "0489-industries-cartonnage": { "2025.5": "2025-05-31", "2025.6": "2025-05-31" },
-  "0500-commerces-gros-habillement": { "2024.2": "2025-02-14" },
+  "0500-commerces-gros-habillement": { "2024.2": "2025-02-14", "2024.3": "2025-02-14" },
   "0669-industries-fabrication-mecanique-verre": { "2025.1": "2025-07-03", "2025.2": "2025-07-03" },
   "0675-succursales-habillement": { "2026.3": "2026-07-10" },
   "0759-pompes-funebres": { "2025.1": "2025-03-29", "2026.1": "2026-04-10" },
@@ -127,7 +127,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "1411-fabrication-ameublement": { "2026.1": "2026-09-04", "2026.3": "2026-09-04" },
   "1412-installation-aeraulique-thermique-frigorifique": { "2026.3": "2026-06-27", "2026.6": "2026-09-30", "2026.7": "2026-09-30" },
   "1413-travail-temporaire": { "2026.3": "2026-05-10" },
-  "1487-commerce-detail-horlogerie-bijouterie": { "2026.2": "2026-02-24", "2026.3": "2026-02-24" },
+  "1487-commerce-detail-horlogerie-bijouterie": { "2026.2": "2026-02-24", "2026.3": "2026-02-24", "2026.4": "2026-02-24" },
   "1499-miroiterie": { "2025.2": "2025-06-19", "2025.3": "2025-06-19", "2026.1": "2026-05-29", "2026.2": "2026-05-29" },
   "1501-restauration-rapide": { "2025.1": "2025-08-07", "2025.2": "2025-08-07", "2026.10": "2026-06-03", "2026.12": "2026-06-03" },
   "1513-eaux-embouteillees-boissons-bieres": { "2026.1": "2026-04-17" },
@@ -136,7 +136,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "1536-distributeurs-conseils-hors-domicile": { "2026.1": "2026-05-29" },
   "1543-boyauderie": { "2026.1": "2026-04-17" },
   "1557-commerce-articles-sports-loisirs": { "2025.2": "2025-05-24" },
-  "1558-industries-ceramiques": { "2025.2": "2025-04-26", "2026.1": "2026-05-29" },
+  "1558-industries-ceramiques": { "2025.2": "2025-04-26", "2025.3": "2025-04-26", "2026.1": "2026-05-29", "2026.3": "2026-05-29", "2026.4": "2026-09-19" },
   "1561-cordonnerie-multiservice": { "2026.2": "2026-05-10" },
   "1580-industrie-chaussure": { "2026.2": "2026-06-27" },
   "1586-industries-charcutieres": { "2026.1": "2026-04-17", "2026.2": "2026-04-17" },
@@ -196,7 +196,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "3245-operateurs-voyages-guides": { "2025.1": "2025-04-24", "2025.2": "2025-04-24" },
   "3248-metallurgie": { "2026.6": "2026-06-05" },
   "3249-carrieres-materiaux": { "2026.4": "2026-09-04" }, // avenant n° 2 du 30 avril 2026 (préfabrication béton)
-  "3251-bijouterie-joaillerie-horlogerie": { "2025.1": "2025-09-19" },
+  "3251-bijouterie-joaillerie-horlogerie": { "2025.1": "2025-09-19", "2025.2": "2025-09-19", "2026.2": "2026-09-04" },
   "3255-boulangerie-industrielle": { "2026.2": "2026-04-17" },
   "3256-etablissements-soins-veterinaires": { "2026.1": "2026-04-17" },
   // Agreements added in November 2026 (extension orders read on Légifrance).

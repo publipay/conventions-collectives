@@ -17,7 +17,7 @@ Les niveaux les plus bas sont inférieurs au SMIC mensuel applicable : l'applica
 
 ## Limites
 
-La version 2026.2 couvre les salaires minima mensuels, les rémunérations annuelles minimales et les minima annuels spécifiques de l'encadrement au forfait annuel. Le forfait est une entrée explicite et n'est pas déduit du seul statut cadre. Les primes d'ancienneté et les autres dispositions de la convention, hors prime annuelle (version 2026.3), ne sont pas encore calculées.
+La version 2026.2 couvre les salaires minima mensuels, les rémunérations annuelles minimales et les minima annuels spécifiques de l'encadrement au forfait annuel. Le forfait est une entrée explicite et n'est pas déduit du seul statut cadre. Les autres dispositions de la convention, hors prime annuelle (version 2026.3) et prime d'ancienneté (version 2026.4), ne sont pas encore calculées.
 
 Le régime de prévoyance étendu au 1er juillet 2025 et l'accord de formation étendu en 2026 ont été vérifiés. Ils nécessitent des données de catégorie, de contrat, d'assiette ou de contribution qui ne peuvent pas être appliquées génériquement par ce modèle ; aucun taux, plafond, exonération, AT/MP ou forfait de cotisation n'est donc redéfini.
 
@@ -27,3 +27,13 @@ La révision 2026.3 (version 2026.2), à dates d'effet identiques, ajoute la pri
 
 - La période de référence et la date de versement sont fixées par l'établissement : l'année civile et décembre sont décrits.
 - La prime s'impute sur les primes annuelles non aléatoires de l'entreprise : l'application ne compare que le 13e mois saisi.
+
+## Prime d'ancienneté
+
+La révision `2026.4`, à la date d'effet de `2026.3`, ajoute `prime d'ancienneté`, en €/mois (article 6.6, [KALIARTI000033115684](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000033115684), et article 8 de l'annexe II pour l'encadrement, étendus) : un montant par niveau, le même pour tous les échelons, au prorata du temps partiel, fixé par l'annexe I quater (avenant n° 12 du 22 janvier 2026, [KALITEXT000054261919](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054261919), étendu) au 1er février 2026.
+
+- Niveaux 1 à 8 : après 3, 6, 9, 12 et 15 ans, de 42,09 € (niveau 1, 3 ans) à 329,33 € (niveau 8, 15 ans).
+- Niveaux 9 à 12 : chaque année de 2 à 10 ans, de 73,05 € (niveau 9, 2 ans) à 719,32 € (niveau 12, 10 ans).
+- L'article 5.5 apprécie l'ancienneté au premier jour du mois de l'anniversaire : un palier compte **dès le mois où il est atteint**, et non à partir du mois suivant. C'est à l'application d'en tenir compte dans `ancienneté`.
+
+Le barème change chaque année avec les salaires. Entrée : `ancienneté` (années révolues). Elle ne compte pas dans la comparaison au minimum (article 6.3), ni dans la prime annuelle, calculée sur le minimum. Textes lus sur Légifrance le 24 décembre 2026.

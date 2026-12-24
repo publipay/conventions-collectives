@@ -20,10 +20,21 @@ La valeur Publicodes est `industries céramiques` ; les règles sont sous `paie 
 
 ## Audit des effets de paie
 
-L'accord salarial revalorise les minima et fixe l'indemnité de panier à 16 € à compter du 1er janvier 2025. Les primes d'ancienneté, le treizième mois, les majorations de travail posté, la santé/prévoyance, la formation professionnelle, l'AT/MP et les éventuels dispositifs d'assiette ne sont pas calculés automatiquement : leurs conditions ou bases nécessitent des entrées supplémentaires qui ne sont pas fournies par ce texte salarial seul. Aucun taux conventionnel n'est inventé dans ce modèle.
+L'accord salarial revalorise les minima et fixe l'indemnité de panier à 16 € à compter du 1er janvier 2025. La prime d'ancienneté est calculée depuis les révisions 2025.3, 2026.3 et 2026.4 (voir plus bas). Le treizième mois, les majorations de travail posté, la santé/prévoyance, la formation professionnelle, l'AT/MP et les éventuels dispositifs d'assiette ne sont pas calculés automatiquement : leurs conditions ou bases nécessitent des entrées supplémentaires qui ne sont pas fournies par ce texte salarial seul. Aucun taux conventionnel n'est inventé dans ce modèle.
 
 Le modèle ne calcule pas le SMIC : lorsque le minimum conventionnel est inférieur au SMIC applicable, la règle légale du modèle social doit prévaloir.
 
 ## Version 2026.2
 
 `2026.2`, applicable au **1er juin 2026**, reprend les grilles de l'accord du 29 juin 2026 ([KALITEXT000055046143](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055046143)) : valeur de base portée à 1 871, valeur du point maintenue à 1,26 ; minima mensuels de 1 872,26 € (NA-E1) à 2 847,50 € (NF-E3) (annexe I) et minima annuels des cadres de 33 111,60 € (NG-E1) à 59 874 € (J), au forfait de 35 429,41 € à 65 861,40 € (annexe II). L'indemnité de panier de 16 €, que l'accord ne mentionne pas, est inchangée. L'accord est étendu par arrêté du 7 septembre 2026 (JORF du 19 septembre 2026, `extension: 2026-09-19`). Texte lu par l'API Légifrance le 26 novembre 2026.
+
+## Prime d'ancienneté
+
+Les révisions `2025.3`, `2026.3` et `2026.4`, aux dates d'effet de `2025.2`, `2026.1` et `2026.2`, ajoutent `prime d'ancienneté`, en €/mois (articles O 18, [KALIARTI000020213200](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000020213200), et E 18, [KALIARTI000020213202](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000020213202), étendus), pour les ouvriers, employés, techniciens et agents de maîtrise (NA à NF) : un montant par niveau et échelon après 3, 6 et 9 ans, puis chaque année de 10 à 15 ans, de 21,42 € (NA-E1, 3 ans) à 254,20 € (NF-E3, 15 ans) pour 151,67 heures. Les cadres (NG à J) n'en ont pas.
+
+Le barème est celui de l'annexe III de l'avenant du 29 septembre 2015 ([KALITEXT000031915546](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000031915546), étendu), à partir du 1er janvier 2017 ; les accords de salaires suivants, jusqu'à celui du 29 juin 2026, ne le changent pas.
+
+- **Heures** : la prime des ouvriers suit « l'horaire effectif », sans majoration pour heures supplémentaires, celle des ETAM « l'horaire habituel ». La classification ne distingue pas un ouvrier d'un employé : les heures supplémentaires du mois l'augmentent pour tous, sans leur majoration (`heures de la prime d'ancienneté`).
+- Les montants supérieurs acquis avant le barème de 2017, conservés par l'article 6.2 de l'avenant, ne sont pas décrits : l'application saisit le montant du salarié.
+
+Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

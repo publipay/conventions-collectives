@@ -19,7 +19,7 @@ La valeur Publicodes est `commerce de détail horlogerie bijouterie` et les règ
 
 ## Limites
 
-Le modèle ne déduit pas le niveau du poste et ne modélise pas les primes autres que celle de fin d'année (version 2026.3), majorations, ancienneté ou autres dispositions de la convention.
+Le modèle ne déduit pas le niveau du poste et ne modélise pas les primes autres que celles de fin d'année (version 2026.3) et d'ancienneté (version 2026.4), les majorations ou les autres dispositions de la convention.
 
 ## Tests
 
@@ -36,3 +36,9 @@ La révision 2026.3 (version 2026.2), à dates d'effet identiques, ajoute la pri
 - Elle suppose huit mois d'activité (121 jours calendaires d'absence au plus, maternité et adoption non comptées) et aucun jour ouvrable d'absence la semaine avant la Saint-Valentin, les deux semaines avant la fête des mères, ces deux jours compris, et en décembre ; pour une embauche dans l'année, en décembre seulement.
 - Y font perdre la prime : la maladie, l'accident du travail ou de trajet, l'absence injustifiée et la mise à pied. Les congés accordés par l'employeur ou ouverts par la loi sont lus comme des absences autorisées.
 - La grève ne la fait pas perdre : l'arrêté d'extension réserve l'article L. 2511-1 du code du travail, et le texte, qui excepte les absences autorisées, ne traite pas toutes les absences de la même façon.
+
+## Prime d'ancienneté
+
+La révision `2026.4`, à la date d'effet de `2026.3`, ajoute `prime d'ancienneté`, en €/mois (article 37, [KALIARTI000036529082](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000036529082), étendu), pour les salariés non cadres : 25, 40, 55, 65, 85 et 100 € après 3, 6, 9, 12, 15 et 18 ans, les mêmes pour tous les niveaux. Les montants sont ceux de l'avenant n° 35 du 2 mars 2017 ([KALITEXT000035590493](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000035590493)), à partir du 1er janvier 2018 ; aucun texte plus récent ne les change.
+
+Le texte ne dit rien du temps partiel : la prime suit le temps de travail, comme le salaire (C. trav. L3123-5). Entrée : `ancienneté` (années révolues). Elle ne compte pas dans la comparaison au minimum (article 36, [KALIARTI000005839983](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005839983)). Textes lus sur Légifrance le 24 décembre 2026.

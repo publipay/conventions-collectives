@@ -22,9 +22,17 @@ Les niveaux `A1` et `A2` (1 835 € et 1 855 €) sont inférieurs au SMIC mensu
 
 - Ni le texte de l’accord ni celui de l’arrêté n’ont été lus directement : les montants viennent de pages de synthèse concordantes (juristique.org, convention.fr), les dates de l’arrêté (31 juillet 2025, JORF du 7 août 2025) de pages de presse spécialisée. Le numéro de texte et le NOR ne sont pas vérifiés. À recouper avec l’accord sur Légifrance.
 - Les pages consultées en 2026 donnent la même grille : aucune revalorisation postérieure au 1er septembre 2025 n’a été trouvée, sans que son absence soit établie.
-- La modulation (jusqu’à 42 heures en haute saison), les primes, majorations, la prévoyance et les autres éléments de la convention ne sont pas modélisés.
+- La modulation (jusqu’à 42 heures en haute saison), les primes autres que celle d’ancienneté (révision 2025.4), les majorations, la prévoyance et les autres éléments de la convention ne sont pas modélisés.
 - Les grilles antérieures au 1er septembre 2025 ne sont pas modélisées : la première version couvre les périodes à partir de cette date.
 
 ## Financement du paritarisme
 
 La révision 2025.3, à la date d'effet de la version 2025.2, ajoute `financement du paritarisme` : contribution des employeurs au financement de la négociation collective et des instances paritaires : 0,05 % de la masse salariale brute (article 2 de l'avenant du 22 février 2006, modifié le 3 juillet 2019). Le minimum de 40 € par entreprise et par an n'est pas calculé ; le montant mensuel est une provision : 0,05 % du brut du mois (KALITEXT000005644329). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, en provision mensuelle ; la régularisation annuelle n'est pas calculée.
+
+## Prime d'ancienneté
+
+La révision `2025.4`, à la date d'effet de `2025.3`, ajoute `prime d'ancienneté`, en €/mois (article 6.3, [KALIARTI000005775054](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005775054), étendu), pour les salariés non cadres : 24, 42, 50, 65 et 80 € après 3, 6, 9, 12 et 15 ans, les mêmes pour tous les niveaux, au prorata du temps partiel. Les montants sont ceux de l'accord du 21 mars 2012, article 3 ([KALITEXT000026167488](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000026167488), étendu) ; les accords de salaires suivants, jusqu'à celui de 2025, n'en disent rien.
+
+Les non-cadres sont les niveaux A1 à B3 : la classification du 4 décembre 2024 ([KALITEXT000051367244](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000051367244)) réserve C1 à C4 aux cadres.
+
+Entrée : `ancienneté` (années révolues). Le minimum du niveau A1 continue, lui, de lire `paie . contrat . ancienneté`. Elle ne compte pas dans la comparaison au minimum (article 6.4). Textes lus sur Légifrance le 24 décembre 2026.

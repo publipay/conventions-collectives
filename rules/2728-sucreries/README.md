@@ -28,4 +28,14 @@ La valeur Publicodes est `sucreries` et les règles sont sous `paie . convention
 
 ## Limites
 
-Le modèle ne compare pas les éléments de rémunération effectivement versés avec le minimum annuel et ne modélise pas les primes, avantages, ancienneté, absences, temps partiel, treizième mois ou modalités de comparaison prévues par la convention. Les versions antérieures ne sont pas modélisées.
+Le modèle ne compare pas les éléments de rémunération effectivement versés avec le minimum annuel et ne modélise pas les autres primes, les avantages, absences, temps partiel, treizième mois ou modalités de comparaison prévues par la convention. Les versions antérieures ne sont pas modélisées.
+
+## Prime d'ancienneté
+
+La révision `2026.3`, à la date d'effet de `2026.2`, ajoute `prime d'ancienneté`, en €/mois (article 9.208, [KALIARTI000025201206](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000025201206), étendu), pour les classes 1 à 7 : après 3, 6, 9, 12 et 15 ans, le douzième d'un montant **annuel** par classe, de 453 € (1A, 3 ans) à 3 953 € (7B, 15 ans), au prorata du temps partiel (annexe IV, avenant n° 16 du 11 juin 2025, [KALITEXT000052283663](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000052283663), étendu, montants au 1er juillet 2025). L'avenant n° 17 du 7 avril 2026 les laisse inchangés et prévoit de les revaloriser en 2027. Les classes 8 à 10 n'en ont pas.
+
+- **Versement** : l'annexe donne un montant par an sans dire quand il est payé ; la règle le répartit en douze mois.
+- **Ancienneté** : l'article 9.208 compte celle acquise « dans la profession », donc aussi dans d'autres entreprises de la convention quand il n'y a pas eu d'interruption (article 8.104). `ancienneté` la reçoit en entier : elle se saisit comme ancienneté reprise.
+- L'année comptée aux saisonniers pour trois campagnes (article 8.106) n'est pas décrite.
+
+Entrée : `ancienneté` (années révolues). Elle s'ajoute à la rémunération minimale garantie. Textes lus sur Légifrance le 24 décembre 2026.
