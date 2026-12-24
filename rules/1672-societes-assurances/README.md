@@ -26,7 +26,7 @@ Les classes 1 (1 852,50 € par mois en équivalent indicatif) est inférieure a
 
 - Le protocole est non étendu : il ne doit pas être présenté comme obligatoire pour les employeurs non signataires ou non adhérents. Le texte officiel et la fiche conventionnelle sont cités dans les métadonnées du fichier.
 - La RMA est un minimum annuel ; l’équivalent mensuel / 12 est informatif et ne remplace pas la comparaison annuelle, qui dépend notamment des éléments de rémunération retenus par le protocole.
-- Le personnel commercial et les inspecteurs d’assurance, les primes, la prévoyance et les autres éléments de la convention ne sont pas modélisés.
+- Le personnel commercial et les inspecteurs d’assurance, les primes autres que la prime d'expérience, la prévoyance et les autres éléments de la convention ne sont pas modélisés.
 - Les grilles antérieures au 1er janvier 2026 ne sont pas modélisées : la première version couvre les périodes à partir de cette date.
 
 ## Maintien de salaire
@@ -38,3 +38,7 @@ La révision 2026.6 ajoute l'indemnité de licenciement (article 92) et les inde
 ## Financement du paritarisme
 
 Le protocole d'accord du 10 décembre 2021 relatif au dialogue social (KALITEXT000045695423), commun aux sociétés d'assurances (1672) et à l'inspection d'assurance (1679), fixe la contribution annuelle de chaque société à 5 € par salarié présent dans l'effectif au 31 décembre de l'année précédente. Ce montant est dû par l'entreprise, non par salarié et par mois : il n'est pas calculé sur le bulletin et aucune version ne l'ajoute. Lu sur Légifrance le 9 novembre 2026.
+
+## Prime d'expérience (ancienneté)
+
+La révision `2026.7`, à la date d'effet de `2026.6`, ajoute `prime d'ancienneté`, en €/mois : la « prime d'expérience » de l'article 35 ([KALIARTI000005792023](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000005792023)), pour les classes 1 à 4. Son montant annuel est de 1 % de la RMA de la classe par année de présence, à partir du premier jour du mois qui suit la troisième année révolue, dans la limite de 20 années en classe 1, 15 en classe 2, 10 en classe 3 et 5 en classe 4. Interprétation : elle est « versée mensuellement selon la périodicité de paiement des salaires propre à chaque entreprise » ; le modèle en paie un douzième par mois. Elle est au prorata du temps partiel. L'article 35 est étendu, mais les RMA ne le sont pas : comme la grille, la prime n'est calculée que pour un employeur adhérent. Elle ne compte pas dans la comparaison au minimum. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

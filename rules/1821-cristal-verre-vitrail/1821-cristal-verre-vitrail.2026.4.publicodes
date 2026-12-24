@@ -1,0 +1,256 @@
+# Révision 2026.4 : ajoute à la version 2026.3, à dates d'effet identiques, la prime d'ancienneté
+# des annexes I et II et le salaire minimum professionnel qui lui sert de base.
+validFrom: 2026-01-01
+extension: 2026-06-27
+sources:
+  - "Accord du 3 mars 2026 relatif aux salaires minima pour l'année 2026, article 2 (SMG mensuel, coefficients 115 à 880), accord étendu par arrêté du 11 juin 2026 à l'exclusion des entreprises de l'annexe B, texte officiel Légifrance : https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000054426625"
+  - "Arrêté du 11 juin 2026 portant extension de l'accord, publié au Journal officiel le 27 juin 2026, JORFTEXT000054322287 : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054322287"
+  - >-
+    Accord du 3 mars 2026, article 3 (KALIARTI000054426631, étendu par arrêté du 11 juin 2026,
+    JORF du 27 juin 2026) : salaire minimum professionnel (SMP) mensuel des coefficients 115 à
+    880, base de la prime d'ancienneté. Texte lu sur Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054426631
+  - >-
+    Articles 4 de l'annexe I (ouvriers et employés, KALIARTI000054438150) et 6 de l'annexe II
+    (maîtres ouvriers, techniciens et agents de maîtrise, KALIARTI000054438148), rédigés par
+    l'avenant du 26 septembre 2025 (étendu par arrêté du 11 juin 2026, JORF du 27 juin 2026) :
+    prime d'ancienneté de 3, 6, 9, 12 et 15 % du salaire minimum professionnel après 3, 6, 9, 12
+    et 15 ans, proportionnelle au temps de travail, « les majorations pour heures supplémentaires
+    lui sont applicables ». Aucun texte n'en prévoit pour les ingénieurs et cadres. Texte lu sur
+    Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054438150
+  - >-
+    Avenant du 26 septembre 2025, article 4 (KALIARTI000054426649) : après 20 et 25 ans, 15,3 et
+    16,3 % en 2026, 15,6 et 16,6 % en 2027, puis 16 et 17 % (KALIARTI000054438350 et
+    KALIARTI000054438371). Texte lu sur Légifrance le 24 décembre 2026.
+    https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054426649
+---
+paie . convention collective . cristal verre vitrail:
+  titre: Professions regroupées du cristal, du verre et du vitrail (IDCC 1821)
+  valeur: convention collective = 'cristal verre vitrail'
+
+paie . convention collective . cristal verre vitrail . coefficient:
+  titre: Coefficient hiérarchique
+  description: Coefficient de la grille des salaires minima de l'accord du 3 mars 2026.
+  applicable si: convention collective = 'cristal verre vitrail'
+  par défaut: 0
+
+paie . convention collective . cristal verre vitrail . annexe B vitrail exclue:
+  titre: Entreprise relevant de l'annexe B (industrie du vitrail)
+  description: L'accord du 3 mars 2026 exclut les entreprises relevant de l'annexe B.
+  applicable si: convention collective = 'cristal verre vitrail'
+  par défaut: non
+
+paie . convention collective . cristal verre vitrail . salaire minimum conventionnel:
+  titre: Salaire minimum mensuel conventionnel
+  description: Minimum mensuel garanti à temps complet, proratisé selon la quotité de travail.
+  applicable si:
+    toutes ces conditions:
+      - convention collective = 'cristal verre vitrail'
+      - annexe B vitrail exclue = non
+  unité: €/mois
+  produit:
+    - grille
+    - contrat . temps de travail . quotité
+
+paie . convention collective . cristal verre vitrail . grille:
+  titre: Salaire minimum mensuel à temps plein
+  applicable si: convention collective = 'cristal verre vitrail'
+  unité: €/mois
+  variations:
+    - si: coefficient = 115
+      alors: 1837.53 €/mois
+    - si: coefficient = 125
+      alors: 1843.55 €/mois
+    - si: coefficient = 135
+      alors: 1854.19 €/mois
+    - si: coefficient = 145
+      alors: 1866.86 €/mois
+    - si: coefficient = 155
+      alors: 1883.90 €/mois
+    - si: coefficient = 160
+      alors: 1891.44 €/mois
+    - si: coefficient = 175
+      alors: 1925.42 €/mois
+    - si: coefficient = 190
+      alors: 1958.81 €/mois
+    - si: coefficient = 205
+      alors: 1977.09 €/mois
+    - si: coefficient = 220
+      alors: 2010.52 €/mois
+    - si: coefficient = 230
+      alors: 2032.78 €/mois
+    - si: coefficient = 245
+      alors: 2185.59 €/mois
+    - si: coefficient = 260
+      alors: 2346.31 €/mois
+    - si: coefficient = 275
+      alors: 2507.05 €/mois
+    - si: coefficient = 290
+      alors: 2667.77 €/mois
+    - si: coefficient = 295
+      alors: 2715.59 €/mois
+    - si: coefficient = 315
+      alors: 2864.63 €/mois
+    - si: coefficient = 330
+      alors: 3166.57 €/mois
+    - si: coefficient = 345
+      alors: 3679.22 €/mois
+    - si: coefficient = 385
+      alors: 3756.35 €/mois
+    - si: coefficient = 440
+      alors: 4008.22 €/mois
+    - si: coefficient = 490
+      alors: 4465.53 €/mois
+    - si: coefficient = 550
+      alors: 4973.42 €/mois
+    - si: coefficient = 660
+      alors: 5811.90 €/mois
+    - si: coefficient = 770
+      alors: 6520.52 €/mois
+    - si: coefficient = 880
+      alors: 7342.60 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . cristal verre vitrail . coefficient hors grille:
+  titre: Coefficient absent de la grille conventionnelle
+  description: Le coefficient n'existe pas dans la grille conventionnelle modélisée.
+  applicable si: convention collective = 'cristal verre vitrail'
+  valeur: grille = 0 €/mois
+
+paie . convention collective . cristal verre vitrail . ancienneté:
+  titre: Ancienneté dans l'entreprise
+  description: Ancienneté en années révolues, pour la prime d'ancienneté (articles 4 de l'annexe I et 6 de l'annexe II).
+  unité: années
+  applicable si: convention collective = 'cristal verre vitrail'
+  par défaut: 0 années
+
+paie . convention collective . cristal verre vitrail . salaire minimum professionnel:
+  titre: Salaire minimum professionnel (SMP) mensuel
+  description: |
+    Barème de l'article 3 de l'accord du 3 mars 2026 pour 151,67 heures, qui ne sert que de base à la
+    prime d'ancienneté : le salaire minimum garanti est celui de la « grille ». Vaut 0 €/mois pour une
+    entreprise de l'annexe B (vitrail), exclue de l'accord.
+  applicable si: convention collective = 'cristal verre vitrail'
+  unité: €/mois
+  variations:
+    - si: annexe B vitrail exclue
+      alors: 0 €/mois
+    - si: coefficient = 115
+      alors: 738.59 €/mois
+    - si: coefficient = 125
+      alors: 803.89 €/mois
+    - si: coefficient = 135
+      alors: 867.65 €/mois
+    - si: coefficient = 145
+      alors: 931.40 €/mois
+    - si: coefficient = 155
+      alors: 996.70 €/mois
+    - si: coefficient = 160
+      alors: 1027.80 €/mois
+    - si: coefficient = 175
+      alors: 1124.21 €/mois
+    - si: coefficient = 190
+      alors: 1220.61 €/mois
+    - si: coefficient = 205
+      alors: 1317.02 €/mois
+    - si: coefficient = 220
+      alors: 1413.42 €/mois
+    - si: coefficient = 230
+      alors: 1478.73 €/mois
+    - si: coefficient = 245
+      alors: 1575.14 €/mois
+    - si: coefficient = 260
+      alors: 1671.54 €/mois
+    - si: coefficient = 275
+      alors: 1767.95 €/mois
+    - si: coefficient = 290
+      alors: 1864.35 €/mois
+    - si: coefficient = 295
+      alors: 1895.45 €/mois
+    - si: coefficient = 315
+      alors: 2024.51 €/mois
+    - si: coefficient = 330
+      alors: 2120.91 €/mois
+    - si: coefficient = 345
+      alors: 2217.32 €/mois
+    - si: coefficient = 385
+      alors: 2473.88 €/mois
+    - si: coefficient = 440
+      alors: 2826.85 €/mois
+    - si: coefficient = 490
+      alors: 3148.72 €/mois
+    - si: coefficient = 550
+      alors: 3534.34 €/mois
+    - si: coefficient = 660
+      alors: 4241.83 €/mois
+    - si: coefficient = 770
+      alors: 4947.76 €/mois
+    - si: coefficient = 880
+      alors: 5655.25 €/mois
+    - sinon: 0 €/mois
+
+paie . convention collective . cristal verre vitrail . taux de la prime d'ancienneté:
+  titre: Taux de la prime d'ancienneté
+  description: Les taux après 20 et 25 ans montent chaque année jusqu'en 2028.
+  applicable si: convention collective = 'cristal verre vitrail'
+  unité: '%'
+  variations:
+    - si: ancienneté >= 25 années
+      alors:
+        variations:
+          - si: paie . date >= 01/01/2028
+            alors: 17%
+          - si: paie . date >= 01/01/2027
+            alors: 16.6%
+          - sinon: 16.3%
+    - si: ancienneté >= 20 années
+      alors:
+        variations:
+          - si: paie . date >= 01/01/2028
+            alors: 16%
+          - si: paie . date >= 01/01/2027
+            alors: 15.6%
+          - sinon: 15.3%
+    - si: ancienneté >= 15 années
+      alors: 15%
+    - si: ancienneté >= 12 années
+      alors: 12%
+    - si: ancienneté >= 9 années
+      alors: 9%
+    - si: ancienneté >= 6 années
+      alors: 6%
+    - si: ancienneté >= 3 années
+      alors: 3%
+    - sinon: 0%
+
+paie . convention collective . cristal verre vitrail . heures de la prime d'ancienneté:
+  titre: Heures de la prime d'ancienneté
+  description: |
+    Les heures du mois, les heures supplémentaires avec leur majoration (« les majorations pour
+    heures supplémentaires lui sont applicables »).
+  applicable si: convention collective = 'cristal verre vitrail'
+  unité: heure/mois
+  somme:
+    - contrat . temps de travail
+    - paie . temps de travail . heures complémentaires
+    - variations:
+        - si: paie . temps de travail . heures supplémentaires > 0 heure/mois
+          alors: paie . salaire . heures supplémentaires / paie . salaire . taux horaire . heures supplémentaires
+        - sinon: 0 heure/mois
+
+paie . convention collective . cristal verre vitrail . prime d'ancienneté:
+  titre: Prime d'ancienneté
+  description: |
+    Le taux appliqué au salaire minimum professionnel du coefficient, pour les heures du mois. Les
+    ingénieurs et cadres n'en ont pas.
+  applicable si: convention collective = 'cristal verre vitrail'
+  unité: €/mois
+  variations:
+    - si: contrat . statut cadre
+      alors: 0 €/mois
+    - sinon:
+        produit:
+          - salaire minimum professionnel
+          - taux de la prime d'ancienneté
+          - heures de la prime d'ancienneté / paie . paramètres . durée légale du travail . mensuelle

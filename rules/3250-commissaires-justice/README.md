@@ -59,11 +59,15 @@ une seule fois par la quotité de travail. Une classification absente de la gril
 
 ## Limites
 
-Seuls les minima de la grille sont modélisés (le règlement de l'`audit paie` est à `non`). Les primes,
-indemnités et autres dispositions ne le sont pas. Le choix de la version applicable à la période de paie
+Seuls les minima de la grille, la contribution de formation et la majoration pour ancienneté sont modélisés
+(le règlement de l'`audit paie` est à `non`). Les autres primes, indemnités et autres dispositions ne le sont pas. Le choix de la version applicable à la période de paie
 et le contrôle du SMIC restent à la charge de l'application consommatrice. La version `2025.1` couvre
 aussi janvier à mars 2026 ; les versions antérieures à 2025 ne sont pas modélisées.
 
 ## Contribution conventionnelle de formation
 
 Les révisions 2025.2 (version 2025.1) et 2026.2 (version 2026.1), à la date d'effet de chaque version, ajoutent `formation professionnelle conventionnelle` : contribution conventionnelle de formation professionnelle : 0,12 % de la masse salariale brute sous 11 salariés, 0,35 % à partir de 11 (article 48.1 de la convention, avenant n° 3 du 23 novembre 2023), versée à l'OPCO compétent. Le montant mensuel est une provision sur le brut du mois (KALITEXT000049095645). Lu sur Légifrance le 9 novembre 2026. Elle s'ajoute à `paie . cotisations . total employeur`, à côté de la contribution légale ; la régularisation annuelle n'est pas calculée.
+
+## Majoration pour ancienneté
+
+Les révisions `2025.3` et `2026.3`, aux dates d'effet de `2025.2` et `2026.2`, ajoutent `prime d'ancienneté`, en €/mois : la majoration de l'article 42 ([KALIARTI000047212514](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000047212514), étendu par arrêté du 10 juillet 2024), pour tous les salariés, de 3 % du salaire minimum du coefficient par tranche de trois années, soit 3, 6, 9, 12 et 15 % à 3, 6, 9, 12 et 15 ans, selon la durée du travail du contrat ; les heures supplémentaires ne l'augmentent pas. L'ancienneté est celle « de présence ininterrompue dans la profession » : les années passées dans une autre étude ou société de ventes se saisissent comme ancienneté reprise. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

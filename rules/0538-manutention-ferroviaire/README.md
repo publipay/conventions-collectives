@@ -9,13 +9,13 @@ La valeur Publicodes est `manutention ferroviaire` ; les règles sont sous `paie
 ## Règles implémentées
 
 - `classification` : « ouvrier 156 » à « ouvrier 196 » (coefficient de l'ouvrier, qui intègre son ancienneté dans la catégorie), « employé niveau 1 » à « employé niveau 7 », ou un emploi de maîtrise et d'encadrement : « contremaître », « chef de bordée », « chef de chantier », « chef de service ».
-- `ancienneté` : ancienneté dans l'entreprise en années révolues, qui fixe la tranche de la grille.
+- `ancienneté` : ancienneté dans l'entreprise en années révolues, qui fixe la tranche de la grille et le taux de la prime d'ancienneté des employés.
 - `salaire minimum conventionnel` : minimum brut à temps plein de la grille (mensuel), multiplié par `paie . contrat . temps de travail . quotité` de modele-social ; le montant ne doit donc pas être proratisé une seconde fois.
 - `classification hors grille` signale une classification absente de la grille (minimum à 0).
 
 ## Limites
 
-- Seuls les minima de salaire et la prime de fin d'année (versions 2026.4 et 2026.5) sont modélisés : autres primes, majorations, maintien de salaire, indemnités de rupture, santé et prévoyance ne le sont pas.
+- Seuls les minima de salaire, la prime de fin d'année (versions 2026.4 et 2026.5) et la prime d'ancienneté des employés (versions 2026.6 et 2026.7) sont modélisés : autres primes, majorations, maintien de salaire, indemnités de rupture, santé et prévoyance ne le sont pas.
 - Le SMIC reste un plancher à appliquer par le moteur de paie lorsque le minimum conventionnel lui est inférieur.
 
 ## Sources
@@ -39,3 +39,7 @@ Les révisions 2026.4 (version 2026.2) et 2026.5 (version 2026.3), à dates d'ef
 - Au départ, elle est due au prorata pour un licenciement, une démission ou une retraite, que l'article nomme ; une rupture conventionnelle ou un autre départ n'y ouvre pas droit.
 - Jusqu'à 30 jours calendaires d'absence dans l'année, elle est entière ; au-delà, toutes les absences la réduisent, hors accident du travail ou de trajet et maladie professionnelle. La maternité n'est pas exceptée par le texte.
 - Ne sont pas décrits : l'ancienneté sur le chantier (article 12), à saisir comme ancienneté reprise, et la prime de vacances (article 47).
+
+## Prime d'ancienneté
+
+Les révisions `2026.6` et `2026.7`, aux dates d'effet de `2026.4` et `2026.5`, ajoutent `prime d'ancienneté`, en €/mois (article 33 rédigé par l'accord du 12 juin 2019, [KALIARTI000045807484](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000045807484), étendu) : pour les employés (niveaux 1 à 7), 3, 6, 9, 12 et 15 % du salaire garanti du niveau à 3, 6, 9, 12 et 15 ans, au prorata du temps partiel. Elle vaut 0 pour les autres : l'ancienneté des ouvriers est dans leur coefficient, et les majorations des agents de maîtrise et cadres (3 à 18 %) sont déjà dans les salaires garantis par tranche de l'annexe 1. L'ancienneté sur le chantier (article 12) se saisit comme ancienneté reprise. Textes lus sur Légifrance le 24 décembre 2026.

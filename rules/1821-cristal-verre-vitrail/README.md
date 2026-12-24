@@ -13,5 +13,17 @@ Le fichier [2026.3](1821-cristal-verre-vitrail.2026.3.publicodes) entre en vigue
 
 ## Limites
 
-- Le salaire minimum professionnel horaire et mensuel de l'article 3, les primes et autres éléments conventionnels ne sont pas modélisés.
+- Les primes autres que la prime d'ancienneté et les autres éléments conventionnels ne sont pas modélisés.
 - Le modèle ne calcule pas le SMIC : les coefficients dont le minimum conventionnel est inférieur au SMIC doivent être couverts par la règle légale du SMIC dans l'application consommatrice.
+
+## Prime d'ancienneté
+
+La révision `2026.4`, à la date d'effet de `2026.3`, ajoute `prime d'ancienneté`, en €/mois (articles 4 de l'annexe I, [KALIARTI000054438150](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054438150), et 6 de l'annexe II, [KALIARTI000054438148](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054438148), rédigés par l'avenant du 26 septembre 2025, étendu par arrêté du 11 juin 2026). Sa base n'est pas le salaire minimum garanti de la `grille`, mais le `salaire minimum professionnel` (SMP) de l'article 3 de l'accord du 3 mars 2026 ([KALIARTI000054426631](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000054426631)), bien plus bas : 738,59 € au coefficient 115, 1 575,14 € au 245.
+
+| Ancienneté | 2026 | 2027 | À partir de 2028 |
+|---|---:|---:|---:|
+| 3, 6, 9, 12, 15 ans | 3, 6, 9, 12, 15 % | 3, 6, 9, 12, 15 % | 3, 6, 9, 12, 15 % |
+| 20 ans | 15,3 % | 15,6 % | 16 % |
+| 25 ans | 16,3 % | 16,6 % | 17 % |
+
+Elle suit le temps de travail, les heures supplémentaires comptées avec leur majoration. Les ingénieurs et cadres n'en ont pas, ni les entreprises de l'annexe B (vitrail), que l'accord salarial exclut. Non décrit : le maintien de la base de l'ancienne catégorie après un reclassement pour inaptitude. Entrée : `ancienneté` (années révolues). Textes lus sur Légifrance le 24 décembre 2026.

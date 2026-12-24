@@ -20,6 +20,8 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "0275-transport-aerien-personnel-sol": {
     // arrêté du 2 juin 2025, JORF du 27 juin 2025; article 7: a clear day after the publication
     "2025.4": "2025-06-29",
+    "2025.5": "2025-06-29",
+    "2025.6": "2025-06-29",
   },
   // avenant n° 31, arrêté du 4 mai 2026, JORFTEXT000054048652 (JORF du 8 mai 2026); article 3: first day
   // of the following month
@@ -33,7 +35,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   },
   // accord du 13 mars 2025, arrêté du 27 mai 2025, JORF du 31 mai 2025; the accord of 3 April 2026 (2026.1) is not extended
   "1408-distribution-logistique-energies": { "2025.3": "2025-05-31" },
-  "1555-produits-pharmaceutiques": { "2026.1": "2026-05-08" }, // JORF du 8 mai 2026
+  "1555-produits-pharmaceutiques": { "2026.1": "2026-05-08", "2026.3": "2026-05-08" }, // JORF du 8 mai 2026
   "2336-habitat-logement-accompagnes": {
     "2026.2": "2025-12-20", // avenant n° 67, arrêté du 10 décembre 2025
     "2026.4": "2026-07-10", // avenant n° 70, arrêté du 6 juillet 2026
@@ -105,7 +107,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "0669-industries-fabrication-mecanique-verre": { "2025.1": "2025-07-03", "2025.2": "2025-07-03" },
   "0675-succursales-habillement": { "2026.3": "2026-07-10" },
   "0759-pompes-funebres": { "2025.1": "2025-03-29", "2026.1": "2026-04-10" },
-  "0897-services-prevention-sante-travail-interentreprises": { "2026.3": "2026-05-10" },
+  "0897-services-prevention-sante-travail-interentreprises": { "2026.3": "2026-05-10", "2026.4": "2026-05-10" },
   "0959-laboratoires-biologie-medicale": { "2024.1": "2024-04-18", "2024.2": "2024-04-18", "2026.2": "2026-09-19", "2026.3": "2026-09-19" },
   "1000-cabinets-avocats": { "2025.2": "2025-04-26" },
   "1077-negoce-produits-du-sol-engrais": { "2025.1": "2025-06-12", "2025.2": "2025-06-12", "2026.1": "2026-12-19" },
@@ -140,7 +142,7 @@ const EXTENSIONS: Record<string, Record<string, string>> = {
   "1512-promotion-immobiliere": { "2026.6": "2026-06-09" },
   "1659-rouissage-teillage-lin": { "2025.1": "2025-07-16" },
   "1790-espaces-loisirs": { "2026.4": "2026-07-10", "2026.5": "2026-07-10" },
-  "1821-cristal-verre-vitrail": { "2026.3": "2026-06-27" },
+  "1821-cristal-verre-vitrail": { "2026.3": "2026-06-27", "2026.4": "2026-06-27" },
   "1875-cabinets-cliniques-veterinaires": { "2026.2": "2026-04-17" },
   "1880-commerce-ameublement": { "2026.2": "2026-06-27", "2026.3": "2026-06-27" },
   "1909-organismes-tourisme": { "2026.5": "2026-04-17", "2026.6": "2026-04-17" },
