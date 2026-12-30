@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * The salary maintenance of the second batch of agreements, figures of each text (read on
  * Légifrance on 24 October 2026, see each version's sources).

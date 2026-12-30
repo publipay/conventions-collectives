@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # Version 2025.2 : révision de 2025.1 ; les niveaux cadres NG à J, qui n'ont qu'un minimum annuel,
 # ne sont plus hors grille, et le forfait annuel en jours est comparé comme un booléen (oui ou non),
 # comme sa valeur par défaut.

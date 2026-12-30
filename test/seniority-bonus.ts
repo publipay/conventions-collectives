@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Helpers of the seniority bonus tests: the bonus (or another rule) of a version of an agreement, for
  * an employee described by their classification, seniority and hours.

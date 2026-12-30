@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Lists, for each agreement in rules/, the texts in force on Légifrance that its sources do not
  * cite yet and that were signed after the most recent text they cite: new wage agreements,

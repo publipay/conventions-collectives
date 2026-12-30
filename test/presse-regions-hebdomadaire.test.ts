@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * IDCC 3242, versions 2023.5 and 2024.4: the grid of the regional daily press (accord of 30 June
  * 2023, KALITEXT000048558839) and the one of the regional weekly press, chosen by `forme de

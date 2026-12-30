@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # Version 2024.2 : remplace 2024.1 (même validFrom) ; les heures ouvrant droit à la prime
 # d'ancienneté valent par défaut le temps de travail du mois.
 # Convention collective nationale des entreprises de services à la personne du 20 septembre 2012

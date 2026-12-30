@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * The `treizième mois` rules of the agreements that have them: who is entitled, the salary of
  * reference, the share of each day of absence, with the conditions of each text (read on Légifrance

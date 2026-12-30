@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Extra days of paid leave on top of the legal ones, figures from the agreements' texts:
  * Syntec article 5.1 (KALIARTI000047513845: 1 to 4 jours ouvrés after 5, 10, 15 and 20 years),

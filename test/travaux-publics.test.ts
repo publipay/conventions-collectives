@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Public works agreements (IDCC 1702, 2614 and 3212), shared version 2026.7
  * (rules/commun/travaux-publics): modele-social's `BTP` rules corrected for public works, and the

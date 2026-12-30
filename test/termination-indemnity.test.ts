@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * The `indemnité de rupture` rules of the agreements that have them: months of the salary of
  * reference, with the figures of each text (read on Légifrance on 28 October 2026, see each

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Reads the `indemnité de rupture` rules of an agreement version: for a seniority in months and the
  * other inputs, the months of the salary of reference the text gives for a dismissal, a

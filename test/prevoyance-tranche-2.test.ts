@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Provident contributions on « T1 » and « T2 » of IDCC 1501 and 1909: tranche 2 is read as
  * Agirc-Arrco's, from 1 to 8 social security ceilings, the texts neither defining it nor setting

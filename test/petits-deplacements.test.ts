@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Small travel allowances (indemnités de petits déplacements) of the building agreements (shared
  * version 2026.7) and of the public works agreements (shared version 2026.6): the daily travel

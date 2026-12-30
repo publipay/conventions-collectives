@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # IDCC 3239 — Particuliers employeurs et emploi à domicile.
 # Adult salary minima and selected remuneration rules; see README for coverage.
 validFrom: 2026-11-01

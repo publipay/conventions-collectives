@@ -38,7 +38,8 @@
     "prepare": "npm run build",
     "prepack": "npm run build",
     "check-new-texts": "node scripts/check-new-texts.ts",
-    "build-site": "node scripts/build-site.ts"
+    "build-site": "node scripts/build-site.ts",
+    "check-headers": "node scripts/check-headers.ts"
   },
   "peerDependencies": {
     "paie-francaise": "2026.12.10-beta",

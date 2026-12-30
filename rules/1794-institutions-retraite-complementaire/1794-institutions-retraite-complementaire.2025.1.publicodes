@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # Personnel des institutions de retraite complémentaire (IDCC 1794).
 # Version 2025.1 : Rémunération mensuelle minimale garantie 2025 par classe.
 validFrom: 2025-01-01

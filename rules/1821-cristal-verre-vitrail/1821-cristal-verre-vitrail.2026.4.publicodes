@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # Révision 2026.4 : ajoute à la version 2026.3, à dates d'effet identiques, la prime d'ancienneté
 # des annexes I et II et le salaire minimum professionnel qui lui sert de base.
 validFrom: 2026-01-01

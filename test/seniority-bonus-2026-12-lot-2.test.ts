@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * The seniority bonuses, and the minimums that grow with the seniority, added on 24 December 2026
  * from the texts read on Légifrance that day. The rates and the amounts of the bases are copied from

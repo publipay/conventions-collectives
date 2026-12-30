@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # Version 2026.3 : reprend 2026.2 avec les grilles de l'avenant n° 44 du 3 septembre 2026 ; la prime
 # d'ancienneté, que l'avenant rappelle, garde ses montants.
 validFrom: 2026-12-01

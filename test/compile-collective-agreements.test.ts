@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /** Runs the compilation script on temporary files. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";

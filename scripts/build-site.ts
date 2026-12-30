@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Builds the agreements browser published on GitHub Pages: `site/index.html`, a single page with
  * the agreements by theme and, under each, the tree of its rules (last version) with their
