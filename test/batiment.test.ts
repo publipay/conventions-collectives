@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Building agreements (IDCC 1596, 1597, 2609 and 2420), shared version 2026.9
  * (rules/commun/batiment), under its own rule value `bâtiment et travaux publics`: the BTP schemes

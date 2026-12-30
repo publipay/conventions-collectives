@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Building 2026.7 and public works 2026.6: the shared versions under their own rule value,
  * `bâtiment et travaux publics`, instead of modele-social's `BTP` agreement, whose rules they take

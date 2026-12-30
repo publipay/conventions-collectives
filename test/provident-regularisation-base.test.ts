@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * The agreements' provident contributions computed on tranches read the contribution base without
  * the provident contributions and the social security ceiling prorated by working time and days

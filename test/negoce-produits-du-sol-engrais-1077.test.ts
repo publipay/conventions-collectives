@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 import assert from "node:assert/strict";
 import Engine, { type Rule } from "publicodes";
 import modeleSocial from "./base-rules.ts";

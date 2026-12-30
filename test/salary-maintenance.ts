@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Reads the `maintien de salaire` rules of an agreement version as a payroll application does: for a motive
  * and a seniority in months, the eligibility, waiting days, the two periods, the window, the base

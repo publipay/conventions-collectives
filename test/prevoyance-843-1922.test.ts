@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Provident contributions of IDCC 843 (revision 2026.6) and 1922 (revision 2025.2), read on
  * Légifrance on 13 November 2026. Expected amounts come from the texts, independently of the YAML,

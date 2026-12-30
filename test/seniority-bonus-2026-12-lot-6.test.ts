@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * The seniority bonuses of seven agreements added on 24 December 2026 (fifth lot of the survey:
  * amounts set by the texts, not a percentage of a wage), from the texts read on Légifrance that day.

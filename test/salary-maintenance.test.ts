@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * The `maintien de salaire` rules of the agreements that have them, as a payroll application reads them: every
  * output evaluates for every motive and seniority, and figures of each text (read on Légifrance on

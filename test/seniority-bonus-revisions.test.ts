@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Revisions that give the seniority bonus apart from the minimum, so that it is paid in addition to
  * the base salary:

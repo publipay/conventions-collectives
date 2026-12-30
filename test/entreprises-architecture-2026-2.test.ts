@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * IDCC 2332, version 2026.3: the point value of every territory in 2026. Expected values come from
  * the territorial accords on Légifrance (the accord in force on 1 January 2026, then the accord for

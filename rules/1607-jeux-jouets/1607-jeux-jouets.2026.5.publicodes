@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # Version 2026.4 : remplace 2026.2 (même date d'effet) avec les six colonnes d'ancienneté ; conserve la contribution formation de 2026.2.
 # Révision 2026.5 : reprend la version 2026.4, à dates d'effet identiques, en sortant la
 # contribution conventionnelle de formation professionnelle de la contribution légale : elle

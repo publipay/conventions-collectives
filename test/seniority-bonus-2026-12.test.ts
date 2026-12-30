@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * The seniority bonuses (`prime d'ancienneté`) added on 23 December 2026, read through the Légifrance
  * API that day. The amounts are copied from the texts, not from the rules; the ones a text gives as a

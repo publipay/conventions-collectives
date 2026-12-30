@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * IDCC 1351, revisions 2026.7 and 2026.8: the non-executives' provident contribution, 1,06 %
  * shared equally, is due « sur les tranches A et B », tranche B going from the monthly social

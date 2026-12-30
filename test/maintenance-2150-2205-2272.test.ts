@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * The `maintien de salaire` rules of the HLM companies (2150, articles 29 to 31), the notaries
  * (2205, articles 20 and 23) and the industrial sanitation (2272, articles 7.6 and 9.2.1), with the

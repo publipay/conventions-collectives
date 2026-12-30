@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * Conventional vocational training contributions moved out of the legal contribution in November
  * 2026 (0086, 1411, 1486, 1518, 1607 and 3253): each revision keeps the previous version's total

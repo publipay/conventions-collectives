@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * IDCC 3241, versions 2026.3 and 2026.5: the monthly minimums of the permanent employees. Expected
  * amounts come from the barème of the accord of 15 December 2023 (from 1 February 2024,

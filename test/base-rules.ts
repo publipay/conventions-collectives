@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 import type { Rule } from "publicodes";
 import { COMPILED_LAYERS, RULE_LAYERS } from "paie-francaise";
 

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # Version 2026.2 : la version 2026.1 (mêmes montants, mais une source citant un autre texte, une
 # validation séparée de l'indice 40 et pas de majoration conventionnelle des heures
 # supplémentaires) a été supprimée pendant la beta ; l'indice 40 se déduit du coefficient

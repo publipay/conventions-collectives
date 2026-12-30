@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # Banque populaire (IDCC 3210).
 # Version 2024.1 : Salaires annuels minima de l'article 40 au 1er janvier 2024, par niveau et ancienneté (en années révolues).
 validFrom: 2024-01-01

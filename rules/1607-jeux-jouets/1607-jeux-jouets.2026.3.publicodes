@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # Version 2026.3 : remplace 2026.1 (même date d'effet) avec les six colonnes d'ancienneté de la grille.
 validFrom: 2026-04-01
 extension: 2026-05-29

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * The conventional health insurance schemes (complémentaire santé) of 1261 (2026.10), 1505
  * (2026.8) and 1512 (2026.6) replace modele-social's premium and employer share, so that an

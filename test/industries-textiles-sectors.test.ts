@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Publipay
+// SPDX-License-Identifier: MIT
+
 /**
  * IDCC 18, versions 2026.2 and 2026.3: the grid of the textile industry and the grid of the
  * artificial and synthetic textiles sector, chosen by `secteur`. Amounts read on Légifrance:

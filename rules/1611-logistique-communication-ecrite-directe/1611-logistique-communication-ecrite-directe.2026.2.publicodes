@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Publipay
+# SPDX-License-Identifier: MIT
+
 # Révision 2026.2 : ajoute à la version 2026.1, à dates d'effet identiques, le 13e mois
 # (Articles 51 et 33.2 de la convention), décrit par les règles `treizième mois`.
 validFrom: 2026-05-01
