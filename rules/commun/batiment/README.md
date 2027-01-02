@@ -124,3 +124,7 @@ Limites : la majoration de 25 % des indemnités de transport et de trajet pour l
 ## Version 2026.9
 
 `2026.9`, de même date d'effet que `2026.8`, l'emporte sur elle et y ajoute les grilles de Bretagne des accords du 23 septembre 2026 : ouvriers ([KALITEXT000055221601](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221601)) et ETAM ([KALITEXT000055221739](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000055221739)), applicables au 1er octobre 2026 et étendus par arrêtés du 23 novembre 2026. Comme les autres grilles, elles s'appliquent à toutes les entreprises à partir de la publication de l'extension, le **24 novembre 2026** ; les adhérents d'une organisation signataire y sont tenus dès le 1er octobre, ce que le modèle ne distingue pas. Seuls le coefficient 150 (1 867,02 €) et le niveau A (1 868 €) changent. Textes lus par l'API Légifrance le 17 décembre 2026.
+
+## Version 2027.1
+
+`2027.1`, de même date d'effet que `2026.9`, l'emporte sur elle. La limite d'exonération de l'indemnité de repas n'y est plus un montant : c'est celle de droit commun de `paie-francaise` (`paie . frais . allocations forfaitaires . restauration hors des locaux`), revalorisée chaque 1er janvier, soit 10,40 € en 2026 et 10,60 € en 2027. Rien d'autre ne change.

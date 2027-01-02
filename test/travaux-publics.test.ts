@@ -28,7 +28,7 @@ function withValue(rules: Record<string, Rule>): Record<string, Rule> {
 }
 
 const AGREEMENTS = ["1702-travaux-publics-ouvriers", "2614-travaux-publics-etam", "3212-travaux-publics-cadres"];
-const VERSION = "2026.7";
+const VERSION = "2027.1";
 const BTP = "paie . convention collective . bâtiment et travaux publics";
 const CEILING = 4005;
 
@@ -58,9 +58,9 @@ const amount = (rule: string, situation: Situation = {}) => {
 const percentOf = (base: number, rate: number) => Math.round(base * rate) / 100;
 
 describe("public works agreements — one shared version", () => {
-  it("publishes 2026.7 identically for the three agreements, the only version (2026.6 deleted)", () => {
+  it("publishes 2027.1 identically for the three agreements, after 2026.7 (same effective date)", () => {
     const published = AGREEMENTS.map((name) => {
-      assert.deepEqual(COMPILED_VERSIONS[name]!.map((v) => v.version).sort(), ["2026.7"], name);
+      assert.deepEqual(COMPILED_VERSIONS[name]!.map((v) => v.version).sort(), ["2026.7", "2027.1"], name);
       return COMPILED_VERSIONS[name]!.find((v) => v.version === VERSION)!;
     });
     for (const found of published) {

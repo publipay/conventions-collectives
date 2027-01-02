@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 /**
- * Building agreements (IDCC 1596, 1597, 2609 and 2420), shared version 2026.9
+ * Building agreements (IDCC 1596, 1597, 2609 and 2420), shared version 2027.1
  * (rules/commun/batiment), under its own rule value `bâtiment et travaux publics`: the BTP schemes
  * and the regional grids of every region.
  *
@@ -40,7 +40,7 @@ const AGREEMENTS = [
   "2609-batiment-etam",
   "2420-batiment-cadres",
 ];
-const VERSION = "2026.9";
+const VERSION = "2027.1";
 const BTP = "paie . convention collective . bâtiment et travaux publics";
 const CEILING = 4005;
 
@@ -73,9 +73,9 @@ const amount = (rule: string, situation: Situation = {}) => {
 const percentOf = (base: number, rate: number) => Math.round(base * rate) / 100;
 
 describe("building agreements — one shared version", () => {
-  it("publishes 2026.9 identically for the four agreements, after 2026.8 (same effective date)", () => {
+  it("publishes 2027.1 identically for the four agreements, after 2026.8 and 2026.9 (same effective date)", () => {
     const published = AGREEMENTS.map((name) => {
-      assert.deepEqual(COMPILED_VERSIONS[name]!.map((v) => v.version).sort(), ["2026.8", "2026.9"], name);
+      assert.deepEqual(COMPILED_VERSIONS[name]!.map((v) => v.version).sort(), ["2026.8", "2026.9", "2027.1"], name);
       return COMPILED_VERSIONS[name]!.find((v) => v.version === VERSION)!;
     });
     for (const found of published) {
