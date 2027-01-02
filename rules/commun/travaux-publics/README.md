@@ -81,3 +81,7 @@ Au Centre-Val de Loire, les zones 6 et 7 n'ont qu'une indemnité de trajet ; en 
 - Pays de la Loire : le tableau des accords du 4 décembre 2025 porte l'en-tête « Année 2025 », mais leur titre et leur article 1er fixent les salaires pour 2026.
 - Les minima ne valent qu'en 2026 : un accord pour 2027, une fois étendu, entre dans une nouvelle version.
 - La répartition de la retraite complémentaire des ETAM (4,47 % et 3,40 % sur la tranche 1) est celle de modele-social, au titre de l'accord du BTP du 13 décembre 1990, auquel renvoie la convention des ETAM des travaux publics ; l'OPPBTP est celle de modele-social (0,11 % du salaire majoré de 13,14 %).
+
+## Version 2027.1
+
+`2027.1`, de même date d'effet que `2026.7`, l'emporte sur elle. La limite d'exonération de l'indemnité de repas n'y est plus un montant : c'est celle de droit commun de `paie-francaise` (`paie . frais . allocations forfaitaires . restauration hors des locaux`), revalorisée chaque 1er janvier, soit 10,40 € en 2026 et 10,60 € en 2027. Rien d'autre ne change.

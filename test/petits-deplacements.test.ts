@@ -3,7 +3,7 @@
 
 /**
  * Small travel allowances (indemnités de petits déplacements) of the building agreements (shared
- * version 2026.7) and of the public works agreements (shared version 2026.6): the daily travel
+ * version 2027.1) and of the public works agreements (shared version 2027.1): the daily travel
  * time (trajet) and transport allowances of each zone and the meal allowance, from the scale of
  * the company's département, each from the publication of its extension order (or its effective
  * date if later), from 1 January 2026.
@@ -110,8 +110,8 @@ async function engineOf(agreement: string, version: string) {
   return new Engine(rules, { logger: { log() {}, warn() {}, error() {} } });
 }
 
-const building = await engineOf("1597-batiment-ouvriers-plus-de-10", "2026.9");
-const publicWorks = await engineOf("1702-travaux-publics-ouvriers", "2026.7");
+const building = await engineOf("1597-batiment-ouvriers-plus-de-10", "2027.1");
+const publicWorks = await engineOf("1702-travaux-publics-ouvriers", "2027.1");
 
 type Situation = Record<string, string>;
 
@@ -225,6 +225,15 @@ describe("small travel allowances — social treatment", () => {
     // Paris, building: 11,85 € a meal, 5,07 € of transport in zone 3 (A/R up to 60 km: 18,20 €).
     assert.equal(amount(building, `${P} . indemnité de repas . exonérée`, month), 104);
     assert.equal(amount(building, `${P} . indemnité de transport . exonérée`, month), 50.7);
+  });
+
+  it("takes the limit of the meals of each year from paie-francaise, 10,60 € from 1 January 2027", () => {
+    for (const engine of [building, publicWorks]) {
+      const limit = (date: string) => evaluate(engine, `${P} . repas . limite d'exonération`, { "paie . date": date });
+      assert.equal(limit("31/12/2026"), 10.4);
+      assert.equal(limit("01/01/2027"), 10.6);
+    }
+    assert.equal(amount(building, `${P} . indemnité de repas . exonérée`, { ...month, "paie . date": "01/01/2027" }), 106);
   });
 
   it("adds the travel time allowance and the meal excess to the gross, and the exempt part to the net", () => {
